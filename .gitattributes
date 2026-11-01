@@ -1,0 +1,14 @@
+# Git attributes — keep shell/Kotlin/config line endings stable in CI.
+
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.jar binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.apk binary
+*.aab binary
+*.sqlite binary
+*.bsp binary

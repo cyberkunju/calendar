@@ -1,0 +1,94 @@
+id,epochDay,date,nameNative,nameEnglish,category,isPublicHoliday,sourceId,verificationStatus,descriptionNative,descriptionEnglish,ruleId
+gu-uttarayan-makar-sankranti-2026,20467,2026-01-14,ઉત્તરાયણ,Uttarayan (Makar Sankranti),cultural,true,drik-makar-sankranti-2027,calculated,સૂર્ય મકર રાશિમાં પ્રવેશે તે દિવસે; સૂર્યાસ્ત પછી પ્રવેશ હોય તો બીજા દિવસે.,Day of the Sun's entry into Makara; moved to the next day if the ingress is after sunset.,GUJ-UTTARAYAN
+gu-vasi-uttarayan-2026,20468,2026-01-15,વસી ઉત્તરાયણ,Vasi Uttarayan,cultural,false,prokerala-gu-2027-01,calculated,,Second day of the Uttarayan observance.,GUJ-UTTARAYAN
+gu-vasant-panchami-2026,20476,2026-01-23,વસંત પંચમી,Vasant Panchami,religious,false,imd-rp-1948se-en,calculated,,Magha Shukla Panchami at sunrise.,LUNAR-FESTIVAL-TITHI
+gu-republic-day-2026,20479,2026-01-26,પ્રજાસત્તાક દિવસ,Republic Day,national,true,imd-rp-1948se-en,reference-verified,,,FIXED-NATIONAL
+gu-maha-shivaratri-2026,20499,2026-02-15,મહાશિવરાત્રી,Maha Shivaratri,religious,true,imd-rp-1948se-en,calculated,,Magha Krishna Chaturdashi prevailing at Vedic midnight.,LUNAR-FESTIVAL-TITHI
+gu-holika-dahan-2026,20515,2026-03-03,હોળી દહન,Holika Dahan,religious,false,imd-rp-1948se-en,calculated,,"Phalguna Purnima evening, the Holika bonfire.",GUJ-HOLI
+gu-holi-dhuleti-2026,20516,2026-03-04,હોળી ધૂળેટી,Holi / Dhuleti,cultural,true,imd-rp-1948se-en,calculated,,The day after Holika Dahan (Dhulandi).,GUJ-HOLI
+gu-chaitra-navratri-begins-2026,20531,2026-03-19,ચૈત્રી નવરાત્રિ,Chaitra Navratri begins,religious,false,imd-rp-1948se-en,calculated,,Chaitra Shukla Pratipada (Gudi Padwa / Ugadi day).,LUNAR-FESTIVAL-TITHI
+gu-ramzan-id-ramazan-idul-fitr-2026,20532,2026-03-20,રમઝાન ઈદ,Ramzan Id (Id-ul-Fitr),religious,true,imd-rp-1948se-en,calculated,,1 Shawwal (arithmetic Hijri; subject to crescent sighting +/-1 day).,MOON-SIGHTING
+gu-ram-navami-2026,20539,2026-03-27,રામ નવમી,Ram Navami,religious,true,imd-rp-1948se-en,calculated,,Chaitra Shukla Navami at sunrise.,LUNAR-FESTIVAL-TITHI
+gu-good-friday-2026,20546,2026-04-03,ગુડ ફ્રાઇડે,Good Friday,religious,true,imd-rp-1948se-en,reference-verified,,,EASTER-COMPUTATIO
+gu-dr-b-r-ambedkar-jayanti-2026,20557,2026-04-14,અંબેડકર જયંતિ,Dr. B. R. Ambedkar Jayanti,national,true,imd-rp-1948se-en,reference-verified,,,FIXED-NATIONAL
+gu-bakrid-id-ul-adha-2026,20600,2026-05-27,બકરીદ,Bakrid (Id-ul-Adha),religious,true,calendarlabs-gujarat-2027,calculated,,10 Dhu al-Hijjah (arithmetic Hijri; sighting dependent).,MOON-SIGHTING
+gu-independence-day-2026,20680,2026-08-15,સ્વાતંત્ર્ય દિવસ,Independence Day,national,true,imd-rp-1948se-en,reference-verified,,,FIXED-NATIONAL
+gu-milad-un-nabi-2026,20691,2026-08-26,નબી દિન,Milad-un-Nabi,religious,true,calendarlabs-gujarat-2027,calculated,,12 Rabi al-Awwal (arithmetic Hijri; sighting dependent).,MOON-SIGHTING
+gu-raksha-bandhan-2026,20693,2026-08-28,રક્ષાબંધન,Raksha Bandhan,religious,true,drik-gujarati-calendar-2027,calculated,,Shravana Purnima at sunrise.,LUNAR-FESTIVAL-TITHI
+gu-janmashtami-2026,20700,2026-09-04,જન્માષ્ટમી,Janmashtami,religious,true,drik-janmashtami-2027,calculated,,Shravana Krishna Ashtami at sunrise (Gujarat midnight observance).,GUJ-JANMASHTAMI
+gu-ganesh-chaturthi-2026,20711,2026-09-15,ગણેશ ચતુર્થી,Ganesh Chaturthi,religious,false,drik-gujarati-calendar-2027,calculated,,Bhadrapada Shukla Chaturthi at sunrise.,LUNAR-FESTIVAL-TITHI
+gu-gandhi-jayanti-2026,20728,2026-10-02,ગાંધી જયંતિ,Gandhi Jayanti,national,true,imd-rp-1948se-en,reference-verified,,,FIXED-NATIONAL
+gu-shardiya-navratri-begins-2026,20737,2026-10-11,નવરાત્રિ આરંભ,Shardiya Navratri begins,religious,false,drik-gujarati-calendar-2027,calculated,,Ashwina Shukla Pratipada (Ghatasthapana).,GUJ-NAVRATRI
+gu-durga-ashtami-2026,20744,2026-10-18,દુર્ગાષ્ટમી,Durga Ashtami,religious,false,drik-gujarati-calendar-2027,calculated,,Ashwina Shukla Ashtami in the aparahna (Gujarat observance).,LUNAR-FESTIVAL-TITHI
+gu-dussehra-vijayadashami-2026,20746,2026-10-20,દશેરા,Dussehra (Vijayadashami),religious,true,drik-gujarati-calendar-2027,review-needed,,Ashwina Shukla Dashami in the aparahna (Gujarat Vijayadashami).,GUJ-DUSSEHRA
+gu-vagh-baras-2026,20763,2026-11-06,વાઘ બારસ,Vagh Baras,religious,false,drik-gujarati-calendar-2027,calculated,,Krishna Dwadashi before Diwali (Govatsa Dwadashi).,LUNAR-FESTIVAL-TITHI
+gu-dhanteras-2026,20764,2026-11-07,ધનતેરસ,Dhanteras,religious,false,drik-gujarati-calendar-2027,calculated,,Krishna Trayodashi before Diwali.,LUNAR-FESTIVAL-TITHI
+gu-kali-chaudas-roop-chaudas-naraka-chaturdashi-2026,20765,2026-11-08,કાળી ચૌદસ,Kali Chaudas (Roop Chaudas / Naraka Chaturdashi),religious,false,drik-gujarati-calendar-2027,calculated,,Krishna Chaturdashi before Diwali.,LUNAR-FESTIVAL-TITHI
+gu-diwali-lakshmi-puja-2026,20766,2026-11-09,દિવાળી,Diwali (Lakshmi Puja),religious,true,drik-gujarati-diwali-calendar-2027,calculated,,Kartika amavasya; the day before Bestu Varas.,GUJ-DIWALI
+gu-bestu-varas-gujarati-new-year-2026,20767,2026-11-10,બેસતું વરસ,Bestu Varas (Gujarati New Year),cultural,true,drik-gujarati-newyear-2027,calculated,,Kartak Shukla Pratipada; the Gujarati accounting new year.,GUJ-BESTU-VARAS
+gu-bhai-beej-2026,20768,2026-11-11,ભાઈ બીજ,Bhai Beej,religious,true,drik-gujarati-calendar-2027,calculated,,"Kartika Shukla Dwitiya, the day after the Gujarati new year.",LUNAR-FESTIVAL-TITHI
+gu-labh-pancham-2026,20771,2026-11-14,લાભ પાંચમ,Labh Pancham,religious,false,drik-gujarati-calendar-2027,calculated,,Kartika Shukla Panchami after the new year.,LUNAR-FESTIVAL-TITHI
+gu-dev-diwali-2026,20781,2026-11-24,દેવ દિવાળી,Dev Diwali,religious,false,drik-gujarati-calendar-2027,calculated,,Kartika Purnima.,LUNAR-FESTIVAL-TITHI
+gu-christmas-2026,20812,2026-12-25,નાતાલ,Christmas,religious,true,imd-rp-1948se-en,reference-verified,,,FIXED-DATE
+gu-uttarayan-makar-sankranti-2027,20833,2027-01-15,ઉત્તરાયણ,Uttarayan (Makar Sankranti),cultural,true,drik-makar-sankranti-2027,reference-verified,,,GUJ-UTTARAYAN
+gu-vasi-uttarayan-2027,20834,2027-01-16,વસી ઉત્તરાયણ,Vasi Uttarayan,cultural,false,prokerala-gu-2027-01,calculated,,,GUJ-UTTARAYAN
+gu-republic-day-2027,20844,2027-01-26,પ્રજાસત્તાક દિવસ,Republic Day,national,true,imd-rp-1948se-en,reference-verified,,,FIXED-NATIONAL
+gu-vasant-panchami-2027,20860,2027-02-11,વસંત પંચમી,Vasant Panchami,religious,false,imd-rp-1948se-en,reference-verified,,,LUNAR-FESTIVAL-TITHI
+gu-maha-shivaratri-2027,20883,2027-03-06,મહાશિવરાત્રી,Maha Shivaratri,religious,true,imd-rp-1948se-en,reference-verified,,,LUNAR-FESTIVAL-TITHI
+gu-ramzan-id-id-ul-fitr-2027,20887,2027-03-10,રમઝાન ઈદ,Ramzan Id (Id-ul-Fitr),religious,true,imd-rp-1948se-en,reference-verified,,,MOON-SIGHTING
+gu-holika-dahan-2027,20899,2027-03-22,હોળી દહન,Holika Dahan,religious,false,imd-rp-1948se-en,reference-verified,,,GUJ-HOLI
+gu-holi-dhuleti-2027,20900,2027-03-23,હોળી ધૂળેટી,Holi / Dhuleti,cultural,true,imd-rp-1948se-en,reference-verified,,,GUJ-HOLI
+gu-good-friday-2027,20903,2027-03-26,ગુડ ફ્રાઇડે,Good Friday,religious,true,imd-rp-1948se-en,reference-verified,,,EASTER-COMPUTATIO
+gu-chaitra-navratri-begins-2027,20915,2027-04-07,ચૈત્રી નવરાત્રિ,Chaitra Navratri begins,religious,false,imd-rp-1948se-en,reference-verified,,,LUNAR-FESTIVAL-TITHI
+gu-dr-b-r-ambedkar-jayanti-2027,20922,2027-04-14,અંબેડકર જયંતિ,Dr. B. R. Ambedkar Jayanti,national,true,imd-rp-1948se-en,reference-verified,,,FIXED-NATIONAL
+gu-ram-navami-2027,20923,2027-04-15,રામ નવમી,Ram Navami,religious,true,imd-rp-1948se-en,reference-verified,,,LUNAR-FESTIVAL-TITHI
+gu-bakrid-id-ul-adha-2027,20955,2027-05-17,બકરીદ,Bakrid (Id-ul-Adha),religious,true,calendarlabs-gujarat-2027,calculated,,,MOON-SIGHTING
+gu-independence-day-2027,21045,2027-08-15,સ્વાતંત્ર્ય દિવસ,Independence Day,national,true,imd-rp-1948se-en,reference-verified,,,FIXED-NATIONAL
+gu-milad-un-nabi-2027,21045,2027-08-15,નબી દિન,Milad-un-Nabi,religious,true,calendarlabs-gujarat-2027,calculated,,,MOON-SIGHTING
+gu-raksha-bandhan-2027,21047,2027-08-17,રક્ષાબંધન,Raksha Bandhan,religious,true,drik-gujarati-calendar-2027,calculated,,,LUNAR-FESTIVAL-TITHI
+gu-janmashtami-2027,21055,2027-08-25,જન્માષ્ટમી,Janmashtami,religious,true,drik-janmashtami-2027,reference-verified,,,GUJ-JANMASHTAMI
+gu-ganesh-chaturthi-2027,21065,2027-09-04,ગણેશ ચતુર્થી,Ganesh Chaturthi,religious,false,drik-gujarati-calendar-2027,reference-verified,,,LUNAR-FESTIVAL-TITHI
+gu-shardiya-navratri-begins-2027,21091,2027-09-30,નવરાત્રિ આરંભ,Shardiya Navratri begins,religious,false,drik-gujarati-calendar-2027,reference-verified,,,GUJ-NAVRATRI
+gu-gandhi-jayanti-2027,21093,2027-10-02,ગાંધી જયંતિ,Gandhi Jayanti,national,true,imd-rp-1948se-en,reference-verified,,,FIXED-NATIONAL
+gu-durga-ashtami-2027,21098,2027-10-07,દુર્ગાષ્ટમી,Durga Ashtami,religious,false,drik-gujarati-calendar-2027,reference-verified,,,LUNAR-FESTIVAL-TITHI
+gu-dussehra-vijayadashami-2027,21100,2027-10-09,દશેરા,Dussehra (Vijayadashami),religious,true,drik-gujarati-calendar-2027,review-needed,,,GUJ-DUSSEHRA
+gu-vagh-baras-2027,21117,2027-10-26,વાઘ બારસ,Vagh Baras,religious,false,drik-gujarati-calendar-2027,reference-verified,,,LUNAR-FESTIVAL-TITHI
+gu-dhanteras-2027,21118,2027-10-27,ધનતેરસ,Dhanteras,religious,false,drik-gujarati-calendar-2027,reference-verified,,,LUNAR-FESTIVAL-TITHI
+gu-kali-chaudas-roop-chaudas-naraka-chaturdashi-2027,21119,2027-10-28,કાળી ચૌદસ,Kali Chaudas (Roop Chaudas / Naraka Chaturdashi),religious,false,drik-gujarati-calendar-2027,reference-verified,,,LUNAR-FESTIVAL-TITHI
+gu-diwali-lakshmi-puja-2027,21120,2027-10-29,દિવાળી,Diwali (Lakshmi Puja),religious,true,drik-gujarati-diwali-calendar-2027,reference-verified,,,GUJ-DIWALI
+gu-bestu-varas-gujarati-new-year-2027,21121,2027-10-30,બેસતું વરસ,Bestu Varas (Gujarati New Year),cultural,true,drik-gujarati-newyear-2027,reference-verified,,,GUJ-BESTU-VARAS
+gu-bhai-beej-2027,21122,2027-10-31,ભાઈ બીજ,Bhai Beej,religious,true,drik-gujarati-calendar-2027,reference-verified,,,LUNAR-FESTIVAL-TITHI
+gu-labh-pancham-2027,21125,2027-11-03,લાભ પાંચમ,Labh Pancham,religious,false,drik-gujarati-calendar-2027,calculated,,,LUNAR-FESTIVAL-TITHI
+gu-dev-diwali-2027,21135,2027-11-13,દેવ દિવાળી,Dev Diwali,religious,false,drik-gujarati-calendar-2027,calculated,,,LUNAR-FESTIVAL-TITHI
+gu-christmas-2027,21177,2027-12-25,નાતાલ,Christmas,religious,true,imd-rp-1948se-en,reference-verified,,,FIXED-DATE
+gu-uttarayan-makar-sankranti-2028,21198,2028-01-15,ઉત્તરાયણ,Uttarayan (Makar Sankranti),cultural,true,drik-makar-sankranti-2027,calculated,સૂર્ય મકર રાશિમાં પ્રવેશે તે દિવસે; સૂર્યાસ્ત પછી પ્રવેશ હોય તો બીજા દિવસે.,Day of the Sun's entry into Makara; moved to the next day if the ingress is after sunset.,GUJ-UTTARAYAN
+gu-vasi-uttarayan-2028,21199,2028-01-16,વસી ઉત્તરાયણ,Vasi Uttarayan,cultural,false,prokerala-gu-2027-01,calculated,,Second day of the Uttarayan observance.,GUJ-UTTARAYAN
+gu-republic-day-2028,21209,2028-01-26,પ્રજાસત્તાક દિવસ,Republic Day,national,true,imd-rp-1948se-en,reference-verified,,,FIXED-NATIONAL
+gu-vasant-panchami-2028,21214,2028-01-31,વસંત પંચમી,Vasant Panchami,religious,false,imd-rp-1948se-en,calculated,,Magha Shukla Panchami at sunrise.,LUNAR-FESTIVAL-TITHI
+gu-maha-shivaratri-2028,21237,2028-02-23,મહાશિવરાત્રી,Maha Shivaratri,religious,true,imd-rp-1948se-en,calculated,,Magha Krishna Chaturdashi prevailing at Vedic midnight.,LUNAR-FESTIVAL-TITHI
+gu-ramzan-id-ramazan-idul-fitr-2028,21241,2028-02-27,રમઝાન ઈદ,Ramzan Id (Id-ul-Fitr),religious,true,imd-rp-1948se-en,calculated,,1 Shawwal (arithmetic Hijri; subject to crescent sighting +/-1 day).,MOON-SIGHTING
+gu-holika-dahan-2028,21253,2028-03-10,હોળી દહન,Holika Dahan,religious,false,imd-rp-1948se-en,calculated,,"Phalguna Purnima evening, the Holika bonfire.",GUJ-HOLI
+gu-holi-dhuleti-2028,21254,2028-03-11,હોળી ધૂળેટી,Holi / Dhuleti,cultural,true,imd-rp-1948se-en,calculated,,The day after Holika Dahan (Dhulandi).,GUJ-HOLI
+gu-chaitra-navratri-begins-2028,21269,2028-03-26,ચૈત્રી નવરાત્રિ,Chaitra Navratri begins,religious,false,imd-rp-1948se-en,calculated,,Chaitra Shukla Pratipada (Gudi Padwa / Ugadi day).,LUNAR-FESTIVAL-TITHI
+gu-ram-navami-2028,21278,2028-04-04,રામ નવમી,Ram Navami,religious,true,imd-rp-1948se-en,calculated,,Chaitra Shukla Navami at sunrise.,LUNAR-FESTIVAL-TITHI
+gu-dr-b-r-ambedkar-jayanti-2028,21288,2028-04-14,અંબેડકર જયંતિ,Dr. B. R. Ambedkar Jayanti,national,true,imd-rp-1948se-en,reference-verified,,,FIXED-NATIONAL
+gu-good-friday-2028,21288,2028-04-14,ગુડ ફ્રાઇડે,Good Friday,religious,true,imd-rp-1948se-en,reference-verified,,,EASTER-COMPUTATIO
+gu-bakrid-id-ul-adha-2028,21309,2028-05-05,બકરીદ,Bakrid (Id-ul-Adha),religious,true,calendarlabs-gujarat-2027,calculated,,10 Dhu al-Hijjah (arithmetic Hijri; sighting dependent).,MOON-SIGHTING
+gu-milad-un-nabi-2028,21399,2028-08-03,નબી દિન,Milad-un-Nabi,religious,true,calendarlabs-gujarat-2027,calculated,,12 Rabi al-Awwal (arithmetic Hijri; sighting dependent).,MOON-SIGHTING
+gu-raksha-bandhan-2028,21401,2028-08-05,રક્ષાબંધન,Raksha Bandhan,religious,true,drik-gujarati-calendar-2027,calculated,,Shravana Purnima at sunrise.,LUNAR-FESTIVAL-TITHI
+gu-janmashtami-2028,21409,2028-08-13,જન્માષ્ટમી,Janmashtami,religious,true,drik-janmashtami-2027,calculated,,Shravana Krishna Ashtami at sunrise (Gujarat midnight observance).,GUJ-JANMASHTAMI
+gu-independence-day-2028,21411,2028-08-15,સ્વાતંત્ર્ય દિવસ,Independence Day,national,true,imd-rp-1948se-en,reference-verified,,,FIXED-NATIONAL
+gu-ganesh-chaturthi-2028,21419,2028-08-23,ગણેશ ચતુર્થી,Ganesh Chaturthi,religious,false,drik-gujarati-calendar-2027,calculated,,Bhadrapada Shukla Chaturthi at sunrise.,LUNAR-FESTIVAL-TITHI
+gu-shardiya-navratri-begins-2028,21446,2028-09-19,નવરાત્રિ આરંભ,Shardiya Navratri begins,religious,false,drik-gujarati-calendar-2027,calculated,,Ashwina Shukla Pratipada (Ghatasthapana).,GUJ-NAVRATRI
+gu-durga-ashtami-2028,21452,2028-09-25,દુર્ગાષ્ટમી,Durga Ashtami,religious,false,drik-gujarati-calendar-2027,calculated,,Ashwina Shukla Ashtami in the aparahna (Gujarat observance).,LUNAR-FESTIVAL-TITHI
+gu-dussehra-vijayadashami-2028,21454,2028-09-27,દશેરા,Dussehra (Vijayadashami),religious,true,drik-gujarati-calendar-2027,review-needed,,Ashwina Shukla Dashami in the aparahna (Gujarat Vijayadashami).,GUJ-DUSSEHRA
+gu-gandhi-jayanti-2028,21459,2028-10-02,ગાંધી જયંતિ,Gandhi Jayanti,national,true,imd-rp-1948se-en,reference-verified,,,FIXED-NATIONAL
+gu-vagh-baras-2028,21472,2028-10-15,વાઘ બારસ,Vagh Baras,religious,false,drik-gujarati-calendar-2027,calculated,,Krishna Dwadashi before Diwali (Govatsa Dwadashi).,LUNAR-FESTIVAL-TITHI
+gu-dhanteras-2028,21473,2028-10-16,ધનતેરસ,Dhanteras,religious,false,drik-gujarati-calendar-2027,calculated,,Krishna Trayodashi before Diwali.,LUNAR-FESTIVAL-TITHI
+gu-kali-chaudas-roop-chaudas-naraka-chaturdashi-2028,21474,2028-10-17,કાળી ચૌદસ,Kali Chaudas (Roop Chaudas / Naraka Chaturdashi),religious,false,drik-gujarati-calendar-2027,calculated,,Krishna Chaturdashi before Diwali.,LUNAR-FESTIVAL-TITHI
+gu-diwali-lakshmi-puja-2028,21475,2028-10-18,દિવાળી,Diwali (Lakshmi Puja),religious,true,drik-gujarati-diwali-calendar-2027,calculated,,Kartika amavasya; the day before Bestu Varas.,GUJ-DIWALI
+gu-bestu-varas-gujarati-new-year-2028,21476,2028-10-19,બેસતું વરસ,Bestu Varas (Gujarati New Year),cultural,true,drik-gujarati-newyear-2027,calculated,,Kartak Shukla Pratipada; the Gujarati accounting new year.,GUJ-BESTU-VARAS
+gu-bhai-beej-2028,21477,2028-10-20,ભાઈ બીજ,Bhai Beej,religious,true,drik-gujarati-calendar-2027,calculated,,"Kartika Shukla Dwitiya, the day after the Gujarati new year.",LUNAR-FESTIVAL-TITHI
+gu-labh-pancham-2028,21479,2028-10-22,લાભ પાંચમ,Labh Pancham,religious,false,drik-gujarati-calendar-2027,calculated,,Kartika Shukla Panchami after the new year.,LUNAR-FESTIVAL-TITHI
+gu-dev-diwali-2028,21490,2028-11-02,દેવ દિવાળી,Dev Diwali,religious,false,drik-gujarati-calendar-2027,calculated,,Kartika Purnima.,LUNAR-FESTIVAL-TITHI
+gu-christmas-2028,21543,2028-12-25,નાતાલ,Christmas,religious,true,imd-rp-1948se-en,reference-verified,,,FIXED-DATE

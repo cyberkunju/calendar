@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  calendar-data:
+    name: Calendar data pipeline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pipeline dependencies
+        run: python -m pip install --upgrade pip -r calendar-pipeline/requirements.txt
+      - name: Fetch JPL DE421 ephemeris
+        run: python calendar-pipeline/tools/fetch_ephemeris.py
+      - name: Rebuild and validate both datasets
+        run: |
+          export PYTHONPATH="$PWD/calendar-pipeline"
+          python -m calendar_pipeline build --all
+          python -m calendar_pipeline validate --all
+      - name: Run 124 pipeline tests
+        run: |
+          export PYTHONPATH="$PWD/calendar-pipeline"
+          python -m pytest tests/pipeline -q
+      - name: Independently validate shipped seeds
+        run: |
+          python tools/validate_seed.py --full \
+            content/malayalam/calendar-2027.json \
+            content/gujarati/calendar-2027.json
+      - name: Ensure regenerated data is committed
+        run: git diff --exit-code -- content/
+
+  android:
+    name: Android build and verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3
+      - name: Install SDK platform 36 + build-tools
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+      - name: Gradle wrapper permissions
+        run: chmod +x gradlew
+      - name: Unit + runtime + screenshot tests (both flavours)
+        run: |
+          ./gradlew --no-daemon \
+            :app:testMalayalamDebugUnitTest \
+            :app:testGujaratiDebugUnitTest
+      - name: Lint
+        run: |
+          ./gradlew --no-daemon \
+            :app:lintMalayalamDebug \
+            :app:lintGujaratiDebug
+      - name: Assemble debug and minified release APKs
+        run: |
+          ./gradlew --no-daemon \
+            :app:assembleMalayalamDebug \
+            :app:assembleGujaratiDebug \
+            :app:assembleMalayalamRelease \
+            :app:assembleGujaratiRelease
+      - name: Upload APKs and rendered screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: calendar-apks-and-screenshots
+          if-no-files-found: error
+          path: |
+            android/app/build/outputs/apk/**/*.apk
+            screenshots/*.png
+            android/app/build/reports/lint-results-*.txt

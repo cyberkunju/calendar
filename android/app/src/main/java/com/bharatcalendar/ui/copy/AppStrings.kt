@@ -1,0 +1,315 @@
+package com.bharatcalendar.ui.copy
+
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
+import com.bharatcalendar.data.local.DayEntity
+import com.bharatcalendar.data.local.FestivalEntity
+import com.bharatcalendar.model.AppLanguageMode
+import com.bharatcalendar.model.DatasetInfo
+import java.time.LocalDate
+import java.time.OffsetDateTime
+import java.time.YearMonth
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+/**
+ * Resolves [AppCopy] for the active language mode and formats dataset values.
+ *
+ * Rules:
+ *  - NATIVE: native script only (the default, native-language-first experience).
+ *  - ENGLISH: English only.
+ *  - BILINGUAL: native primary, English as a secondary line for labels and dates.
+ *
+ * Dataset-provided strings (traditional dates, tithi, nakshatra, festival names) are
+ * used verbatim in their native form; this class only chooses which of the two
+ * pre-authored strings to show.
+ */
+@Immutable
+class AppStrings(
+    val copy: AppCopy,
+    val mode: AppLanguageMode
+) {
+    // ---------------------------------------------------------------- resolution
+
+    fun text(value: Copy): String = when (mode) {
+        AppLanguageMode.ENGLISH -> value.english
+        AppLanguageMode.NATIVE, AppLanguageMode.BILINGUAL -> value.native
+    }
+
+    /** English secondary line in bilingual mode, or null when it would duplicate. */
+    fun secondary(value: Copy): String? =
+        if (mode == AppLanguageMode.BILINGUAL && value.english != value.native) {
+            value.english
+        } else {
+            null
+        }
+
+    fun format(value: Copy, vararg arguments: Any): String =
+        String.format(Locale.ROOT, text(value), *arguments)
+
+    /** Formats one side of a [Copy] regardless of the active mode (bilingual pairs). */
+    fun formatIn(value: Copy, english: Boolean, vararg arguments: Any): String =
+        String.format(Locale.ROOT, if (english) value.english else value.native, *arguments)
+
+    /**
+     * Single-line label for tight controls (chips, buttons): native primary with the
+     * English secondary after a dot separator in bilingual mode, so a chip never grows
+     * to two lines.
+     */
+    fun compact(value: Copy): String = when (mode) {
+        AppLanguageMode.ENGLISH -> value.english
+        AppLanguageMode.NATIVE -> value.native
+        AppLanguageMode.BILINGUAL ->
+            if (value.english == value.native) value.native else "${value.native} · ${value.english}"
+    }
+
+    // -------------------------------------------------------------------- names
+
+    fun monthName(month: Int): String = when (mode) {
+        AppLanguageMode.ENGLISH -> copy.names.monthsEnglish[month - 1]
+        else -> copy.names.monthsNative[month - 1]
+    }
+
+    fun monthNameSecondary(month: Int): String? =
+        if (mode == AppLanguageMode.BILINGUAL) copy.names.monthsEnglish[month - 1] else null
+
+    fun weekdayFull(isoWeekday: Int): String = when (mode) {
+        AppLanguageMode.ENGLISH -> copy.names.weekdaysEnglishFull[isoWeekday - 1]
+        else -> copy.names.weekdaysNativeFull[isoWeekday - 1]
+    }
+
+    fun weekdayShort(isoWeekday: Int): String = when (mode) {
+        AppLanguageMode.ENGLISH -> copy.names.weekdaysEnglishShort[isoWeekday - 1]
+        else -> copy.names.weekdaysNativeShort[isoWeekday - 1]
+    }
+
+    /** Sunday-first weekday heading used by the month grid. */
+    fun weekdayHeading(sundayIndex: Int): Copy {
+        val iso = if (sundayIndex == 0) 7 else sundayIndex
+        return Copy(
+            native = copy.names.weekdaysNativeShort[iso - 1],
+            english = copy.names.weekdaysEnglishShort[iso - 1]
+        )
+    }
+
+    // ------------------------------------------------------------------- dates
+
+    fun monthYearCopy(month: YearMonth): Copy = Copy(
+        native = "${copy.names.monthsNative[month.monthValue - 1]} ${month.year}",
+        english = "${copy.names.monthsEnglish[month.monthValue - 1]} ${month.year}"
+    )
+
+    fun gregorianDateCopy(date: LocalDate): Copy = Copy(
+        native = buildString {
+            append(copy.names.weekdaysNativeFull[date.dayOfWeek.value - 1])
+            append(", ")
+            append(date.dayOfMonth)
+            append(' ')
+            append(copy.names.monthsNative[date.monthValue - 1])
+            append(' ')
+            append(date.year)
+        },
+        english = buildString {
+            append(copy.names.weekdaysEnglishFull[date.dayOfWeek.value - 1])
+            append(", ")
+            append(date.dayOfMonth)
+            append(' ')
+            append(copy.names.monthsEnglish[date.monthValue - 1])
+            append(' ')
+            append(date.year)
+        }
+    )
+
+    fun monthDayCopy(date: LocalDate): Copy = Copy(
+        native = "${date.dayOfMonth} ${copy.names.monthsNative[date.monthValue - 1]}",
+        english = "${date.dayOfMonth} ${copy.names.monthsEnglish[date.monthValue - 1]}"
+    )
+
+    fun weekdayCopy(date: LocalDate): Copy = Copy(
+        native = copy.names.weekdaysNativeFull[date.dayOfWeek.value - 1],
+        english = copy.names.weekdaysEnglishFull[date.dayOfWeek.value - 1]
+    )
+
+    fun traditionalDateCopy(day: DayEntity?): Copy? {
+        if (day == null) return null
+        return Copy(native = day.traditionalDateNative, english = day.traditionalDateEnglish)
+    }
+
+    fun panchangCopy(day: DayEntity?): PanchangCopy? {
+        if (day == null) return null
+        return PanchangCopy(
+            tithi = pairCopy(day.tithiNative, day.tithiEnglish),
+            paksha = pairCopy(day.pakshaNative, day.pakshaEnglish),
+            nakshatra = pairCopy(day.nakshatraNative, day.nakshatraEnglish),
+            isHoliday = day.isHoliday,
+            dataStatus = day.dataStatus
+        )
+    }
+
+    fun pairCopy(native: String?, english: String?): Copy? {
+        val nativeValue = native?.takeIf { it.isNotBlank() }
+        val englishValue = english?.takeIf { it.isNotBlank() }
+        return when {
+            nativeValue == null && englishValue == null -> null
+            nativeValue == null -> Copy(englishValue!!, englishValue)
+            englishValue == null -> Copy(nativeValue, nativeValue)
+            else -> Copy(nativeValue, englishValue)
+        }
+    }
+
+    // ---------------------------------------------------------------- festivals
+
+    fun festivalName(festival: FestivalEntity): Copy =
+        Copy(native = festival.nameNative, english = festival.nameEnglish)
+
+    fun festivalDescription(festival: FestivalEntity): Copy? =
+        pairCopy(festival.descriptionNative, festival.descriptionEnglish)
+
+    fun festivalDateCopy(festival: FestivalEntity): Copy =
+        gregorianDateCopy(LocalDate.ofEpochDay(festival.epochDay))
+
+    // ------------------------------------------------------------------- status
+
+    fun dataStatusCopy(status: String?): Copy = when (status?.trim()?.lowercase(Locale.ROOT)) {
+        "verified" -> copy.dataStatusVerified
+        "review-needed", "review_needed", "reviewneeded" -> copy.dataStatusReview
+        "calculated" -> copy.dataStatusCalculated
+        else -> copy.verificationUnknown
+    }
+
+    fun verificationCopy(status: String?): Copy = when (status?.trim()?.lowercase(Locale.ROOT)) {
+        "reference-verified", "reference_verified", "verified" -> copy.verificationReference
+        "review-needed", "review_needed", "reviewneeded" -> copy.verificationReview
+        "calculated", "calculated-and-cross-checked" -> copy.verificationCalculated
+        else -> copy.verificationUnknown
+    }
+
+    fun coverageCopy(info: DatasetInfo?): Copy? {
+        if (info == null) return null
+        val start = parseIsoDate(info.coverageStart)
+        val end = parseIsoDate(info.coverageEnd)
+        return if (start != null && end != null) {
+            Copy(
+                native = "${copy.names.monthsNative[start.monthValue - 1]} ${start.dayOfMonth}, ${start.year} – " +
+                    "${copy.names.monthsNative[end.monthValue - 1]} ${end.dayOfMonth}, ${end.year}",
+                english = "${copy.names.monthsEnglish[start.monthValue - 1]} ${start.dayOfMonth}, ${start.year} – " +
+                    "${copy.names.monthsEnglish[end.monthValue - 1]} ${end.dayOfMonth}, ${end.year}"
+            )
+        } else {
+            Copy("${info.coverageStart} – ${info.coverageEnd}", "${info.coverageStart} – ${info.coverageEnd}")
+        }
+    }
+
+    fun generatedCopy(info: DatasetInfo?): Copy? {
+        if (info == null) return null
+        val parsed = runCatching { OffsetDateTime.parse(info.generatedAt).toLocalDate() }
+            .recoverCatching { LocalDate.parse(info.generatedAt.take(10)) }
+            .getOrNull()
+        return parsed?.let(::gregorianDateCopy) ?: Copy(info.generatedAt, info.generatedAt)
+    }
+
+    // -------------------------------------------------------------- a11y texts
+
+    /** Full spoken description of a calendar cell; never a colour or a dot alone. */
+    fun dayCellDescription(
+        date: LocalDate,
+        day: DayEntity?,
+        festivals: List<FestivalEntity>,
+        isToday: Boolean
+    ): String = buildString {
+        append(text(gregorianDateCopy(date)))
+        traditionalDateCopy(day)?.let {
+            append(", ")
+            append(text(it))
+        }
+        weekdayCopy(date).let {
+            append(", ")
+            append(text(it))
+        }
+        if (isToday) {
+            append(", ")
+            append(text(copy.navToday))
+        }
+        if (day?.isHoliday == true) {
+            append(", ")
+            append(text(copy.publicHoliday))
+        }
+        if (festivals.isNotEmpty()) {
+            append(", ")
+            append(festivals.joinToString(separator = ", ") { text(festivalName(it)) })
+        }
+    }
+
+    fun festivalRowDescription(festival: FestivalEntity): String = buildString {
+        append(text(festivalName(festival)))
+        append(", ")
+        append(text(festivalDateCopy(festival)))
+        if (festival.isPublicHoliday) {
+            append(", ")
+            append(text(copy.publicHoliday))
+        }
+    }
+
+    // ------------------------------------------------------------------- share
+
+    fun shareText(date: LocalDate, day: DayEntity?, festivals: List<FestivalEntity>): String =
+        buildString {
+            append(text(gregorianDateCopy(date)))
+            traditionalDateCopy(day)?.let {
+                append('\n')
+                append(text(copy.traditionalDate))
+                append(": ")
+                append(text(it))
+            }
+            if (festivals.isNotEmpty()) {
+                append('\n')
+                append(text(copy.navFestivals))
+                append(": ")
+                append(festivals.joinToString(separator = ", ") { text(festivalName(it)) })
+            }
+            if (day?.isHoliday == true || festivals.any { it.isPublicHoliday }) {
+                append('\n')
+                append(text(copy.publicHoliday))
+            }
+            append('\n')
+            append("— ")
+            append(text(copy.appTitle))
+        }
+
+    companion object {
+        fun parseIsoDate(value: String): LocalDate? =
+            runCatching { LocalDate.parse(value) }.getOrNull()
+
+        private val sunTimeFormatter: DateTimeFormatter =
+            DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH)
+
+        /**
+         * Formats a dataset sunrise/sunset ISO-8601 value (offset included) as a short
+         * clock time. Returns null if the value is absent and the raw value if it is
+         * unrecognised, so the UI never invents a time.
+         */
+        fun sunTime(raw: String?): String? {
+            val value = raw?.takeIf { it.isNotBlank() } ?: return null
+            val time = runCatching { OffsetDateTime.parse(value).toLocalTime() }
+                .recoverCatching { java.time.LocalTime.parse(value) }
+                .getOrNull()
+            return time?.format(sunTimeFormatter) ?: value
+        }
+    }
+}
+
+/** Panchang values for one day, already paired into bilingual copies. */
+@Immutable
+data class PanchangCopy(
+    val tithi: Copy?,
+    val paksha: Copy?,
+    val nakshatra: Copy?,
+    val isHoliday: Boolean,
+    val dataStatus: String
+) {
+    val isEmpty: Boolean get() = tithi == null && paksha == null && nakshatra == null
+}
+
+val LocalAppStrings = staticCompositionLocalOf<AppStrings> {
+    error("AppStrings is not provided; wrap the UI in IndiaCalendarApp()")
+}

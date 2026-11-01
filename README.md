@@ -1,0 +1,238 @@
+# India Calendar 2027 — shared foundation + two reference apps
+
+A Kotlin + Jetpack Compose, offline-first calendar platform for India's regional
+calendars. **Milestone 1** delivers the shared foundation and the two reference
+applications that the blueprint asks for first:
+
+| App | Package | Region | Calendar | 2027 dataset |
+|---|---|---|---|---|
+| Malayalam Calendar 2027 | `com.bharatcalendar.malayalam` | Kerala | Kollavarsham solar, 12 sidereal months | `malayalam-2027.1` |
+| Gujarati Calendar 2027 | `com.bharatcalendar.gujarati` | Gujarat | Vikram Samvat, amanta lunar, Kartakadi | `gujarati-2027.1` |
+
+This is intentionally **not** 32 near-identical shipping apps yet. The architecture,
+data contract, build flavour machinery and accuracy process are in place for all 32;
+the first two apps exercise a solar and a lunisolar tradition end-to-end.
+
+![Malayalam calendar, light](screenshots/malayalam-calendar-light.png)
+
+More screenshots: [Malayalam Today](screenshots/malayalam-today-light.png) ·
+[Malayalam Festivals](screenshots/malayalam-festivals-light.png) ·
+[Malayalam Settings](screenshots/malayalam-settings-light.png) ·
+[Malayalam dark](screenshots/malayalam-calendar-dark.png) ·
+[Gujarati calendar](screenshots/gujarati-calendar-light.png) ·
+[Gujarati Today](screenshots/gujarati-today-light.png) ·
+[Gujarati Festivals](screenshots/gujarati-festivals-light.png) ·
+[Gujarati Settings](screenshots/gujarati-settings-light.png) ·
+[Gujarati dark](screenshots/gujarati-calendar-dark.png)
+
+---
+
+## What a user can do today
+
+- Open the app and immediately see **today's civil date and traditional date**, with
+  a compact today strip, no login, no network, no location permission.
+- Browse **every 2027 month**, plus the full **2026–2028** range, with a familiar
+  Sunday-start seven-column grid.
+- See the correct regional date for each day: Malayalam `തുലാം 15`, Gujarati
+  `આસો વદ ૭` / paksha-tithi in the grid.
+- Browse **verified and calculated festivals**, search in the native script or
+  English, filter holidays/cultural observances, and jump to the month.
+- Open any day for the full traditional date, weekday, tithi, paksha, nakshatra,
+  festival details, sunrise/sunset for the dataset's reference location, favourite
+  star and Share sheet.
+- Read the interface in the **native language by default**, switch to English or
+  bilingual mode, choose large/extra-large text, and use dark mode.
+- Work fully offline after install. The shipped data covers 1,096 days.
+
+The release APKs are about **1.6 MB** each including the full 2026–2028 dataset.
+
+---
+
+## Install
+
+Signed demo builds are in [`dist/`](dist/):
+
+```powershell
+adb install -r dist\MalayalamCalendar-2027-release.apk
+adb install -r dist\GujaratiCalendar-2027-release.apk
+```
+
+They are signed with a **local demo key** so they can be installed side by side;
+this key is not a Play release key. `dist/SHA256SUMS.txt` has the APK checksums.
+
+## Build from source
+
+Requirements: JDK 21, Android SDK platform/build-tools 36, and Python 3.12 for the
+data pipeline. On this machine `scripts/gradle.ps1` supplies the local JDK 21,
+Android SDK, Gradle home and writable Java temp directory automatically.
+
+```powershell
+# 1. generate the two seed datasets (only needed after pipeline changes)
+$env:PYTHONPATH = "$PWD\.pylibs;$PWD\calendar-pipeline"
+python -m calendar_pipeline build --all
+python -m calendar_pipeline validate --all
+python -m pytest tests/pipeline -q
+
+# 2. build both apps
+.\scripts\gradle.ps1 :app:assembleMalayalamDebug :app:assembleGujaratiDebug
+
+# 3. run the runtime data contract + screenshot harness
+.\scripts\gradle.ps1 :app:testMalayalamDebugUnitTest :app:testGujaratiDebugUnitTest
+```
+
+Release build:
+
+```powershell
+.\scripts\gradle.ps1 :app:assembleMalayalamRelease :app:assembleGujaratiRelease
+```
+
+The Gradle project lives at the repository root; the Android module is
+`android/app`, with `malayalam` and `gujarati` product flavours. Each flavour gets
+its own application ID, launcher name, accent colour and bundled seed asset.
+
+---
+
+## Accuracy: what is verified and what is not
+
+This is the most important part of the product, and it is deliberately not
+overstated.
+
+- Official **IMD Rashtriya Panchang (Saka 1948)** covers only
+  **2026-03-22 … 2027-04-20**. The Saka 1949 edition was not published on
+  2026-11-01. Dates after 20 April 2027 are **astronomically calculated and
+  cross-checked** against two independent panchang publishers, not government
+  verified. The dataset label is `calculated-and-cross-checked` everywhere.
+- Astronomy is computed offline from **JPL DE421 + Skyfield**, with a Lahiri /
+  Chitrapaksha ayanamsa. The four official 2027 sankranti instants reproduced
+  within **0.6 minutes**; the ayanamsa matches the published Swiss Ephemeris
+  table to **< 1 arcsecond**.
+- All **12/12 Malayalam 2027 month starts** reproduce the researched reference
+  table exactly.
+- 2027 festival dates are copied from the researched authority layer; 2026 and
+  2028 dates are rule-generated and marked `calculated` (never claimed verified).
+- Conflicts are kept visible instead of silently resolved. These remain
+  `review-needed` in the shipped data:
+  - Chingam 1 2027: **18 Aug** working value (17 Aug alternative)
+  - Vishu 2027: **15 Apr** working value (IMD festival list says 14 Apr)
+  - Kerala Deepavali 2027: **28 Oct** working value (29 Oct alternative)
+  - Gujarat Dussehra 2027: **9 Oct** working value (10 Oct alternative)
+- Sunrise/sunset, tithi, nakshatra and month boundaries are for the reference
+  location only: **Thiruvananthapuram** for Malayalam, **Ahmedabad** for Gujarati.
+  The UI labels this explicitly.
+- Native-script orthography and cultural copy have **not yet been signed off by a
+  native reviewer**. That is a release gate, not a claim we can make from code.
+
+Full audit trail, page-level citations and the source registry:
+[docs/accuracy-notes.md](docs/accuracy-notes.md) ·
+[docs/sources.md](docs/sources.md) ·
+[docs/calendar-data-spec.md](docs/calendar-data-spec.md) ·
+[content/reference/research-summary.md](content/reference/research-summary.md).
+
+---
+
+## Architecture
+
+```
+.
+├── android/app/                one Android app, 32 future product flavours
+│   └── src/main/java/com/bharatcalendar/
+│       ├── data/               Room entities/DAO, seed importer, DataStore settings
+│       ├── model/              settings, dataset metadata, region config
+│       └── ui/                 Compose theme, copy catalogues, screens, components
+├── calendar-pipeline/          Python + Skyfield data production engine (18 modules)
+├── content/
+│   ├── malayalam/              canonical 2026–2028 seed + CSV/SQLite QA artifacts
+│   ├── gujarati/
+│   └── reference/              researched 2027 festival CSVs, month starts, sources
+├── docs/                       contract, accuracy notes, sources, UI/branching notes
+├── tests/pipeline/             124 pytest checks
+├── tools/validate_seed.py      independent contract validator for app seeds
+├── screenshots/                rendered screens (Robolectric native graphics)
+├── branding/regional-logo-concepts/   supplied source artwork; not shipped in APK
+├── dist/                       checksums + release notes (APKs live in GitHub Releases)
+├── CONTRIBUTING.md             branch model, data-accuracy gates, review rules
+└── ci/github-actions/          ready-to-activate CI + per-app release workflows
+```
+
+### Branches and releases
+
+- `main` — the shared foundation and both reference flavours.
+- [`app/malayalam`](https://github.com/cyberkunju/calendar/tree/app/malayalam) and
+  [`app/gujarati`](https://github.com/cyberkunju/calendar/tree/app/gujarati) —
+  release branches for each product, not divergent code forks.
+- Signed APKs live in
+  [GitHub Releases](https://github.com/cyberkunju/calendar/releases), never in Git.
+  See [docs/branching.md](docs/branching.md) for the reasoning and the release
+  commands.
+
+Key choices:
+
+- **Room is the runtime source of truth.** The app ships versioned JSON and imports
+  it exactly once into Room in a transaction. This avoids the Room prepackaged-
+  database identity-hash trap while keeping startup offline and instant (≈1,200 rows).
+- **User data is separate.** Preferences and favourites live in DataStore, so future
+  dataset updates cannot erase them.
+- **No backend, no account, no network permission.** Today, 2027 and the adjacent
+  year transitions work without connectivity.
+- **One shared UI, regional identity.** Accent colour, script, date rules, festival
+  data and launcher identity are flavour inputs; the navigation and accessibility
+  behaviour are shared.
+- **Data production is Python-only.** The phone never calculates astronomy at
+  runtime, which keeps low-end devices fast and consistent.
+
+See [docs/technical-contract.md](docs/technical-contract.md) and
+[docs/ui-api.md](docs/ui-api.md).
+
+---
+
+## Verification
+
+Run:
+
+```powershell
+$env:PYTHONPATH = "$PWD\.pylibs;$PWD\calendar-pipeline"
+python -m pytest tests/pipeline -q
+python tools\validate_seed.py --full content\malayalam\calendar-2027.json content\gujarati\calendar-2027.json
+.\scripts\gradle.ps1 :app:testMalayalamDebugUnitTest :app:testGujaratiDebugUnitTest
+```
+
+Latest results:
+
+| Check | Result |
+|---|---|
+| Pipeline pytest | **124 passed**, ~35 s |
+| Independent seed validator | 2 × 1,096 days, 76/93 festivals, 42 sources, full coverage |
+| Robolectric runtime seed tests | **5 per flavour**, both pass (real assets + Room + dataset-version update) |
+| Screenshot harness | **5 per flavour**, 10 PNGs with full app chrome |
+| Release build | both flavours succeed, R8 + resource shrinking |
+| Release APK size | ≈1.6 MB each (debug ≈19.6 MB) |
+| Lint | 0 errors after resource/API fixes |
+
+Evidence and limitation notes: [docs/verification.md](docs/verification.md).
+
+### Environment limitation
+
+The bundled Android emulator could not boot inside this session's OS sandbox
+(WHPX/emulator IPC is blocked), so the screenshots and runtime tests are rendered
+through Robolectric's native-graphics Compose pipeline instead of a physical
+device. **Do not treat the screenshots as proof of touch feel on a ₹7,000 phone.**
+The next release gate is exactly that: install the APK, test with older users on
+budget hardware, and have native-language reviewers sign off names and dates.
+
+---
+
+## What is next
+
+1. Native-speaker review of the two 2027 datasets and UI copy; close A-01…A-06.
+2. Re-verify 2027 against the Saka 1949 Rashtriya Panchang when it publishes.
+3. Add the home-screen **Glance** widget, opt-in festival reminders, and a
+   multi-city sunrise/sunset selector (the data contract already supports adding a
+   location profile).
+4. Turn the remaining 30 regional profiles into flavours only after each has a
+   genuine regional dataset and reviewer; follow the Play "minimum functionality"
+   policy, as the blueprint warns.
+5. Add screenshot + accessibility instrumentation tests on real devices/emulators
+   and a low-end benchmark profile.
+
+The shared foundation is deliberately boring where it should be: simple navigation,
+one source of truth, one date contract, calm typography, and no network dependency.

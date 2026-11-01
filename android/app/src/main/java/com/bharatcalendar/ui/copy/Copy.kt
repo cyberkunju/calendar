@@ -1,0 +1,435 @@
+package com.bharatcalendar.ui.copy
+
+import androidx.compose.runtime.Immutable
+
+/**
+ * One piece of interface copy in both languages.
+ *
+ * The UI never shows a hard-coded string: every label goes through an [AppCopy]
+ * entry, which keeps Malayalam and Gujarati copy in one reviewable place without
+ * splitting the app into resource files. Dynamic content (traditional month names,
+ * festival names, tithi/nakshatra values) comes from the dataset and is never
+ * translated or transliterated here.
+ */
+@Immutable
+data class Copy(val native: String, val english: String)
+
+/** Gregorian month and weekday names for the current script, plus English fallbacks. */
+@Immutable
+data class CalendarNames(
+    val monthsNative: List<String>,
+    val weekdaysNativeFull: List<String>,
+    val weekdaysNativeShort: List<String>,
+    val monthsEnglish: List<String> = englishMonths,
+    val weekdaysEnglishFull: List<String> = englishWeekdaysFull,
+    val weekdaysEnglishShort: List<String> = englishWeekdaysShort
+) {
+    init {
+        require(monthsNative.size == 12) { "monthsNative must have 12 entries" }
+        require(weekdaysNativeFull.size == 7) { "weekdaysNativeFull must have 7 entries" }
+        require(weekdaysNativeShort.size == 7) { "weekdaysNativeShort must have 7 entries" }
+    }
+
+    companion object {
+        val englishMonths = listOf(
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        )
+        val englishWeekdaysFull = listOf(
+            "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+        )
+        val englishWeekdaysShort = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+    }
+}
+
+/**
+ * Typed catalogue of every string the interface can show.
+ *
+ * Two instances exist ([MalayalamCopy] and [GujaratiCopy]); the active language mode
+ * decides whether the native text, the English text, or both are rendered.
+ */
+@Immutable
+data class AppCopy(
+    val regionId: String,
+    val appTitle: Copy,
+    val navCalendar: Copy,
+    val navToday: Copy,
+    val navFestivals: Copy,
+    val settings: Copy,
+    val back: Copy,
+    val close: Copy,
+    val previousMonth: Copy,
+    val nextMonth: Copy,
+    val previousYear: Copy,
+    val nextYear: Copy,
+    val chooseMonthYear: Copy,
+    val monthPickerTitle: Copy,
+    val yearLabel: Copy,
+    val select: Copy,
+    val cancel: Copy,
+    val goToToday: Copy,
+    val loadingCalendar: Copy,
+    val retry: Copy,
+    val dismiss: Copy,
+    val dataUnavailable: Copy,
+    val errorCalendarTitle: Copy,
+    val errorCalendarBody: Copy,
+    val errorTodayTitle: Copy,
+    val errorFestivalsTitle: Copy,
+    val errorDataHint: Copy,
+    val noDataForMonth: Copy,
+    val coverageLabel: Copy,
+    val traditionalDate: Copy,
+    val weekdayLabel: Copy,
+    val dateLabel: Copy,
+    val panchang: Copy,
+    val tithi: Copy,
+    val paksha: Copy,
+    val nakshatra: Copy,
+    val sunrise: Copy,
+    val sunset: Copy,
+    val sunriseSunsetSection: Copy,
+    val panchangUnavailable: Copy,
+    val referenceLocation: Copy,
+    val sunriseSunsetReference: Copy,
+    val todayFestivals: Copy,
+    val noFestivalToday: Copy,
+    val noFestivalOnDay: Copy,
+    val publicHoliday: Copy,
+    val filterAll: Copy,
+    val filterHolidays: Copy,
+    val filterCultural: Copy,
+    val filterNoResults: Copy,
+    val searchFestivals: Copy,
+    val clearSearch: Copy,
+    val noSearchResults: Copy,
+    val festivalsCount: Copy,
+    val openMonth: Copy,
+    val openDayDetails: Copy,
+    val viewMonth: Copy,
+    val viewToday: Copy,
+    val dayDetails: Copy,
+    val addFavourite: Copy,
+    val removeFavourite: Copy,
+    val share: Copy,
+    val shareWith: Copy,
+    val legendFestival: Copy,
+    val legendToday: Copy,
+    val languageSection: Copy,
+    val languageNativeOption: Copy,
+    val languageEnglishOption: Copy,
+    val languageBilingualOption: Copy,
+    val themeSection: Copy,
+    val themeSystem: Copy,
+    val themeLight: Copy,
+    val themeDark: Copy,
+    val textSizeSection: Copy,
+    val textNormal: Copy,
+    val textLarge: Copy,
+    val textExtraLarge: Copy,
+    val datasetSection: Copy,
+    val datasetIdLabel: Copy,
+    val verificationLabel: Copy,
+    val coverageDatesLabel: Copy,
+    val generatedLabel: Copy,
+    val daysCount: Copy,
+    val datasetContents: Copy,
+    val unavailable: Copy,
+    val loadingDataset: Copy,
+    val aboutSection: Copy,
+    val aboutCalculated: Copy,
+    val aboutOffline: Copy,
+    val aboutCoverage: Copy,
+    val verificationCalculated: Copy,
+    val verificationReference: Copy,
+    val verificationReview: Copy,
+    val verificationUnknown: Copy,
+    val dataStatusVerified: Copy,
+    val dataStatusCalculated: Copy,
+    val dataStatusReview: Copy,
+    val dayDataStatus: Copy,
+    val panchangFootnote: Copy,
+    val names: CalendarNames
+)
+
+/** Malayalam-first copy for the Malayalam flavour. */
+val MalayalamCopy: AppCopy = AppCopy(
+    regionId = "malayalam",
+    appTitle = Copy("മലയാളം കലണ്ടർ 2027", "Malayalam Calendar 2027"),
+    navCalendar = Copy("കലണ്ടർ", "Calendar"),
+    navToday = Copy("ഇന്ന്", "Today"),
+    navFestivals = Copy("ഉത്സവങ്ങൾ", "Festivals"),
+    settings = Copy("ക്രമീകരണങ്ങൾ", "Settings"),
+    back = Copy("തിരികെ", "Back"),
+    close = Copy("അടയ്ക്കുക", "Close"),
+    previousMonth = Copy("മുൻ മാസം", "Previous month"),
+    nextMonth = Copy("അടുത്ത മാസം", "Next month"),
+    previousYear = Copy("മുൻ വർഷം", "Previous year"),
+    nextYear = Copy("അടുത്ത വർഷം", "Next year"),
+    chooseMonthYear = Copy("മാസവും വർഷവും തിരഞ്ഞെടുക്കുക", "Choose month and year"),
+    monthPickerTitle = Copy("മാസം തിരഞ്ഞെടുക്കുക", "Choose a month"),
+    yearLabel = Copy("വർഷം", "Year"),
+    select = Copy("തിരഞ്ഞെടുക്കുക", "Select"),
+    cancel = Copy("റദ്ദാക്കുക", "Cancel"),
+    goToToday = Copy("ഇന്നത്തേക്ക് പോകുക", "Go to today"),
+    loadingCalendar = Copy("കലണ്ടർ ലോഡ് ചെയ്യുന്നു…", "Loading calendar…"),
+    retry = Copy("വീണ്ടും ശ്രമിക്കുക", "Retry"),
+    dismiss = Copy("അവഗണിക്കുക", "Dismiss"),
+    dataUnavailable = Copy("ഡാറ്റ ലഭ്യമല്ല", "Data unavailable"),
+    errorCalendarTitle = Copy("കലണ്ടർ ഡാറ്റ ലഭ്യമല്ല", "Calendar data unavailable"),
+    errorCalendarBody = Copy(
+        "ബണ്ടിൽ ചെയ്ത കലണ്ടർ ഡാറ്റ വായിക്കാനായില്ല. ആപ്പ് വീണ്ടും തുറക്കുമ്പോൾ വീണ്ടും ശ്രമിക്കും.",
+        "The bundled calendar data could not be read. Reopening the app will try again."
+    ),
+    errorTodayTitle = Copy("ഇന്നത്തെ വിവരങ്ങൾ ലഭ്യമല്ല", "Today's details are unavailable"),
+    errorFestivalsTitle = Copy("ഉത്സവങ്ങൾ ലഭ്യമല്ല", "Festivals are unavailable"),
+    errorDataHint = Copy("ഡാറ്റ ലഭ്യമല്ലെങ്കിൽ ആപ്പ് വീണ്ടും തുറക്കുക.", "If data is missing, reopen the app."),
+    noDataForMonth = Copy(
+        "ഈ മാസം ഉൾപ്പെടുത്തിയ ഡാറ്റയുടെ പരിധിക്ക് പുറത്താണ്",
+        "This month is outside the bundled data range"
+    ),
+    coverageLabel = Copy("ലഭ്യമായ കാലയളവ്", "Available range"),
+    traditionalDate = Copy("പരമ്പരാഗത തീയതി", "Traditional date"),
+    weekdayLabel = Copy("ആഴ്ച", "Weekday"),
+    dateLabel = Copy("തീയതി", "Date"),
+    panchang = Copy("പഞ്ചാംഗം", "Panchang"),
+    tithi = Copy("തിഥി", "Tithi"),
+    paksha = Copy("പക്ഷം", "Paksha"),
+    nakshatra = Copy("നക്ഷത്രം", "Nakshatra"),
+    sunrise = Copy("സൂര്യോദയം", "Sunrise"),
+    sunset = Copy("സൂര്യാസ്തമയം", "Sunset"),
+    sunriseSunsetSection = Copy("സൂര്യോദയവും സൂര്യാസ്തമയവും", "Sunrise and sunset"),
+    panchangUnavailable = Copy(
+        "ഈ ദിവസത്തിന് പഞ്ചാംഗ വിവരങ്ങൾ ലഭ്യമല്ല",
+        "Panchang details are not available for this day"
+    ),
+    referenceLocation = Copy("കണക്കാക്കിയ സ്ഥലം", "Reference location"),
+    sunriseSunsetReference = Copy(
+        "സൂര്യോദയവും സൂര്യാസ്തമയവും %1\$s അടിസ്ഥാനമാക്കി കണക്കാക്കിയതാണ് (IST)",
+        "Sunrise and sunset are calculated for %1\$s (IST)"
+    ),
+    todayFestivals = Copy("ഇന്നത്തെ ഉത്സവങ്ങൾ", "Today's festivals"),
+    noFestivalToday = Copy("ഇന്ന് പ്രത്യേക ഉത്സവമില്ല", "No festival today"),
+    noFestivalOnDay = Copy("ഈ ദിവസം ഉത്സവമില്ല", "No festivals on this day"),
+    publicHoliday = Copy("പൊതു അവധി", "Public holiday"),
+    filterAll = Copy("എല്ലാം", "All"),
+    filterHolidays = Copy("അവധികൾ", "Holidays"),
+    filterCultural = Copy("സാംസ്കാരികം", "Cultural"),
+    filterNoResults = Copy("ഈ വിഭാഗത്തിൽ ഉത്സവങ്ങളില്ല", "No festivals in this filter"),
+    searchFestivals = Copy("ഉത്സവം തിരയുക", "Search festivals"),
+    clearSearch = Copy("തിരയൽ മായ്ക്കുക", "Clear search"),
+    noSearchResults = Copy("ഈ തിരയലിന് ഉത്സവങ്ങളില്ല", "No festivals match this search"),
+    festivalsCount = Copy("%1\$d ഉത്സവങ്ങൾ", "%1\$d festivals"),
+    openMonth = Copy("%1\$s കലണ്ടറിൽ തുറക്കുക", "Open %1\$s in the calendar"),
+    openDayDetails = Copy("ദിവസ വിവരങ്ങൾ തുറക്കുക", "Open day details"),
+    viewMonth = Copy("മാസം കാണുക", "View month"),
+    viewToday = Copy("ഇന്ന് കാണുക", "View today"),
+    dayDetails = Copy("ദിവസ വിവരങ്ങൾ", "Day details"),
+    addFavourite = Copy("പ്രിയപ്പെട്ടതാക്കുക", "Add to favourites"),
+    removeFavourite = Copy("പ്രിയപ്പെട്ടതിൽ നിന്ന് നീക്കുക", "Remove from favourites"),
+    share = Copy("പങ്കിടുക", "Share"),
+    shareWith = Copy("പങ്കിടാൻ തിരഞ്ഞെടുക്കുക", "Share with"),
+    legendFestival = Copy("ഉത്സവമുള്ള ദിവസം", "Festival day"),
+    legendToday = Copy("ഇന്നത്തെ ദിവസം", "Today"),
+    languageSection = Copy("ഭാഷ", "Language"),
+    languageNativeOption = Copy("മലയാളം", "Malayalam"),
+    languageEnglishOption = Copy("English", "English"),
+    languageBilingualOption = Copy("മലയാളം + English", "Malayalam + English"),
+    themeSection = Copy("രൂപം", "Theme"),
+    themeSystem = Copy("സിസ്റ്റം അനുസരിച്ച്", "System default"),
+    themeLight = Copy("വെളുത്ത രൂപം", "Light"),
+    themeDark = Copy("ഇരുണ്ട രൂപം", "Dark"),
+    textSizeSection = Copy("അക്ഷര വലുപ്പം", "Text size"),
+    textNormal = Copy("സാധാരണ", "Normal"),
+    textLarge = Copy("വലുത്", "Large"),
+    textExtraLarge = Copy("വളരെ വലുത്", "Extra large"),
+    datasetSection = Copy("ഡാറ്റാസെറ്റ്", "Dataset"),
+    datasetIdLabel = Copy("ഡാറ്റാസെറ്റ് ഐഡി", "Dataset ID"),
+    verificationLabel = Copy("പരിശോധന", "Verification"),
+    coverageDatesLabel = Copy("ലഭ്യമായ തീയതികൾ", "Available dates"),
+    generatedLabel = Copy("തയ്യാറാക്കിയത്", "Generated"),
+    daysCount = Copy("%1\$d ദിവസങ്ങൾ", "%1\$d days"),
+    datasetContents = Copy("ഉള്ളടക്കം", "Contents"),
+    unavailable = Copy("ലഭ്യമല്ല", "Unavailable"),
+    loadingDataset = Copy("ഡാറ്റാസെറ്റ് വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു…", "Loading dataset information…"),
+    aboutSection = Copy("ഈ കലണ്ടറിനെക്കുറിച്ച്", "About this calendar"),
+    aboutCalculated = Copy(
+        "തിഥി, പഞ്ചാംഗം, നക്ഷത്രം, സൂര്യോദയം, സൂര്യാസ്തമയം തുടങ്ങിയ മൂല്യങ്ങൾ ജ്യോതിഷ കണക്കുകൂട്ടലുകളുടെ അടിസ്ഥാനത്തിൽ തയ്യാറാക്കിയതാണ്. പ്രാദേശിക പാരമ്പര്യങ്ങൾക്കനുസരിച്ച് ചെറിയ വ്യത്യാസങ്ങൾ ഉണ്ടായേക്കാം.",
+        "Tithi, panchang, nakshatra, sunrise and sunset values are calculated from astronomical rules. Small differences from local tradition are possible."
+    ),
+    aboutOffline = Copy(
+        "ഈ ആപ്പ് പൂർണ്ണമായും ഓഫ്ലൈനായി പ്രവർത്തിക്കുന്നു. ഇന്റർനെറ്റോ ലൊക്കേഷൻ അനുമതിയോ ആവശ്യമില്ല.",
+        "This app works fully offline. No internet or location permission is required."
+    ),
+    aboutCoverage = Copy(
+        "ഡാറ്റ 2026 മുതൽ 2028 വരെയുള്ള എല്ലാ ദിവസങ്ങളെയും ഉൾക്കൊള്ളുന്നു.",
+        "The dataset covers every day from 2026 through 2028."
+    ),
+    verificationCalculated = Copy("കണക്കാക്കിയതും പരിശോധിച്ചതും", "Calculated and cross-checked"),
+    verificationReference = Copy("അവലംബങ്ങളുമായി പരിശോധിച്ചത്", "Reference verified"),
+    verificationReview = Copy("പരിശോധന ബാക്കി", "Review needed"),
+    verificationUnknown = Copy("വിവരമില്ല", "Unknown"),
+    dataStatusVerified = Copy("പരിശോധിച്ചത്", "Verified"),
+    dataStatusCalculated = Copy("കണക്കാക്കിയത്", "Calculated"),
+    dataStatusReview = Copy("പരിശോധന ആവശ്യം", "Review needed"),
+    dayDataStatus = Copy("ഡാറ്റ നില: %1\$s", "Data status: %1\$s"),
+    panchangFootnote = Copy(
+        "പഞ്ചാംഗ മൂല്യങ്ങൾ ജ്യോതിഷ കണക്കുകൂട്ടലുകളുടെ അടിസ്ഥാനത്തിൽ തയ്യാറാക്കിയതാണ്; സൂര്യോദയവും സൂര്യാസ്തമയവും %1\$s അടിസ്ഥാനമാക്കിയതാണ്.",
+        "Panchang values are calculated from astronomical rules; sunrise and sunset are computed for %1\$s."
+    ),
+    names = CalendarNames(
+        monthsNative = listOf(
+            "ജനുവരി", "ഫെബ്രുവരി", "മാർച്ച്", "ഏപ്രിൽ", "മേയ്", "ജൂൺ",
+            "ജൂലൈ", "ഓഗസ്റ്റ്", "സെപ്റ്റംബർ", "ഒക്ടോബർ", "നവംബർ", "ഡിസംബർ"
+        ),
+        weekdaysNativeFull = listOf(
+            "തിങ്കളാഴ്ച", "ചൊവ്വാഴ്ച", "ബുധനാഴ്ച", "വ്യാഴാഴ്ച", "വെള്ളിയാഴ്ച", "ശനിയാഴ്ച", "ഞായറാഴ്ച"
+        ),
+        weekdaysNativeShort = listOf("തിങ്കൾ", "ചൊവ്വ", "ബുധൻ", "വ്യാഴം", "വെള്ളി", "ശനി", "ഞായർ")
+    )
+)
+
+/** Gujarati-first copy for the Gujarati flavour. */
+val GujaratiCopy: AppCopy = AppCopy(
+    regionId = "gujarati",
+    appTitle = Copy("ગુજરાતી કેલેન્ડર 2027", "Gujarati Calendar 2027"),
+    navCalendar = Copy("કેલેન્ડર", "Calendar"),
+    navToday = Copy("આજે", "Today"),
+    navFestivals = Copy("તહેવારો", "Festivals"),
+    settings = Copy("સેટિંગ્સ", "Settings"),
+    back = Copy("પાછળ", "Back"),
+    close = Copy("બંધ કરો", "Close"),
+    previousMonth = Copy("પાછલો મહિનો", "Previous month"),
+    nextMonth = Copy("આગલો મહિનો", "Next month"),
+    previousYear = Copy("પાછલું વર્ષ", "Previous year"),
+    nextYear = Copy("આગલું વર્ષ", "Next year"),
+    chooseMonthYear = Copy("મહિનો અને વર્ષ પસંદ કરો", "Choose month and year"),
+    monthPickerTitle = Copy("મહિનો પસંદ કરો", "Choose a month"),
+    yearLabel = Copy("વર્ષ", "Year"),
+    select = Copy("પસંદ કરો", "Select"),
+    cancel = Copy("રદ કરો", "Cancel"),
+    goToToday = Copy("આજ પર જાઓ", "Go to today"),
+    loadingCalendar = Copy("કેલેન્ડર લોડ થઈ રહ્યું છે…", "Loading calendar…"),
+    retry = Copy("ફરી પ્રયાસ કરો", "Retry"),
+    dismiss = Copy("કાઢી નાખો", "Dismiss"),
+    dataUnavailable = Copy("ડેટા ઉપલબ્ધ નથી", "Data unavailable"),
+    errorCalendarTitle = Copy("કેલેન્ડર ડેટા ઉપલબ્ધ નથી", "Calendar data unavailable"),
+    errorCalendarBody = Copy(
+        "બંડલ કરેલો કેલેન્ડર ડેટા વાંચી શકાયો નથી. એપ ફરી ખોલવાથી ફરી પ્રયાસ થશે.",
+        "The bundled calendar data could not be read. Reopening the app will try again."
+    ),
+    errorTodayTitle = Copy("આજની વિગતો ઉપલબ્ધ નથી", "Today's details are unavailable"),
+    errorFestivalsTitle = Copy("તહેવારો ઉપલબ્ધ નથી", "Festivals are unavailable"),
+    errorDataHint = Copy("ડેટા ન મળે તો એપ ફરી ખોલો.", "If data is missing, reopen the app."),
+    noDataForMonth = Copy(
+        "આ મહિનો ઉપલબ્ધ ડેટાની શ્રેણીની બહાર છે",
+        "This month is outside the bundled data range"
+    ),
+    coverageLabel = Copy("ઉપલબ્ધ સમયગાળો", "Available range"),
+    traditionalDate = Copy("પરંપરાગત તારીખ", "Traditional date"),
+    weekdayLabel = Copy("વાર", "Weekday"),
+    dateLabel = Copy("તારીખ", "Date"),
+    panchang = Copy("પંચાંગ", "Panchang"),
+    tithi = Copy("તિથિ", "Tithi"),
+    paksha = Copy("પક્ષ", "Paksha"),
+    nakshatra = Copy("નક્ષત્ર", "Nakshatra"),
+    sunrise = Copy("સૂર્યોદય", "Sunrise"),
+    sunset = Copy("સૂર્યાસ્ત", "Sunset"),
+    sunriseSunsetSection = Copy("સૂર્યોદય અને સૂર્યાસ્ત", "Sunrise and sunset"),
+    panchangUnavailable = Copy(
+        "આ દિવસ માટે પંચાંગ વિગતો ઉપલબ્ધ નથી",
+        "Panchang details are not available for this day"
+    ),
+    referenceLocation = Copy("ગણતરીનું સ્થળ", "Reference location"),
+    sunriseSunsetReference = Copy(
+        "સૂર્યોદય અને સૂર્યાસ્ત %1\$s ના આધારે ગણતરી કરેલા છે (IST)",
+        "Sunrise and sunset are calculated for %1\$s (IST)"
+    ),
+    todayFestivals = Copy("આજના તહેવારો", "Today's festivals"),
+    noFestivalToday = Copy("આજે કોઈ તહેવાર નથી", "No festival today"),
+    noFestivalOnDay = Copy("આ દિવસે કોઈ તહેવાર નથી", "No festivals on this day"),
+    publicHoliday = Copy("જાહેર રજા", "Public holiday"),
+    filterAll = Copy("બધા", "All"),
+    filterHolidays = Copy("રજાઓ", "Holidays"),
+    filterCultural = Copy("સાંસ્કૃતિક", "Cultural"),
+    filterNoResults = Copy("આ ફિલ્ટરમાં કોઈ તહેવાર નથી", "No festivals in this filter"),
+    searchFestivals = Copy("તહેવારો શોધો", "Search festivals"),
+    clearSearch = Copy("શોધ ચોખ્ખી કરો", "Clear search"),
+    noSearchResults = Copy("આ શોધ માટે કોઈ તહેવાર મળ્યો નથી", "No festivals match this search"),
+    festivalsCount = Copy("%1\$d તહેવારો", "%1\$d festivals"),
+    openMonth = Copy("%1\$s મહિનો કેલેન્ડરમાં ખોલો", "Open %1\$s in the calendar"),
+    openDayDetails = Copy("દિવસની વિગતો ખોલો", "Open day details"),
+    viewMonth = Copy("મહિનો જુઓ", "View month"),
+    viewToday = Copy("આજ જુઓ", "View today"),
+    dayDetails = Copy("દિવસની વિગતો", "Day details"),
+    addFavourite = Copy("મનપસંદમાં ઉમેરો", "Add to favourites"),
+    removeFavourite = Copy("મનપસંદમાંથી દૂર કરો", "Remove from favourites"),
+    share = Copy("શેર કરો", "Share"),
+    shareWith = Copy("શેર કરવા માટે પસંદ કરો", "Share with"),
+    legendFestival = Copy("તહેવારવાળો દિવસ", "Festival day"),
+    legendToday = Copy("આજનો દિવસ", "Today"),
+    languageSection = Copy("ભાષા", "Language"),
+    languageNativeOption = Copy("ગુજરાતી", "Gujarati"),
+    languageEnglishOption = Copy("English", "English"),
+    languageBilingualOption = Copy("ગુજરાતી + English", "Gujarati + English"),
+    themeSection = Copy("થીમ", "Theme"),
+    themeSystem = Copy("સિસ્ટમ મુજબ", "System default"),
+    themeLight = Copy("લાઇટ", "Light"),
+    themeDark = Copy("ડાર્ક", "Dark"),
+    textSizeSection = Copy("અક્ષરનું કદ", "Text size"),
+    textNormal = Copy("સામાન્ય", "Normal"),
+    textLarge = Copy("મોટું", "Large"),
+    textExtraLarge = Copy("ખૂબ મોટું", "Extra large"),
+    datasetSection = Copy("ડેટાસેટ", "Dataset"),
+    datasetIdLabel = Copy("ડેટાસેટ ID", "Dataset ID"),
+    verificationLabel = Copy("ચકાસણી", "Verification"),
+    coverageDatesLabel = Copy("ઉપલબ્ધ તારીખો", "Available dates"),
+    generatedLabel = Copy("તૈયાર કર્યું", "Generated"),
+    daysCount = Copy("%1\$d દિવસો", "%1\$d days"),
+    datasetContents = Copy("સામગ્રી", "Contents"),
+    unavailable = Copy("ઉપલબ્ધ નથી", "Unavailable"),
+    loadingDataset = Copy("ડેટાસેટ માહિતી લોડ થઈ રહી છે…", "Loading dataset information…"),
+    aboutSection = Copy("આ કેલેન્ડર વિશે", "About this calendar"),
+    aboutCalculated = Copy(
+        "તિથિ, પંચાંગ, નક્ષત્ર, સૂર્યોદય અને સૂર્યાસ્તની ગણતરી જ્યોતિષીય નિયમોના આધારે કરવામાં આવી છે. સ્થાનિક પરંપરા મુજબ નાના ફરક જણાઈ શકે છે.",
+        "Tithi, panchang, nakshatra, sunrise and sunset values are calculated from astronomical rules. Small differences from local tradition are possible."
+    ),
+    aboutOffline = Copy(
+        "આ એપ સંપૂર્ણપણે ઑફલાઇન કામ કરે છે. ઇન્ટરનેટ કે લોકેશન પરવાનગીની જરૂર નથી.",
+        "This app works fully offline. No internet or location permission is required."
+    ),
+    aboutCoverage = Copy(
+        "ડેટા 2026 થી 2028 સુધીના દરેક દિવસને આવરે છે.",
+        "The dataset covers every day from 2026 through 2028."
+    ),
+    verificationCalculated = Copy("ગણતરી કરેલ અને ચકાસાયેલ", "Calculated and cross-checked"),
+    verificationReference = Copy("સંદર્ભ સાથે ચકાસાયેલ", "Reference verified"),
+    verificationReview = Copy("સમીક્ષા બાકી", "Review needed"),
+    verificationUnknown = Copy("અજ્ઞાત", "Unknown"),
+    dataStatusVerified = Copy("ચકાસાયેલ", "Verified"),
+    dataStatusCalculated = Copy("ગણતરી કરેલ", "Calculated"),
+    dataStatusReview = Copy("સમીક્ષા જરૂરી", "Review needed"),
+    dayDataStatus = Copy("ડેટા સ્થિતિ: %1\$s", "Data status: %1\$s"),
+    panchangFootnote = Copy(
+        "પંચાંગ મૂલ્યો જ્યોતિષીય ગણતરીના આધારે તૈયાર કરેલા છે; સૂર્યોદય અને સૂર્યાસ્ત %1\$s ના આધારે ગણતરી કરેલા છે.",
+        "Panchang values are calculated from astronomical rules; sunrise and sunset are computed for %1\$s."
+    ),
+    names = CalendarNames(
+        monthsNative = listOf(
+            "જાન્યુઆરી", "ફેબ્રુઆરી", "માર્ચ", "એપ્રિલ", "મે", "જૂન",
+            "જુલાઈ", "ઓગસ્ટ", "સપ્ટેમ્બર", "ઓક્ટોબર", "નવેમ્બર", "ડિસેમ્બર"
+        ),
+        weekdaysNativeFull = listOf(
+            "સોમવાર", "મંગળવાર", "બુધવાર", "ગુરુવાર", "શુક્રવાર", "શનિવાર", "રવિવાર"
+        ),
+        weekdaysNativeShort = listOf("સોમ", "મંગળ", "બુધ", "ગુરુ", "શુક્ર", "શનિ", "રવિ")
+    )
+)
+
+/** Picks the copy catalogue for a region id, falling back to the UI locale. */
+fun appCopyFor(regionId: String, uiLocale: String = ""): AppCopy = when {
+    regionId.equals("gujarati", ignoreCase = true) -> GujaratiCopy
+    regionId.equals("malayalam", ignoreCase = true) -> MalayalamCopy
+    uiLocale.equals("gu", ignoreCase = true) -> GujaratiCopy
+    else -> MalayalamCopy
+}

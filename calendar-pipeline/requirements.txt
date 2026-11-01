@@ -1,0 +1,21 @@
+# Runtime dependencies of the India Calendar 2027 data pipeline.
+#
+# These are unpacked into the workspace-local .pylibs directory by
+# tools/bootstrap_pylibs.py (pip itself cannot write its temp files under the build
+# machine's sandbox). Versions are the ones verified on 2026-11-01.
+numpy==2.5.4
+skyfield==1.55
+certifi==2026.10.23
+jplephem==2.24
+sgp4==2.27
+
+# Test harness
+pytest==9.2.0
+iniconfig==2.3.1
+packaging==26.3
+pluggy==1.7.0
+colorama==0.4.6
+pygments==2.21.0
+
+# Data: JPL DE421 ephemeris (de421.bsp) is fetched into .toolchain/skyfield by
+# tools/fetch_ephemeris.py; it is not a Python package.

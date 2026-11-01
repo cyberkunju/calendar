@@ -1,0 +1,274 @@
+[
+  {
+    "id": "imd-rp-1948se-en",
+    "title": "Rashtriya Panchang, Saka Era 1948 (2026-2027 A.D.), English edition (PDF inside EnglishRP2627.zip)",
+    "publisher": "Positional Astronomy Centre, India Meteorological Department, Government of India",
+    "url": "https://packolkata.imd.gov.in/download/EnglishRP2627.zip",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank A. Official panchang covering 2026-03-22..2027-04-20 only (Saka 1948). Source of principal-festival entries 67-95, Regional Calendar tables (Kerala solar p. xi; luni-solar pp. xii-xiii), Chronological Eras (p. ix, Vikram Samvat 2083 begins 10 Nov 2026; Kollam 1202 begins 17 Aug 2026), exact Sun ingress moments (pp. 1-102), and the variable/fixed ayanamsa definitions. Local zip SHA-256 FE3CB9FC27647FAFC92CEDFAB3E25D53D19BBFB49E4949A8436312641174A835 (16,221,458 bytes; PDF 193 pp.). PDFs are not committed; re-download and re-hash before relying on page quotes."
+  },
+  {
+    "id": "imd-rp-1948se-ml",
+    "title": "Rashtriya Panchang, Saka Era 1948 (2026-2027 A.D.), Malayalam edition (PDF inside MalayalamRP2627.zip)",
+    "publisher": "Positional Astronomy Centre, India Meteorological Department, Government of India",
+    "url": "https://packolkata.imd.gov.in/download/MalayalamRP2627.zip",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank A. Native-language duplicate of the 1948 SE tables. Used only to cross-check the Kollam 1202 / Vikram Samvat 2083 rows and numbers; legacy-font PDF means extracted native text has glyph-mapping errors and is NOT reliable spelling evidence. Zip SHA-256 16B6AD5472A7D1BD5A3AED870F343FA4F9E1AA354B610D3BCEA14130471B121A."
+  },
+  {
+    "id": "imd-rp-1948se-gu",
+    "title": "Rashtriya Panchang, Saka Era 1948 (2026-2027 A.D.), Gujarati edition (PDF inside GujaratiRP2627.zip)",
+    "publisher": "Positional Astronomy Centre, India Meteorological Department, Government of India",
+    "url": "https://packolkata.imd.gov.in/download/GujaratiRP2627.zip",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank A. Native-language duplicate of the 1948 SE tables; confirms the 'Vikram Samvat 2083, 19 Kartika, 10 Nov 2026' row and the Kerala/Gujarat regional month tables. Legacy-font extraction caveat applies. Zip SHA-256 FC4F3DB02E7A931349F25B25FC2011759BDE9035498E2B0811F4A2BE2AFAF6F3."
+  },
+  {
+    "id": "imd-rp-download-en",
+    "title": "Download Rashtriya Panchang - English Version (edition index)",
+    "publisher": "Positional Astronomy Centre, India Meteorological Department",
+    "url": "https://packolkata.imd.gov.in/rashtriya-panchang-english.php",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank A (index). Establishes that the latest English edition listed is 2026-27 (Saka 1948) and that the Saka 1949 (2027-28) edition is not yet published as of the access date. Basis for the 2027-04-21..2028-01-31 coverage gap."
+  },
+  {
+    "id": "imd-rp-download-others",
+    "title": "Download Other Versions of Rashtriya Panchang (regional-language edition index)",
+    "publisher": "Positional Astronomy Centre, India Meteorological Department",
+    "url": "https://packolkata.imd.gov.in/rashtriya-panchang-others.php",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank A (index). Lists the 2026-27 Malayalam and Gujarati editions (and no 2027-28 edition). Used together with imd-rp-download-en to document the official-data gap."
+  },
+  {
+    "id": "imd-rp-preface",
+    "title": "Rashtriya Panchang - Preface (online)",
+    "publisher": "Positional Astronomy Centre, India Meteorological Department",
+    "url": "https://packolkata.imd.gov.in/panchang/en/preface",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank A. Official statement that the 1948 Saka Era (2026-27 AD) edition was prepared at PAC Kolkata and that the Rashtriya Panchang is the standard national panchang, published in 13 languages including Malayalam and Gujarati. Used for provenance/authority framing, not for dates."
+  },
+  {
+    "id": "imd-panchang-explanation",
+    "title": "Rashtriya Panchang - Explanation (Definitions and details of the Panchang)",
+    "publisher": "Positional Astronomy Centre, India Meteorological Department",
+    "url": "https://packolkata.imd.gov.in/panchang/en/explanation",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank A. Authoritative definitions used by the data spec: tithi (12 deg elongation), nakshatra (13 deg 20 min), yoga, karana; sunrise-to-sunrise day convention and 24h+/ahoratra notation; geocentric tithi/nakshatra instants are location-independent; variable (increasing) nirayana ayanamsa for rasi/nakshatra transits vs fixed 23 deg 15 min ayanamsa for the separate all-India saura calendar; sunrise refraction 31 min + semidiameter 16 min; amanta (mukhya-mana) lunar-month definition; Islamic dates reckoned from crescent visibility."
+  },
+  {
+    "id": "imd-panchang-online",
+    "title": "Rashtriya Panchang online (today's panchanga)",
+    "publisher": "Positional Astronomy Centre, India Meteorological Department",
+    "url": "https://packolkata.imd.gov.in/panchang/en",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank A but only for the current date (2026-11-01): it serves today's panchanga and is not an archive for arbitrary 2027 dates. Consulted to confirm the online tool cannot replace the annual PDF for 2027 verification."
+  },
+  {
+    "id": "gujarat-gad-holidays",
+    "title": "Holiday List - Government of Gujarat (General Administration Department)",
+    "publisher": "General Administration Department, Government of Gujarat",
+    "url": "https://gad.gujarat.gov.in/personnel/holidays.htm",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank A (future). Official source to use when the Gujarat 2027 public-holiday notification is published (expected Dec 2026). At access date the page did not list 2027, so no 2027 holiday flag in this dataset is gazette-verified; is_public_holiday flags are provisional."
+  },
+  {
+    "id": "drik-malayalam-calendar-2027",
+    "title": "2027 Malayalam Festivals Calendar (Malayalam calendar 2027)",
+    "publisher": "Drik Panchang",
+    "url": "https://www.drikpanchang.com/malayalam/calendar/malayalam-calendar.html?year=2027",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B. Supports: Malayalam New Year (Chingam 1) = 18 Aug 2027; Onam/Thiruvonam = 12 Sep 2027; Makaravilakku = 15 Jan 2027; Ashtami Rohini = 24 Aug 2027; Mandalakala begins 17 Nov 2027; Guruvayur Ekadasi = 9 Dec 2027; Mandalakala Pooja = 27 Dec 2027; Kanni/Thulam/Vishu sankranti dates. Rendered for New Delhi by default in this fetch; month-boundary statements are location-independent."
+  },
+  {
+    "id": "drik-gujarati-calendar-2027",
+    "title": "2027 Gujarati Festivals Calendar (Gujarati calendar 2027)",
+    "publisher": "Drik Panchang",
+    "url": "https://www.drikpanchang.com/gujarati/calendar/gujarati-calendar.html?year=2027",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B. Supports Gujarati 2027 rows: Uttarayana = 15 Jan; Vasant Panchami = 11 Feb; Maha Shivaratri = 6 Mar; Holi/Holika Dahan/Dhuleti (Mar 21-23 area; IMD confirms 22/23); Guru Purnima = 18 Jul; Raksha Bandhan = 17 Aug; Ganesh Chaturthi = 4 Sep; Navratri Begins = 30 Sep; Dussehra/Vijayadashami = 9 Oct; Vagh Baras = 26 Oct; Dhanteras = 27 Oct; Roop Chaudas = 28 Oct; Diwali/Lakshmi Puja = 29 Oct; Govardhan/Bestu Varsh = 30 Oct; Bhai Beej = 31 Oct; Labh Pancham = 3 Nov; Dev Diwali = 13 Nov."
+  },
+  {
+    "id": "drik-onam-2027",
+    "title": "2027 Onam / Thiruvonam date for Thiruvananthapuram, Kerala, India",
+    "publisher": "Drik Panchang",
+    "url": "https://www.drikpanchang.com/festivals/onam/onam-thiruvonam-date.html?geoname-id=1254163",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B. Exact anchor: Thiruvonam on Sunday, 2027-09-12; Thiruvonam nakshatra begins 02:58 IST 12 Sep and ends 06:04 IST 13 Sep (Thiruvananthapuram). Also states the Onam rule used by the pipeline (Thiruvonam nakshatra prevailing in Chingam)."
+  },
+  {
+    "id": "drik-simha-sankranti-2027",
+    "title": "2027 Simha Sankranti Punya Kaal Time (New Delhi)",
+    "publisher": "Drik Panchang",
+    "url": "https://www.drikpanchang.com/sankranti/simha-sankranti-date-time.html?year=2027",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B. Simha sankranti moment = 02:16 PM IST on 2027-08-17; transit date 17 Aug. Combined with IMD 2026 Simha ingress (17 Aug 2026 07:59) this brackets the Chingam 1 2027 decision (rule A -> 17 Aug, rank-B -> 18 Aug)."
+  },
+  {
+    "id": "drik-makar-sankranti-2027",
+    "title": "2027 Makar Sankranti Punya Kaal Time (New Delhi)",
+    "publisher": "Drik Panchang",
+    "url": "https://www.drikpanchang.com/sankranti/makar-sankranti-date-time.html?year=2027",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B. Makar Sankranti moment = 09:14 PM IST on 2027-01-14 (IMD: 21:10); Observation Date 2027-01-15; Transit Date 2027-01-14. Supports the after-sunset -> next-day observance convention for Uttarayan."
+  },
+  {
+    "id": "drik-vishu-2027",
+    "title": "2027 Vishu | Vishu Kani date for Cochin, Kerala, India",
+    "publisher": "Drik Panchang",
+    "url": "https://www.drikpanchang.com/festivals/vishu/vishu-kani-date-time.html?geoname-id=1273874",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B. Vishu Kani on Thursday, 2027-04-15; sankranti moment 03:33 PM IST on 2027-04-14. Conflicting evidence vs IMD 1948 SE listing of 'Visu (Kerala)' on 14 Apr 2027; recorded as conflict A-02."
+  },
+  {
+    "id": "drik-janmashtami-2027",
+    "title": "2027 Krishna Janmashtami date (New Delhi)",
+    "publisher": "Drik Panchang",
+    "url": "https://www.drikpanchang.com/dashavatara/lord-krishna/krishna-janmashtami-date-time.html",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B, search-result snippet only (full page not fetched): 'Krishna Janmashtami on Wednesday, August 25, 2027'. Used only as corroboration for 2027-08-25; Prokerala and CalendarLabs independently agree."
+  },
+  {
+    "id": "drik-gujarati-newyear-2027",
+    "title": "2027 Gujarati New Year date (New Delhi)",
+    "publisher": "Drik Panchang",
+    "url": "https://www.drikpanchang.com/festivals/gujarati-newyear/gujarati-newyear-date-time.html?year=2027",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B, search-result snippet only: 'Gujarati New Year on Saturday, October 30, 2027. Pratipada Tithi Begins 07:05 PM on Oct 29, 2027; Ends 05:51 PM on Oct 30, 2027.' Used as corroboration for Bestu Varas = 2027-10-30 along with Prokerala."
+  },
+  {
+    "id": "drik-gujarati-diwali-calendar-2027",
+    "title": "2027 Gujarati Diwali Calendar | Diwali Choghadiya Muhurat",
+    "publisher": "Drik Panchang",
+    "url": "https://www.drikpanchang.com/gujarati/diwali/gujarati-diwali-calendar.html?year=2027",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B, search-result snippet only: 'Vijayadashami on Saturday, October 9, 2027'. Used as one of the two rank-B supports for Gujarat Dussehra 2027-10-09 (conflict A-06 with CalendarLabs' 10 Oct)."
+  },
+  {
+    "id": "prokerala-ml-2026-06",
+    "title": "Malayalam Calendar June 2026 (Thiruvananthapuram)",
+    "publisher": "Prokerala",
+    "url": "https://www.prokerala.com/general/calendar/en-calendar.php?year=2026&month=6",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B. States 'Midhunam 1, 2026 falls on June 15' and lists Mithuna Ravi Samkramam on 15 Jun 2026. Key datapoint that rules out a 12:00-noon month-start cutoff for the Malayalam calendar."
+  },
+  {
+    "id": "prokerala-ml-2026-08",
+    "title": "Malayalam Calendar August 2026 (Thiruvananthapuram)",
+    "publisher": "Prokerala",
+    "url": "https://www.prokerala.com/general/calendar/en-calendar.php?year=2026&month=8",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B. 'Chingam 1, 2026 falls on August 17'; Kolla Varsham Aarambam 17 Aug 2026; matches IMD 1948 SE 'Simhadi (Kerala), Beginning of Kollam Era' 17 Aug 2026. Validates the Prokerala month-start convention against the official edition for 2026."
+  },
+  {
+    "id": "prokerala-ml-2027-04",
+    "title": "Malayalam Calendar April 2027 (Thiruvananthapuram)",
+    "publisher": "Prokerala",
+    "url": "https://www.prokerala.com/general/calendar/en-calendar.php?year=2027&month=4",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B, search-result snippet only: '14 Wed, Ambedkar's Birthday, Meda Sankramam, Tamil New Year ...; 15 Thu, Vishu, Rama ...'. Supports Vishu 2027-04-15 in conflict A-02."
+  },
+  {
+    "id": "prokerala-ml-2027-05",
+    "title": "Malayalam Calendar May 2027 (Thiruvananthapuram)",
+    "publisher": "Prokerala",
+    "url": "https://www.prokerala.com/general/calendar/en-calendar.php?year=2027&month=5",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B. 'Edavam 1, 2027 falls on May 15'; Edava Ravi Sankramam 15 May. Rules out the noon cutoff (sankranti projected ~12:31 IST yet same-day month start)."
+  },
+  {
+    "id": "prokerala-ml-2027-08",
+    "title": "Malayalam Calendar August 2027 (Thiruvananthapuram)",
+    "publisher": "Prokerala",
+    "url": "https://www.prokerala.com/general/calendar/en-calendar.php?year=2027&month=8",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B. 'Chingam 1, 2027 falls on August 18'; Kolla Varsham Aarambam 18 Aug; Karkidaka Vavu 2 Aug; Sri Krishna Jayanthi 24 Aug; Krishna Janmashtami 25 Aug; Independence Day 15 Aug. Supports A-01 working value and Kerala August rows."
+  },
+  {
+    "id": "prokerala-ml-2027-09",
+    "title": "Malayalam Calendar September 2027 (Thiruvananthapuram)",
+    "publisher": "Prokerala",
+    "url": "https://www.prokerala.com/general/calendar/en-calendar.php?year=2027&month=9",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B. 'Kanni 1, 2027 falls on September 18'; First Onam 11 Sep; Thiruvonam 12 Sep; Third Onam 13 Sep; Fourth Onam 14 Sep; Vinayaka Chathurthi 4 Sep; Kanni Ravi Samkramam 17 Sep; Navratri Begins 30 Sep. Supports Onam anchor and Kanni month start."
+  },
+  {
+    "id": "prokerala-ml-2027-10",
+    "title": "Malayalam Calendar October 2027 (Thiruvananthapuram)",
+    "publisher": "Prokerala",
+    "url": "https://www.prokerala.com/general/calendar/en-calendar.php?year=2027&month=10",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B. 'Thulam 1, 2027 falls on October 18'; Durga Ashtami 7 Oct; Mahanavami 9 Oct; Vijayadashami/Vidyarambham 10 Oct; Tula Ravi Samkramam 18 Oct; Deepavali 28 Oct (conflict A-04 with CalendarLabs' 29 Oct)."
+  },
+  {
+    "id": "prokerala-ml-2027-12",
+    "title": "Malayalam Calendar December 2027 (Thiruvananthapuram)",
+    "publisher": "Prokerala",
+    "url": "https://www.prokerala.com/general/calendar/en-calendar.php?year=2027&month=12",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B. 'Dhanu 1, 2027 falls on December 17'; Dhanu Ravi Samkramam 16 Dec; Guruvayur Ekadashi 9 Dec; Mandala Pooja 27 Dec; Christmas 25 Dec. Supports Dhanu month start (afternoon sankranti -> next day)."
+  },
+  {
+    "id": "prokerala-gu-2027-01",
+    "title": "Gujarati Calendar January 2027 (Ahmedabad)",
+    "publisher": "Prokerala",
+    "url": "https://www.prokerala.com/general/calendar/gujaraticalendar.php?year=2027&month=1",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B. 'Posh 1, 2027 falls on January 8'; Makar Sankranti 15 Jan; Vassi Uttarayan 16 Jan; Guru Govindsingh Birthday 15 Jan; Republic Day 26 Jan. Supports A-05 (Uttarayan observance 15 Jan) and Posh month start."
+  },
+  {
+    "id": "prokerala-gu-2027-03",
+    "title": "Gujarati Calendar March 2027 (Ahmedabad)",
+    "publisher": "Prokerala",
+    "url": "https://www.prokerala.com/general/calendar/gujaraticalendar.php?year=2027&month=3",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B. 'Phaguna 1, 2027 falls on March 9'; Maha Shivratri 6 Mar; Holika Dahan 22 Mar; Holi 23 Mar; Good Friday 26 Mar. Matches IMD 1948 SE Holi/Holikadahana dates and gives the Phaguna month start."
+  },
+  {
+    "id": "prokerala-gu-2027-10",
+    "title": "Gujarati Calendar October 2027 (Ahmedabad)",
+    "publisher": "Prokerala",
+    "url": "https://www.prokerala.com/general/calendar/gujaraticalendar.php?year=2027&month=10",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank B. 'Kartak 1, 2027 falls on October 30'; Durgashtami 7 Oct; Dussehra (Vijaya Dashmi) 9 Oct; Karva Chauth 19 Oct; Vagh Baras 26 Oct; Dhan Terash 27 Oct; Naraka Chaturdashi 28 Oct; Diwali 29 Oct; Gujarati New Year 30 Oct; Bhai Bij 31 Oct. Primary support for the VS 2084 boundary and Gujarati October rows."
+  },
+  {
+    "id": "calendarlabs-kerala-2027",
+    "title": "2027 Kerala Holidays (state holiday list)",
+    "publisher": "CalendarLabs",
+    "url": "https://www.calendarlabs.com/kerala-state-holidays-2027/",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank C aggregator. Provisional Kerala 2027 state-holiday list used only for is_public_holiday flags and corroboration: Vishu 15 Apr 2027; Sivarathri 6 Mar; Idul-Fitr 10 Mar; Good Friday 26 Mar; Easter 28 Mar; May Day 1 May; Bakrid 17 May; Independence Day 15 Aug; Milad-I-Sherif 15 Aug; First Onam 11 Sep; Thiruvonam 12 Sep; Gandhi Jayanthi 2 Oct; Mahanavami 9 Oct; Vijaya Dasami 10 Oct; Deepavali 29 Oct; Christmas 25 Dec. Not an official gazette; the 2027 Kerala notification was not published at access date."
+  },
+  {
+    "id": "calendarlabs-gujarat-2027",
+    "title": "2027 Gujarat Holidays (state holiday list)",
+    "publisher": "CalendarLabs",
+    "url": "https://www.calendarlabs.com/gujarat-state-holidays-2027/",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank C aggregator. Provisional Gujarat 2027 holiday list used for is_public_holiday flags and corroboration: Makar Sankranti 14 Jan (transit-day value, conflicts A-05); Republic Day 26 Jan; Maha Shivratri 6 Mar; Holi 22 Mar; Good Friday 26 Mar; Ambedkar Jayanti 14 Apr; Ram Navmi 15 Apr; Bakrid 17 May; Independence Day 15 Aug; Milad 15 Aug; Janmashtami 25 Aug; Ganesh Chaturthi 4 Sep; Gandhi Jayanthi 2 Oct; Dusshera 10 Oct (conflicts A-06); Diwali 29 Oct; Vikram Samvat New Year 30 Oct; Bhai Bij 31 Oct; Christmas 25 Dec."
+  },
+  {
+    "id": "timeanddate-india-2027",
+    "title": "Holidays and Observances in India in 2027",
+    "publisher": "TimeandDate",
+    "url": "https://www.timeanddate.com/holidays/india/2027",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank C, search-result snippet only. Lists Janmashtami (Smarta) on 25 Aug 2027 and Diwali/Deepavali as a gazetted holiday; Govardhan Puja 30 Oct. Snapshot-level corroboration only; not used to set any verification_status."
+  },
+  {
+    "id": "calendardate-navratri-2027",
+    "title": "Navratri 2027 - Calendar Date",
+    "publisher": "calendardate.com",
+    "url": "https://www.calendardate.com/navratri_2027.htm",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank C, search-result snippet only: 'Navratri for the year 2027 starts on Thursday, September 30th and ends the 9 day festival on Friday, October 8th.' Corroborates the Navratri start; not used alone."
+  },
+  {
+    "id": "wikipedia-malayalam-calendar",
+    "title": "Malayalam calendar (Wikipedia article)",
+    "publisher": "Wikipedia contributors",
+    "url": "https://en.wikipedia.org/wiki/Malayalam_calendar",
+    "accessedOn": "2026-11-01",
+    "notes": "Rank C background only: Kollam era origin (825 CE), 12 sidereal solar months with Malayalam names and zodiac mapping, significance of Vishu/Onam/Makaravilakku, note that Medam 1 'mostly 14 April, for 2019 it was 15 April' (corroborates the afternoon-sankranti -> next-day pattern). Not used for any date claim in the dataset."
+  }
+]

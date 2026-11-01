@@ -1,0 +1,34 @@
+# Build output
+**/build/
+.gradle/
+.gradle-home/
+.gradle-tmp/
+.idea/
+*.iml
+local.properties
+.kotlin/
+
+# Local toolchain (machine-specific, large)
+.toolchain/
+.android-sdk/
+.android-home/
+.android-avd/
+.pylibs/
+.venv/
+.tmp/
+.pytest_cache/
+
+# Generated / local
+*.keystore
+!debug.keystore
+.DS_Store
+Thumbs.db
+
+# Binary release artifacts are attached to GitHub Releases, not committed
+dist/*.apk
+dist/*.idsig
+dist/*.jks
+*.zip
+
+# Raw third-party PDFs/zips downloaded during research (checksums live in docs/)
+content/reference/_raw/

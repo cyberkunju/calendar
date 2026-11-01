@@ -1,0 +1,63 @@
+{
+  "datasetId": "gujarati-2027.1",
+  "region": "gujarati",
+  "schemaVersion": 1,
+  "generatorVersion": "1.0.0",
+  "generatedAt": "2026-11-01T23:06:00+05:30",
+  "coverage": {
+    "start": "2026-01-01",
+    "end": "2028-12-31",
+    "days": 1096
+  },
+  "counts": {
+    "days": 1096,
+    "festivals": 93,
+    "sources": 42,
+    "holidays": 55
+  },
+  "verification": "calculated-and-cross-checked",
+  "dataStatus": {
+    "calculated": 1058,
+    "verified": 35,
+    "review-needed": 3
+  },
+  "festivalVerification": {
+    "calculated": 54,
+    "reference-verified": 36,
+    "review-needed": 3
+  },
+  "files": [
+    {
+      "kind": "json",
+      "path": "calendar-2027.json",
+      "bytes": 1023848,
+      "sha256": "c437b3396e27255ca8a53b3b9b56861c48c3cc36458f310ce026381e96ec29c2"
+    },
+    {
+      "kind": "days_csv",
+      "path": "days.csv",
+      "bytes": 357700,
+      "sha256": "4783c3d2a533e5a62e4e4b978942709e9b3aff8d3dc9063079e99d603b0f9272"
+    },
+    {
+      "kind": "festivals_csv",
+      "path": "festivals.csv",
+      "bytes": 17823,
+      "sha256": "ee820055b3333502cefc00f69a294be49632e8a8b65fb40fe2d456113ded00fd"
+    },
+    {
+      "kind": "sqlite",
+      "path": "calendar-2027.sqlite",
+      "bytes": 425984,
+      "sha256": "f3c39e7ac8e7871c6ec38249b078194372c18a00a1e9c675190d7d6322623d0b"
+    }
+  ],
+  "notes": [
+    "Dates are computed from JPL DE421 via Skyfield with the Lahiri/Chitrapaksha ayanamsa (IAU 2006 precession anchored on the published 2000.0 value); no calendar date is hard-coded.",
+    "Official Indian government panchang data (Rashtriya Panchang, Saka 1948) covers only 2026-03-22..2027-04-20, so the dataset verification is 'calculated-and-cross-checked' rather than 'reference-verified'.",
+    "2027 festival dates and their verification statuses are copied from the researched reference CSVs in content/reference/; 2026 and 2028 festival dates are produced by the same rules and are labelled calculated or review-needed.",
+    "Sunrise/sunset, tithi, nakshatra and month boundaries are calculated for the regional reference location only and will differ elsewhere; the app must label them accordingly.",
+    "Native-script orthography is standard printed-calendar usage but has not been signed off by a native reviewer.",
+    "The Gujarati amanta calendar marks the 2026 intercalary month (Adhika Jeth, 2026-05-17..2026-06-15) in the month name; festival rules anchor on the regular (Nija) month, so Adhika-month festival duplications are not generated."
+  ]
+}

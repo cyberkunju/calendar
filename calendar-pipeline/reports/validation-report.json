@@ -1,0 +1,467 @@
+{
+  "generatedAt": "2026-11-01",
+  "passed": true,
+  "datasets": [
+    {
+      "datasetId": "malayalam-2027.1",
+      "passed": true,
+      "checkCount": 44,
+      "failures": [],
+      "checks": [
+        {
+          "name": "dataset.required_keys",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "dataset.verification_label",
+          "passed": true,
+          "detail": "verification='calculated-and-cross-checked'"
+        },
+        {
+          "name": "dataset.timezone",
+          "passed": true,
+          "detail": "timezone='Asia/Kolkata'"
+        },
+        {
+          "name": "dataset.schema_version",
+          "passed": true,
+          "detail": "schemaVersion=1"
+        },
+        {
+          "name": "dataset.reference_location",
+          "passed": true,
+          "detail": "{'name': 'Thiruvananthapuram', 'lat': 8.5241, 'lon': 76.9366, 'elevationM': 10.0}"
+        },
+        {
+          "name": "days.coverage_count",
+          "passed": true,
+          "detail": "1096 days for 2026-01-01..2028-12-31 (expected 1096)"
+        },
+        {
+          "name": "days.expected_contract_count",
+          "passed": true,
+          "detail": "coverage 2026-01-01..2028-12-31; contract requires 2026-01-01..2028-12-31 (1,096 days)"
+        },
+        {
+          "name": "days.legacy_coverage_subset",
+          "passed": true,
+          "detail": "2026-01-01..2028-12-31 contains legacy 2026-12-01..2028-01-31"
+        },
+        {
+          "name": "days.unique_dates",
+          "passed": true,
+          "detail": "1096 unique of 1096"
+        },
+        {
+          "name": "days.contiguous",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "days.epoch_day_consistency",
+          "passed": true,
+          "detail": "epochDay == days since 1970-01-01"
+        },
+        {
+          "name": "days.weekday_consistency",
+          "passed": true,
+          "detail": "weekdayIso == ISO weekday"
+        },
+        {
+          "name": "days.gregorian_fields",
+          "passed": true,
+          "detail": "gregorian* match date"
+        },
+        {
+          "name": "days.schema_types",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "days.index_ranges",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "days.data_status_values",
+          "passed": true,
+          "detail": "dataStatus in {verified, calculated, review-needed}"
+        },
+        {
+          "name": "days.sunrise_sunset",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "days.festival_flags",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "native.script_consistency",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "festivals.unique_ids",
+          "passed": true,
+          "detail": "76 unique of 76"
+        },
+        {
+          "name": "festivals.non_empty",
+          "passed": true,
+          "detail": "76 records"
+        },
+        {
+          "name": "festivals.schema_types",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "festivals.source_referential_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "festivals.epoch_day_consistency",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "festivals.within_coverage",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "festivals.verification_values",
+          "passed": true,
+          "detail": "verificationStatus values valid"
+        },
+        {
+          "name": "festivals.category_values",
+          "passed": true,
+          "detail": "category values valid"
+        },
+        {
+          "name": "festivals.has_rule_id",
+          "passed": true,
+          "detail": "every festival carries a rule id (contract accuracy rule 1)"
+        },
+        {
+          "name": "festivals.reference_2027_coverage",
+          "passed": true,
+          "detail": "all reference CSV rows present with matching date"
+        },
+        {
+          "name": "festivals.reference_source_urls",
+          "passed": true,
+          "detail": "each 2027 row points at a source whose URL matches the CSV"
+        },
+        {
+          "name": "festivals.sighting_claims_honest",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "month_starts.match_reference",
+          "passed": true,
+          "detail": "12 2027 month starts checked"
+        },
+        {
+          "name": "month_starts.reference_available",
+          "passed": true,
+          "detail": "content/reference/malayalam-2027-month-starts.csv"
+        },
+        {
+          "name": "boundaries.year_transitions_present",
+          "passed": true,
+          "detail": "checked 6 boundary dates"
+        },
+        {
+          "name": "boundaries.malayalam_kollavarsham_2027_01_01",
+          "passed": true,
+          "detail": "KV year on 2027-01-01 = 1202 (expected 1202)"
+        },
+        {
+          "name": "boundaries.coverage_exact",
+          "passed": true,
+          "detail": "{'start': '2026-01-01', 'end': '2028-12-31'}"
+        },
+        {
+          "name": "boundaries.era_years",
+          "passed": true,
+          "detail": "6 era rows checked"
+        },
+        {
+          "name": "anchors.expected_dates",
+          "passed": true,
+          "detail": "24 anchors checked"
+        },
+        {
+          "name": "sqlite.exists",
+          "passed": true,
+          "detail": "calendar-2027.sqlite"
+        },
+        {
+          "name": "sqlite.tables",
+          "passed": true,
+          "detail": "tables=['day', 'festival', 'metadata', 'source']"
+        },
+        {
+          "name": "sqlite.row_counts",
+          "passed": true,
+          "detail": "day=1096/1096 festival=76/76 source=42/42"
+        },
+        {
+          "name": "sqlite.day_consistency",
+          "passed": true,
+          "detail": "0 mismatched rows"
+        },
+        {
+          "name": "sqlite.metadata",
+          "passed": true,
+          "detail": "dataset_id='malayalam-2027.1'"
+        },
+        {
+          "name": "build.reference_findings",
+          "passed": true,
+          "detail": "3 reference/rule findings recorded"
+        }
+      ]
+    },
+    {
+      "datasetId": "gujarati-2027.1",
+      "passed": true,
+      "checkCount": 45,
+      "failures": [],
+      "checks": [
+        {
+          "name": "dataset.required_keys",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "dataset.verification_label",
+          "passed": true,
+          "detail": "verification='calculated-and-cross-checked'"
+        },
+        {
+          "name": "dataset.timezone",
+          "passed": true,
+          "detail": "timezone='Asia/Kolkata'"
+        },
+        {
+          "name": "dataset.schema_version",
+          "passed": true,
+          "detail": "schemaVersion=1"
+        },
+        {
+          "name": "dataset.reference_location",
+          "passed": true,
+          "detail": "{'name': 'Ahmedabad', 'lat': 23.0225, 'lon': 72.5714, 'elevationM': 53.0}"
+        },
+        {
+          "name": "days.coverage_count",
+          "passed": true,
+          "detail": "1096 days for 2026-01-01..2028-12-31 (expected 1096)"
+        },
+        {
+          "name": "days.expected_contract_count",
+          "passed": true,
+          "detail": "coverage 2026-01-01..2028-12-31; contract requires 2026-01-01..2028-12-31 (1,096 days)"
+        },
+        {
+          "name": "days.legacy_coverage_subset",
+          "passed": true,
+          "detail": "2026-01-01..2028-12-31 contains legacy 2026-12-01..2028-01-31"
+        },
+        {
+          "name": "days.unique_dates",
+          "passed": true,
+          "detail": "1096 unique of 1096"
+        },
+        {
+          "name": "days.contiguous",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "days.epoch_day_consistency",
+          "passed": true,
+          "detail": "epochDay == days since 1970-01-01"
+        },
+        {
+          "name": "days.weekday_consistency",
+          "passed": true,
+          "detail": "weekdayIso == ISO weekday"
+        },
+        {
+          "name": "days.gregorian_fields",
+          "passed": true,
+          "detail": "gregorian* match date"
+        },
+        {
+          "name": "days.schema_types",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "days.index_ranges",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "days.data_status_values",
+          "passed": true,
+          "detail": "dataStatus in {verified, calculated, review-needed}"
+        },
+        {
+          "name": "days.sunrise_sunset",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "days.festival_flags",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "native.script_consistency",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "native.gujarati_numerals",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "festivals.unique_ids",
+          "passed": true,
+          "detail": "93 unique of 93"
+        },
+        {
+          "name": "festivals.non_empty",
+          "passed": true,
+          "detail": "93 records"
+        },
+        {
+          "name": "festivals.schema_types",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "festivals.source_referential_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "festivals.epoch_day_consistency",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "festivals.within_coverage",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "festivals.verification_values",
+          "passed": true,
+          "detail": "verificationStatus values valid"
+        },
+        {
+          "name": "festivals.category_values",
+          "passed": true,
+          "detail": "category values valid"
+        },
+        {
+          "name": "festivals.has_rule_id",
+          "passed": true,
+          "detail": "every festival carries a rule id (contract accuracy rule 1)"
+        },
+        {
+          "name": "festivals.reference_2027_coverage",
+          "passed": true,
+          "detail": "all reference CSV rows present with matching date"
+        },
+        {
+          "name": "festivals.reference_source_urls",
+          "passed": true,
+          "detail": "each 2027 row points at a source whose URL matches the CSV"
+        },
+        {
+          "name": "festivals.sighting_claims_honest",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "gujarati.month_sequence",
+          "passed": true,
+          "detail": "38 month starts, 1 Adhika month(s)"
+        },
+        {
+          "name": "gujarati.samvat_rollover",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "boundaries.year_transitions_present",
+          "passed": true,
+          "detail": "checked 6 boundary dates"
+        },
+        {
+          "name": "boundaries.gujarati_samvat_2027_01_01",
+          "passed": true,
+          "detail": "VS year on 2027-01-01 = 2083 (expected 2083)"
+        },
+        {
+          "name": "boundaries.coverage_exact",
+          "passed": true,
+          "detail": "{'start': '2026-01-01', 'end': '2028-12-31'}"
+        },
+        {
+          "name": "boundaries.era_years",
+          "passed": true,
+          "detail": "5 era rows checked"
+        },
+        {
+          "name": "anchors.expected_dates",
+          "passed": true,
+          "detail": "28 anchors checked"
+        },
+        {
+          "name": "sqlite.exists",
+          "passed": true,
+          "detail": "calendar-2027.sqlite"
+        },
+        {
+          "name": "sqlite.tables",
+          "passed": true,
+          "detail": "tables=['day', 'festival', 'metadata', 'source']"
+        },
+        {
+          "name": "sqlite.row_counts",
+          "passed": true,
+          "detail": "day=1096/1096 festival=93/93 source=42/42"
+        },
+        {
+          "name": "sqlite.day_consistency",
+          "passed": true,
+          "detail": "0 mismatched rows"
+        },
+        {
+          "name": "sqlite.metadata",
+          "passed": true,
+          "detail": "dataset_id='gujarati-2027.1'"
+        },
+        {
+          "name": "build.reference_findings",
+          "passed": true,
+          "detail": "0 reference/rule findings recorded"
+        }
+      ]
+    }
+  ]
+}
