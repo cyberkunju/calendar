@@ -11,10 +11,10 @@ platform history with `main`; it is not a forked codebase. See
 | Product | Gujarati Calendar 2027 (ગુજરાતી કેલેન્ડર 2027) |
 | Application ID | `com.bharatcalendar.gujarati` |
 | Gradle flavour | `gujarati` |
-| Dataset | `gujarati-2027.1` (1,096 days, 2026-01-01…2028-12-31) |
+| Dataset | `gujarati-2027.2` (1,096 days, 2026-01-01…2028-12-31) |
 | Calendar | Vikram Samvat, amanta lunar, Kartakadi |
 | Reference location | Ahmedabad (23.0225 N, 72.5714 E) |
-| Release asset | `GujaratiCalendar-2027-release.apk` |
+| Release asset | `GujaratiCalendar-2027-v1.1.0-release.apk` |
 
 ## Release checklist
 
@@ -29,7 +29,11 @@ platform history with `main`; it is not a forked codebase. See
 
 ## Current release
 
-**v1.0.0** — milestone 1 demo build, signed with a local demo key (not Play
-production). See the repository [Releases](https://github.com/cyberkunju/calendar/releases).
+**v1.1.0** — print-calendar redesign: vermilion masthead, ruled month table,
+larger bold date hierarchy, Noto Serif Gujarati display type, custom footer icons,
+month key-date strip and a full-screen day page with calculated
+Rahukalam/Gulikakalam/Yamagandam. Dataset revision `gujarati-2027.2`.
+Signed with a local demo key (not Play production). See the repository
+[Releases](https://github.com/cyberkunju/calendar/releases).
 
 APK SHA-256 is in [`dist/SHA256SUMS.txt`](../dist/SHA256SUMS.txt) on `main`.
