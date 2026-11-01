@@ -1,32 +1,45 @@
-# Branding / logo review
+# Branding and launcher artwork
 
-The repository contains `branding/regional-logo-concepts/` with 17 large
-(≈1254 × 1254, ~2 MB each) PNG artworks for the core regional apps, including
-`Malayalam.png` and `Gujarati.png`.
+## Source artwork
 
-## Decision for milestone 1
+The repository includes the supplied regional logo concepts in
+[`regional-logo-concepts/`](regional-logo-concepts/). The Malayalam and Gujarati
+artworks are now used for the two reference apps:
 
-They are **not shipped as launcher icons or in-app artwork**. Reasons:
+- **Malayalam Calendar 2027** — `Malayalam.png`
+- **Gujarati Calendar 2027** — `Gujarati.png`
 
-1. At launcher size (48–108 dp) the dense calendar illustration, ornamental
-   borders and embedded text become illegible; the text cannot be localised or
-   scaled.
-2. The artwork contains multiple culturally specific motifs and religious objects
-   (oil lamp, temple, diya). The design contract deliberately avoids making a
-   single religious visual the brand for every user.
-3. Each PNG is ~2 MB; adding them would multiply the APK size for no core utility.
-4. The current vector adaptive icon is legible at every density, monochrome-ready
-   on Android 13+, and consistent with the calm paper/ink UI.
+## What was generated
 
-The supplied images are well suited to **store listing feature graphics** after a
-crop and a fresh text-free export, or to an optional “About this calendar” card in
-a later release once a native reviewer has checked the script. They remain in
-`branding/regional-logo-concepts/` as source material and are excluded from the app
-APKs.
+The original 1254 × 1254 RGB artwork is not copied raw into the app. From each
+source we produced:
 
-## Recommended next step
+| Asset | Use |
+|---|---|
+| `branding/generated-icons/<region>-ic_launcher_artwork.png` | 432 px adaptive-icon foreground, rounded-corner crop, transparent outside |
+| `branding/generated-icons/<region>-brand-logo.png` | in-app colophon/About mark |
+| `branding/generated-icons/<region>-play-store-icon-512.png` | Play Store listing candidate |
+| `android/app/src/<region>/res/drawable/ic_launcher_artwork.png` | shipped adaptive foreground |
+| `android/app/src/<region>/res/drawable-nodpi/brand_logo.png` | shipped About mark |
 
-Produce a simple icon family per region: one strong regional glyph or numeral,
-paper background, accent-colour calendar frame, no more than two colours plus
-paper. Keep the store feature graphic separate from the launcher icon.
+The background layer uses the regional vermilion (`#B3261E` Malayalam,
+`#A63A1B` Gujarati); Android masks the foreground into the launcher shape.
+Android 13 monochrome icons use the clean calendar-page vector rather than the
+full illustration, because a detailed multicolour mark becomes illegible when
+forced to a single tint.
 
+## Why this treatment
+
+- Full-bleed 2 MB artwork would blow the APK budget and be clipped unpredictably.
+- The rounded crop keeps the recognisable wordmark and calendar cover while
+  removing the black/white canvas corners.
+- The icon is intentionally a miniature calendar cover — a real regional
+  identity, not a generic Material glyph.
+- No Mathrubhumi name, oval wordmark, or trade dress is used. The artwork is the
+  team's supplied concept, not a scan from the reference calendar.
+
+## Store assets
+
+Use `*-play-store-icon-512.png` as the 512 × 512 Play listing base. Produce
+separate 1024 × 500 feature graphics from the same source artwork; do not upload
+the 2 MB source PNG directly.

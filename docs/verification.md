@@ -1,4 +1,4 @@
-# Verification record — v1.1.1 (2026-11-02)
+# Verification record — v1.1.2 (2026-11-02)
 
 Environment: Windows 11, AMD Ryzen 7 7840HS, JDK 21.0.13, Android SDK 36
 (platform `android-36`, build-tools `36.0.0`), AGP 8.13.2, Gradle 8.13,
@@ -84,8 +84,8 @@ is part of the review gate.
 - Lint: **0 errors** in both flavours. Remaining warnings are dependency-version
   advisories and unused-API attributes.
 - Both release builds succeed with R8 and resource shrinking.
-- Release APK size: **1,730,138 bytes** (Malayalam) /
-  **1,754,714 bytes** (Gujarati), including the ~1.3 MB JSON, the Noto Serif regional
+- Release APK size: **2,262,674 bytes** (Malayalam) /
+  **2,295,442 bytes** (Gujarati), including the ~1.3 MB JSON, the Noto Serif regional
   font and custom vector icons. Screenshots do not ship.
 - Debug APK: ≈19.8 MB.
 - APKs are zipaligned and signed with a local demo key; `apksigner verify`
@@ -94,8 +94,8 @@ is part of the review gate.
 Final checksums:
 
 ```
-71e8eb3c5fab4c941e002f9a1a9044c6df54d38846fc6ba374d981014eddef71  GujaratiCalendar-2027-v1.1.1-release.apk
-c82d45f28195a41b11991c9587f5272e8ea1c0d620095b4e36e0ad99bc541876  MalayalamCalendar-2027-v1.1.1-release.apk
+713f6e038c5b346eb12b6e67f44ed7a94fa8edb3fdaee9a32825adce6f9f0059  GujaratiCalendar-2027-v1.1.2-release.apk
+4a1116d7bf22289b67c3842687360379cb207c40f81bde7aae2b803a5f37a98d  MalayalamCalendar-2027-v1.1.2-release.apk
 ```
 
 ## 5. What was verified for the redesign
@@ -107,6 +107,10 @@ c82d45f28195a41b11991c9587f5272e8ea1c0d620095b4e36e0ad99bc541876  MalayalamCalen
   license files are inside the APK assets and the repo.
 - Custom vector icons for Calendar / Today / Festivals, not generic Material icon
   font glyphs.
+- Regional launcher artwork is bundled per flavour
+  (`res/drawable/ic_launcher_artwork.png`, 432 px adaptive foreground) with the
+  supplied logo shown in the About colophon. The APK resource table and adaptive
+  icon XML were checked with `aapt2`.
 - Bolder and larger date hierarchy: 30 sp day numeral, 15 sp traditional day,
   12 sp detail line, with the layer removed above 1.3× text scale.
 - Full-screen day page with red section bands, panchang, sunrise/sunset,
@@ -141,4 +145,5 @@ c82d45f28195a41b11991c9587f5272e8ea1c0d620095b4e36e0ad99bc541876  MalayalamCalen
 - Data specification: [calendar-data-spec.md](calendar-data-spec.md)
 - Redesign research: [ui-redesign-research.md](ui-redesign-research.md)
 - Branch model: [branching.md](branching.md)
+
 

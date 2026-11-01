@@ -1,5 +1,6 @@
 package com.bharatcalendar.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -28,9 +29,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bharatcalendar.R
 import com.bharatcalendar.model.AppLanguageMode
 import com.bharatcalendar.model.AppSettings
 import com.bharatcalendar.model.DatasetInfo
@@ -165,6 +169,15 @@ fun SettingsScreen(
             modifier = Modifier.padding(vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            Image(
+                painter = painterResource(id = R.drawable.brand_logo),
+                contentDescription = strings.text(strings.copy.appTitle),
+                modifier = Modifier
+                    .size(116.dp)
+                    .align(Alignment.CenterHorizontally),
+                contentScale = ContentScale.Fit
+            )
+            HorizontalDivider(color = accents.rule, thickness = 0.7.dp)
             CopyText(
                 value = strings.copy.aboutCalculated,
                 style = MaterialTheme.typography.bodyMedium,
