@@ -1,6 +1,6 @@
 # Branding / logo review
 
-The repository contains `branding/regional-logo-concepts/` with 15 large
+The repository contains `branding/regional-logo-concepts/` with 17 large
 (≈1254 × 1254, ~2 MB each) PNG artworks for the core regional apps, including
 `Malayalam.png` and `Gujarati.png`.
 
@@ -29,3 +29,4 @@ APKs.
 Produce a simple icon family per region: one strong regional glyph or numeral,
 paper background, accent-colour calendar frame, no more than two colours plus
 paper. Keep the store feature graphic separate from the launcher icon.
+
