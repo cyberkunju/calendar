@@ -29,8 +29,9 @@ Choose one route:
 
 | Template | Where | Trigger | What it verifies |
 |---|---|---|---|
-| `ci.yml` | `main` | push / PR | pipeline rebuild, 124 pytest checks, seed validator, Android lint/tests, debug + minified release builds |
+| `ci.yml` | `main` | push / PR | pipeline rebuild, 150 pytest checks, seed validator, Android lint/tests, debug + minified release builds |
 | `app-release.yml` | each `app/<region>` branch | `*-v*` tag or manual | builds only that flavour and uploads an unsigned APK artifact |
 
 Production APKs are signed locally with the release key and attached to GitHub
 Releases; the workflow intentionally does not pretend to sign without the key.
+
