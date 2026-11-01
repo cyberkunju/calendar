@@ -46,7 +46,7 @@ More screenshots: [Malayalam Today](screenshots/malayalam-today-light.png) ·
   bilingual mode, choose large/extra-large text, and use dark mode.
 - Work fully offline after install. The shipped data covers 1,096 days.
 
-The release APKs are about **1.7 MB** each including the full 2026–2028 dataset and bundled regional serif fonts.
+The release APKs are about **2.3 MB** each including the full 2026–2028 dataset and bundled regional serif fonts.
 
 ---
 
@@ -55,8 +55,8 @@ The release APKs are about **1.7 MB** each including the full 2026–2028 datase
 Signed demo builds are in [`dist/`](dist/):
 
 ```powershell
-adb install -r dist\MalayalamCalendar-2027-v1.1.1-release.apk
-adb install -r dist\GujaratiCalendar-2027-v1.1.1-release.apk
+adb install -r dist\MalayalamCalendar-2027-v1.1.2-release.apk
+adb install -r dist\GujaratiCalendar-2027-v1.1.2-release.apk
 ```
 
 They are signed with a **local demo key** so they can be installed side by side;
@@ -147,10 +147,10 @@ Full audit trail, page-level citations and the source registry:
 │   ├── gujarati/
 │   └── reference/              researched 2027 festival CSVs, month starts, sources
 ├── docs/                       contract, accuracy notes, sources, UI/branching notes
-├── tests/pipeline/             124 pytest checks
+├── tests/pipeline/             150 pytest checks
 ├── tools/validate_seed.py      independent contract validator for app seeds
 ├── screenshots/                rendered screens (Robolectric native graphics)
-├── branding/regional-logo-concepts/   supplied source artwork; not shipped in APK
+├── branding/                   supplied logo concepts + derived launcher/store assets
 ├── dist/                       checksums + release notes (APKs live in GitHub Releases)
 ├── CONTRIBUTING.md             branch model, data-accuracy gates, review rules
 └── ci/github-actions/          ready-to-activate CI + per-app release workflows
@@ -184,6 +184,12 @@ Key choices:
   sans for readability. The bottom navigation uses three custom vector page icons,
   not generic Material glyphs. Font license files ship in Android assets and in
   [`licenses/`](licenses/).
+- **Regional launcher identity.** The supplied Malayalam/Gujarati calendar-cover
+  artwork is used as the adaptive launcher icon and as the About mark. It is
+  rounded-cropped and derived into 432 px foregrounds and 512 px store icons
+  rather than shipping the 2 MB originals; Android 13 monochrome icons use a
+  clean calendar-page vector. See
+  [`docs/branding-notes.md`](docs/branding-notes.md).
 - **Data production is Python-only.** The phone never calculates astronomy at
   runtime, which keeps low-end devices fast and consistent.
 
@@ -212,7 +218,7 @@ Latest results:
 | Robolectric runtime seed tests | **5 per flavour**, both pass (real assets + Room + dataset-version update) |
 | Screenshot harness | **6 per flavour**, 12 PNGs with full app chrome |
 | Release build | both flavours succeed, R8 + resource shrinking |
-| Release APK size | ≈1.7 MB each (debug ≈19.8 MB) |
+| Release APK size | ≈2.3 MB each (debug ≈19.9 MB) |
 | Lint | 0 errors after resource/API fixes |
 
 Evidence and limitation notes: [docs/verification.md](docs/verification.md).
@@ -243,6 +249,7 @@ budget hardware, and have native-language reviewers sign off names and dates.
 
 The shared foundation is deliberately boring where it should be: simple navigation,
 one source of truth, one date contract, calm typography, and no network dependency.
+
 
 
 
