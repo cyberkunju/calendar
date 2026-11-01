@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -69,6 +69,8 @@ fun MonthYearPickerDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = scheme.surface,
+        shape = RectangleShape,
+        tonalElevation = 0.dp,
         titleContentColor = scheme.onSurface,
         textContentColor = scheme.onSurfaceVariant,
         title = {
@@ -191,8 +193,8 @@ private fun MonthChoice(
                 indication = LocalIndication.current
             ),
         shape = MaterialTheme.shapes.small,
-        color = if (selected) scheme.primaryContainer else scheme.surfaceContainerLow,
-        contentColor = if (selected) scheme.onPrimaryContainer else scheme.onSurface,
+        color = if (selected) scheme.primary else scheme.surface,
+        contentColor = if (selected) scheme.onPrimary else scheme.onSurface,
         border = BorderStroke(
             width = if (selected) 1.5.dp else 1.dp,
             color = if (selected) scheme.primary else scheme.outlineVariant.copy(alpha = 0.8f)
@@ -206,7 +208,7 @@ private fun MonthChoice(
                 text = strings.monthName(monthValue),
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.bodyLarge,
-                color = if (selected) scheme.onPrimaryContainer else scheme.onSurface,
+                color = if (selected) scheme.onPrimary else scheme.onSurface,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
@@ -214,10 +216,11 @@ private fun MonthChoice(
                 Icon(
                     imageVector = Icons.Filled.Check,
                     contentDescription = null,
-                    tint = scheme.onPrimaryContainer,
+                    tint = scheme.onPrimary,
                     modifier = Modifier.size(18.dp)
                 )
             }
         }
     }
 }
+

@@ -16,6 +16,7 @@ from .names import (
     nakshatra_names,
     tithi_display_names,
 )
+from .segments import named_day_segments
 
 #: Festival statuses ordered by increasing uncertainty (used for day aggregation).
 _STATUS_RANK = {"reference-verified": 0, "calculated": 1, "review-needed": 2, "verified": 0}
@@ -47,6 +48,15 @@ class DayRecord:
     nakshatraEnglish: str | None
     sunrise: str | None
     sunset: str | None
+    #: Inauspicious daytime segments for the print-style day page (see
+    #: :mod:`calendar_pipeline.segments`).  ISO-8601 with +05:30, second precision,
+    #: contiguous with ``sunrise``/``sunset``.
+    rahukalamStart: str
+    rahukalamEnd: str
+    gulikakalamStart: str
+    gulikakalamEnd: str
+    yamagandamStart: str
+    yamagandamEnd: str
     isHoliday: bool
     isFestival: bool
     festivalCount: int
@@ -211,6 +221,13 @@ def build_day_records(
             _ = guj_month
 
         primary = day_festivals[0] if day_festivals else None
+        weekday_iso = day.isoweekday()
+        # Day-segment times are derived from the *published* second-precision sunrise and
+        # sunset, so a consumer can re-derive the eight divisions exactly from the
+        # sunrise/sunset fields in the same record (no sub-second mismatch).
+        sunrise_seconds = sun.sunrise.replace(microsecond=0)
+        sunset_seconds = sun.sunset.replace(microsecond=0)
+        day_segments = named_day_segments(weekday_iso, sunrise_seconds, sunset_seconds)
         records.append(
             DayRecord(
                 epochDay=key,
@@ -218,7 +235,7 @@ def build_day_records(
                 gregorianYear=day.year,
                 gregorianMonth=day.month,
                 gregorianDay=day.day,
-                weekdayIso=day.isoweekday(),
+                weekdayIso=weekday_iso,
                 **traditional,
                 pakshaNative=paksha_native,
                 pakshaEnglish=paksha_english,
@@ -228,8 +245,14 @@ def build_day_records(
                 nakshatraIndex=nakshatra_index,
                 nakshatraNative=nak_native,
                 nakshatraEnglish=nak_english,
-                sunrise=_iso_ist(sun.sunrise),
-                sunset=_iso_ist(sun.sunset),
+                sunrise=_iso_ist(sunrise_seconds),
+                sunset=_iso_ist(sunset_seconds),
+                rahukalamStart=_iso_ist(day_segments.rahukalam_start),
+                rahukalamEnd=_iso_ist(day_segments.rahukalam_end),
+                gulikakalamStart=_iso_ist(day_segments.gulikakalam_start),
+                gulikakalamEnd=_iso_ist(day_segments.gulikakalam_end),
+                yamagandamStart=_iso_ist(day_segments.yamagandam_start),
+                yamagandamEnd=_iso_ist(day_segments.yamagandam_end),
                 isHoliday=any(f.isPublicHoliday for f in day_festivals),
                 isFestival=bool(day_festivals),
                 festivalCount=len(day_festivals),

@@ -12,7 +12,7 @@ import androidx.room.RoomDatabase
         SourceEntity::class,
         MetadataEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 abstract class CalendarDatabase : RoomDatabase() {

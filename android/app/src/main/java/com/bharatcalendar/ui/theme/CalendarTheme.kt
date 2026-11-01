@@ -23,13 +23,19 @@ import com.bharatcalendar.model.RegionConfig
 import com.bharatcalendar.model.TextSizeOption
 import com.bharatcalendar.model.ThemeMode
 
-/** Palette roles that Material 3 does not model, such as the festival dot. */
+/** Print roles that Material 3 does not model. */
 @Immutable
 data class CalendarAccents(
     val festivalDot: Color,
     val favourite: Color,
     val holidayMarker: Color,
-    val paper: Color
+    val paper: Color,
+    val rule: Color,
+    val ruleStrong: Color,
+    val red: Color,
+    val holidayWash: Color,
+    val festivalText: Color,
+    val sunday: Color
 )
 
 val LocalCalendarAccents = staticCompositionLocalOf {
@@ -37,20 +43,16 @@ val LocalCalendarAccents = staticCompositionLocalOf {
         festivalDot = Color.Unspecified,
         favourite = Color.Unspecified,
         holidayMarker = Color.Unspecified,
-        paper = Color.Unspecified
+        paper = Color.Unspecified,
+        rule = Color.Unspecified,
+        ruleStrong = Color.Unspecified,
+        red = Color.Unspecified,
+        holidayWash = Color.Unspecified,
+        festivalText = Color.Unspecified,
+        sunday = Color.Unspecified
     )
 }
 
-/**
- * Applies the printed-calendar theme, the user's text-size preference and the
- * status/navigation-bar icon appearance.
- *
- * System bars are driven by the *app* theme, not the system theme: if the user picks
- * dark inside a light system (or the reverse), the bar icons are updated from a
- * [SideEffect] so they stay readable. Pre-Android-10 devices also get a navigation bar
- * colour that matches the app paper, because those versions cannot be fully
- * edge-to-edge.
- */
 @Composable
 fun CalendarTheme(
     regionConfig: RegionConfig,
@@ -71,21 +73,17 @@ fun CalendarTheme(
         buildCalendarColorScheme(regionConfig, darkTheme)
     }
     val accents = remember(colorScheme, darkTheme) {
-        val background = colorScheme.background
         CalendarAccents(
-            festivalDot = readableOn(
-                color = if (darkTheme) {
-                    mix(colorScheme.secondary, Color.White, 0.10f)
-                } else {
-                    mix(colorScheme.secondary, Color.Black, 0.08f)
-                },
-                background = background,
-                darkBackground = darkTheme,
-                minimumContrast = 3f
-            ),
+            festivalDot = colorScheme.primary,
             favourite = colorScheme.secondary,
             holidayMarker = colorScheme.primary,
-            paper = background
+            paper = colorScheme.background,
+            rule = colorScheme.outlineVariant,
+            ruleStrong = colorScheme.outline,
+            red = colorScheme.primary,
+            holidayWash = if (darkTheme) CalendarPalette.NightHolidayWash else CalendarPalette.HolidayWash,
+            festivalText = colorScheme.primary,
+            sunday = colorScheme.primary
         )
     }
 
@@ -117,11 +115,10 @@ private fun ApplySystemBarAppearance(darkTheme: Boolean) {
     SideEffect {
         val window = activity.window
         val controller = WindowCompat.getInsetsController(window, view)
-        controller.isAppearanceLightStatusBars = !darkTheme
+        // The masthead is always vermilion, so status-bar icons are always light.
+        controller.isAppearanceLightStatusBars = false
         controller.isAppearanceLightNavigationBars = !darkTheme
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            // API 26-28 cannot render a transparent navigation bar; match the paper
-            // so the themed icons always sit on the app's own background.
             @Suppress("DEPRECATION")
             window.navigationBarColor = (
                 if (darkTheme) CalendarPalette.Night else CalendarPalette.Paper
@@ -135,6 +132,3 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
     is ContextWrapper -> baseContext.findActivity()
     else -> null
 }
-
-private fun mix(start: Color, stop: Color, fraction: Float): Color =
-    androidx.compose.ui.graphics.lerp(start, stop, fraction.coerceIn(0f, 1f))

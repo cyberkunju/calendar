@@ -63,6 +63,12 @@ def test_snake_case_columns(connections, region):
         "nakshatra_index",
         "sunrise",
         "sunset",
+        "rahukalam_start",
+        "rahukalam_end",
+        "gulikakalam_start",
+        "gulikakalam_end",
+        "yamagandam_start",
+        "yamagandam_end",
         "data_status",
     ):
         assert column in day_columns, f"day table missing column {column}"
@@ -87,6 +93,12 @@ def test_day_rows_match_json(connections, datasets, region):
         assert row["nakshatra_index"] == expected["nakshatraIndex"]
         assert row["sunrise"] == expected["sunrise"]
         assert row["sunset"] == expected["sunset"]
+        assert row["rahukalam_start"] == expected["rahukalamStart"]
+        assert row["rahukalam_end"] == expected["rahukalamEnd"]
+        assert row["gulikakalam_start"] == expected["gulikakalamStart"]
+        assert row["gulikakalam_end"] == expected["gulikakalamEnd"]
+        assert row["yamagandam_start"] == expected["yamagandamStart"]
+        assert row["yamagandam_end"] == expected["yamagandamEnd"]
         assert row["data_status"] == expected["dataStatus"]
         assert bool(row["is_holiday"]) == expected["isHoliday"]
         assert bool(row["is_festival"]) == expected["isFestival"]

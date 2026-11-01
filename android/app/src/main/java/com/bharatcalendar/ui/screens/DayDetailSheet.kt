@@ -1,48 +1,54 @@
 package com.bharatcalendar.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.StarBorder
-import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.bharatcalendar.data.local.FestivalEntity
 import com.bharatcalendar.model.DatasetInfo
 import com.bharatcalendar.ui.DayDetailUiState
-import com.bharatcalendar.ui.components.FestivalDetailItem
-import com.bharatcalendar.ui.components.HolidayBadge
-import com.bharatcalendar.ui.components.PanchangRows
-import com.bharatcalendar.ui.components.QuietNote
-import com.bharatcalendar.ui.components.SectionHeading
+import com.bharatcalendar.ui.components.PrintFestivalItem
+import com.bharatcalendar.ui.components.PrintSectionTitle
+import com.bharatcalendar.ui.components.PrintValueRow
+import com.bharatcalendar.ui.copy.AppStrings
+import com.bharatcalendar.ui.copy.Copy
 import com.bharatcalendar.ui.copy.CopyText
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
@@ -50,11 +56,13 @@ import com.bharatcalendar.ui.util.sharePlainText
 import java.time.YearMonth
 
 /**
- * Day detail bottom sheet: full civil date, traditional date, weekday, panchang rows,
- * festivals with reviewed descriptions, public-holiday marker, favourite star, share via
- * the Android Sharesheet and an honest data-status footer.
+ * Full-screen day page, not a floating bottom sheet.
+ *
+ * The layout follows a printed day leaf: red masthead, large civil day, traditional
+ * date, ruled panchang/timing tables, then the observances. It deliberately shows
+ * only values present in the verified dataset; missing values are omitted rather than
+ * filled with invented placeholders.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DayDetailSheet(
     state: DayDetailUiState,
@@ -67,175 +75,313 @@ fun DayDetailSheet(
     val scheme = MaterialTheme.colorScheme
     val accents = LocalCalendarAccents.current
     val context = LocalContext.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val date = state.date
     val day = state.day
     val festivals = state.festivals
     val traditional = strings.traditionalDateCopy(day)
     val panchang = strings.panchangCopy(day)
-    val isHoliday = day?.isHoliday == true || festivals.any { it.isPublicHoliday }
+    val monthYear = strings.monthYearCopy(YearMonth.from(date))
     val locationName = datasetInfo?.referenceLocationName
+    val isHoliday = day?.isHoliday == true || festivals.any { it.isPublicHoliday }
     val favouriteDescription = strings.text(
         if (state.isFavorite) strings.copy.removeFavourite else strings.copy.addFavourite
     )
 
-    ModalBottomSheet(
+    Dialog(
         onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = scheme.surface,
-        contentColor = scheme.onSurface,
-        dragHandle = { BottomSheetDefaults.DragHandle() }
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false,
+            dismissOnClickOutside = false
+        )
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp)
-                .padding(bottom = 36.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = scheme.surface,
+            contentColor = scheme.onSurface
         ) {
-            Row(verticalAlignment = Alignment.Top) {
-                CopyText(
-                    value = strings.gregorianDateCopy(date),
-                    modifier = Modifier.weight(1f),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = scheme.onSurface,
-                    secondaryStyle = MaterialTheme.typography.bodyMedium,
-                    secondaryColor = scheme.onSurfaceVariant,
-                    heading = true
-                )
-                IconToggleButton(
-                    checked = state.isFavorite,
-                    onCheckedChange = { onToggleFavourite() },
-                    modifier = Modifier.size(48.dp)
+            Column(modifier = Modifier.fillMaxSize()) {
+                // Vermilion page header.
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(scheme.primary)
+                        .statusBarsPadding()
+                        .height(58.dp)
+                        .padding(horizontal = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        imageVector = if (state.isFavorite) Icons.Filled.Star else Icons.Outlined.StarBorder,
-                        contentDescription = favouriteDescription,
-                        tint = if (state.isFavorite) accents.favourite else scheme.onSurfaceVariant
-                    )
-                }
-            }
-
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Surface(
-                    shape = RoundedCornerShape(50),
-                    color = scheme.surfaceContainerHigh,
-                    contentColor = scheme.onSurface
-                ) {
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                            contentDescription = strings.text(strings.copy.back),
+                            tint = scheme.onPrimary
+                        )
+                    }
                     Text(
-                        text = "${strings.text(strings.copy.weekdayLabel)}: " +
-                            strings.text(strings.weekdayCopy(date)),
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = scheme.onSurface,
-                        maxLines = 1
+                        text = strings.text(strings.copy.dayDetails),
+                        modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = scheme.onPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
+                    IconButton(
+                        onClick = {
+                            sharePlainText(
+                                context = context,
+                                text = strings.shareText(date, day, festivals),
+                                chooserTitle = strings.text(strings.copy.shareWith)
+                            )
+                        },
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Share,
+                            contentDescription = strings.text(strings.copy.share),
+                            tint = scheme.onPrimary
+                        )
+                    }
+                    IconToggleButton(
+                        checked = state.isFavorite,
+                        onCheckedChange = { onToggleFavourite() },
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (state.isFavorite) {
+                                Icons.Filled.Star
+                            } else {
+                                Icons.Outlined.StarBorder
+                            },
+                            contentDescription = favouriteDescription,
+                            tint = scheme.onPrimary
+                        )
+                    }
                 }
-                if (isHoliday) {
-                    HolidayBadge()
-                }
-            }
-
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium,
-                color = scheme.secondaryContainer,
-                contentColor = scheme.onSecondaryContainer
-            ) {
-                Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
-                    CopyText(
-                        value = strings.copy.traditionalDate,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = scheme.onSecondaryContainer,
-                        secondaryStyle = MaterialTheme.typography.labelSmall,
-                        secondaryColor = scheme.onSecondaryContainer
-                    )
-                    Spacer(Modifier.height(2.dp))
-                    CopyText(
-                        value = traditional ?: strings.copy.unavailable,
-                        style = MaterialTheme.typography.titleLarge,
-                        color = scheme.onSecondaryContainer,
-                        secondaryStyle = MaterialTheme.typography.bodyMedium,
-                        secondaryColor = scheme.onSecondaryContainer
-                    )
-                }
-            }
-
-            SectionHeading(strings.copy.panchang)
-            PanchangRows(panchang = panchang)
-
-            HorizontalDivider(color = scheme.outlineVariant.copy(alpha = 0.6f))
-
-            SectionHeading(strings.copy.navFestivals)
-            if (festivals.isEmpty()) {
-                QuietNote(strings.copy.noFestivalOnDay)
-            } else {
-                festivals.forEachIndexed { index, festival ->
-                    FestivalDetailItem(
-                        festival = festival,
-                        showDivider = index < festivals.lastIndex
-                    )
-                }
-            }
-
-            HorizontalDivider(color = scheme.outlineVariant.copy(alpha = 0.6f))
-
-            val statusCopy = strings.dataStatusCopy(day?.dataStatus)
-            Text(
-                text = strings.format(strings.copy.dayDataStatus, strings.text(statusCopy)),
-                style = MaterialTheme.typography.labelSmall,
-                color = scheme.onSurfaceVariant
-            )
-            Text(
-                text = if (locationName != null) {
-                    strings.format(strings.copy.panchangFootnote, locationName)
-                } else {
-                    strings.text(strings.copy.aboutCalculated)
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = scheme.onSurfaceVariant
-            )
-
-            OutlinedButton(
-                onClick = {
-                    sharePlainText(
-                        context = context,
-                        text = strings.shareText(date, day, festivals),
-                        chooserTitle = strings.text(strings.copy.shareWith)
-                    )
-                },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Share,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp)
+                HorizontalDivider(
+                    color = scheme.secondary,
+                    thickness = 2.dp
                 )
-                Spacer(Modifier.width(8.dp))
-                CopyText(
-                    value = strings.copy.share,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = LocalContentColor.current,
-                    secondaryStyle = MaterialTheme.typography.labelSmall,
-                    secondaryColor = LocalContentColor.current
-                )
-            }
-            TextButton(
-                onClick = { onViewMonth(YearMonth.from(date)) },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.CalendarMonth,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp)
-                )
-                Spacer(Modifier.width(8.dp))
-                Text(strings.text(strings.copy.viewMonth))
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 18.dp)
+                        .navigationBarsPadding()
+                        .padding(bottom = 28.dp)
+                ) {
+                    Spacer(Modifier.height(14.dp))
+                    DayMasthead(
+                        day = day,
+                        festivals = festivals,
+                        date = date,
+                        traditional = traditional,
+                        monthYear = monthYear,
+                        isHoliday = isHoliday
+                    )
+
+                    Spacer(Modifier.height(14.dp))
+                    PrintSectionTitle(strings.copy.panchang)
+                    PrintValueRow(strings.copy.tithi, panchang?.tithi?.let(strings::text))
+                    PrintValueRow(strings.copy.paksha, panchang?.paksha?.let(strings::text))
+                    PrintValueRow(strings.copy.nakshatra, panchang?.nakshatra?.let(strings::text))
+                    Text(
+                        text = strings.text(strings.copy.atSunrise),
+                        modifier = Modifier.padding(top = 5.dp),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = scheme.onSurfaceVariant
+                    )
+
+                    Spacer(Modifier.height(16.dp))
+                    PrintSectionTitle(strings.copy.sunriseSunsetSection)
+                    PrintValueRow(strings.copy.sunrise, AppStrings.sunTime(day?.sunrise))
+                    PrintValueRow(strings.copy.sunset, AppStrings.sunTime(day?.sunset))
+                    PrintValueRow(
+                        strings.copy.rahukalam,
+                        strings.timeRange(day?.rahukalamStart, day?.rahukalamEnd)
+                    )
+                    PrintValueRow(
+                        strings.copy.gulikakalam,
+                        strings.timeRange(day?.gulikakalamStart, day?.gulikakalamEnd)
+                    )
+                    PrintValueRow(
+                        strings.copy.yamagandam,
+                        strings.timeRange(day?.yamagandamStart, day?.yamagandamEnd)
+                    )
+                    if (locationName != null) {
+                        Text(
+                            text = strings.format(strings.copy.sunriseSunsetReference, locationName),
+                            modifier = Modifier.padding(top = 6.dp),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = scheme.onSurfaceVariant
+                        )
+                    }
+
+                    Spacer(Modifier.height(18.dp))
+                    PrintSectionTitle(strings.copy.specialObservances)
+                    if (festivals.isEmpty()) {
+                        Text(
+                            text = strings.text(strings.copy.noFestivalOnDay),
+                            modifier = Modifier.padding(vertical = 10.dp),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = scheme.onSurfaceVariant
+                        )
+                    } else {
+                        festivals.forEachIndexed { index, festival ->
+                            PrintFestivalItem(
+                                festival = festival,
+                                showDivider = index < festivals.lastIndex
+                            )
+                        }
+                    }
+
+                    Spacer(Modifier.height(18.dp))
+                    HorizontalDivider(color = accents.rule, thickness = 0.8.dp)
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = strings.format(
+                            strings.copy.dayDataStatus,
+                            strings.text(strings.dataStatusCopy(day?.dataStatus))
+                        ),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = scheme.onSurfaceVariant
+                    )
+                    if (locationName != null) {
+                        Text(
+                            text = strings.format(strings.copy.panchangFootnote, locationName),
+                            modifier = Modifier.padding(top = 3.dp),
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 15.sp),
+                            color = scheme.onSurfaceVariant
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    TextButton(
+                        onClick = { onViewMonth(YearMonth.from(date)) },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = strings.text(strings.copy.viewMonth).uppercase(),
+                            style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.9.sp),
+                            color = accents.red
+                        )
+                    }
+                }
             }
         }
     }
 }
+
+@Composable
+private fun DayMasthead(
+    day: com.bharatcalendar.data.local.DayEntity?,
+    festivals: List<FestivalEntity>,
+    date: java.time.LocalDate,
+    traditional: Copy?,
+    monthYear: Copy,
+    isHoliday: Boolean
+) {
+    val strings = LocalAppStrings.current
+    val scheme = MaterialTheme.colorScheme
+    val accents = LocalCalendarAccents.current
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(
+                text = date.dayOfMonth.toString(),
+                style = MaterialTheme.typography.displayLarge,
+                color = accents.red,
+                maxLines = 1
+            )
+            Spacer(Modifier.width(14.dp))
+            Column(modifier = Modifier.weight(1f).padding(bottom = 6.dp)) {
+                Text(
+                    text = strings.text(monthYear),
+                    style = MaterialTheme.typography.headlineMedium.copy(
+                        fontFamily = com.bharatcalendar.ui.theme.NativeSerif
+                    ),
+                    color = scheme.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = strings.englishMonth(date.monthValue).uppercase() + " " + date.year,
+                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.5.sp),
+                    color = accents.red,
+                    maxLines = 1
+                )
+                Spacer(Modifier.height(2.dp))
+                CopyText(
+                    value = strings.weekdayCopy(date),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = scheme.onSurfaceVariant,
+                    secondaryStyle = MaterialTheme.typography.bodySmall,
+                    secondaryColor = scheme.onSurfaceVariant
+                )
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        HorizontalDivider(color = accents.ruleStrong, thickness = 1.dp)
+        Spacer(Modifier.height(8.dp))
+        if (traditional != null) {
+            Text(
+                text = strings.text(strings.copy.traditionalDate).uppercase(),
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.1.sp),
+                color = accents.red
+            )
+            CopyText(
+                value = traditional,
+                style = MaterialTheme.typography.titleLarge.copy(
+                    fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+                    fontWeight = FontWeight.Bold
+                ),
+                color = scheme.onSurface,
+                secondaryStyle = MaterialTheme.typography.bodyMedium,
+                secondaryColor = scheme.onSurfaceVariant
+            )
+        }
+        if (festivals.isNotEmpty()) {
+            Spacer(Modifier.height(8.dp))
+            festivals.forEach { festival ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .width(3.dp)
+                            .height(16.dp)
+                            .background(accents.red)
+                    )
+                    Spacer(Modifier.width(7.dp))
+                    CopyText(
+                        value = strings.festivalName(festival),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = accents.red,
+                        secondaryStyle = MaterialTheme.typography.bodySmall,
+                        secondaryColor = accents.red
+                    )
+                    if (festival.isPublicHoliday) {
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            text = strings.text(strings.copy.publicHoliday).uppercase(),
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                            color = scheme.onPrimary,
+                            modifier = Modifier.background(accents.red).padding(horizontal = 5.dp, vertical = 2.dp)
+                        )
+                    }
+                }
+            }
+        } else if (isHoliday) {
+            Text(
+                text = strings.text(strings.copy.publicHoliday),
+                style = MaterialTheme.typography.labelMedium,
+                color = accents.red
+            )
+        }
+    }
+}
+
+

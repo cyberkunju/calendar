@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -12,16 +13,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.bharatcalendar.data.local.DayEntity
 import com.bharatcalendar.data.local.FestivalEntity
 import com.bharatcalendar.ui.copy.Copy
@@ -32,11 +36,11 @@ import java.time.LocalDate
 import java.time.YearMonth
 
 /**
- * Sunday-start 7-column month grid.
+ * Sunday-start seven-column table, ruled like a printed month page.
  *
- * Rows are auto-height: every cell keeps only three short lines, so all cells in a row
- * are equal height naturally and extra-large text simply makes the page taller (the
- * calendar screen scrolls) instead of clipping.
+ * Rows are auto-height, so large text makes the page taller rather than clipping.
+ * Three short lines per cell carry the at-a-glance almanac; the full panchang lives
+ * on the day page.
  */
 @Composable
 fun MonthGrid(
@@ -49,18 +53,26 @@ fun MonthGrid(
     modifier: Modifier = Modifier
 ) {
     val strings = LocalAppStrings.current
+    val accents = LocalCalendarAccents.current
+    val scheme = MaterialTheme.colorScheme
+    val largeText = LocalDensity.current.fontScale >= 1.25f
     val daysByEpoch = days.associateBy { it.epochDay }
-    val leadingBlanks = month.atDay(1).dayOfWeek.value % 7 // Sunday-first: Sun(7)->0, Mon(1)->1
+    val leadingBlanks = month.atDay(1).dayOfWeek.value % 7 // Sunday-first: Sun(7)->0
     val monthLength = month.lengthOfMonth()
     val rowCount = (leadingBlanks + monthLength + 6) / 7
 
     val traditionalMonthStarts = days.filter { it.traditionalDay == 1 }
 
-    Column(modifier = modifier.fillMaxWidth()) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .border(width = 0.8.dp, color = accents.ruleStrong)
+    ) {
         if (traditionalMonthStarts.isNotEmpty()) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .background(scheme.surfaceContainerLow)
                     .padding(horizontal = 8.dp, vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
@@ -69,75 +81,118 @@ fun MonthGrid(
                     val start = strings.traditionalDateCopy(day)
                     val monthDay = strings.monthDayCopy(date)
                     if (start != null) {
-                        Text(
-                            text = strings.text(
-                                Copy(
-                                    native = "${start.native} · ${monthDay.native}",
-                                    english = "${start.english} · ${monthDay.english}"
-                                )
-                            ),
+                        Row(
                             modifier = Modifier.fillMaxWidth(),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.secondary,
-                            textAlign = TextAlign.Center,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            HorizontalDivider(
+                                modifier = Modifier.weight(1f),
+                                color = accents.rule,
+                                thickness = 0.6.dp
+                            )
+                            Text(
+                                text = strings.text(
+                                    Copy(
+                                        native = "${start.native} · ${monthDay.native}",
+                                        english = "${start.english} · ${monthDay.english}"
+                                    )
+                                ),
+                                modifier = Modifier.padding(horizontal = 8.dp),
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    letterSpacing = 0.2.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                ),
+                                color = accents.red,
+                                textAlign = TextAlign.Center,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            HorizontalDivider(
+                                modifier = Modifier.weight(1f),
+                                color = accents.rule,
+                                thickness = 0.6.dp
+                            )
+                        }
                     }
                 }
             }
+            HorizontalDivider(color = accents.rule, thickness = 0.6.dp)
         }
-        Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(scheme.surfaceContainerLow)
+                .padding(vertical = 5.dp)
+        ) {
             repeat(7) { index ->
                 val weekday = strings.weekdayHeading(index)
+                val label = strings.text(weekday).let { full ->
+                    if (largeText) full.takeGraphemes(2) else full
+                }
                 Text(
-                    text = strings.text(weekday),
+                    text = label,
                     modifier = Modifier.weight(1f),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (index == 0) {
-                        MaterialTheme.colorScheme.secondary
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = 0.2.sp
+                    ),
+                    color = if (index == 0) accents.sunday else scheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
             }
         }
-        Spacer(Modifier.height(2.dp))
+        HorizontalDivider(color = accents.ruleStrong, thickness = 1.dp)
+
         for (row in 0 until rowCount) {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
-                verticalAlignment = Alignment.CenterVertically
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Min)
             ) {
                 for (column in 0 until 7) {
+                    if (column > 0) {
+                        Box(
+                            modifier = Modifier
+                                .width(0.6.dp)
+                                .fillMaxHeight()
+                                .background(accents.rule)
+                        )
+                    }
                     val dayNumber = row * 7 + column - leadingBlanks + 1
                     if (dayNumber in 1..monthLength) {
                         val date = month.atDay(dayNumber)
                         val epochDay = date.toEpochDay()
-                        val day = daysByEpoch[epochDay]
-                        val festivals = festivalsByDay[epochDay].orEmpty()
                         DayCell(
                             date = date,
-                            day = day,
-                            festivals = festivals,
+                            day = daysByEpoch[epochDay],
+                            festivals = festivalsByDay[epochDay].orEmpty(),
                             isToday = date == today,
                             isSelected = date == selectedDate,
                             onClick = { onOpenDay(date) },
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier.weight(1f).fillMaxHeight()
                         )
                     } else {
-                        Spacer(Modifier.weight(1f).fillMaxHeight())
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .background(scheme.surface)
+                        )
                     }
                 }
+            }
+            if (row < rowCount - 1) {
+                HorizontalDivider(color = accents.rule, thickness = 0.6.dp)
             }
         }
     }
 }
 
-/** Explains the dot and the today ring in words, so the grid never relies on colour alone. */
+/** Explains the print marks in words; colour is never the only carrier of meaning. */
 @Composable
 fun CalendarLegend(modifier: Modifier = Modifier) {
     val strings = LocalAppStrings.current
@@ -146,36 +201,48 @@ fun CalendarLegend(modifier: Modifier = Modifier) {
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier
-                    .size(6.dp)
-                    .clip(CircleShape)
-                    .background(accents.festivalDot)
-            )
-            Spacer(Modifier.size(8.dp))
-            CopyText(
-                value = strings.copy.legendFestival,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                secondaryStyle = MaterialTheme.typography.labelSmall,
-                secondaryColor = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier
-                    .size(14.dp)
-                    .border(1.5.dp, MaterialTheme.colorScheme.primary, CircleShape)
-            )
-            Spacer(Modifier.size(8.dp))
-            CopyText(
-                value = strings.copy.legendToday,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                secondaryStyle = MaterialTheme.typography.labelSmall,
-                secondaryColor = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+        LegendRow(
+            swatch = { Box(Modifier.size(7.dp).background(accents.red)) },
+            text = strings.copy.legendFestival
+        )
+        LegendRow(
+            swatch = { Box(Modifier.size(11.dp).border(1.5.dp, accents.red)) },
+            text = strings.copy.legendToday
+        )
+        LegendRow(
+            swatch = { Box(Modifier.size(11.dp).background(accents.holidayWash)) },
+            text = strings.copy.publicHoliday
+        )
+    }
+}
+
+private fun String.takeGraphemes(max: Int): String {
+    val iterator = java.text.BreakIterator.getCharacterInstance(java.util.Locale.ROOT)
+    iterator.setText(this)
+    var end = iterator.next()
+    var count = 1
+    while (end != java.text.BreakIterator.DONE && count < max) {
+        end = iterator.next()
+        count++
+    }
+    return if (end == java.text.BreakIterator.DONE) this else substring(0, end)
+}
+
+@Composable
+private fun LegendRow(
+    swatch: @Composable () -> Unit,
+    text: Copy
+) {
+    val strings = LocalAppStrings.current
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        swatch()
+        Spacer(Modifier.width(8.dp))
+        CopyText(
+            value = text,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            secondaryStyle = MaterialTheme.typography.labelSmall,
+            secondaryColor = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }

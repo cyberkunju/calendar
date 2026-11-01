@@ -1,8 +1,8 @@
 package com.bharatcalendar.ui.theme
 
-import androidx.compose.material3.Typography
-import androidx.compose.material3.Shapes
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Shapes
+import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -10,45 +10,47 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Serif display numerals for the printed-calendar feel, sans body for readability.
+ * Editorial typography.
  *
- * Only Latin glyphs are guaranteed to exist in the Android serif family; native
- * Malayalam/Gujarati strings fall back to the system Noto Sans script fonts, which is
- * exactly what the design contract asks for.
+ * Serif is used for month names, calendar numerals and the day hero; sans is used
+ * for body and controls. Native Malayalam/Gujarati glyphs fall back to Android's
+ * Noto script fonts, so no bundled font can silently miss a conjunct or matra.
+ * Latin eyebrow labels get generous tracking; native text never does.
  */
 val CalendarTypography: Typography = Typography(
     displayLarge = TextStyle(
         fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.Medium,
-        fontSize = 68.sp,
-        lineHeight = 72.sp,
-        letterSpacing = (-1.5).sp
+        fontWeight = FontWeight.Bold,
+        fontSize = 78.sp,
+        lineHeight = 78.sp,
+        letterSpacing = (-2).sp
     ),
     displayMedium = TextStyle(
         fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.Medium,
-        fontSize = 48.sp,
-        lineHeight = 54.sp,
-        letterSpacing = (-1).sp
+        fontWeight = FontWeight.Bold,
+        fontSize = 54.sp,
+        lineHeight = 58.sp,
+        letterSpacing = (-1.2).sp
     ),
     displaySmall = TextStyle(
         fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.Medium,
-        fontSize = 38.sp,
+        fontWeight = FontWeight.Bold,
+        fontSize = 40.sp,
         lineHeight = 44.sp,
-        letterSpacing = (-0.5).sp
+        letterSpacing = (-0.7).sp
     ),
     headlineLarge = TextStyle(
         fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 32.sp,
-        lineHeight = 38.sp
+        fontWeight = FontWeight.Bold,
+        fontSize = 34.sp,
+        lineHeight = 39.sp,
+        letterSpacing = (-0.4).sp
     ),
     headlineMedium = TextStyle(
         fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Bold,
         fontSize = 27.sp,
-        lineHeight = 33.sp
+        lineHeight = 32.sp
     ),
     headlineSmall = TextStyle(
         fontFamily = FontFamily.Serif,
@@ -59,20 +61,20 @@ val CalendarTypography: Typography = Typography(
     titleLarge = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 21.sp,
-        lineHeight = 28.sp
+        fontSize = 20.sp,
+        lineHeight = 27.sp
     ),
     titleMedium = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 17.sp,
-        lineHeight = 23.sp
+        fontSize = 16.sp,
+        lineHeight = 22.sp
     ),
     titleSmall = TextStyle(
         fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
+        fontWeight = FontWeight.SemiBold,
         fontSize = 14.sp,
-        lineHeight = 20.sp
+        lineHeight = 19.sp
     ),
     bodyLarge = TextStyle(
         fontFamily = FontFamily.Default,
@@ -89,36 +91,38 @@ val CalendarTypography: Typography = Typography(
     bodySmall = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Normal,
-        fontSize = 12.sp,
-        lineHeight = 17.sp
+        fontSize = 13.sp,
+        lineHeight = 18.sp
     ),
     labelLarge = TextStyle(
         fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 14.sp,
-        lineHeight = 20.sp
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 15.sp,
+        lineHeight = 21.sp,
+        letterSpacing = 0.2.sp
     ),
     labelMedium = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Medium,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.2.sp
+        fontSize = 13.sp,
+        lineHeight = 17.sp,
+        letterSpacing = 0.25.sp
     ),
     labelSmall = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 15.sp,
-        letterSpacing = 0.2.sp
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+        letterSpacing = 0.3.sp
     )
 )
 
-/** Soft printed-card corners; never fully round except pills and the today ring. */
+/** Nearly square. A printed calendar is made of rules, not pills. */
 val CalendarShapes: Shapes = Shapes(
-    extraSmall = RoundedCornerShape(6.dp),
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(14.dp),
-    large = RoundedCornerShape(20.dp),
-    extraLarge = RoundedCornerShape(28.dp)
+    extraSmall = RoundedCornerShape(1.dp),
+    small = RoundedCornerShape(2.dp),
+    medium = RoundedCornerShape(3.dp),
+    large = RoundedCornerShape(4.dp),
+    extraLarge = RoundedCornerShape(6.dp)
 )
+

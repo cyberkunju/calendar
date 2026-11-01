@@ -180,16 +180,48 @@ class ScreenshotTest {
         capture("${region.id}-calendar-dark.png")
     }
 
+    @Test
+    fun calendarScreenExtraLargeText() {
+        render(
+            route = CalendarRoutes.CALENDAR,
+            textSize = TextSizeOption.EXTRA_LARGE
+        ) {
+            CalendarScreen(
+                month = month,
+                monthState = MonthUiState(
+                    month = month,
+                    days = monthDays(),
+                    festivalsByDay = monthFestivals().groupBy { it.epochDay },
+                    loading = false,
+                    error = null
+                ),
+                today = today,
+                todayState = todayState(),
+                selectedDate = today,
+                datasetInfo = datasetInfo,
+                onPreviousMonth = {},
+                onNextMonth = {},
+                onShowMonth = {},
+                onGoToToday = {},
+                onOpenDay = {},
+                onOpenToday = {},
+                onRetry = {}
+            )
+        }
+        capture("${region.id}-calendar-large-text.png")
+    }
+
     private fun render(
         route: String = CalendarRoutes.CALENDAR,
         themeMode: ThemeMode = ThemeMode.LIGHT,
+        textSize: TextSizeOption = TextSizeOption.NORMAL,
         content: @androidx.compose.runtime.Composable () -> Unit
     ) {
         composeRule.setContent {
             CalendarTheme(
                 regionConfig = region,
                 themeMode = themeMode,
-                textSize = TextSizeOption.NORMAL
+                textSize = textSize
             ) {
                 CompositionLocalProvider(LocalAppStrings provides strings) {
                     Scaffold(
