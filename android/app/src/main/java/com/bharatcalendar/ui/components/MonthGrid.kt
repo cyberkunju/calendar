@@ -21,6 +21,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -128,12 +130,13 @@ fun MonthGrid(
         ) {
             repeat(7) { index ->
                 val weekday = strings.weekdayHeading(index)
-                val label = strings.text(weekday).let { full ->
-                    if (largeText) full.takeGraphemes(2) else full
-                }
+                val fullLabel = strings.text(weekday)
+                val label = if (largeText) strings.weekdayTiny(index) else fullLabel
                 Text(
                     text = label,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics { contentDescription = fullLabel },
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontWeight = FontWeight.SemiBold,
                         letterSpacing = 0.2.sp

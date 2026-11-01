@@ -1,4 +1,4 @@
-# Verification record — v1.1.0 (2026-11-02)
+# Verification record — v1.1.1 (2026-11-02)
 
 Environment: Windows 11, AMD Ryzen 7 7840HS, JDK 21.0.13, Android SDK 36
 (platform `android-36`, build-tools `36.0.0`), AGP 8.13.2, Gradle 8.13,
@@ -94,8 +94,8 @@ is part of the review gate.
 Final checksums:
 
 ```
-e18950b42563648cd643075bd7a6a44877d39649407a97e42e4e3ba953bbbd87  GujaratiCalendar-2027-v1.1.0-release.apk
-ebe9819220dd28a1771ba344a4b712b2a67f363c95d02782a3f3deb098f67517  MalayalamCalendar-2027-v1.1.0-release.apk
+71e8eb3c5fab4c941e002f9a1a9044c6df54d38846fc6ba374d981014eddef71  GujaratiCalendar-2027-v1.1.1-release.apk
+c82d45f28195a41b11991c9587f5272e8ea1c0d620095b4e36e0ad99bc541876  MalayalamCalendar-2027-v1.1.1-release.apk
 ```
 
 ## 5. What was verified for the redesign
@@ -141,3 +141,4 @@ ebe9819220dd28a1771ba344a4b712b2a67f363c95d02782a3f3deb098f67517  MalayalamCalen
 - Data specification: [calendar-data-spec.md](calendar-data-spec.md)
 - Redesign research: [ui-redesign-research.md](ui-redesign-research.md)
 - Branch model: [branching.md](branching.md)
+
