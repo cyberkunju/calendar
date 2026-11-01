@@ -23,7 +23,7 @@ jobs:
           export PYTHONPATH="$PWD/calendar-pipeline"
           python -m calendar_pipeline build --all
           python -m calendar_pipeline validate --all
-      - name: Run 124 pipeline tests
+      - name: Run 150 pipeline tests
         run: |
           export PYTHONPATH="$PWD/calendar-pipeline"
           python -m pytest tests/pipeline -q
@@ -75,3 +75,4 @@ jobs:
             android/app/build/outputs/apk/**/*.apk
             screenshots/*.png
             android/app/build/reports/lint-results-*.txt
+
