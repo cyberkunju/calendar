@@ -55,8 +55,8 @@ The release APKs are about **1.7 MB** each including the full 2026–2028 datase
 Signed demo builds are in [`dist/`](dist/):
 
 ```powershell
-adb install -r dist\MalayalamCalendar-2027-v1.1.0-release.apk
-adb install -r dist\GujaratiCalendar-2027-v1.1.0-release.apk
+adb install -r dist\MalayalamCalendar-2027-v1.1.1-release.apk
+adb install -r dist\GujaratiCalendar-2027-v1.1.1-release.apk
 ```
 
 They are signed with a **local demo key** so they can be installed side by side;
@@ -243,5 +243,6 @@ budget hardware, and have native-language reviewers sign off names and dates.
 
 The shared foundation is deliberately boring where it should be: simple navigation,
 one source of truth, one date contract, calm typography, and no network dependency.
+
 
 

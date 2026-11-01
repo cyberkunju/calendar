@@ -92,6 +92,24 @@ class AppStrings(
         )
     }
 
+    /**
+     * One- or two-character weekday mark used at 130 % text scale, where full
+     * labels cannot physically fit a 7-column grid. It is a real abbreviation, not
+     * a clipped word; the full heading stays in the accessibility description.
+     */
+    fun weekdayTiny(sundayIndex: Int): String {
+        val index = sundayIndex.coerceIn(0, 6)
+        if (mode == AppLanguageMode.ENGLISH) {
+            return listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa")[index]
+        }
+        val marks = when (copy.regionId) {
+            "malayalam" -> listOf("ഞാ", "തി", "ചൊ", "ബു", "വ്യ", "വെ", "ശ")
+            "gujarati" -> listOf("ર", "સો", "મં", "બુ", "ગુ", "શુ", "શ")
+            else -> listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa")
+        }
+        return marks[index]
+    }
+
     // ------------------------------------------------------------------- dates
 
     fun monthYearCopy(month: YearMonth): Copy = Copy(
