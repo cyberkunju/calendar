@@ -32,3 +32,11 @@ dist/*.jks
 
 # Raw third-party PDFs/zips downloaded during research (checksums live in docs/)
 content/reference/_raw/
+
+# Local third-party design reference scans (not redistributed)
+docs/reference-ui/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/

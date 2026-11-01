@@ -29,7 +29,7 @@ content/<region>/manifest.json          # version + checksums + coverage
 ```jsonc
 {
   "schemaVersion": 1,
-  "datasetId": "malayalam-2027.1",
+  "datasetId": "malayalam-2027.2",
   "region": "malayalam",
   "locale": "ml-IN",
   "timezone": "Asia/Kolkata",
@@ -38,7 +38,7 @@ content/<region>/manifest.json          # version + checksums + coverage
   "calendarNameEnglish": "Malayalam Calendar",
   "coverage": { "start": "2026-01-01", "end": "2028-12-31" },
   "generatedAt": "2026-11-01T00:00:00+05:30",
-  "generatorVersion": "1.0.0",
+  "generatorVersion": "1.1.0",
   "verification": "calculated-and-cross-checked", // or "reference-verified"
   "days": [ /* DayRecord */ ],
   "festivals": [ /* FestivalRecord */ ],
@@ -68,6 +68,9 @@ content/<region>/manifest.json          # version + checksums + coverage
 | `nakshatraIndex` | int? | no | 1–27 |
 | `nakshatraNative` / `nakshatraEnglish` | string? | no | display names |
 | `sunrise` / `sunset` | string? | no | ISO-8601 with +05:30, calculated for reference location |
+| `rahukalamStart` / `rahukalamEnd` | string? | no | calculated day segment, ISO-8601 +05:30 |
+| `gulikakalamStart` / `gulikakalamEnd` | string? | no | calculated day segment, ISO-8601 +05:30 |
+| `yamagandamStart` / `yamagandamEnd` | string? | no | calculated day segment, ISO-8601 +05:30 |
 | `isHoliday` | bool | yes | public holiday / major observance |
 | `isFestival` | bool | yes | any festival or observance |
 | `festivalCount` | int | yes | 0..n |
@@ -110,7 +113,7 @@ datasets atomically by version. Room remains the runtime source of truth.
    and `Asia/Kolkata`; the app must label them as such.
 4. Tithi/nakshatra/sankranti boundaries are computed as instants, then mapped to
    the civil day using the documented regional rule.
-5. The coverage must include 2026-12-01..2028-01-31 so New Year transitions are tested.
+5. The coverage must include 2026-01-01..2028-12-31 so New Year transitions are tested.
 6. `pytest` must verify: contiguous days, unique dates, valid indexes, festival
    referential integrity, known anchor dates, and coverage boundaries.
 7. A date is not `reference-verified` unless it was compared against a citable
@@ -142,3 +145,4 @@ datasets atomically by version. Room remains the runtime source of truth.
   + saffron. Background warm paper `#FBF7EF`, dark `#151412`.
 - Font: Android system Noto Sans/Serif for both scripts; no decorative fonts.
 - Motion: restrained, <=200ms, no infinite animations.
+

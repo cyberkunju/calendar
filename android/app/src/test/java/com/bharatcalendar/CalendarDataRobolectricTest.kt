@@ -99,6 +99,9 @@ class CalendarDataRobolectricTest {
                 assertTrue(makaram1.traditionalMonthEnglish.contains("makaram", ignoreCase = true))
                 assertEquals(1, makaram1.traditionalDay)
                 assertEquals(1202, makaram1.traditionalYear)
+                assertNotNull("Rahu Kalam missing from 2027-01-15", makaram1.rahukalamStart)
+                assertNotNull("Gulika Kalam missing from 2027-01-15", makaram1.gulikakalamStart)
+                assertNotNull("Yamaganda missing from 2027-01-15", makaram1.yamagandamStart)
 
                 val chingam1 = dao.getDay(LocalDate.of(2027, 8, 18).toEpochDay())!!
                 assertTrue(chingam1.traditionalMonthEnglish.contains("chingam", ignoreCase = true))
@@ -112,6 +115,9 @@ class CalendarDataRobolectricTest {
             }
             "gujarati" -> {
                 val bestu = dao.getDay(LocalDate.of(2027, 10, 30).toEpochDay())!!
+                assertNotNull("Rahu Kalam missing from 2027-10-30", bestu.rahukalamStart)
+                assertNotNull("Gulika Kalam missing from 2027-10-30", bestu.gulikakalamStart)
+                assertNotNull("Yamaganda missing from 2027-10-30", bestu.yamagandamStart)
                 assertEquals(2084, bestu.traditionalYear)
                 assertTrue(bestu.traditionalMonthEnglish.contains("kart", ignoreCase = true))
                 assertEquals(1, bestu.traditionalDay)

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-01T23:06:00+05:30",
+  "generatedAt": "2026-11-02T00:29:35+05:30",
   "datasets": [
     {
-      "datasetId": "malayalam-2027.1",
+      "datasetId": "malayalam-2027.2",
       "region": "malayalam",
       "verification": "calculated-and-cross-checked",
       "coverage": {
@@ -12,9 +12,9 @@
       "counts": {
         "days": 1096,
         "festivals": 76,
-        "sources": 42
+        "sources": 43
       },
-      "elapsedSeconds": 5.53,
+      "elapsedSeconds": 5.26,
       "findings": [
         {
           "severity": "info",
@@ -38,11 +38,12 @@
         "2027 festival dates and their verification statuses are copied from the researched reference CSVs in content/reference/; 2026 and 2028 festival dates are produced by the same rules and are labelled calculated or review-needed.",
         "Sunrise/sunset, tithi, nakshatra and month boundaries are calculated for the regional reference location only and will differ elsewhere; the app must label them accordingly.",
         "Native-script orthography is standard printed-calendar usage but has not been signed off by a native reviewer.",
-        "The Gujarati amanta calendar marks the 2026 intercalary month (Adhika Jeth, 2026-05-17..2026-06-15) in the month name; festival rules anchor on the regular (Nija) month, so Adhika-month festival duplications are not generated."
+        "The Gujarati amanta calendar marks the 2026 intercalary month (Adhika Jeth, 2026-05-17..2026-06-15) in the month name; festival rules anchor on the regular (Nija) month, so Adhika-month festival duplications are not generated.",
+        "rahukalam*/gulikakalam*/yamagandam* are the 8 equal divisions of the local sunrise-to-sunset day selected by the classical weekday cycle (source pipeline-day-segments); they are location-dependent exactly like sunrise/sunset."
       ]
     },
     {
-      "datasetId": "gujarati-2027.1",
+      "datasetId": "gujarati-2027.2",
       "region": "gujarati",
       "verification": "calculated-and-cross-checked",
       "coverage": {
@@ -52,9 +53,9 @@
       "counts": {
         "days": 1096,
         "festivals": 93,
-        "sources": 42
+        "sources": 43
       },
-      "elapsedSeconds": 9.08,
+      "elapsedSeconds": 9.11,
       "findings": [],
       "notes": [
         "Dates are computed from JPL DE421 via Skyfield with the Lahiri/Chitrapaksha ayanamsa (IAU 2006 precession anchored on the published 2000.0 value); no calendar date is hard-coded.",
@@ -62,7 +63,8 @@
         "2027 festival dates and their verification statuses are copied from the researched reference CSVs in content/reference/; 2026 and 2028 festival dates are produced by the same rules and are labelled calculated or review-needed.",
         "Sunrise/sunset, tithi, nakshatra and month boundaries are calculated for the regional reference location only and will differ elsewhere; the app must label them accordingly.",
         "Native-script orthography is standard printed-calendar usage but has not been signed off by a native reviewer.",
-        "The Gujarati amanta calendar marks the 2026 intercalary month (Adhika Jeth, 2026-05-17..2026-06-15) in the month name; festival rules anchor on the regular (Nija) month, so Adhika-month festival duplications are not generated."
+        "The Gujarati amanta calendar marks the 2026 intercalary month (Adhika Jeth, 2026-05-17..2026-06-15) in the month name; festival rules anchor on the regular (Nija) month, so Adhika-month festival duplications are not generated.",
+        "rahukalam*/gulikakalam*/yamagandam* are the 8 equal divisions of the local sunrise-to-sunset day selected by the classical weekday cycle (source pipeline-day-segments); they are location-dependent exactly like sunrise/sunset."
       ]
     }
   ]

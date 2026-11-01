@@ -1,10 +1,7 @@
 package com.bharatcalendar.ui.navigation
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.Celebration
-import androidx.compose.material.icons.outlined.Today
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.annotation.DrawableRes
+import com.bharatcalendar.R
 import com.bharatcalendar.ui.copy.AppStrings
 import com.bharatcalendar.ui.copy.Copy
 
@@ -20,13 +17,13 @@ object CalendarRoutes {
 
 data class CalendarDestination(
     val route: String,
-    val icon: ImageVector
+    @param:DrawableRes val iconRes: Int
 )
 
 val PrimaryDestinations: List<CalendarDestination> = listOf(
-    CalendarDestination(CalendarRoutes.CALENDAR, Icons.Outlined.CalendarMonth),
-    CalendarDestination(CalendarRoutes.TODAY, Icons.Outlined.Today),
-    CalendarDestination(CalendarRoutes.FESTIVALS, Icons.Outlined.Celebration)
+    CalendarDestination(CalendarRoutes.CALENDAR, R.drawable.ic_nav_calendar),
+    CalendarDestination(CalendarRoutes.TODAY, R.drawable.ic_nav_today),
+    CalendarDestination(CalendarRoutes.FESTIVALS, R.drawable.ic_nav_festivals)
 )
 
 /** Label for a bottom destination in the active language mode. */

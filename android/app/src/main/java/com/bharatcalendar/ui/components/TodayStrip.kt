@@ -13,33 +13,32 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.ChevronLeft
-import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.bharatcalendar.ui.TodayUiState
 import com.bharatcalendar.ui.copy.CopyText
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
-import com.bharatcalendar.ui.TodayUiState
+import java.time.YearMonth
 
 /**
- * Compact "today" strip at the top of the calendar screen: civil date plus traditional
- * date (and the first festival if there is one). Tapping it switches to the Today
- * screen; it also shows why a screen reader could care, via the merged text.
+ * Compact today line at the top of the month page. Flat paper and a red rule, not a
+ * floating card: it reads like the "today" box in a printed calendar.
  */
 @Composable
 fun TodayStrip(
@@ -49,90 +48,79 @@ fun TodayStrip(
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
+    val accents = LocalCalendarAccents.current
     val day = todayState.day
     val traditional = strings.traditionalDateCopy(day)
     val firstFestival = todayState.festivals.firstOrNull()
-    Surface(
+
+    Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
             .clickable(
                 onClickLabel = strings.text(strings.copy.viewToday),
                 role = Role.Button,
                 onClick = onClick
-            ),
-        shape = MaterialTheme.shapes.large,
-        color = scheme.primaryContainer,
-        contentColor = scheme.onPrimaryContainer
+            )
+            .background(scheme.surface)
+            .padding(horizontal = 14.dp, vertical = 10.dp)
     ) {
-        Row(
-            modifier = Modifier.padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                CopyText(
-                    value = strings.copy.navToday,
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = strings.text(strings.copy.navToday).uppercase(),
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+                    letterSpacing = 1.1.sp
+                ),
+                color = accents.red,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(Modifier.weight(1f))
+            if (firstFestival != null) {
+                Text(
+                    text = strings.text(strings.festivalName(firstFestival)),
                     style = MaterialTheme.typography.labelMedium,
-                    color = scheme.onPrimaryContainer,
-                    secondaryStyle = MaterialTheme.typography.labelSmall,
-                    secondaryColor = scheme.onPrimaryContainer
+                    color = accents.red,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
-                if (todayState.loading) {
-                    SkeletonLine(widthFraction = 0.7f, height = 16.dp)
-                } else {
-                    CopyText(
-                        value = strings.gregorianDateCopy(todayState.date),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = scheme.onPrimaryContainer,
-                        secondaryStyle = MaterialTheme.typography.bodySmall,
-                        secondaryColor = scheme.onPrimaryContainer
-                    )
-                    if (traditional != null) {
-                        CopyText(
-                            value = traditional,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = scheme.onPrimaryContainer,
-                            secondaryStyle = MaterialTheme.typography.labelSmall,
-                            secondaryColor = scheme.onPrimaryContainer
-                        )
-                    }
-                    if (firstFestival != null) {
-                        Row(
-                            modifier = Modifier.padding(top = 2.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(5.dp)
-                                    .clip(RoundedCornerShape(50))
-                                    .background(scheme.onPrimaryContainer)
-                            )
-                            Spacer(Modifier.width(6.dp))
-                            Text(
-                                text = strings.text(strings.festivalName(firstFestival)),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = scheme.onPrimaryContainer,
-                                maxLines = 1
-                            )
-                        }
-                    }
-                }
+                Spacer(Modifier.width(4.dp))
             }
             Icon(
                 imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
                 contentDescription = null,
-                tint = scheme.onPrimaryContainer
+                tint = accents.red,
+                modifier = Modifier.size(18.dp)
             )
         }
+        Spacer(Modifier.height(3.dp))
+        if (todayState.loading) {
+            SkeletonLine(widthFraction = 0.72f, height = 18.dp)
+        } else {
+            CopyText(
+                value = strings.gregorianDateCopy(todayState.date),
+                style = MaterialTheme.typography.titleMedium,
+                color = scheme.onSurface,
+                secondaryStyle = MaterialTheme.typography.bodySmall,
+                secondaryColor = scheme.onSurfaceVariant
+            )
+            if (traditional != null) {
+                CopyText(
+                    value = traditional,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = scheme.onSurfaceVariant,
+                    secondaryStyle = MaterialTheme.typography.labelSmall,
+                    secondaryColor = scheme.onSurfaceVariant
+                )
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        HorizontalDivider(color = accents.ruleStrong, thickness = 1.dp)
     }
 }
 
 /**
- * Large Gregorian day with month/year and weekday, used at the top of the Today screen.
- * Uses the serif display face for the numeral, like a printed calendar page.
+ * Large day hero for the Today page. Vermilion numeral, month and weekday, with the
+ * traditional date on a ruled strip underneath.
  */
 @Composable
 fun TodayHero(
@@ -142,36 +130,49 @@ fun TodayHero(
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
+    val accents = LocalCalendarAccents.current
     val date = todayState.date
     val day = todayState.day
     val traditional = strings.traditionalDateCopy(day)
+    val monthYear = strings.monthYearCopy(YearMonth.from(date))
+
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
             .clickable(
                 onClickLabel = strings.text(strings.copy.dayDetails),
                 role = Role.Button,
                 onClick = onClick
             )
-            .padding(vertical = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Row(verticalAlignment = Alignment.Bottom) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Bottom
+        ) {
             Text(
                 text = date.dayOfMonth.toString(),
                 style = MaterialTheme.typography.displayLarge,
-                color = scheme.primary,
+                color = accents.red,
                 maxLines = 1
             )
             Spacer(Modifier.width(14.dp))
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).padding(bottom = 6.dp)) {
                 Text(
-                    text = strings.text(strings.monthYearCopy(java.time.YearMonth.from(date))),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = scheme.onBackground,
-                    maxLines = 2
+                    text = strings.text(monthYear),
+                    style = MaterialTheme.typography.headlineLarge.copy(
+                        fontFamily = com.bharatcalendar.ui.theme.NativeSerif
+                    ),
+                    color = scheme.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
+                Text(
+                    text = strings.englishMonth(date.monthValue).uppercase() + " " + date.year,
+                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.3.sp),
+                    color = accents.red,
+                    maxLines = 1
+                )
+                Spacer(Modifier.height(2.dp))
                 CopyText(
                     value = strings.weekdayCopy(date),
                     style = MaterialTheme.typography.titleMedium,
@@ -181,39 +182,28 @@ fun TodayHero(
                 )
             }
         }
+        Spacer(Modifier.height(8.dp))
+        HorizontalDivider(color = accents.ruleStrong, thickness = 1.dp)
+        Spacer(Modifier.height(8.dp))
         if (traditional != null) {
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium,
-                color = scheme.secondaryContainer,
-                contentColor = scheme.onSecondaryContainer
-            ) {
-                Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
-                    CopyText(
-                        value = strings.copy.traditionalDate,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = scheme.onSecondaryContainer,
-                        secondaryStyle = MaterialTheme.typography.labelSmall,
-                        secondaryColor = scheme.onSecondaryContainer
-                    )
-                    Spacer(Modifier.height(2.dp))
-                    CopyText(
-                        value = traditional,
-                        style = MaterialTheme.typography.titleLarge,
-                        color = scheme.onSecondaryContainer,
-                        secondaryStyle = MaterialTheme.typography.bodyMedium,
-                        secondaryColor = scheme.onSecondaryContainer
-                    )
-                }
-            }
-        } else {
             CopyText(
                 value = strings.copy.traditionalDate,
-                style = MaterialTheme.typography.labelMedium,
-                color = scheme.onSurfaceVariant,
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.8.sp),
+                color = accents.red,
                 secondaryStyle = MaterialTheme.typography.labelSmall,
+                secondaryColor = accents.red
+            )
+            CopyText(
+                value = traditional,
+                style = MaterialTheme.typography.titleLarge.copy(
+                    fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+                    fontWeight = FontWeight.Bold
+                ),
+                color = scheme.onSurface,
+                secondaryStyle = MaterialTheme.typography.bodyMedium,
                 secondaryColor = scheme.onSurfaceVariant
             )
+        } else {
             Text(
                 text = strings.text(strings.copy.unavailable),
                 style = MaterialTheme.typography.bodyMedium,
@@ -221,8 +211,11 @@ fun TodayHero(
             )
         }
         if (todayState.festivals.isNotEmpty()) {
+            Spacer(Modifier.height(6.dp))
             HolidayAwareFestivalHint(todayState)
         }
+        Spacer(Modifier.height(10.dp))
+        HorizontalDivider(color = accents.rule, thickness = 0.7.dp)
     }
 }
 
@@ -234,17 +227,17 @@ private fun HolidayAwareFestivalHint(todayState: TodayUiState) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
             modifier = Modifier
-                .size(6.dp)
-                .clip(RoundedCornerShape(50))
-                .background(accents.festivalDot)
+                .width(3.dp)
+                .height(20.dp)
+                .background(accents.red)
         )
         Spacer(Modifier.width(8.dp))
         CopyText(
             value = strings.festivalName(first),
             style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onBackground,
+            color = accents.red,
             secondaryStyle = MaterialTheme.typography.bodySmall,
-            secondaryColor = MaterialTheme.colorScheme.onSurfaceVariant
+            secondaryColor = accents.red
         )
         if (first.isPublicHoliday) {
             Spacer(Modifier.width(8.dp))
@@ -253,30 +246,32 @@ private fun HolidayAwareFestivalHint(todayState: TodayUiState) {
     }
 }
 
-/** Textual public-holiday marker; meaning is carried by the label, not a colour. */
+/** Textual holiday marker, set like a small-caps note in print. */
 @Composable
 fun HolidayBadge(modifier: Modifier = Modifier) {
     val strings = LocalAppStrings.current
-    Surface(
-        modifier = modifier.heightIn(min = 22.dp),
-        shape = RoundedCornerShape(50),
-        color = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-    ) {
-        Text(
-            text = strings.text(strings.copy.publicHoliday),
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
-            maxLines = 1
-        )
-    }
+    val accents = LocalCalendarAccents.current
+    Text(
+        text = strings.text(strings.copy.publicHoliday).uppercase(),
+        modifier = modifier
+            .background(accents.red)
+            .padding(horizontal = 6.dp, vertical = 2.dp),
+        style = MaterialTheme.typography.labelSmall.copy(
+            fontSize = 11.sp,
+            letterSpacing = 0.6.sp
+        ),
+        color = MaterialTheme.colorScheme.onPrimary,
+        maxLines = 1
+    )
 }
 
-/** Small clickable month/year heading; used by the calendar screen. */
+/**
+ * Newspaper-style month masthead: native month/year in display type, the English
+ * month as a tracked eyebrow, and square arrows. A strong red rule closes it.
+ */
 @Composable
 fun MonthHeader(
-    month: java.time.YearMonth,
+    month: YearMonth,
     canGoPrevious: Boolean,
     canGoNext: Boolean,
     onPrevious: () -> Unit,
@@ -286,56 +281,83 @@ fun MonthHeader(
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
-    val monthYear = strings.monthYearCopy(month)
-    Row(
-        modifier = modifier.fillMaxWidth().padding(horizontal = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        IconButton(
-            onClick = onPrevious,
-            enabled = canGoPrevious,
-            modifier = Modifier.size(48.dp)
+    val accents = LocalCalendarAccents.current
+    Column(modifier = modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                imageVector = Icons.Outlined.ChevronLeft,
-                contentDescription = strings.text(strings.copy.previousMonth),
-                tint = if (canGoPrevious) scheme.onBackground else scheme.onSurfaceVariant.copy(alpha = 0.38f)
+            MonthArrow(
+                previous = true,
+                enabled = canGoPrevious,
+                description = strings.text(strings.copy.previousMonth),
+                onClick = onPrevious
             )
-        }
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .heightIn(min = 48.dp)
-                .clip(MaterialTheme.shapes.medium)
-                .clickable(
-                    onClickLabel = strings.text(strings.copy.chooseMonthYear),
-                    role = Role.Button,
-                    onClick = onOpenPicker
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 54.dp)
+                    .clickable(
+                        onClickLabel = strings.text(strings.copy.chooseMonthYear),
+                        role = Role.Button,
+                        onClick = onOpenPicker
+                    )
+                    .padding(horizontal = 4.dp, vertical = 4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    text = "${strings.monthName(month.monthValue)} ${month.year}",
+                    style = MaterialTheme.typography.headlineLarge.copy(
+                        fontFamily = com.bharatcalendar.ui.theme.NativeSerif
+                    ),
+                    color = scheme.onSurface,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
-                .padding(vertical = 6.dp, horizontal = 6.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            CopyText(
-                value = monthYear,
-                style = MaterialTheme.typography.headlineMedium,
-                color = scheme.onBackground,
-                secondaryStyle = MaterialTheme.typography.bodySmall,
-                secondaryColor = scheme.onSurfaceVariant,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                heading = true
+                Text(
+                    text = strings.englishMonth(month.monthValue).uppercase(),
+                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.8.sp),
+                    color = accents.red,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1
+                )
+            }
+            MonthArrow(
+                previous = false,
+                enabled = canGoNext,
+                description = strings.text(strings.copy.nextMonth),
+                onClick = onNext
             )
         }
-        IconButton(
-            onClick = onNext,
-            enabled = canGoNext,
-            modifier = Modifier.size(48.dp)
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.ChevronRight,
-                contentDescription = strings.text(strings.copy.nextMonth),
-                tint = if (canGoNext) scheme.onBackground else scheme.onSurfaceVariant.copy(alpha = 0.38f)
-            )
-        }
+        HorizontalDivider(color = accents.red, thickness = 2.dp)
+    }
+}
+
+@Composable
+private fun MonthArrow(
+    previous: Boolean,
+    enabled: Boolean,
+    description: String,
+    onClick: () -> Unit
+) {
+    val accents = LocalCalendarAccents.current
+    val scheme = MaterialTheme.colorScheme
+    IconButton(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = Modifier.size(48.dp)
+    ) {
+        Icon(
+            imageVector = if (previous) {
+                Icons.AutoMirrored.Outlined.KeyboardArrowLeft
+            } else {
+                Icons.AutoMirrored.Outlined.KeyboardArrowRight
+            },
+            contentDescription = description,
+            tint = if (enabled) accents.red else scheme.onSurfaceVariant.copy(alpha = 0.38f),
+            modifier = Modifier.size(28.dp)
+        )
     }
 }

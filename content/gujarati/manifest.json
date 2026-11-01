@@ -1,9 +1,9 @@
 {
-  "datasetId": "gujarati-2027.1",
+  "datasetId": "gujarati-2027.2",
   "region": "gujarati",
   "schemaVersion": 1,
-  "generatorVersion": "1.0.0",
-  "generatedAt": "2026-11-01T23:06:00+05:30",
+  "generatorVersion": "1.1.0",
+  "generatedAt": "2026-11-02T00:29:35+05:30",
   "coverage": {
     "start": "2026-01-01",
     "end": "2028-12-31",
@@ -12,7 +12,7 @@
   "counts": {
     "days": 1096,
     "festivals": 93,
-    "sources": 42,
+    "sources": 43,
     "holidays": 55
   },
   "verification": "calculated-and-cross-checked",
@@ -30,14 +30,14 @@
     {
       "kind": "json",
       "path": "calendar-2027.json",
-      "bytes": 1023848,
-      "sha256": "c437b3396e27255ca8a53b3b9b56861c48c3cc36458f310ce026381e96ec29c2"
+      "bytes": 1320643,
+      "sha256": "8c6e243cd506d28e042cce3cc36e4d242d6e2bfa9cdf2c1064c70d61e6f3613a"
     },
     {
       "kind": "days_csv",
       "path": "days.csv",
-      "bytes": 357700,
-      "sha256": "4783c3d2a533e5a62e4e4b978942709e9b3aff8d3dc9063079e99d603b0f9272"
+      "bytes": 528766,
+      "sha256": "35d559385007f5fc2ce9015f7e9df6094014a4daadfe80282fe905ff0507ebfd"
     },
     {
       "kind": "festivals_csv",
@@ -48,8 +48,8 @@
     {
       "kind": "sqlite",
       "path": "calendar-2027.sqlite",
-      "bytes": 425984,
-      "sha256": "f3c39e7ac8e7871c6ec38249b078194372c18a00a1e9c675190d7d6322623d0b"
+      "bytes": 622592,
+      "sha256": "bfcf1ab16f9ce5967098d85ecb6ec57acf2b06da970d1fad2b09f79856fd9f00"
     }
   ],
   "notes": [
@@ -58,6 +58,7 @@
     "2027 festival dates and their verification statuses are copied from the researched reference CSVs in content/reference/; 2026 and 2028 festival dates are produced by the same rules and are labelled calculated or review-needed.",
     "Sunrise/sunset, tithi, nakshatra and month boundaries are calculated for the regional reference location only and will differ elsewhere; the app must label them accordingly.",
     "Native-script orthography is standard printed-calendar usage but has not been signed off by a native reviewer.",
-    "The Gujarati amanta calendar marks the 2026 intercalary month (Adhika Jeth, 2026-05-17..2026-06-15) in the month name; festival rules anchor on the regular (Nija) month, so Adhika-month festival duplications are not generated."
+    "The Gujarati amanta calendar marks the 2026 intercalary month (Adhika Jeth, 2026-05-17..2026-06-15) in the month name; festival rules anchor on the regular (Nija) month, so Adhika-month festival duplications are not generated.",
+    "rahukalam*/gulikakalam*/yamagandam* are the 8 equal divisions of the local sunrise-to-sunset day selected by the classical weekday cycle (source pipeline-day-segments); they are location-dependent exactly like sunrise/sunset."
   ]
 }

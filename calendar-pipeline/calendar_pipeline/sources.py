@@ -116,6 +116,24 @@ PIPELINE_SOURCES: tuple[SourceRecord, ...] = (
             "always labelled calculated and never reference-verified."
         ),
     ),
+    SourceRecord(
+        id="pipeline-day-segments",
+        title="Rahu Kaal, Gulika Kaal and Yamaganda Kaal (daytime eight-fold division)",
+        publisher="Drik Panchang (panchang rule reference)",
+        url="https://www.drikpanchang.com/panchang/rahu-kaal.html",
+        accessedOn=ACCESSED_ON,
+        notes=(
+            "Rule used for DayRecord.rahukalam*/gulikakalam*/yamagandam*: the local "
+            "sunrise-to-sunset day is divided into 8 equal segments and the classical "
+            "weekday cycle selects one segment for each period (weekday letters "
+            "Sun..Sat, segment numbers 1-8). Rahukalam: Sun 8, Mon 2, Tue 7, Wed 5, "
+            "Thu 6, Fri 4, Sat 3. Gulikakalam: Sun 7, Mon 6, Tue 5, Wed 4, Thu 3, "
+            "Fri 2, Sat 1. Yamagandam: Sun 5, Mon 4, Tue 3, Wed 2, Thu 1, Fri 7, "
+            "Sat 6. The instants are computed by this pipeline from its own "
+            "sunrise/sunset calculation for the regional reference location; only "
+            "the rule/mapping is taken from the reference, never a time."
+        ),
+    ),
 )
 
 

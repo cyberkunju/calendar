@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-01",
+  "generatedAt": "2026-11-02",
   "passed": true,
   "datasets": [
     {
-      "datasetId": "malayalam-2027.1",
+      "datasetId": "malayalam-2027.2",
       "passed": true,
-      "checkCount": 44,
+      "checkCount": 48,
       "failures": [],
       "checks": [
         {
@@ -32,6 +32,11 @@
           "name": "dataset.reference_location",
           "passed": true,
           "detail": "{'name': 'Thiruvananthapuram', 'lat': 8.5241, 'lon': 76.9366, 'elevationM': 10.0}"
+        },
+        {
+          "name": "dataset.id_format",
+          "passed": true,
+          "detail": "datasetId='malayalam-2027.2' (expected <region>-2027.<revision>)"
         },
         {
           "name": "days.coverage_count",
@@ -97,6 +102,21 @@
           "name": "days.festival_flags",
           "passed": true,
           "detail": "ok"
+        },
+        {
+          "name": "days.day_segment_mapping",
+          "passed": true,
+          "detail": "1096 days checked"
+        },
+        {
+          "name": "days.day_segment_format",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "days.day_segment_geometry",
+          "passed": true,
+          "detail": "8 equal segments from sunrise to sunset"
         },
         {
           "name": "native.script_consistency",
@@ -211,7 +231,7 @@
         {
           "name": "sqlite.row_counts",
           "passed": true,
-          "detail": "day=1096/1096 festival=76/76 source=42/42"
+          "detail": "day=1096/1096 festival=76/76 source=43/43"
         },
         {
           "name": "sqlite.day_consistency",
@@ -221,7 +241,7 @@
         {
           "name": "sqlite.metadata",
           "passed": true,
-          "detail": "dataset_id='malayalam-2027.1'"
+          "detail": "dataset_id='malayalam-2027.2'"
         },
         {
           "name": "build.reference_findings",
@@ -231,9 +251,9 @@
       ]
     },
     {
-      "datasetId": "gujarati-2027.1",
+      "datasetId": "gujarati-2027.2",
       "passed": true,
-      "checkCount": 45,
+      "checkCount": 49,
       "failures": [],
       "checks": [
         {
@@ -260,6 +280,11 @@
           "name": "dataset.reference_location",
           "passed": true,
           "detail": "{'name': 'Ahmedabad', 'lat': 23.0225, 'lon': 72.5714, 'elevationM': 53.0}"
+        },
+        {
+          "name": "dataset.id_format",
+          "passed": true,
+          "detail": "datasetId='gujarati-2027.2' (expected <region>-2027.<revision>)"
         },
         {
           "name": "days.coverage_count",
@@ -325,6 +350,21 @@
           "name": "days.festival_flags",
           "passed": true,
           "detail": "ok"
+        },
+        {
+          "name": "days.day_segment_mapping",
+          "passed": true,
+          "detail": "1096 days checked"
+        },
+        {
+          "name": "days.day_segment_format",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "days.day_segment_geometry",
+          "passed": true,
+          "detail": "8 equal segments from sunrise to sunset"
         },
         {
           "name": "native.script_consistency",
@@ -444,7 +484,7 @@
         {
           "name": "sqlite.row_counts",
           "passed": true,
-          "detail": "day=1096/1096 festival=93/93 source=42/42"
+          "detail": "day=1096/1096 festival=93/93 source=43/43"
         },
         {
           "name": "sqlite.day_consistency",
@@ -454,7 +494,7 @@
         {
           "name": "sqlite.metadata",
           "passed": true,
-          "detail": "dataset_id='gujarati-2027.1'"
+          "detail": "dataset_id='gujarati-2027.2'"
         },
         {
           "name": "build.reference_findings",

@@ -5,9 +5,9 @@
       "region": "malayalam",
       "days": 1096,
       "festivals": 76,
-      "sources": 42,
+      "sources": 43,
       "coverage": "2026-01-01..2028-12-31",
-      "sha256": "722eafeb91f9b576240c0945cdb7a21ef46b8f081509115c20804fbbecebd111",
+      "sha256": "15027afea89ecddcfb3b937d1ce38edc57e04b566dea0b157854818b2fe22d75",
       "verification": "calculated-and-cross-checked",
       "review_needed_festivals": 9
     },
@@ -15,10 +15,10 @@
       "path": "content\\gujarati\\calendar-2027.json",
       "region": "gujarati",
       "days": 1096,
-      "festivals": 89,
-      "sources": 42,
+      "festivals": 93,
+      "sources": 43,
       "coverage": "2026-01-01..2028-12-31",
-      "sha256": "883c04285c75d05fb923e4d2173ff55313e418400b1ca779675bcd8c96d95b50",
+      "sha256": "8c6e243cd506d28e042cce3cc36e4d242d6e2bfa9cdf2c1064c70d61e6f3613a",
       "verification": "calculated-and-cross-checked",
       "review_needed_festivals": 3
     }
