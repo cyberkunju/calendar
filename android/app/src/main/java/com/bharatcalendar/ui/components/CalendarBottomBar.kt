@@ -17,19 +17,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -39,13 +36,12 @@ import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.navigation.CalendarDestination
 import com.bharatcalendar.ui.navigation.PrimaryDestinations
 import com.bharatcalendar.ui.navigation.destinationLabel
+import com.bharatcalendar.ui.theme.LocalCalendarAccents
 
 /**
- * Bottom navigation: exactly Calendar, Today, Festivals.
- *
- * A custom bar (rather than Material's fixed-height NavigationBar) keeps the two-line
- * bilingual labels and extra-large text sizes from clipping: the bar grows downwards
- * and each item is at least 56dp tall / one third of the width wide.
+ * Footer navigation, styled like a printed section index rather than a floating pill
+ * bar: flat paper, hairline rule, red top marker on the selected section.
+ * Each item stays at least 56dp tall for touch.
  */
 @Composable
 fun CalendarBottomBar(
@@ -53,30 +49,33 @@ fun CalendarBottomBar(
     onSelect: (String) -> Unit
 ) {
     val scheme = MaterialTheme.colorScheme
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = scheme.surfaceContainer,
-        contentColor = scheme.onSurface
-    ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            HorizontalDivider(color = scheme.outlineVariant.copy(alpha = 0.55f))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .windowInsetsPadding(WindowInsets.navigationBars)
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                PrimaryDestinations.forEach { destination ->
-                    CalendarNavigationItem(
-                        destination = destination,
-                        selected = destination.route == currentRoute,
-                        label = destinationLabel(destination.route, LocalAppStrings.current),
-                        modifier = Modifier.weight(1f),
-                        onClick = { onSelect(destination.route) }
+    val accents = LocalCalendarAccents.current
+    Column(modifier = Modifier.fillMaxWidth().background(scheme.surface)) {
+        HorizontalDivider(color = accents.ruleStrong, thickness = 1.dp)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .windowInsetsPadding(WindowInsets.navigationBars)
+                .padding(horizontal = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(0.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            PrimaryDestinations.forEachIndexed { index, destination ->
+                if (index > 0) {
+                    Box(
+                        modifier = Modifier
+                            .width(1.dp)
+                            .height(34.dp)
+                            .background(accents.rule)
                     )
                 }
+                CalendarNavigationItem(
+                    destination = destination,
+                    selected = destination.route == currentRoute,
+                    label = destinationLabel(destination.route, LocalAppStrings.current),
+                    modifier = Modifier.weight(1f),
+                    onClick = { onSelect(destination.route) }
+                )
             }
         }
     }
@@ -92,56 +91,60 @@ private fun CalendarNavigationItem(
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
+    val accents = LocalCalendarAccents.current
     val contentColor = if (selected) scheme.primary else scheme.onSurfaceVariant
     Column(
         modifier = modifier
-            .heightIn(min = 56.dp)
-            .clip(RoundedCornerShape(16.dp))
+            .heightIn(min = 58.dp)
             .selectable(
                 selected = selected,
                 onClick = onClick,
                 role = Role.Tab,
                 interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                 indication = LocalIndication.current
-            )
-            .padding(horizontal = 2.dp, vertical = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+            ),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(
             modifier = Modifier
-                .width(56.dp)
-                .height(30.dp)
-                .clip(CircleShape)
-                .background(if (selected) scheme.primaryContainer else Color.Transparent),
-            contentAlignment = Alignment.Center
+                .fillMaxWidth()
+                .height(2.dp)
+                .background(if (selected) accents.red else Color.Transparent)
+        )
+        Column(
+            modifier = Modifier.padding(horizontal = 2.dp, vertical = 5.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Icon(
-                imageVector = destination.icon,
+                painter = painterResource(id = destination.iconRes),
                 contentDescription = null,
-                tint = if (selected) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
+                tint = contentColor,
                 modifier = Modifier.size(22.dp)
             )
-        }
-        Spacer(Modifier.height(2.dp))
-        Text(
-            text = strings.text(label),
-            style = MaterialTheme.typography.labelMedium,
-            color = contentColor,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        val secondary = strings.secondary(label)
-        if (secondary != null) {
+            Spacer(Modifier.height(2.dp))
             Text(
-                text = secondary,
-                style = MaterialTheme.typography.labelSmall,
-                color = scheme.onSurfaceVariant,
+                text = strings.text(label),
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+                    fontWeight = if (selected) androidx.compose.ui.text.font.FontWeight.Bold
+                    else androidx.compose.ui.text.font.FontWeight.Medium
+                ),
+                color = contentColor,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+            val secondary = strings.secondary(label)
+            if (secondary != null) {
+                Text(
+                    text = secondary,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = scheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }

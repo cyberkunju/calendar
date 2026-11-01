@@ -44,7 +44,7 @@ def test_top_level_contract_keys(datasets, region):
     assert dataset["region"] == region
     assert dataset["timezone"] == "Asia/Kolkata"
     assert dataset["verification"] == "calculated-and-cross-checked"
-    assert dataset["datasetId"] == f"{region}-2027.1"
+    assert dataset["datasetId"] == f"{region}-2027.2"
     assert dataset["locale"] in {"ml-IN", "gu-IN"}
     location = dataset["referenceLocation"]
     assert set(location) == {"name", "lat", "lon", "elevationM"}
@@ -86,6 +86,13 @@ def test_day_record_schema(datasets, region):
         "nakshatraEnglish": optional_text,
         "sunrise": optional_text,
         "sunset": optional_text,
+        # Day-segment times (Rahukalam / Gulikakalam / Yamagandam) are always present.
+        "rahukalamStart": str,
+        "rahukalamEnd": str,
+        "gulikakalamStart": str,
+        "gulikakalamEnd": str,
+        "yamagandamStart": str,
+        "yamagandamEnd": str,
         "isHoliday": bool,
         "isFestival": bool,
         "festivalCount": int,

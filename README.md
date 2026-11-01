@@ -6,8 +6,8 @@ applications that the blueprint asks for first:
 
 | App | Package | Region | Calendar | 2027 dataset |
 |---|---|---|---|---|
-| Malayalam Calendar 2027 | `com.bharatcalendar.malayalam` | Kerala | Kollavarsham solar, 12 sidereal months | `malayalam-2027.1` |
-| Gujarati Calendar 2027 | `com.bharatcalendar.gujarati` | Gujarat | Vikram Samvat, amanta lunar, Kartakadi | `gujarati-2027.1` |
+| Malayalam Calendar 2027 | `com.bharatcalendar.malayalam` | Kerala | Kollavarsham solar, 12 sidereal months | `malayalam-2027.2` |
+| Gujarati Calendar 2027 | `com.bharatcalendar.gujarati` | Gujarat | Vikram Samvat, amanta lunar, Kartakadi | `gujarati-2027.2` |
 
 This is intentionally **not** 32 near-identical shipping apps yet. The architecture,
 data contract, build flavour machinery and accuracy process are in place for all 32;
@@ -23,7 +23,9 @@ More screenshots: [Malayalam Today](screenshots/malayalam-today-light.png) ·
 [Gujarati Today](screenshots/gujarati-today-light.png) ·
 [Gujarati Festivals](screenshots/gujarati-festivals-light.png) ·
 [Gujarati Settings](screenshots/gujarati-settings-light.png) ·
-[Gujarati dark](screenshots/gujarati-calendar-dark.png)
+[Gujarati dark](screenshots/gujarati-calendar-dark.png) ·
+[Malayalam large text](screenshots/malayalam-calendar-large-text.png) ·
+[Gujarati large text](screenshots/gujarati-calendar-large-text.png)
 
 ---
 
@@ -44,7 +46,7 @@ More screenshots: [Malayalam Today](screenshots/malayalam-today-light.png) ·
   bilingual mode, choose large/extra-large text, and use dark mode.
 - Work fully offline after install. The shipped data covers 1,096 days.
 
-The release APKs are about **1.6 MB** each including the full 2026–2028 dataset.
+The release APKs are about **1.7 MB** each including the full 2026–2028 dataset and bundled regional serif fonts.
 
 ---
 
@@ -53,8 +55,8 @@ The release APKs are about **1.6 MB** each including the full 2026–2028 datase
 Signed demo builds are in [`dist/`](dist/):
 
 ```powershell
-adb install -r dist\MalayalamCalendar-2027-release.apk
-adb install -r dist\GujaratiCalendar-2027-release.apk
+adb install -r dist\MalayalamCalendar-2027-v1.1.0-release.apk
+adb install -r dist\GujaratiCalendar-2027-v1.1.0-release.apk
 ```
 
 They are signed with a **local demo key** so they can be installed side by side;
@@ -177,6 +179,11 @@ Key choices:
 - **One shared UI, regional identity.** Accent colour, script, date rules, festival
   data and launcher identity are flavour inputs; the navigation and accessibility
   behaviour are shared.
+- **Print type, not anonymous UI type.** Each flavour bundles Noto Serif
+  Malayalam or Noto Serif Gujarati (OFL) for display text, while body copy stays
+  sans for readability. The bottom navigation uses three custom vector page icons,
+  not generic Material glyphs. Font license files ship in Android assets and in
+  [`licenses/`](licenses/).
 - **Data production is Python-only.** The phone never calculates astronomy at
   runtime, which keeps low-end devices fast and consistent.
 
@@ -200,12 +207,12 @@ Latest results:
 
 | Check | Result |
 |---|---|
-| Pipeline pytest | **124 passed**, ~35 s |
+| Pipeline pytest | **150 passed**, ~30 s |
 | Independent seed validator | 2 × 1,096 days, 76/93 festivals, 42 sources, full coverage |
 | Robolectric runtime seed tests | **5 per flavour**, both pass (real assets + Room + dataset-version update) |
-| Screenshot harness | **5 per flavour**, 10 PNGs with full app chrome |
+| Screenshot harness | **6 per flavour**, 12 PNGs with full app chrome |
 | Release build | both flavours succeed, R8 + resource shrinking |
-| Release APK size | ≈1.6 MB each (debug ≈19.6 MB) |
+| Release APK size | ≈1.7 MB each (debug ≈19.8 MB) |
 | Lint | 0 errors after resource/API fixes |
 
 Evidence and limitation notes: [docs/verification.md](docs/verification.md).
@@ -236,3 +243,5 @@ budget hardware, and have native-language reviewers sign off names and dates.
 
 The shared foundation is deliberately boring where it should be: simple navigation,
 one source of truth, one date contract, calm typography, and no network dependency.
+
+

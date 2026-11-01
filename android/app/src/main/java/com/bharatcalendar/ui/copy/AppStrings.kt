@@ -125,6 +125,25 @@ class AppStrings(
         english = "${date.dayOfMonth} ${copy.names.monthsEnglish[date.monthValue - 1]}"
     )
 
+    fun englishMonth(month: Int): String = copy.names.monthsEnglish[month - 1]
+
+    fun festivalCountLabel(count: Int): String = format(copy.festivalsCount, count)
+
+    fun holidayCountLabel(count: Int): String = format(copy.holidaysCount, count)
+
+    fun timeRange(start: String?, end: String?): String? {
+        val first = sunTime(start) ?: return null
+        val second = sunTime(end) ?: return null
+        return "$first – $second"
+    }
+
+    /** Purnima/Amavasya labels are for the grid and day page; they are derived from tithi. */
+    fun specialTithiLabel(day: DayEntity?): Copy? = when (day?.tithiIndex) {
+        15 -> copy.purnima
+        30 -> copy.amavasya
+        else -> null
+    }
+
     fun weekdayCopy(date: LocalDate): Copy = Copy(
         native = copy.names.weekdaysNativeFull[date.dayOfWeek.value - 1],
         english = copy.names.weekdaysEnglishFull[date.dayOfWeek.value - 1]

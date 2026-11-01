@@ -4,12 +4,16 @@ Builds the two shipped datasets for the *India Calendar 2027* Android app:
 
 | region | dataset id | locale | reference location | calendar |
 |---|---|---|---|---|
-| Malayalam | `malayalam-2027.1` | `ml-IN` | Thiruvananthapuram (8.5241 N, 76.9366 E, 10 m) | Kollavarsham solar (12 sidereal months) |
-| Gujarati | `gujarati-2027.1` | `gu-IN` | Ahmedabad (23.0225 N, 72.5714 E, 53 m) | Vikram Samvat, amanta lunar, Kartakadi |
+| Malayalam | `malayalam-2027.2` | `ml-IN` | Thiruvananthapuram (8.5241 N, 76.9366 E, 10 m) | Kollavarsham solar (12 sidereal months) |
+| Gujarati | `gujarati-2027.2` | `gu-IN` | Ahmedabad (23.0225 N, 72.5714 E, 53 m) | Vikram Samvat, amanta lunar, Kartakadi |
 
 Coverage: **2026-01-01 … 2028-12-31 inclusive (1,096 days)** — "today" (2026‑11‑01), the
 whole of 2027 and both year transitions. Output shapes and accuracy rules are fixed by
 [`docs/technical-contract.md`](../docs/technical-contract.md).
+
+Dataset revision **`.2`** adds the day-segment fields (`rahukalamStart`/`End`,
+`gulikakalamStart`/`End`, `yamagandamStart`/`End`) required by the print-style day page;
+generator version `1.1.0`. Festival dates and statuses are unchanged from `.1`.
 
 **Every calendar value is computed.** All planetary positions come from JPL DE421 through
 Skyfield; month boundaries, tithis, nakshatras and sunrise/sunset are solved numerically.
@@ -25,7 +29,7 @@ festivals, per the research role) and fixed statutory dates such as 26 January.
 $env:PYTHONPATH = "$PWD\.pylibs;$PWD\calendar-pipeline"   # deps + package dir
 python -m calendar_pipeline build --all   # build both regions (~15 s total)
 python -m calendar_pipeline validate --all
-python -m pytest tests/pipeline -q         # 124 tests, ~25 s
+python -m pytest tests/pipeline -q         # 150 tests, ~27 s
 ```
 
 Reproduce from a clean checkout:
@@ -72,7 +76,7 @@ Per region, in `content/<region>/`:
 
 | file | purpose |
 |---|---|
-| `calendar-2027.json` | canonical seed consumed by the app (~1.0 MB) |
+| `calendar-2027.json` | canonical seed consumed by the app (~1.3 MB) |
 | `days.csv` | human-reviewable day dump (1,096 rows) |
 | `festivals.csv` | human-reviewable festival dump |
 | `manifest.json` | dataset id, coverage, counts, status histogram, SHA‑256 of every data file, provenance notes |
@@ -81,7 +85,7 @@ Per region, in `content/<region>/`:
 Pipeline QA artifacts:
 
 * `calendar-pipeline/reports/validation-report.json` — machine-readable, per-check results
-  for both datasets (44 checks Malayalam / 45 Gujarati).
+  for both datasets (48 checks Malayalam / 49 Gujarati).
 * `calendar-pipeline/reports/validation-report.md` — same, human-readable.
 * `calendar-pipeline/reports/build-report.json` — every rule/reference finding of the last
   build (mismatches, omissions, statutory additions) with severity and audit message.
@@ -116,6 +120,7 @@ calendar-pipeline/
     malayalam.py     Kollavarsham months (sankranti + rule C), year numbering, day numbering
     gujarati.py      Vikram Samvat amanta months, paksha/tithi days, Kartakadi year numbering
     names.py         native Malayalam/Gujarati month, nakshatra, tithi, paksha names
+    segments.py      Rahukalam/Gulikakalam/Yamagandam: 8-way daytime division + weekday cycle
     context.py       per-region context + reference-CSV loaders
     festivals.py     festival rule engine + 2027 reference-authority layer
     anchors.py       confirmed 2027 anchors used only by validation/tests
@@ -129,7 +134,7 @@ tests/pipeline/      pytest suite (astronomy, coverage, schema, per-region rules
 ```
 
 Pipeline flow: `CalendarContext` (astronomy + panchanga + month tables) → festival rules
-(+ 2027 reference authority) → day records → writers → validator → report.
+(+ 2027 reference authority) → day records (+ day segments) → writers → validator → report.
 
 ---
 
@@ -194,7 +199,53 @@ Pipeline flow: `CalendarContext` (astronomy + panchanga + month tables) → fest
 
 ---
 
-## 6. Festivals: rules + 2027 reference authority
+## 6. Day segments: Rahukalam / Gulikakalam / Yamagandam
+
+The print-style day page shows the three inauspicious daytime periods. They are the eight
+equal divisions of the **local sunrise → sunset** day, selected by the classical weekday
+cycle (same order as the weekday rulers, Sun…Sat):
+
+| weekday | Rahukalam | Gulikakalam | Yamagandam |
+|---|---|---|---|
+| Sunday | 8th | 7th | 5th |
+| Monday | 2nd | 6th | 4th |
+| Tuesday | 7th | 5th | 3rd |
+| Wednesday | 5th | 4th | 2nd |
+| Thursday | 6th | 3rd | 1st |
+| Friday | 4th | 2nd | 7th |
+| Saturday | 3rd | 1st | 6th |
+
+**Fields** added to every `DayRecord` (dataset revision `.2`, generator `1.1.0`):
+
+* `rahukalamStart`, `rahukalamEnd`
+* `gulikakalamStart`, `gulikakalamEnd`
+* `yamagandamStart`, `yamagandamEnd`
+
+Values are ISO‑8601 with `+05:30`, second precision, exactly like `sunrise`/`sunset`.
+
+**Computation** (`calendar_pipeline/segments.py`): boundary *k* = sunrise + k ×
+(sunset − sunrise) / 8, computed with integer-microsecond arithmetic so the eight segments
+partition the day exactly. The segments are derived from the **published second-precision
+sunrise/sunset fields**, so any consumer can re-derive them exactly from the same record
+(`test_day_segments.py` recomputes all 1,096 days of both regions and compares strings).
+
+**Verified example** — 2027‑01‑15, Friday, Thiruvananthapuram:
+
+```
+sunrise 06:41:07   sunset 18:21:55   daylight 11:40:48  ->  segment 1:27:36
+Rahukalam  (Friday -> 4th) 11:03:55 .. 12:31:31
+Gulikakalam(Friday -> 2nd) 08:08:43 .. 09:36:19
+Yamagandam (Friday -> 7th) 15:26:43 .. 16:54:19
+```
+
+**Rule/source:** recorded as `pipeline-day-segments` in the dataset source registry
+(panchang rule reference, Drik Panchang Rahu Kaal page); only the rule and mapping are taken
+from the reference — every instant is computed by this pipeline and is location-dependent
+exactly like sunrise/sunset. Festival dates and statuses are unaffected by this feature.
+
+---
+
+## 7. Festivals: rules + 2027 reference authority
 
 **Two layers, deliberately kept separate.**
 
@@ -246,7 +297,7 @@ Pipeline flow: `CalendarContext` (astronomy + panchanga + month tables) → fest
 
 ---
 
-## 7. Accuracy caveats
+## 8. Accuracy caveats
 
 1. **Location dependence.** Sunrise/sunset, the sunrise-based tithi/nakshatra day labels and
    therefore "day X" for locations other than the reference city differ elsewhere in India,
@@ -275,33 +326,34 @@ Pipeline flow: `CalendarContext` (astronomy + panchanga + month tables) → fest
 
 ---
 
-## 8. Test suite
+## 9. Test suite
 
-`tests/pipeline/` — **124 tests, ~25 s** (requires Skyfield/numpy for the astronomy tests):
+`tests/pipeline/` — **150 tests, ~27 s** (requires Skyfield/numpy for the astronomy tests):
 
 | file | covers |
 |---|---|
 | `test_astronomy.py` | ayanamsa regression vs published table, IMD ingress anchors (±2 min), all 12 signs per year, Drik boundary anchors, sunrise/sunset sanity, ranges |
 | `test_coverage.py` | 1,096 contiguous unique days, epochDay/weekday/Gregorian consistency, per-year counts (365/365/366), legacy window, new-year boundaries, traditional day numbering, IST sun times |
 | `test_schema.py` | contract JSON schema/types, required keys, native script and numeral checks, manifest SHA‑256 parity, CSV dumps vs JSON |
+| `test_day_segments.py` | weekday mapping cycle, exact 8-way partition arithmetic, hand-checked examples, all 1,096 days × 2 regions re-derived from published sunrise/sunset, CSV columns, dataset revision |
 | `test_malayalam.py` | rule C constant, sign↔month mapping, all 12 2027 month starts vs reference CSV, month contiguity/lengths, Kollavarsham numbering, festival anchors (Onam/Vishu/Makaravilakku/Karkidaka Vavu), disputed rows, Mandala cycle |
 | `test_gujarati.py` | amanta naming, month starts vs Prokerala, kshaya Pratipada, Adhika Jyeshtha 2026, VS rollover at Kartak, paksha/tithi consistency, Diwali order, disputed rows |
 | `test_festivals.py` | every 2027 reference row present with matching status/source URL, anchors, review-needed preservation, source FK integrity, day flags, 2026/2028 honesty, sighting honesty, regional separation, counts |
-| `test_sqlite.py` | tables, columns, row counts, field-by-field parity with JSON, metadata, FK integrity |
+| `test_sqlite.py` | tables, columns (incl. the six segment columns), row counts, field-by-field parity with JSON, metadata, FK integrity |
 | `test_reports.py` | validation-report artifacts, independent re-validation of shipped files, manifest sizes |
 | `test_reproducible.py` | committed JSON == fresh recomputation (anti-hardcoding guard), < 2 min runtime budget |
 
-Validation report: 44 checks (Malayalam) / 45 (Gujarati), all passing; includes coverage,
-contiguity, schema, native scripts, reference-row parity, source-URL parity, month starts,
-Adhika handling, era boundaries, anchors, SQLite parity.
+Validation report: **48 checks (Malayalam) / 49 (Gujarati)**, all passing; includes coverage,
+contiguity, schema, native scripts, day-segment mapping/format/geometry, reference-row parity,
+source-URL parity, month starts, Adhika handling, era boundaries, anchors, SQLite parity.
 
 ---
 
-## 9. Runtime and size
+## 10. Runtime and size
 
-* Full two-region rebuild: **~15 s** (7 s Malayalam, 8 s Gujarati), well inside the 2‑minute
+* Full two-region rebuild: **~15 s** (6 s Malayalam, 9 s Gujarati), well inside the 2‑minute
   budget. Most of it is sunrise/sunset solving for two locations over 1,196 padded days.
-* Outputs per region: JSON ~1.0 MB, `days.csv` ~0.35 MB, `festivals.csv` ~17 KB,
-  SQLite ~0.42 MB, manifest ~2.5 KB.
+* Outputs per region: JSON ~1.3 MB, `days.csv` ~0.52 MB, `festivals.csv` ~17 KB,
+  SQLite ~0.61 MB, manifest ~2.7 KB (revision `.2` adds the six day-segment fields).
 * The pipeline is deterministic: `generatedAt` is the only timestamp and the reproducibility
   test compares the full committed records against a fresh in-memory build.

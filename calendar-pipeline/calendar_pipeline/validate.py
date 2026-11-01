@@ -9,6 +9,7 @@ plus a Markdown summary under ``calendar-pipeline/reports/``.
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from dataclasses import dataclass, field
 from datetime import date, timedelta
@@ -23,8 +24,25 @@ from .config import (
     OFFICIAL_REFERENCE_UNTIL,
     PROJECT_ROOT,
 )
+from .segments import (
+    GULIKAKALAM_SEGMENT,
+    RAHUKALAM_SEGMENT,
+    SEGMENT_COUNT,
+    YAMAGANDAM_SEGMENT,
+    segment_boundaries,
+)
 
 JAVA_EPOCH = date(1970, 1, 1)
+
+#: Day-record keys added by the day-segment feature (Rahukalam/Gulikakalam/Yamagandam).
+DAY_SEGMENT_KEYS = (
+    "rahukalamStart",
+    "rahukalamEnd",
+    "gulikakalamStart",
+    "gulikakalamEnd",
+    "yamagandamStart",
+    "yamagandamEnd",
+)
 
 MALAYALAM_SCRIPT = "\u0d00-\u0d7f"
 GUJARATI_SCRIPT = "\u0a80-\u0aff"
@@ -177,6 +195,12 @@ def validate_dataset_shape(dataset: dict) -> ValidationReport:
         all(key in location for key in ("name", "lat", "lon", "elevationM")),
         str(location),
     )
+    dataset_id = dataset.get("datasetId") or ""
+    report.add(
+        "dataset.id_format",
+        bool(re.fullmatch(r"[a-z]+-2027\.\d+", dataset_id)),
+        f"datasetId={dataset_id!r} (expected <region>-2027.<revision>)",
+    )
     return report
 
 
@@ -250,6 +274,9 @@ def validate_days(dataset: dict) -> ValidationReport:
                 type_errors.append(f"{day['date']}:{key}={day[key]!r}")
         for key in ("pakshaNative", "tithiNative", "nakshatraNative", "sunrise", "sunset"):
             if day.get(key) is not None and not isinstance(day[key], str):
+                type_errors.append(f"{day['date']}:{key}")
+        for key in DAY_SEGMENT_KEYS:
+            if not isinstance(day.get(key), str):
                 type_errors.append(f"{day['date']}:{key}")
     report.add(
         "days.schema_types",
@@ -692,9 +719,19 @@ def validate_sqlite(dataset: dict, sqlite_path: Path) -> ValidationReport:
             f"{len(dataset['festivals'])} source={source_count}/{len(dataset['sources'])}",
         )
         mismatched = 0
-        for row in connection.execute("SELECT date, epoch_day, tithi_index FROM day"):
+        for row in connection.execute(
+            "SELECT date, epoch_day, tithi_index, rahukalam_start, gulikakalam_start, "
+            "yamagandam_start FROM day"
+        ):
             day = next((d for d in dataset["days"] if d["date"] == row[0]), None)
-            if day is None or day["epochDay"] != row[1] or day["tithiIndex"] != row[2]:
+            if (
+                day is None
+                or day["epochDay"] != row[1]
+                or day["tithiIndex"] != row[2]
+                or day["rahukalamStart"] != row[3]
+                or day["gulikakalamStart"] != row[4]
+                or day["yamagandamStart"] != row[5]
+            ):
                 mismatched += 1
         report.add("sqlite.day_consistency", mismatched == 0, f"{mismatched} mismatched rows")
         metadata = dict(connection.execute("SELECT key, value FROM metadata"))
@@ -791,12 +828,107 @@ def validate_gujarati_month_structure(dataset: dict) -> ValidationReport:
     return report
 
 
+def validate_day_segments(dataset: dict) -> ValidationReport:
+    """Rahukalam/Gulikakalam/Yamagandam: mapping, formatting and 8-way geometry.
+
+    Recomputes the expected instants from each day's own ``sunrise``/``sunset`` and
+    ``weekdayIso`` using the mapping tables in :mod:`calendar_pipeline.segments`, then
+    compares against the serialised strings - so this checks the shipped values, not the
+    in-memory model.
+    """
+    report = ValidationReport(dataset_id=dataset.get("datasetId", "<missing>"))
+    days = dataset.get("days", [])
+    mapping_errors: list[str] = []
+    format_errors: list[str] = []
+    geometry_errors: list[str] = []
+    named_by_index = {
+        "rahukalam": RAHUKALAM_SEGMENT,
+        "gulikakalam": GULIKAKALAM_SEGMENT,
+        "yamagandam": YAMAGANDAM_SEGMENT,
+    }
+    import datetime as _datetime
+
+    for day in days:
+        weekday = day.get("weekdayIso")
+        sunrise_raw, sunset_raw = day.get("sunrise"), day.get("sunset")
+        if sunrise_raw is None or sunset_raw is None:
+            format_errors.append(f"{day.get('date')}: missing sunrise/sunset")
+            continue
+        for key in DAY_SEGMENT_KEYS:
+            value = day.get(key)
+            if not isinstance(value, str) or not value:
+                format_errors.append(f"{day.get('date')}:{key} missing")
+            elif not value.endswith("+05:30"):
+                format_errors.append(f"{day.get('date')}:{key} lacks +05:30")
+        if format_errors and format_errors[-1].startswith(f"{day.get('date')}:rahukalamStart"):
+            continue
+        sunrise = _datetime.datetime.fromisoformat(sunrise_raw)
+        sunset = _datetime.datetime.fromisoformat(sunset_raw)
+        boundaries = segment_boundaries(sunrise, sunset)
+
+        # Geometry: 8 equal segments covering exactly [sunrise, sunset].
+        if len(boundaries) != SEGMENT_COUNT + 1:
+            geometry_errors.append(f"{day.get('date')}: wrong boundary count")
+        if boundaries[0] != sunrise or boundaries[-1] != sunset:
+            geometry_errors.append(f"{day.get('date')}: boundaries do not match sunrise/sunset")
+        daylight_us = (sunset - sunrise) // timedelta(microseconds=1)
+        expected_us = daylight_us / SEGMENT_COUNT
+        for index in range(SEGMENT_COUNT):
+            segment_us = (boundaries[index + 1] - boundaries[index]) // timedelta(
+                microseconds=1
+            )
+            if abs(segment_us - expected_us) > 1:
+                geometry_errors.append(
+                    f"{day.get('date')}: segment {index + 1} length {segment_us}us "
+                    f"!= {expected_us:.0f}us"
+                )
+
+        # Mapping: the named period must be the mapped segment of this weekday.
+        for name, table in named_by_index.items():
+            segment_index = table[weekday]
+            expected_start = boundaries[segment_index - 1].isoformat(timespec="seconds")
+            expected_end = boundaries[segment_index].isoformat(timespec="seconds")
+            actual_start = day.get(f"{name}Start")
+            actual_end = day.get(f"{name}End")
+            if actual_start != expected_start or actual_end != expected_end:
+                mapping_errors.append(
+                    f"{day.get('date')} {name}: {actual_start}..{actual_end} != "
+                    f"segment {segment_index} {expected_start}..{expected_end}"
+                )
+        # The three periods must be distinct segments.
+        indices = {table[weekday] for table in named_by_index.values()}
+        if len(indices) != 3:
+            mapping_errors.append(f"{day.get('date')}: named periods overlap")
+
+    report.add(
+        "days.day_segment_mapping",
+        not mapping_errors,
+        f"{len(days)} days checked"
+        if not mapping_errors
+        else "; ".join(mapping_errors[:5]),
+    )
+    report.add(
+        "days.day_segment_format",
+        not format_errors,
+        "ok" if not format_errors else "; ".join(format_errors[:5]),
+    )
+    report.add(
+        "days.day_segment_geometry",
+        not geometry_errors,
+        "8 equal segments from sunrise to sunset"
+        if not geometry_errors
+        else "; ".join(geometry_errors[:5]),
+    )
+    return report
+
+
 def validate_payload(
     dataset: dict, sqlite_path: Path | None = None, anchors: dict[str, str] | None = None
 ) -> ValidationReport:
     report = ValidationReport(dataset_id=dataset.get("datasetId", "<missing>"))
     report.extend(validate_dataset_shape(dataset))
     report.extend(validate_days(dataset))
+    report.extend(validate_day_segments(dataset))
     report.extend(validate_native_scripts(dataset))
     report.extend(validate_festivals(dataset))
     report.extend(validate_month_starts(dataset))

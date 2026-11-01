@@ -43,6 +43,9 @@ BASE_NOTES = (
     "The Gujarati amanta calendar marks the 2026 intercalary month (Adhika Jeth, "
     "2026-05-17..2026-06-15) in the month name; festival rules anchor on the regular "
     "(Nija) month, so Adhika-month festival duplications are not generated.",
+    "rahukalam*/gulikakalam*/yamagandam* are the 8 equal divisions of the local "
+    "sunrise-to-sunset day selected by the classical weekday cycle (source "
+    "pipeline-day-segments); they are location-dependent exactly like sunrise/sunset.",
 )
 
 

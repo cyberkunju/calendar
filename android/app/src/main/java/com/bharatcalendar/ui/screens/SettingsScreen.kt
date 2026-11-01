@@ -1,10 +1,11 @@
 package com.bharatcalendar.ui.screens
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,14 +13,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -27,22 +30,25 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.bharatcalendar.model.AppLanguageMode
 import com.bharatcalendar.model.AppSettings
 import com.bharatcalendar.model.DatasetInfo
 import com.bharatcalendar.model.TextSizeOption
 import com.bharatcalendar.model.ThemeMode
-import com.bharatcalendar.ui.components.InfoRow
+import com.bharatcalendar.ui.components.PrintSectionTitle
+import com.bharatcalendar.ui.components.PrintValueRow
 import com.bharatcalendar.ui.components.SkeletonLine
 import com.bharatcalendar.ui.copy.AppStrings
 import com.bharatcalendar.ui.copy.Copy
 import com.bharatcalendar.ui.copy.CopyText
 import com.bharatcalendar.ui.copy.LocalAppStrings
+import com.bharatcalendar.ui.theme.LocalCalendarAccents
 import java.util.Locale
 
 /**
- * Settings: real controls only — language mode, theme, text size — plus read-only
- * dataset facts and an honest About note that panchang values are calculated.
+ * Colophon/settings page: printed form controls, ruled dataset facts, no cards.
+ * Only controls that actually work are shown.
  */
 @Composable
 fun SettingsScreen(
@@ -54,13 +60,14 @@ fun SettingsScreen(
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
+    val accents = LocalCalendarAccents.current
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp)
-            .padding(top = 10.dp, bottom = 36.dp),
-        verticalArrangement = Arrangement.spacedBy(22.dp)
+            .padding(horizontal = 16.dp)
+            .padding(top = 8.dp, bottom = 30.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
         SettingsSection(title = strings.copy.languageSection) {
             ChoiceRow(
@@ -119,80 +126,78 @@ fun SettingsScreen(
             )
         }
 
-        SettingsSection(title = strings.copy.datasetSection) {
-            if (datasetInfo == null) {
-                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    CopyText(
-                        value = strings.copy.loadingDataset,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = scheme.onSurfaceVariant,
-                        secondaryStyle = MaterialTheme.typography.bodySmall,
-                        secondaryColor = scheme.onSurfaceVariant
-                    )
-                    SkeletonLine(widthFraction = 0.7f)
-                    SkeletonLine(widthFraction = 0.45f)
-                }
-            } else {
-                val coverage = strings.coverageCopy(datasetInfo)
-                val generated = strings.generatedCopy(datasetInfo)
-                val contents = remember(strings, datasetInfo) { contentsCopy(datasetInfo, strings) }
-                InfoRow(
-                    label = strings.copy.datasetIdLabel,
-                    value = Copy(datasetInfo.datasetId, datasetInfo.datasetId)
+        PrintSectionTitle(strings.copy.datasetSection)
+        if (datasetInfo == null) {
+            Column(
+                modifier = Modifier.padding(vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                CopyText(
+                    value = strings.copy.loadingDataset,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = scheme.onSurfaceVariant,
+                    secondaryStyle = MaterialTheme.typography.bodySmall,
+                    secondaryColor = scheme.onSurfaceVariant
                 )
-                InfoRow(
-                    label = strings.copy.verificationLabel,
-                    value = strings.verificationCopy(datasetInfo.verification)
-                )
-                InfoRow(
-                    label = strings.copy.coverageDatesLabel,
-                    value = coverage ?: strings.copy.unavailable
-                )
-                InfoRow(
-                    label = strings.copy.generatedLabel,
-                    value = generated ?: strings.copy.unavailable
-                )
-                InfoRow(
-                    label = strings.copy.datasetContents,
-                    value = contents
-                )
-                InfoRow(
-                    label = strings.copy.referenceLocation,
-                    value = referenceLocationCopy(datasetInfo),
-                    showDivider = false
-                )
+                SkeletonLine(widthFraction = 0.7f)
+                SkeletonLine(widthFraction = 0.45f)
             }
+        } else {
+            val coverage = strings.coverageCopy(datasetInfo)
+            val generated = strings.generatedCopy(datasetInfo)
+            val contents = remember(strings, datasetInfo) { contentsCopy(datasetInfo, strings) }
+            PrintValueRow(strings.copy.datasetIdLabel, datasetInfo.datasetId)
+            PrintValueRow(
+                strings.copy.verificationLabel,
+                strings.text(strings.verificationCopy(datasetInfo.verification))
+            )
+            PrintValueRow(strings.copy.coverageDatesLabel, coverage?.let(strings::text))
+            PrintValueRow(strings.copy.generatedLabel, generated?.let(strings::text))
+            PrintValueRow(strings.copy.datasetContents, strings.text(contents))
+            PrintValueRow(
+                strings.copy.referenceLocation,
+                strings.text(referenceLocationCopy(datasetInfo))
+            )
         }
 
-        SettingsSection(title = strings.copy.aboutSection) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                CopyText(
-                    value = strings.copy.aboutCalculated,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = scheme.onSurfaceVariant,
-                    secondaryStyle = MaterialTheme.typography.bodySmall,
-                    secondaryColor = scheme.onSurfaceVariant
-                )
-                CopyText(
-                    value = strings.copy.aboutOffline,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = scheme.onSurfaceVariant,
-                    secondaryStyle = MaterialTheme.typography.bodySmall,
-                    secondaryColor = scheme.onSurfaceVariant
-                )
-                CopyText(
-                    value = strings.copy.aboutCoverage,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = scheme.onSurfaceVariant,
-                    secondaryStyle = MaterialTheme.typography.bodySmall,
-                    secondaryColor = scheme.onSurfaceVariant
-                )
-                Text(
-                    text = strings.text(strings.copy.appTitle),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = scheme.onSurfaceVariant
-                )
-            }
+        PrintSectionTitle(strings.copy.aboutSection)
+        Column(
+            modifier = Modifier.padding(vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            CopyText(
+                value = strings.copy.aboutCalculated,
+                style = MaterialTheme.typography.bodyMedium,
+                color = scheme.onSurfaceVariant,
+                secondaryStyle = MaterialTheme.typography.bodySmall,
+                secondaryColor = scheme.onSurfaceVariant
+            )
+            CopyText(
+                value = strings.copy.aboutOffline,
+                style = MaterialTheme.typography.bodyMedium,
+                color = scheme.onSurfaceVariant,
+                secondaryStyle = MaterialTheme.typography.bodySmall,
+                secondaryColor = scheme.onSurfaceVariant
+            )
+            CopyText(
+                value = strings.copy.aboutCoverage,
+                style = MaterialTheme.typography.bodyMedium,
+                color = scheme.onSurfaceVariant,
+                secondaryStyle = MaterialTheme.typography.bodySmall,
+                secondaryColor = scheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(4.dp))
+            HorizontalDivider(color = accents.rule, thickness = 0.7.dp)
+            Text(
+                text = strings.text(strings.copy.appTitle),
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.5.sp),
+                color = accents.red
+            )
+            Text(
+                text = "MILESTONE 1 · OFFLINE EDITION",
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.2.sp),
+                color = scheme.onSurfaceVariant
+            )
         }
     }
 }
@@ -200,29 +205,18 @@ fun SettingsScreen(
 @Composable
 private fun SettingsSection(
     title: Copy,
-    content: @Composable ColumnScope.() -> Unit
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
+    val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
     Column(modifier = Modifier.fillMaxWidth()) {
-        CopyText(
-            value = title,
-            modifier = Modifier.fillMaxWidth(),
-            style = MaterialTheme.typography.titleMedium,
-            color = scheme.onBackground,
-            secondaryStyle = MaterialTheme.typography.bodySmall,
-            secondaryColor = scheme.onSurfaceVariant,
-            heading = true
+        PrintSectionTitle(title)
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .selectableGroup(),
+            content = content
         )
-        Spacer(Modifier.height(6.dp))
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.large,
-            color = scheme.surfaceContainerLow,
-            contentColor = scheme.onSurface,
-            border = BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = 0.7f))
-        ) {
-            Column(modifier = Modifier.padding(vertical = 4.dp).selectableGroup(), content = content)
-        }
     }
 }
 
@@ -233,7 +227,9 @@ private fun ChoiceRow(
     onClick: () -> Unit,
     showDivider: Boolean = true
 ) {
+    val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
+    val accents = LocalCalendarAccents.current
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
@@ -246,7 +242,7 @@ private fun ChoiceRow(
                     interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                     indication = LocalIndication.current
                 )
-                .padding(horizontal = 16.dp, vertical = 10.dp),
+                .padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             CopyText(
@@ -257,34 +253,38 @@ private fun ChoiceRow(
                 secondaryStyle = MaterialTheme.typography.bodySmall,
                 secondaryColor = scheme.onSurfaceVariant
             )
-            RadioButton(
-                selected = selected,
-                onClick = null
-            )
+            Box(
+                modifier = Modifier
+                    .size(19.dp)
+                    .border(1.dp, if (selected) accents.red else accents.ruleStrong)
+                    .background(if (selected) accents.red else MaterialTheme.colorScheme.surface),
+                contentAlignment = Alignment.Center
+            ) {
+                if (selected) {
+                    Icon(
+                        imageVector = Icons.Filled.Check,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(14.dp)
+                    )
+                }
+            }
         }
         if (showDivider) {
-            HorizontalDivider(
-                modifier = Modifier.padding(horizontal = 16.dp),
-                color = scheme.outlineVariant.copy(alpha = 0.6f)
-            )
+            HorizontalDivider(color = accents.rule, thickness = 0.6.dp)
         }
     }
 }
 
-private fun contentsCopy(info: DatasetInfo, strings: AppStrings): Copy = Copy(
-    native = "${strings.formatIn(strings.copy.daysCount, false, info.dayCount)} · " +
-        strings.formatIn(strings.copy.festivalsCount, false, info.festivalCount),
-    english = "${strings.formatIn(strings.copy.daysCount, true, info.dayCount)} · " +
-        strings.formatIn(strings.copy.festivalsCount, true, info.festivalCount)
-)
-
-private fun referenceLocationCopy(info: DatasetInfo): Copy {
-    val coordinates = String.format(
-        Locale.US,
-        "%.4f, %.4f",
-        info.referenceLocationLat,
-        info.referenceLocationLon
+private fun contentsCopy(info: DatasetInfo, strings: AppStrings): Copy {
+    val dayCount = String.format(Locale.ROOT, "%d", info.dayCount)
+    return Copy(
+        native = "${info.festivalCount} ഉത്സവങ്ങൾ · $dayCount ദിവസങ്ങൾ",
+        english = "${info.festivalCount} festivals · $dayCount days"
     )
-    val display = "${info.referenceLocationName} · $coordinates"
-    return Copy(display, display)
 }
+
+private fun referenceLocationCopy(info: DatasetInfo): Copy = Copy(
+    native = info.referenceLocationName,
+    english = info.referenceLocationName
+)

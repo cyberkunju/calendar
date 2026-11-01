@@ -16,8 +16,8 @@ android {
         applicationId = "com.bharatcalendar"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += listOf("en", "ml", "gu")
     }
@@ -44,24 +44,22 @@ android {
         create("malayalam") {
             dimension = "region"
             applicationId = "com.bharatcalendar.malayalam"
-            versionNameSuffix = "-ml"
             resValue("string", "app_name", "മലയാളം കലണ്ടർ 2027")
             buildConfigField("String", "REGION_ID", "\"malayalam\"")
-            buildConfigField("String", "DATASET_ID", "\"malayalam-2027.1\"")
+            buildConfigField("String", "DATASET_ID", "\"malayalam-2027.2\"")
             buildConfigField("String", "UI_LOCALE", "\"ml\"")
-            buildConfigField("String", "ACCENT_HEX", "\"#0F5B52\"")
+            buildConfigField("String", "ACCENT_HEX", "\"#B3261E\"")
             buildConfigField("String", "ACCENT_SECONDARY_HEX", "\"#B7791F\"")
         }
         create("gujarati") {
             dimension = "region"
             applicationId = "com.bharatcalendar.gujarati"
-            versionNameSuffix = "-gu"
             resValue("string", "app_name", "ગુજરાતી કેલેન્ડર 2027")
             buildConfigField("String", "REGION_ID", "\"gujarati\"")
-            buildConfigField("String", "DATASET_ID", "\"gujarati-2027.1\"")
+            buildConfigField("String", "DATASET_ID", "\"gujarati-2027.2\"")
             buildConfigField("String", "UI_LOCALE", "\"gu\"")
-            buildConfigField("String", "ACCENT_HEX", "\"#2C3E77\"")
-            buildConfigField("String", "ACCENT_SECONDARY_HEX", "\"#C26A1B\"")
+            buildConfigField("String", "ACCENT_HEX", "\"#A63A1B\"")
+            buildConfigField("String", "ACCENT_SECONDARY_HEX", "\"#C18A2E\"")
         }
     }
 
@@ -186,3 +184,6 @@ tasks.withType<Test>().configureEach {
         unitTestTemp.get().asFile.mkdirs()
     }
 }
+
+
+
