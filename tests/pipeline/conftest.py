@@ -2,7 +2,7 @@
 
 Run from the repository root::
 
-    $env:PYTHONPATH='C:\\Users\\knava\\Downloads\\Calender\\.pylibs'
+    $env:PYTHONPATH="$PWD\.pylibs;$PWD\calendar-pipeline"
     python -m pytest tests/pipeline -q
 
 The bootstrap below adds the workspace-local ``.pylibs`` and the
@@ -82,3 +82,4 @@ def contexts() -> dict:
         region: CalendarContext(region, COVERAGE_START, COVERAGE_END)
         for region in REGIONS
     }
+
