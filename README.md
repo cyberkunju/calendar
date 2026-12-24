@@ -55,8 +55,8 @@ The release APKs are about **2.3 MB** each including the full 2026–2028 datase
 Signed demo builds are in [`dist/`](dist/):
 
 ```powershell
-adb install -r dist\MalayalamCalendar-2027-v1.1.2-release.apk
-adb install -r dist\GujaratiCalendar-2027-v1.1.2-release.apk
+adb install -r dist\MalayalamCalendar-2027-v1.1.3-release.apk
+adb install -r dist\GujaratiCalendar-2027-v1.1.3-release.apk
 ```
 
 They are signed with a **local demo key** so they can be installed side by side;
@@ -214,23 +214,27 @@ Latest results:
 | Check | Result |
 |---|---|
 | Pipeline pytest | **150 passed**, ~30 s |
-| Independent seed validator | 2 × 1,096 days, 76/93 festivals, 42 sources, full coverage |
+| Independent seed validator | 2 × 1,096 days, 76/93 festivals, 43 sources, full coverage |
 | Robolectric runtime seed tests | **5 per flavour**, both pass (real assets + Room + dataset-version update) |
 | Screenshot harness | **6 per flavour**, 12 PNGs with full app chrome |
 | Release build | both flavours succeed, R8 + resource shrinking |
 | Release APK size | ≈2.3 MB each (debug ≈19.9 MB) |
 | Lint | 0 errors after resource/API fixes |
+| Emulator run (v1.1.3) | **Android 16 (API 36), 1080×2400** — launch, grid, day page, favourite, share, month nav, search, language, dark mode, extra-large text, launcher icon; empty crash log |
 
-Evidence and limitation notes: [docs/verification.md](docs/verification.md).
+Evidence and limitation notes: [docs/verification.md](docs/verification.md) and
+[docs/device-testing.md](docs/device-testing.md).
 
-### Environment limitation
+### Device testing
 
-The bundled Android emulator could not boot inside this session's OS sandbox
-(WHPX/emulator IPC is blocked), so the screenshots and runtime tests are rendered
-through Robolectric's native-graphics Compose pipeline instead of a physical
-device. **Do not treat the screenshots as proof of touch feel on a ₹7,000 phone.**
-The next release gate is exactly that: install the APK, test with older users on
-budget hardware, and have native-language reviewers sign off names and dates.
+The bundled Android 16 emulator now boots under WHPX. v1.1.3 was installed and
+exercised on it; device testing found and fixed four issues (Gujarati month-start
+duplicate, dark-mode masthead contrast, grid text truncation, selected-cell
+contrast). Device captures are in [docs/device-screenshots/](docs/device-screenshots/).
+
+**Still not verified:** a physical phone (OEM launcher masks, low-end cold start,
+real touch latency), Android 8–12, and native-speaker sign-off. Those remain the
+next release gates.
 
 ---
 
@@ -249,6 +253,7 @@ budget hardware, and have native-language reviewers sign off names and dates.
 
 The shared foundation is deliberately boring where it should be: simple navigation,
 one source of truth, one date contract, calm typography, and no network dependency.
+
 
 
 

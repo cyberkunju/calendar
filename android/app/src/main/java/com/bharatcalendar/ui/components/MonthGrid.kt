@@ -63,7 +63,13 @@ fun MonthGrid(
     val monthLength = month.lengthOfMonth()
     val rowCount = (leadingBlanks + monthLength + 6) / 7
 
-    val traditionalMonthStarts = days.filter { it.traditionalDay == 1 }
+    // A lunar month can begin with a tithi that spans two sunrises, so two
+    // consecutive days may both carry traditionalDay == 1. The month-start
+    // banner must show the first day of each traditional month only.
+    val traditionalMonthStarts = days.filterIndexed { index, day ->
+        day.traditionalDay == 1 &&
+            (index == 0 || days[index - 1].traditionalMonthIndex != day.traditionalMonthIndex)
+    }
 
     Column(
         modifier = modifier

@@ -37,14 +37,14 @@ fun PrintSectionTitle(
             text = strings.text(title).uppercase(),
             modifier = Modifier
                 .fillMaxWidth()
-                .background(accents.red)
+                .background(accents.masthead)
                 .padding(horizontal = 8.dp, vertical = 5.dp),
             style = MaterialTheme.typography.labelMedium.copy(
                 fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.0.sp
             ),
-            color = scheme.onPrimary,
+            color = accents.onMasthead,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -120,9 +120,9 @@ fun PrintFestivalItem(
                         fontSize = 11.sp,
                         letterSpacing = 0.5.sp
                     ),
-                    color = scheme.onPrimary,
+                    color = accents.onMasthead,
                     modifier = Modifier
-                        .background(accents.red)
+                        .background(accents.masthead)
                         .padding(horizontal = 5.dp, vertical = 2.dp)
                 )
             }

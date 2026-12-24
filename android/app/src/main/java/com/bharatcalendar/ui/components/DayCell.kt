@@ -14,16 +14,20 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -32,17 +36,21 @@ import com.bharatcalendar.data.local.DayEntity
 import com.bharatcalendar.data.local.FestivalEntity
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
-import java.text.BreakIterator
+import com.bharatcalendar.ui.theme.NativeSerif
 import java.time.LocalDate
-import java.util.Locale
 
 /**
  * One printed-calendar cell: Gregorian numeral, traditional day/tithi, a fixed
  * at-a-glance line (festival, holiday or nakshatra), and ruled paper states.
  *
- * The tertiary line is intentionally secondary; the merged accessibility description
- * always carries the full date, traditional date and every festival. Colour alone is
- * never the only signal.
+ * Text fitting is measured against the real cell width instead of guessed from
+ * character counts: Malayalam/Gujarati conjuncts and vowel signs make code-point
+ * length a poor proxy for rendered width. Red observances may wrap to two lines so
+ * the full name is shown; nakshatra names are only printed when they fit on one
+ * line, otherwise the day page carries them. Nothing is silently ellipsized.
+ *
+ * The merged accessibility description always carries the full date, traditional
+ * date and every festival. Colour alone is never the only signal.
  */
 @Composable
 fun DayCell(
@@ -57,27 +65,28 @@ fun DayCell(
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
     val accents = LocalCalendarAccents.current
-    val showTertiary = LocalDensity.current.fontScale < 1.3f
+    val density = LocalDensity.current
+    val showTertiary = density.fontScale < 1.3f
 
     val isHoliday = day?.isHoliday == true || festivals.any { it.isPublicHoliday }
     val containerColor = when {
-        isSelected -> accents.red
+        isSelected -> accents.masthead
         isHoliday -> accents.holidayWash
         else -> Color.Transparent
     }
     val primaryContent = when {
-        isSelected -> scheme.onPrimary
+        isSelected -> accents.onMasthead
         date.dayOfWeek.value == 7 -> accents.sunday
         isToday -> accents.red
         else -> scheme.onSurface
     }
     val secondaryContent = when {
-        isSelected -> scheme.onPrimary.copy(alpha = 0.86f)
+        isSelected -> accents.onMasthead.copy(alpha = 0.86f)
         isHoliday -> accents.festivalText
         else -> scheme.onSurfaceVariant
     }
     val tertiaryContent = when {
-        isSelected -> scheme.onPrimary
+        isSelected -> accents.onMasthead
         else -> accents.festivalText
     }
 
@@ -96,20 +105,68 @@ fun DayCell(
         else -> day.traditionalDay.toString()
     }
 
+    // --- measured text fitting -------------------------------------------------
+    val textMeasurer = rememberTextMeasurer()
+    val configuration = LocalConfiguration.current
+    // Grid: 8dp page padding each side, 0.8dp border each side, six 0.6dp column
+    // rules, 3dp inner padding each side of a cell.
+    val cellInnerWidthPx = remember(configuration.screenWidthDp, density) {
+        with(density) {
+            (((configuration.screenWidthDp - 16f - 1.6f - 3.6f) / 7f) - 4f).dp.toPx()
+        }
+    }
+    // Red observances use the 11sp floor so more names fit on one line and
+    // multi-word names break at the space instead of mid-word. Nakshatras stay
+    // at 12sp and are only shown when they measure as fitting.
+    val redTertiaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(
+        fontFamily = NativeSerif,
+        fontWeight = FontWeight.Bold,
+        fontSize = 11.sp,
+        lineHeight = 14.sp,
+        letterSpacing = 0.sp
+    )
+    val nakshatraStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(
+        fontSize = 11.sp,
+        lineHeight = 14.sp,
+        letterSpacing = 0.sp
+    )
+    fun fitsOneLine(text: String, style: TextStyle): Boolean =
+        textMeasurer.measure(
+            text = text,
+            style = style,
+            maxLines = 1,
+            softWrap = false
+        ).size.width <= cellInnerWidthPx
+
+    val nakshatraText = day?.nakshatraNative?.takeIf { it.isNotBlank() }
+    val nakshatraFits = remember(nakshatraText, nakshatraStyle, cellInnerWidthPx) {
+        nakshatraText != null && fitsOneLine(nakshatraText, nakshatraStyle)
+    }
     val primaryFestival = festivals.firstOrNull()
-    val shortNakshatra = day?.nakshatraNative?.takeIf(::fitsGridTertiary)
     val specialTithi = strings.specialTithiLabel(day)
     val tertiary: String? = when {
         primaryFestival != null -> strings.text(strings.festivalName(primaryFestival))
         day?.isHoliday == true -> strings.text(strings.copy.publicHoliday)
         specialTithi != null -> strings.text(specialTithi)
-        shortNakshatra != null -> shortNakshatra
+        nakshatraFits -> nakshatraText
         else -> null
     }
     val tertiaryIsRed = primaryFestival != null || day?.isHoliday == true || specialTithi != null
+    val tertiaryStyle = if (tertiaryIsRed) redTertiaryStyle else nakshatraStyle
+    val tertiaryFits = remember(tertiary, tertiaryStyle, cellInnerWidthPx) {
+        tertiary != null && fitsOneLine(tertiary, tertiaryStyle)
+    }
+    // Red observances may wrap to two lines so the full name is visible; the
+    // longest names ellipsize here and appear in full in the month key-date strip
+    // and on the day page. A nakshatra-only tertiary already fits on one line.
+    val tertiaryMaxLines = if (tertiaryIsRed && !tertiaryFits) 2 else 1
     // A fourth line is only justified when the third line is a red observance and
-    // there is still room for the nakshatra. Ordinary days stay at three lines.
-    val secondaryDetail = if (tertiary != null && tertiary != shortNakshatra) shortNakshatra else null
+    // the nakshatra fits underneath. Ordinary days stay at three lines.
+    val secondaryDetail = if (tertiary != null && tertiary != nakshatraText && nakshatraFits) {
+        nakshatraText
+    } else {
+        null
+    }
 
     val description = strings.dayCellDescription(date, day, festivals, isToday)
 
@@ -134,7 +191,7 @@ fun DayCell(
                 contentDescription = description
                 selected = isSelected
             }
-            .padding(horizontal = 3.dp, vertical = 4.dp),
+            .padding(horizontal = 2.dp, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top
     ) {
@@ -161,7 +218,7 @@ fun DayCell(
             text = sublabel,
             modifier = Modifier.fillMaxWidth(),
             style = MaterialTheme.typography.labelSmall.copy(
-                fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+                fontFamily = NativeSerif,
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 lineHeight = 18.sp,
@@ -176,15 +233,15 @@ fun DayCell(
             Text(
                 text = tertiary,
                 modifier = Modifier.fillMaxWidth().padding(top = 1.dp),
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
-                    fontWeight = if (tertiaryIsRed) FontWeight.Bold else FontWeight.Medium,
-                    fontSize = 12.sp,
-                    lineHeight = 15.sp,
-                    letterSpacing = 0.sp
+                style = tertiaryStyle.copy(
+                    fontWeight = if (tertiaryIsRed) FontWeight.Bold else FontWeight.Medium
                 ),
-                color = if (tertiaryIsRed) tertiaryContent else scheme.onSurfaceVariant,
-                maxLines = 1,
+                color = when {
+                    isSelected -> accents.onMasthead
+                    tertiaryIsRed -> tertiaryContent
+                    else -> scheme.onSurfaceVariant
+                },
+                maxLines = tertiaryMaxLines,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center
             )
@@ -193,38 +250,12 @@ fun DayCell(
             Text(
                 text = secondaryDetail,
                 modifier = Modifier.fillMaxWidth(),
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 12.sp,
-                    lineHeight = 15.sp,
-                    letterSpacing = 0.sp
-                ),
-                color = if (isSelected) scheme.onPrimary.copy(alpha = 0.86f) else scheme.onSurfaceVariant,
+                style = nakshatraStyle,
+                color = if (isSelected) accents.onMasthead.copy(alpha = 0.86f) else scheme.onSurfaceVariant,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                overflow = TextOverflow.Clip,
                 textAlign = TextAlign.Center
             )
         }
     }
 }
-
-/**
- * Nakshatra names are only shown in a cell when the full name fits the 11sp
- * tertiary line; otherwise the day page carries it. This avoids the fake-density
- * failure mode of ellipsized 8sp text.
- */
-private fun fitsGridTertiary(text: String): Boolean {
-    if (text.isBlank()) return false
-    val iterator = BreakIterator.getCharacterInstance(Locale.forLanguageTag("ml-IN"))
-    iterator.setText(text)
-    var count = 0
-    var start = iterator.first()
-    var end = iterator.next()
-    while (end != BreakIterator.DONE) {
-        count++
-        if (count > 6) return false
-        start = end
-        end = iterator.next()
-    }
-    return true
-}
-

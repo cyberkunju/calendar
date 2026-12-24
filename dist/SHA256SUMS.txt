@@ -1,2 +1,2 @@
-713f6e038c5b346eb12b6e67f44ed7a94fa8edb3fdaee9a32825adce6f9f0059  GujaratiCalendar-2027-v1.1.2-release.apk
-4a1116d7bf22289b67c3842687360379cb207c40f81bde7aae2b803a5f37a98d  MalayalamCalendar-2027-v1.1.2-release.apk
+5461d0861ff104cae5385343e9d540d657b667c5d7c21f0aa29e45c11e9eaf57  GujaratiCalendar-2027-v1.1.3-release.apk
+430c3f6cfd030adeeb6fd0ef75cabe4f00e1ab3be6a7da29eaa52e755974632e  MalayalamCalendar-2027-v1.1.3-release.apk
