@@ -41,6 +41,7 @@ fun CalendarTopBar(
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
+    val accents = com.bharatcalendar.ui.theme.LocalCalendarAccents.current
     val isSettingsRoute = currentRoute == CalendarRoutes.SETTINGS
     val title = when (currentRoute) {
         CalendarRoutes.TODAY -> strings.copy.navToday
@@ -56,7 +57,7 @@ fun CalendarTopBar(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(scheme.primary)
+            .background(accents.masthead)
     ) {
         Row(
             modifier = Modifier
@@ -74,7 +75,7 @@ fun CalendarTopBar(
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
                         contentDescription = strings.text(strings.copy.back),
-                        tint = scheme.onPrimary
+                        tint = accents.onMasthead
                     )
                 }
             } else {
@@ -85,7 +86,7 @@ fun CalendarTopBar(
                     Icon(
                         imageVector = Icons.Outlined.CalendarMonth,
                         contentDescription = null,
-                        tint = scheme.onPrimary,
+                        tint = accents.onMasthead,
                         modifier = Modifier.size(21.dp)
                     )
                 }
@@ -101,7 +102,7 @@ fun CalendarTopBar(
                         fontFamily = com.bharatcalendar.ui.theme.NativeSerif
                     ),
                     fontWeight = FontWeight.Bold,
-                    color = scheme.onPrimary,
+                    color = accents.onMasthead,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -112,7 +113,7 @@ fun CalendarTopBar(
                             letterSpacing = 1.6.sp,
                             fontSize = 11.sp
                         ),
-                        color = scheme.onPrimary,
+                        color = accents.onMasthead,
                         maxLines = 1
                     )
                 }
@@ -127,7 +128,7 @@ fun CalendarTopBar(
                     Icon(
                         imageVector = Icons.Outlined.Settings,
                         contentDescription = strings.text(strings.copy.settings),
-                        tint = scheme.onPrimary,
+                        tint = accents.onMasthead,
                         modifier = Modifier.size(21.dp)
                     )
                 }
@@ -137,8 +138,9 @@ fun CalendarTopBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(3.dp)
-                .background(com.bharatcalendar.ui.theme.CalendarPalette.Ochre)
+                .background(accents.mastheadRule)
         )
     }
 }
+
 

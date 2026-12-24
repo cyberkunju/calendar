@@ -1,4 +1,4 @@
-# Verification record — v1.1.2 (2026-11-02)
+# Verification record — v1.1.3 (2026-12-25)
 
 Environment: Windows 11, AMD Ryzen 7 7840HS, JDK 21.0.13, Android SDK 36
 (platform `android-36`, build-tools `36.0.0`), AGP 8.13.2, Gradle 8.13,
@@ -94,8 +94,8 @@ is part of the review gate.
 Final checksums:
 
 ```
-713f6e038c5b346eb12b6e67f44ed7a94fa8edb3fdaee9a32825adce6f9f0059  GujaratiCalendar-2027-v1.1.2-release.apk
-4a1116d7bf22289b67c3842687360379cb207c40f81bde7aae2b803a5f37a98d  MalayalamCalendar-2027-v1.1.2-release.apk
+5461d0861ff104cae5385343e9d540d657b667c5d7c21f0aa29e45c11e9eaf57  GujaratiCalendar-2027-v1.1.3-release.apk
+430c3f6cfd030adeeb6fd0ef75cabe4f00e1ab3be6a7da29eaa52e755974632e  MalayalamCalendar-2027-v1.1.3-release.apk
 ```
 
 ## 5. What was verified for the redesign
@@ -112,7 +112,9 @@ Final checksums:
   supplied logo shown in the About colophon. The APK resource table and adaptive
   icon XML were checked with `aapt2`.
 - Bolder and larger date hierarchy: 30 sp day numeral, 15 sp traditional day,
-  12 sp detail line, with the layer removed above 1.3× text scale.
+  11–12 sp detail lines, with the layer removed above 1.3× text scale. Grid text
+  fitting is measured against the real cell width; red observances may wrap to two
+  lines, nakshatras show only when they fit.
 - Full-screen day page with red section bands, panchang, sunrise/sunset,
   Rahukalam, Gulikakalam, Yamagandam, festivals and provenance footer.
 - Month key-date strip so observances remain discoverable even when a grid cell
@@ -120,12 +122,21 @@ Final checksums:
 - 50 dp minimum touch cells; 48 dp minimum actions; 11 sp text floor; 13 sp
   body/label floor; no fake controls.
 
-## 6. What was not verified (release blockers)
+## 6. Emulator run (v1.1.3, 2026-12-25)
 
-1. **No physical-device / emulator run.** The Android emulator could not boot
-   under this session's OS sandbox. Rendering and data are exercised in JVM tests,
-   but touch feel, font fallback on OEM devices, cold-start on a low-end phone,
-   system share sheet and IME behaviour remain unverified.
+The bundled Android 16 (API 36) emulator booted under WHPX. Both release APKs were
+installed and exercised: cold launch, month grid, day page, favourite toggle,
+Android Sharesheet, month navigation, festival search, language switch, dark mode,
+extra-large text and launcher icon. `logcat -s AndroidRuntime:E` stayed empty.
+Device testing found and fixed four issues: Gujarati month-start banner duplicate,
+dark-mode masthead contrast, grid text truncation, selected-cell contrast. Full
+report: [device-testing.md](device-testing.md); captures in
+[device-screenshots/](device-screenshots/).
+
+## 7. What was not verified (release blockers)
+
+1. **No physical-phone run.** The emulator covers API 36 at 1080×2400; OEM launcher
+   masks, low-end cold start, real touch latency and Android 8–12 remain unverified.
 2. **No native-speaker sign-off.** Malayalam/Gujarati copy and festival names were
    written/reviewed by the team, not a native editor.
 3. **Future official data.** Saka 1949 Rashtriya Panchang was unpublished at build
@@ -136,7 +147,7 @@ Final checksums:
 5. **No widget or reminders yet.** Milestone 1 explicitly omits them rather than
    shipping placeholder controls.
 
-## 7. Reproduction shortcuts
+## 8. Reproduction shortcuts
 
 - Root README: [../README.md](../README.md)
 - Pipeline README: [../calendar-pipeline/README.md](../calendar-pipeline/README.md)
@@ -144,6 +155,8 @@ Final checksums:
 - Source registry: [sources.md](sources.md)
 - Data specification: [calendar-data-spec.md](calendar-data-spec.md)
 - Redesign research: [ui-redesign-research.md](ui-redesign-research.md)
+- Device testing: [device-testing.md](device-testing.md)
 - Branch model: [branching.md](branching.md)
+
 
 
