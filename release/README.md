@@ -14,7 +14,7 @@ platform history with `main`; it is not a forked codebase. See
 | Dataset | `gujarati-2027.2` (1,096 days, 2026-01-01…2028-12-31) |
 | Calendar | Vikram Samvat, amanta lunar, Kartakadi |
 | Reference location | Ahmedabad (23.0225 N, 72.5714 E) |
-| Release asset | `GujaratiCalendar-2027-v1.1.2-release.apk` |
+| Release asset | `GujaratiCalendar-2027-v1.1.3-release.apk` |
 
 ## Release checklist
 
@@ -29,13 +29,18 @@ platform history with `main`; it is not a forked codebase. See
 
 ## Current release
 
-**v1.1.2** — print-calendar redesign: vermilion masthead, ruled month table,
-larger bold date hierarchy, Noto Serif Gujarati display type, custom footer icons,
-month key-date strip and a full-screen day page with calculated
-Rahukalam/Gulikakalam/Yamagandam. Dataset revision `gujarati-2027.2`.
-Signed with a local demo key (not Play production). See the repository
-[Releases](https://github.com/cyberkunju/calendar/releases).
+**v1.1.3** — device-tested edition. First release verified on an Android 16
+emulator: fixed the duplicated month-start banner (a tithi spanning two sunrises),
+dark-mode masthead contrast, measured grid text fitting (no more ellipsized
+nakshatra/festival names) and selected-cell contrast. Includes the print-calendar
+redesign: vermilion/ochre masthead, ruled month table, larger bold date hierarchy,
+Noto Serif Gujarati display type, custom footer icons, month key-date strip and a
+full-screen day page with calculated Rahukalam/Gulikakalam/Yamagandam. Dataset
+revision `gujarati-2027.2`. Signed with a local demo key (not Play production).
+See the repository [Releases](https://github.com/cyberkunju/calendar/releases) and
+[`docs/device-testing.md`](../docs/device-testing.md).
 
 APK SHA-256 is in [`dist/SHA256SUMS.txt`](../dist/SHA256SUMS.txt) on `main`.
+
 
 
