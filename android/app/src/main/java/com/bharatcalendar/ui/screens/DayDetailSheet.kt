@@ -105,7 +105,7 @@ fun DayDetailSheet(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(scheme.primary)
+                        .background(accents.masthead)
                         .statusBarsPadding()
                         .height(58.dp)
                         .padding(horizontal = 4.dp),
@@ -118,7 +118,7 @@ fun DayDetailSheet(
                         Icon(
                             imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
                             contentDescription = strings.text(strings.copy.back),
-                            tint = scheme.onPrimary
+                            tint = accents.onMasthead
                         )
                     }
                     Text(
@@ -126,7 +126,7 @@ fun DayDetailSheet(
                         modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
-                        color = scheme.onPrimary,
+                        color = accents.onMasthead,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -143,7 +143,7 @@ fun DayDetailSheet(
                         Icon(
                             imageVector = Icons.Outlined.Share,
                             contentDescription = strings.text(strings.copy.share),
-                            tint = scheme.onPrimary
+                            tint = accents.onMasthead
                         )
                     }
                     IconToggleButton(
@@ -158,7 +158,7 @@ fun DayDetailSheet(
                                 Icons.Outlined.StarBorder
                             },
                             contentDescription = favouriteDescription,
-                            tint = scheme.onPrimary
+                            tint = accents.onMasthead
                         )
                     }
                 }
@@ -368,8 +368,8 @@ private fun DayMasthead(
                         Text(
                             text = strings.text(strings.copy.publicHoliday).uppercase(),
                             style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-                            color = scheme.onPrimary,
-                            modifier = Modifier.background(accents.red).padding(horizontal = 5.dp, vertical = 2.dp)
+                            color = accents.onMasthead,
+                            modifier = Modifier.background(accents.masthead).padding(horizontal = 5.dp, vertical = 2.dp)
                         )
                     }
                 }
@@ -383,5 +383,6 @@ private fun DayMasthead(
         }
     }
 }
+
 
 

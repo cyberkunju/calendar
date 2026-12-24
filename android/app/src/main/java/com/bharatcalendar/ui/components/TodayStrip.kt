@@ -254,13 +254,13 @@ fun HolidayBadge(modifier: Modifier = Modifier) {
     Text(
         text = strings.text(strings.copy.publicHoliday).uppercase(),
         modifier = modifier
-            .background(accents.red)
+            .background(accents.masthead)
             .padding(horizontal = 6.dp, vertical = 2.dp),
         style = MaterialTheme.typography.labelSmall.copy(
             fontSize = 11.sp,
             letterSpacing = 0.6.sp
         ),
-        color = MaterialTheme.colorScheme.onPrimary,
+        color = accents.onMasthead,
         maxLines = 1
     )
 }

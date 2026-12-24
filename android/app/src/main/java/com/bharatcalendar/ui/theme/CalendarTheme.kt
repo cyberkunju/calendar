@@ -35,7 +35,13 @@ data class CalendarAccents(
     val red: Color,
     val holidayWash: Color,
     val festivalText: Color,
-    val sunday: Color
+    val sunday: Color,
+    /** Solid masthead / section-band fill. Deep maroon in dark mode, vermilion in light. */
+    val masthead: Color,
+    /** Text and icons drawn on [masthead]. */
+    val onMasthead: Color,
+    /** Thin rule under the masthead. */
+    val mastheadRule: Color
 )
 
 val LocalCalendarAccents = staticCompositionLocalOf {
@@ -49,7 +55,10 @@ val LocalCalendarAccents = staticCompositionLocalOf {
         red = Color.Unspecified,
         holidayWash = Color.Unspecified,
         festivalText = Color.Unspecified,
-        sunday = Color.Unspecified
+        sunday = Color.Unspecified,
+        masthead = Color.Unspecified,
+        onMasthead = Color.Unspecified,
+        mastheadRule = Color.Unspecified
     )
 }
 
@@ -83,7 +92,13 @@ fun CalendarTheme(
             red = colorScheme.primary,
             holidayWash = if (darkTheme) CalendarPalette.NightHolidayWash else CalendarPalette.HolidayWash,
             festivalText = colorScheme.primary,
-            sunday = colorScheme.primary
+            sunday = colorScheme.primary,
+            // In dark mode the scheme's primary is a light salmon for text on
+            // charcoal. Filled surfaces (masthead, section bands, selected cell)
+            // must stay deep maroon with light ink, so they use their own pair.
+            masthead = if (darkTheme) CalendarPalette.NightVermilionDeep else colorScheme.primary,
+            onMasthead = if (darkTheme) CalendarPalette.NightInk else colorScheme.onPrimary,
+            mastheadRule = if (darkTheme) CalendarPalette.NightOchre else CalendarPalette.Ochre
         )
     }
 
