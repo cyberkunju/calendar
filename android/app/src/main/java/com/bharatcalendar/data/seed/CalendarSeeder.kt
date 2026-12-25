@@ -19,6 +19,11 @@ import java.time.LocalDate
  * The app ships JSON rather than a prepopulated SQLite file: Room owns the schema,
  * updates can be applied atomically, and there is no fragile identity-hash handshake
  * between the Python generator and Room.
+ *
+ * The Room database is derived content, so an existing database is only trusted
+ * after an integrity check (metadata complete, dataset id current, day count and
+ * coverage match, days contiguous and unique, festivals resolve to existing days).
+ * A partial or stale database is replaced transactionally from the bundled asset.
  */
 class CalendarSeeder(
     private val context: Context,
@@ -41,10 +46,8 @@ class CalendarSeeder(
         cached?.let { return@withLock it }
         withContext(Dispatchers.IO) {
             if (dao.dayCount() > 0) {
-                val existing = readDatasetInfoFromDatabase()
-                // A new APK may ship a corrected dataset. Published content is safe to
-                // replace transactionally because user data lives in DataStore, not here.
-                if (expectedDatasetId == null || existing.datasetId == expectedDatasetId) {
+                val existing = existingIfHealthy()
+                if (existing != null) {
                     cached = existing
                     return@withContext existing
                 }
@@ -65,6 +68,31 @@ class CalendarSeeder(
             cached = info
             info
         }
+    }
+
+    /**
+     * Returns the stored dataset only when it is complete and consistent with the
+     * bundled build; otherwise null so the caller re-imports from assets.
+     */
+    private suspend fun existingIfHealthy(): DatasetInfo? {
+        val metadata = dao.getMetadata()
+        if (metadata.isEmpty()) return null
+        val info = runCatching { DatasetInfo.fromMetadata(metadata) }.getOrNull() ?: return null
+        if (expectedRegion.isNotEmpty() && info.region != expectedRegion) return null
+        if (expectedDatasetId != null && info.datasetId != expectedDatasetId) return null
+        if (dao.dayCount() != info.dayCount) return null
+        if (dao.festivalCount() != info.festivalCount) return null
+        val first = dao.firstEpochDay() ?: return null
+        val last = dao.lastEpochDay() ?: return null
+        val start = runCatching { LocalDate.parse(info.coverageStart).toEpochDay() }.getOrNull()
+            ?: return null
+        val end = runCatching { LocalDate.parse(info.coverageEnd).toEpochDay() }.getOrNull()
+            ?: return null
+        if (first != start || last != end) return null
+        if (last - first + 1 != info.dayCount.toLong()) return null
+        if (dao.distinctDayCount() != info.dayCount) return null
+        if (dao.orphanFestivalCount() != 0) return null
+        return info
     }
 
     private fun readSeedFromAssets(): CalendarSeedDto {
@@ -99,8 +127,35 @@ class CalendarSeeder(
         }
         check(seed.days.first().epochDay == start.toEpochDay()) { "Seed starts on the wrong day" }
         check(seed.days.last().epochDay == end.toEpochDay()) { "Seed ends on the wrong day" }
-        check(seed.festivals.all { festival -> seed.days.any { it.epochDay == festival.epochDay } }) {
-            "A festival references a day outside the seed coverage"
+        // Contiguous, unique and internally consistent days.
+        seed.days.forEachIndexed { index, day ->
+            val expectedEpoch = start.toEpochDay() + index
+            check(day.epochDay == expectedEpoch) {
+                "Seed day ${day.date} is out of sequence (expected epoch $expectedEpoch)"
+            }
+            check(day.date == LocalDate.ofEpochDay(day.epochDay).toString()) {
+                "Seed day ${day.date} does not match epoch ${day.epochDay}"
+            }
+            check(day.festivalCount >= 0) { "Seed day ${day.date} has a negative festival count" }
+        }
+        val dayEpochs = seed.days.mapTo(HashSet()) { it.epochDay }
+        val festivalIds = HashSet<String>()
+        val sourceIds = seed.sources.mapTo(HashSet()) { it.id }
+        val perDay = HashMap<Long, Int>()
+        seed.festivals.forEach { festival ->
+            check(festivalIds.add(festival.id)) { "Duplicate festival id ${festival.id}" }
+            check(festival.epochDay in dayEpochs) {
+                "Festival ${festival.id} references a day outside the seed coverage"
+            }
+            check(festival.sourceId in sourceIds) {
+                "Festival ${festival.id} references unknown source ${festival.sourceId}"
+            }
+            perDay.merge(festival.epochDay, 1, Int::plus)
+        }
+        seed.days.forEach { day ->
+            check(day.festivalCount == (perDay[day.epochDay] ?: 0)) {
+                "Seed day ${day.date} festivalCount ${day.festivalCount} != ${perDay[day.epochDay] ?: 0}"
+            }
         }
     }
 
@@ -123,10 +178,4 @@ class CalendarSeeder(
         MetadataEntity("day_count", seed.days.size.toString()),
         MetadataEntity("festival_count", seed.festivals.size.toString())
     )
-
-    private suspend fun readDatasetInfoFromDatabase(): DatasetInfo {
-        val metadata = dao.getMetadata()
-        check(metadata.isNotEmpty()) { "Calendar database is populated but metadata is missing" }
-        return DatasetInfo.fromMetadata(metadata)
-    }
 }

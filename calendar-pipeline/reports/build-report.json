@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-02T00:29:35+05:30",
+  "generatedAt": "2026-12-25T05:28:14+05:30",
   "datasets": [
     {
-      "datasetId": "malayalam-2027.2",
+      "datasetId": "malayalam-2027.3",
       "region": "malayalam",
       "verification": "calculated-and-cross-checked",
       "coverage": {
@@ -14,7 +14,7 @@
         "festivals": 76,
         "sources": 43
       },
-      "elapsedSeconds": 5.26,
+      "elapsedSeconds": 6.07,
       "findings": [
         {
           "severity": "info",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "datasetId": "gujarati-2027.2",
+      "datasetId": "gujarati-2027.3",
       "region": "gujarati",
       "verification": "calculated-and-cross-checked",
       "coverage": {
@@ -55,7 +55,7 @@
         "festivals": 93,
         "sources": 43
       },
-      "elapsedSeconds": 9.11,
+      "elapsedSeconds": 10.73,
       "findings": [],
       "notes": [
         "Dates are computed from JPL DE421 via Skyfield with the Lahiri/Chitrapaksha ayanamsa (IAU 2006 precession anchored on the published 2000.0 value); no calendar date is hard-coded.",

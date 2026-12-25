@@ -1,9 +1,9 @@
 {
-  "datasetId": "malayalam-2027.2",
+  "datasetId": "malayalam-2027.3",
   "region": "malayalam",
   "schemaVersion": 1,
-  "generatorVersion": "1.1.0",
-  "generatedAt": "2026-11-02T00:29:26+05:30",
+  "generatorVersion": "1.2.0",
+  "generatedAt": "2026-12-25T05:28:03+05:30",
   "coverage": {
     "start": "2026-01-01",
     "end": "2028-12-31",
@@ -17,39 +17,39 @@
   },
   "verification": "calculated-and-cross-checked",
   "dataStatus": {
-    "calculated": 1055,
-    "verified": 32,
-    "review-needed": 9
+    "calculated": 1070,
+    "review-needed": 9,
+    "verified": 17
   },
   "festivalVerification": {
-    "calculated": 32,
-    "reference-verified": 35,
-    "review-needed": 9
+    "calculated": 49,
+    "review-needed": 9,
+    "reference-verified": 18
   },
   "files": [
     {
       "kind": "json",
       "path": "calendar-2027.json",
-      "bytes": 1311457,
-      "sha256": "15027afea89ecddcfb3b937d1ce38edc57e04b566dea0b157854818b2fe22d75"
+      "bytes": 1317634,
+      "sha256": "b0ccb2e5f1c9563de1905d27a56e78e4aeb1bdc4656c93113b49516b46eeac96"
     },
     {
       "kind": "days_csv",
       "path": "days.csv",
-      "bytes": 523881,
-      "sha256": "f2616abac050a51752d070ad20acfcab4e749d570922c9c3448b59f14f9c3b79"
+      "bytes": 523834,
+      "sha256": "d76ae6bf49c5488c4711ac90e199299f6e703da3f5cb57110ffc61c3c8148af4"
     },
     {
       "kind": "festivals_csv",
       "path": "festivals.csv",
-      "bytes": 16655,
-      "sha256": "84f48583f678f260b26b0f8ab8aac675d5d9a01914649bd71197130181cf4541"
+      "bytes": 21212,
+      "sha256": "fd8477844adcfe4887f9f21e4ca48bb48939c8b8d8298755f1c5a4c884c63023"
     },
     {
       "kind": "sqlite",
       "path": "calendar-2027.sqlite",
-      "bytes": 610304,
-      "sha256": "f7c71b59e8a021eacfba25b3e1b6b72d8af2da46d3d70487f471b771ef90b1da"
+      "bytes": 614400,
+      "sha256": "a25f8ea58ba4b3b7d5357bacdc03bf8c1cbbeefdf5408605aaffce12c4d51001"
     }
   ],
   "notes": [

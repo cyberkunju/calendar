@@ -2,6 +2,8 @@ package com.bharatcalendar.data
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
@@ -18,7 +20,10 @@ import kotlinx.coroutines.flow.map
 import java.io.IOException
 
 private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(
-    name = "calendar_settings"
+    name = "calendar_settings",
+    // A corrupt preferences file is replaced by empty defaults instead of making
+    // every later write fail with CorruptionException.
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() }
 )
 
 /** User-owned data only. Never mixed into the published calendar database. */
@@ -47,23 +52,22 @@ class SettingsRepository(private val context: Context) {
             )
         }
 
-    suspend fun setLanguageMode(mode: AppLanguageMode) {
-        context.settingsDataStore.edit { it[Keys.language] = mode.name }
+    suspend fun setLanguageMode(mode: AppLanguageMode): Result<Unit> =
+        write { it[Keys.language] = mode.name }
+
+    suspend fun setThemeMode(mode: ThemeMode): Result<Unit> =
+        write { it[Keys.theme] = mode.name }
+
+    suspend fun setTextSize(option: TextSizeOption): Result<Unit> =
+        write { it[Keys.textSize] = option.name }
+
+    suspend fun toggleFavorite(epochDay: Long): Result<Unit> = write { preferences ->
+        val current = preferences[Keys.favorites].orEmpty()
+        val key = epochDay.toString()
+        preferences[Keys.favorites] = if (key in current) current - key else current + key
     }
 
-    suspend fun setThemeMode(mode: ThemeMode) {
-        context.settingsDataStore.edit { it[Keys.theme] = mode.name }
-    }
-
-    suspend fun setTextSize(option: TextSizeOption) {
-        context.settingsDataStore.edit { it[Keys.textSize] = option.name }
-    }
-
-    suspend fun toggleFavorite(epochDay: Long) {
-        context.settingsDataStore.edit { preferences ->
-            val current = preferences[Keys.favorites].orEmpty()
-            val key = epochDay.toString()
-            preferences[Keys.favorites] = if (key in current) current - key else current + key
-        }
-    }
+    /** Persistence failures are returned, never thrown into the ViewModel scope. */
+    private suspend fun write(block: suspend (MutablePreferences) -> Unit): Result<Unit> =
+        runCatching { context.settingsDataStore.edit { block(it) } }
 }

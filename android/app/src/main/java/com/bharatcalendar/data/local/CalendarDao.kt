@@ -32,18 +32,18 @@ interface CalendarDao {
         """
         SELECT * FROM festival
         WHERE epochDay BETWEEN :startEpochDay AND :endEpochDay
-        ORDER BY epochDay, isPublicHoliday DESC, nameEnglish
+        ORDER BY epochDay, priority DESC, isPublicHoliday DESC, nameEnglish
         """
     )
     fun observeFestivals(startEpochDay: Long, endEpochDay: Long): Flow<List<FestivalEntity>>
 
-    @Query("SELECT * FROM festival WHERE epochDay = :epochDay ORDER BY isPublicHoliday DESC, nameEnglish")
+    @Query("SELECT * FROM festival WHERE epochDay = :epochDay ORDER BY priority DESC, isPublicHoliday DESC, nameEnglish")
     fun observeFestivalsForDay(epochDay: Long): Flow<List<FestivalEntity>>
 
-    @Query("SELECT * FROM festival WHERE epochDay = :epochDay ORDER BY isPublicHoliday DESC, nameEnglish")
+    @Query("SELECT * FROM festival WHERE epochDay = :epochDay ORDER BY priority DESC, isPublicHoliday DESC, nameEnglish")
     suspend fun getFestivalsForDay(epochDay: Long): List<FestivalEntity>
 
-    @Query("SELECT * FROM festival ORDER BY epochDay, isPublicHoliday DESC, nameEnglish")
+    @Query("SELECT * FROM festival ORDER BY epochDay, priority DESC, isPublicHoliday DESC, nameEnglish")
     fun observeAllFestivals(): Flow<List<FestivalEntity>>
 
     @Query(
@@ -54,7 +54,7 @@ interface CalendarDao {
             OR nameNative LIKE '%' || :query || '%'
             OR nameEnglish LIKE '%' || :query || '%'
         )
-        ORDER BY epochDay, isPublicHoliday DESC, nameEnglish
+        ORDER BY epochDay, priority DESC, isPublicHoliday DESC, nameEnglish
         """
     )
     fun searchFestivals(query: String): Flow<List<FestivalEntity>>
@@ -70,6 +70,18 @@ interface CalendarDao {
 
     @Query("SELECT COUNT(*) FROM festival")
     suspend fun festivalCount(): Int
+
+    @Query("SELECT MIN(epochDay) FROM day")
+    suspend fun firstEpochDay(): Long?
+
+    @Query("SELECT MAX(epochDay) FROM day")
+    suspend fun lastEpochDay(): Long?
+
+    @Query("SELECT COUNT(DISTINCT epochDay) FROM day")
+    suspend fun distinctDayCount(): Int
+
+    @Query("SELECT COUNT(*) FROM festival WHERE epochDay NOT IN (SELECT epochDay FROM day)")
+    suspend fun orphanFestivalCount(): Int
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertDays(days: List<DayEntity>)

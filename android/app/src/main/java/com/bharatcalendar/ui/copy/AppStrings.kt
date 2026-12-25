@@ -145,9 +145,33 @@ class AppStrings(
 
     fun englishMonth(month: Int): String = copy.names.monthsEnglish[month - 1]
 
-    fun festivalCountLabel(count: Int): String = format(copy.festivalsCount, count)
+    /**
+     * Singular/plural-aware count label. [english] forces one side (used when
+     * building a bilingual pair); null follows the active language mode.
+     */
+    fun festivalCountLabel(count: Int, english: Boolean? = null): String =
+        formatIn(
+            if (count == 1) copy.festivalsCountOne else copy.festivalsCount,
+            english ?: (mode == AppLanguageMode.ENGLISH),
+            count
+        )
 
-    fun holidayCountLabel(count: Int): String = format(copy.holidaysCount, count)
+    fun holidayCountLabel(count: Int, english: Boolean? = null): String =
+        formatIn(
+            if (count == 1) copy.holidaysCountOne else copy.holidaysCount,
+            english ?: (mode == AppLanguageMode.ENGLISH),
+            count
+        )
+
+    fun dayCountLabel(count: Int, english: Boolean? = null): String =
+        formatIn(
+            if (count == 1) copy.daysCountOne else copy.daysCount,
+            english ?: (mode == AppLanguageMode.ENGLISH),
+            count
+        )
+
+    /** Nakshatra name in the active language (English mode must not leak native script). */
+    fun nakshatraCopy(day: DayEntity?): Copy? = pairCopy(day?.nakshatraNative, day?.nakshatraEnglish)
 
     fun timeRange(start: String?, end: String?): String? {
         val first = sunTime(start) ?: return null
@@ -259,10 +283,7 @@ class AppStrings(
             append(", ")
             append(text(it))
         }
-        weekdayCopy(date).let {
-            append(", ")
-            append(text(it))
-        }
+        // gregorianDateCopy already starts with the weekday; do not repeat it.
         if (isToday) {
             append(", ")
             append(text(copy.navToday))

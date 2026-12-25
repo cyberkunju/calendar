@@ -6,6 +6,8 @@ import androidx.test.core.app.ApplicationProvider
 import com.bharatcalendar.data.local.CalendarDatabase
 import com.bharatcalendar.data.local.MetadataEntity
 import com.bharatcalendar.data.seed.CalendarSeeder
+import com.bharatcalendar.ui.CalendarCoverage
+import com.bharatcalendar.ui.CalendarViewModel
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -17,6 +19,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.time.LocalDate
+import java.time.YearMonth
 
 /**
  * JVM-side runtime check of the actual flavor assets + Room import path.
@@ -157,5 +160,60 @@ class CalendarDataRobolectricTest {
             cursor = cursor.plusDays(1)
         }
         assertEquals(1096, count)
+    }
+
+    @Test
+    fun coverageConstantsMatchSeededDataset() = runBlocking {
+        val info = seed()
+        assertEquals(CalendarCoverage.start.toString(), info.coverageStart)
+        assertEquals(CalendarCoverage.end.toString(), info.coverageEnd)
+        assertEquals(CalendarCoverage.minMonth, YearMonth.from(LocalDate.parse(info.coverageStart)))
+        assertEquals(CalendarCoverage.maxMonth, YearMonth.from(LocalDate.parse(info.coverageEnd)))
+    }
+
+    @Test
+    fun searchNormalizationIsJoinerAndWhitespaceInsensitive() {
+        assertEquals("ബക്റീദ്", CalendarViewModel.normalizeForSearch("ബക്\u200Cറീദ്"))
+        assertEquals("first onam", CalendarViewModel.normalizeForSearch("  First   Onam  "))
+        assertEquals("", CalendarViewModel.normalizeForSearch("   "))
+    }
+
+    @Test
+    fun priorityOrdersRegionalMajorFirst() = runBlocking {
+        seed()
+        val dao = database.calendarDao()
+        when (BuildConfig.REGION_ID) {
+            "malayalam" -> {
+                val onam = dao.getFestivalsForDay(LocalDate.of(2026, 8, 26).toEpochDay())
+                assertTrue(onam.first().nameEnglish.contains("Thiruvonam"))
+                val vishu = dao.getFestivalsForDay(LocalDate.of(2026, 4, 14).toEpochDay())
+                assertTrue(vishu.first().nameEnglish.contains("Vishu"))
+            }
+            "gujarati" -> {
+                val diwali = dao.getFestivalsForDay(LocalDate.of(2026, 11, 8).toEpochDay())
+                assertTrue(diwali.any { it.nameEnglish.contains("Diwali") })
+                val aso1 = dao.getDay(LocalDate.of(2027, 9, 30).toEpochDay())!!
+                assertEquals(1, aso1.traditionalDay)
+                assertEquals("Aso", aso1.traditionalMonthEnglish)
+            }
+        }
+    }
+
+    @Test
+    fun partialDatabaseIsRepairedFromAssets() = runBlocking {
+        seed()
+        val dao = database.calendarDao()
+        // Simulate a truncated import: metadata gone while day rows remain.
+        dao.deleteMetadata()
+        val info = CalendarSeeder(
+            context = context,
+            database = database,
+            dao = dao,
+            expectedRegion = BuildConfig.REGION_ID,
+            expectedDatasetId = BuildConfig.DATASET_ID
+        ).seedIfNeeded()
+        assertEquals(1096, info.dayCount)
+        assertEquals(1096, dao.dayCount())
+        assertNotNull(dao.getDay(LocalDate.of(2027, 3, 15).toEpochDay()))
     }
 }

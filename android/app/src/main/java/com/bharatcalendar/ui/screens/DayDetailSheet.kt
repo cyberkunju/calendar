@@ -30,16 +30,21 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.window.DialogProperties
 import com.bharatcalendar.data.local.FestivalEntity
 import com.bharatcalendar.model.DatasetInfo
@@ -95,6 +100,18 @@ fun DayDetailSheet(
             dismissOnClickOutside = false
         )
     ) {
+        // The dialog is a separate window: the activity's system-bar appearance does
+        // not apply here. The day page has a vermilion masthead in both themes, so
+        // its status-bar icons must be light (white), and the navigation icons must
+        // follow the page theme.
+        val dialogView = LocalView.current
+        val isDarkPage = scheme.background.luminance() < 0.5f
+        SideEffect {
+            val window = (dialogView.parent as? DialogWindowProvider)?.window ?: return@SideEffect
+            val controller = WindowCompat.getInsetsController(window, dialogView)
+            controller.isAppearanceLightStatusBars = false
+            controller.isAppearanceLightNavigationBars = !isDarkPage
+        }
         Surface(
             modifier = Modifier.fillMaxSize(),
             color = scheme.surface,
@@ -169,9 +186,11 @@ fun DayDetailSheet(
                 Column(
                     modifier = Modifier
                         .weight(1f)
+                        // Inset the scroll viewport above the system navigation bar so
+                        // content never scrolls underneath the 3-button glyphs.
+                        .navigationBarsPadding()
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = 18.dp)
-                        .navigationBarsPadding()
                         .padding(bottom = 28.dp)
                 ) {
                     Spacer(Modifier.height(14.dp))
