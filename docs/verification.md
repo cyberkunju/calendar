@@ -91,7 +91,7 @@ is part of the review gate.
   Screenshots do not ship.
 - Debug APK: ≈20.3 MB.
 - Build provenance: both APKs were built from a clean tree at the tagged commit
-  (`malayalam-v1.2.0` → `57e2de8`, `gujarati-v1.2.0` → `8c6ca96`); the embedded
+  (`malayalam-v2.0.0` → `a6a528b`, `gujarati-v2.0.0` → `9b30399`); the embedded
   `META-INF/version-control-info.textproto` revision equals the tag commit.
 - APKs are zipaligned and signed with a local demo key; `apksigner verify`
   confirms v2 + v3 signatures.
@@ -99,8 +99,8 @@ is part of the review gate.
 Final checksums:
 
 ```
-7dd9d7422007c381a92afec5c89b13eccc6d90860da55e2ab7f3c7c77c171888  GujaratiCalendar-2027-v1.2.0-release.apk
-fb87a1dfcf0e0d6e6ac50a1a8a5cd115f575f7ff546e63fa065dfbbd332ade08  MalayalamCalendar-2027-v1.2.0-release.apk
+a178096398191fb8b57030340fc627e598097a61f80f6d7884fa9a31c88faf4f  GujaratiCalendar-2027-v2.0.0-release.apk
+e8fc9578ba3bfb27747d9675345bdf7c6d97d3d8123d8282060a0e712fc4375a  MalayalamCalendar-2027-v2.0.0-release.apk
 ```
 
 ## 5. What was verified for the redesign
