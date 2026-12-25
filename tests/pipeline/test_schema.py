@@ -44,7 +44,7 @@ def test_top_level_contract_keys(datasets, region):
     assert dataset["region"] == region
     assert dataset["timezone"] == "Asia/Kolkata"
     assert dataset["verification"] == "calculated-and-cross-checked"
-    assert dataset["datasetId"] == f"{region}-2027.2"
+    assert dataset["datasetId"] == f"{region}-2027.3"
     assert dataset["locale"] in {"ml-IN", "gu-IN"}
     location = dataset["referenceLocation"]
     assert set(location) == {"name", "lat", "lon", "elevationM"}

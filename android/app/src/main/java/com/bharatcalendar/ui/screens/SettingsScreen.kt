@@ -40,6 +40,7 @@ import com.bharatcalendar.model.AppSettings
 import com.bharatcalendar.model.DatasetInfo
 import com.bharatcalendar.model.TextSizeOption
 import com.bharatcalendar.model.ThemeMode
+import com.bharatcalendar.ui.components.ErrorCard
 import com.bharatcalendar.ui.components.PrintSectionTitle
 import com.bharatcalendar.ui.components.PrintValueRow
 import com.bharatcalendar.ui.components.SkeletonLine
@@ -60,7 +61,9 @@ fun SettingsScreen(
     datasetInfo: DatasetInfo?,
     onLanguageModeChange: (AppLanguageMode) -> Unit,
     onThemeModeChange: (ThemeMode) -> Unit,
-    onTextSizeChange: (TextSizeOption) -> Unit
+    onTextSizeChange: (TextSizeOption) -> Unit,
+    datasetInfoError: String? = null,
+    onRetry: () -> Unit = {}
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
@@ -131,7 +134,15 @@ fun SettingsScreen(
         }
 
         PrintSectionTitle(strings.copy.datasetSection)
-        if (datasetInfo == null) {
+        if (datasetInfo == null && datasetInfoError != null) {
+            ErrorCard(
+                title = strings.copy.errorCalendarTitle,
+                body = strings.copy.errorCalendarBody,
+                technicalDetail = datasetInfoError,
+                onRetry = onRetry,
+                modifier = Modifier.padding(vertical = 8.dp)
+            )
+        } else if (datasetInfo == null) {
             Column(
                 modifier = Modifier.padding(vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -289,13 +300,13 @@ private fun ChoiceRow(
     }
 }
 
-private fun contentsCopy(info: DatasetInfo, strings: AppStrings): Copy {
-    val dayCount = String.format(Locale.ROOT, "%d", info.dayCount)
-    return Copy(
-        native = "${info.festivalCount} ഉത്സവങ്ങൾ · $dayCount ദിവസങ്ങൾ",
-        english = "${info.festivalCount} festivals · $dayCount days"
-    )
-}
+private fun contentsCopy(info: DatasetInfo, strings: AppStrings): Copy = Copy(
+    // Regional copy, not hardcoded Malayalam: the Gujarati app must read
+    // "તહેવારો · દિવસો" in native mode.
+    native = "${strings.festivalCountLabel(info.festivalCount)} · ${strings.dayCountLabel(info.dayCount)}",
+    english = "${strings.festivalCountLabel(info.festivalCount, english = true)} · " +
+        strings.dayCountLabel(info.dayCount, english = true)
+)
 
 private fun referenceLocationCopy(info: DatasetInfo): Copy = Copy(
     native = info.referenceLocationName,

@@ -1,0 +1,418 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 3,
+    "identityHash": "a6c0532e061cd1f76b813524595f4d07",
+    "entities": [
+      {
+        "tableName": "day",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`epochDay` INTEGER NOT NULL, `date` TEXT NOT NULL, `gregorianYear` INTEGER NOT NULL, `gregorianMonth` INTEGER NOT NULL, `gregorianDay` INTEGER NOT NULL, `weekdayIso` INTEGER NOT NULL, `traditionalYear` INTEGER NOT NULL, `traditionalYearLabelNative` TEXT NOT NULL, `traditionalMonthIndex` INTEGER NOT NULL, `traditionalMonthNative` TEXT NOT NULL, `traditionalMonthEnglish` TEXT NOT NULL, `traditionalDay` INTEGER NOT NULL, `traditionalDateNative` TEXT NOT NULL, `traditionalDateEnglish` TEXT NOT NULL, `pakshaNative` TEXT, `pakshaEnglish` TEXT, `tithiIndex` INTEGER, `tithiNative` TEXT, `tithiEnglish` TEXT, `nakshatraIndex` INTEGER, `nakshatraNative` TEXT, `nakshatraEnglish` TEXT, `sunrise` TEXT, `sunset` TEXT, `rahukalamStart` TEXT, `rahukalamEnd` TEXT, `gulikakalamStart` TEXT, `gulikakalamEnd` TEXT, `yamagandamStart` TEXT, `yamagandamEnd` TEXT, `isHoliday` INTEGER NOT NULL, `isFestival` INTEGER NOT NULL, `festivalCount` INTEGER NOT NULL, `primaryFestivalNative` TEXT, `primaryFestivalEnglish` TEXT, `dataStatus` TEXT NOT NULL, PRIMARY KEY(`epochDay`))",
+        "fields": [
+          {
+            "fieldPath": "epochDay",
+            "columnName": "epochDay",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "date",
+            "columnName": "date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gregorianYear",
+            "columnName": "gregorianYear",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gregorianMonth",
+            "columnName": "gregorianMonth",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gregorianDay",
+            "columnName": "gregorianDay",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "weekdayIso",
+            "columnName": "weekdayIso",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "traditionalYear",
+            "columnName": "traditionalYear",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "traditionalYearLabelNative",
+            "columnName": "traditionalYearLabelNative",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "traditionalMonthIndex",
+            "columnName": "traditionalMonthIndex",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "traditionalMonthNative",
+            "columnName": "traditionalMonthNative",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "traditionalMonthEnglish",
+            "columnName": "traditionalMonthEnglish",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "traditionalDay",
+            "columnName": "traditionalDay",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "traditionalDateNative",
+            "columnName": "traditionalDateNative",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "traditionalDateEnglish",
+            "columnName": "traditionalDateEnglish",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pakshaNative",
+            "columnName": "pakshaNative",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "pakshaEnglish",
+            "columnName": "pakshaEnglish",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tithiIndex",
+            "columnName": "tithiIndex",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "tithiNative",
+            "columnName": "tithiNative",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tithiEnglish",
+            "columnName": "tithiEnglish",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "nakshatraIndex",
+            "columnName": "nakshatraIndex",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "nakshatraNative",
+            "columnName": "nakshatraNative",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "nakshatraEnglish",
+            "columnName": "nakshatraEnglish",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sunrise",
+            "columnName": "sunrise",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sunset",
+            "columnName": "sunset",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "rahukalamStart",
+            "columnName": "rahukalamStart",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "rahukalamEnd",
+            "columnName": "rahukalamEnd",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "gulikakalamStart",
+            "columnName": "gulikakalamStart",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "gulikakalamEnd",
+            "columnName": "gulikakalamEnd",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "yamagandamStart",
+            "columnName": "yamagandamStart",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "yamagandamEnd",
+            "columnName": "yamagandamEnd",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isHoliday",
+            "columnName": "isHoliday",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isFestival",
+            "columnName": "isFestival",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "festivalCount",
+            "columnName": "festivalCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "primaryFestivalNative",
+            "columnName": "primaryFestivalNative",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "primaryFestivalEnglish",
+            "columnName": "primaryFestivalEnglish",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "dataStatus",
+            "columnName": "dataStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "epochDay"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_day_date",
+            "unique": true,
+            "columnNames": [
+              "date"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_day_date` ON `${TABLE_NAME}` (`date`)"
+          }
+        ]
+      },
+      {
+        "tableName": "festival",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `epochDay` INTEGER NOT NULL, `date` TEXT NOT NULL, `nameNative` TEXT NOT NULL, `nameEnglish` TEXT NOT NULL, `category` TEXT NOT NULL, `isPublicHoliday` INTEGER NOT NULL, `descriptionNative` TEXT, `descriptionEnglish` TEXT, `sourceId` TEXT NOT NULL, `verificationStatus` TEXT NOT NULL, `priority` INTEGER NOT NULL, `ruleId` TEXT NOT NULL, `notes` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "epochDay",
+            "columnName": "epochDay",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "date",
+            "columnName": "date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameNative",
+            "columnName": "nameNative",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameEnglish",
+            "columnName": "nameEnglish",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isPublicHoliday",
+            "columnName": "isPublicHoliday",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "descriptionNative",
+            "columnName": "descriptionNative",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "descriptionEnglish",
+            "columnName": "descriptionEnglish",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sourceId",
+            "columnName": "sourceId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "verificationStatus",
+            "columnName": "verificationStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "priority",
+            "columnName": "priority",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ruleId",
+            "columnName": "ruleId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_festival_epochDay",
+            "unique": false,
+            "columnNames": [
+              "epochDay"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_festival_epochDay` ON `${TABLE_NAME}` (`epochDay`)"
+          },
+          {
+            "name": "index_festival_sourceId",
+            "unique": false,
+            "columnNames": [
+              "sourceId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_festival_sourceId` ON `${TABLE_NAME}` (`sourceId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "source",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `publisher` TEXT NOT NULL, `url` TEXT NOT NULL, `accessedOn` TEXT NOT NULL, `notes` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "publisher",
+            "columnName": "publisher",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "url",
+            "columnName": "url",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "accessedOn",
+            "columnName": "accessedOn",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "metadata",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`key` TEXT NOT NULL, `value` TEXT NOT NULL, PRIMARY KEY(`key`))",
+        "fields": [
+          {
+            "fieldPath": "key",
+            "columnName": "key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value",
+            "columnName": "value",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "key"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'a6c0532e061cd1f76b813524595f4d07')"
+    ]
+  }
+}

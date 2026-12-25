@@ -13,15 +13,9 @@ class AppContainer(context: Context) {
 
     private val applicationContext = context.applicationContext
 
-    private val database: CalendarDatabase by lazy {
-        CalendarDatabase.build(applicationContext)
-    }
-
     val calendarRepository: CalendarRepository by lazy {
         CalendarRepository(
             context = applicationContext,
-            database = database,
-            dao = database.calendarDao(),
             regionId = BuildConfig.REGION_ID,
             datasetId = BuildConfig.DATASET_ID
         )

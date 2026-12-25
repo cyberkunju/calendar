@@ -141,18 +141,53 @@ def test_days_flags_match_festivals(datasets, region):
 
 @pytest.mark.parametrize("region", REGIONS)
 def test_2026_and_2028_are_honestly_labelled(datasets, region):
-    """No 2026/2028 observational festival may claim external verification."""
-    allowed_verified = STATUTORY_RULE_IDS
+    """No 2026/2028 festival may claim external verification.
+
+    Those years are rule-generated; the cited 2027 authorities (IMD Saka 1948 SE
+    covers 2026-03-22..2027-04-20, CalendarLabs is a 2027 page) do not cover them.
+    Even fixed statutory dates are labelled ``calculated`` from their rule.
+    """
     for festival in datasets[region]["festivals"]:
         year = date.fromisoformat(festival["date"]).year
         if year == 2027:
             continue
-        if festival["ruleId"] in allowed_verified:
-            assert festival["verificationStatus"] == "reference-verified"
+        assert festival["verificationStatus"] in {"calculated", "review-needed"}, (
+            f"{festival['id']} claims {festival['verificationStatus']} without a reference"
+        )
+
+
+@pytest.mark.parametrize("region", REGIONS)
+def test_day_status_is_the_weakest_component(datasets, region):
+    """A day is verified only when every festival on it is reference-verified."""
+    by_day: dict[int, list[dict]] = {}
+    for festival in datasets[region]["festivals"]:
+        by_day.setdefault(festival["epochDay"], []).append(festival)
+    for day in datasets[region]["days"]:
+        components = by_day.get(day["epochDay"], [])
+        statuses = {f["verificationStatus"] for f in components}
+        if not components:
+            expected = "calculated"
+        elif "review-needed" in statuses:
+            expected = "review-needed"
+        elif "calculated" in statuses:
+            expected = "calculated"
         else:
-            assert festival["verificationStatus"] in {"calculated", "review-needed"}, (
-                f"{festival['id']} claims {festival['verificationStatus']} without a reference"
-            )
+            expected = "verified"
+        assert day["dataStatus"] == expected, (
+            f"{region} {day['date']}: dataStatus {day['dataStatus']} but components {statuses}"
+        )
+
+
+@pytest.mark.parametrize("region", REGIONS)
+def test_primary_festival_prefers_regional_major(datasets, region):
+    """Onam 2026 and Vishu must be the grid label, not the alphabetically first name."""
+    by_date = {d["date"]: d for d in datasets[region]["days"]}
+    if region == "malayalam":
+        assert "Thiruvonam" in by_date["2026-08-26"]["primaryFestivalEnglish"]
+        assert "Vishu" in by_date["2026-04-14"]["primaryFestivalEnglish"]
+        assert "Vishu" in by_date["2028-04-14"]["primaryFestivalEnglish"]
+    # National days still lead over a co-occurring religious observance.
+    assert "Independence Day" in by_date["2027-08-15"]["primaryFestivalEnglish"]
 
 
 @pytest.mark.parametrize("region", REGIONS)

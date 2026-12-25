@@ -72,7 +72,13 @@ data class FestivalEntity(
     val descriptionNative: String? = null,
     val descriptionEnglish: String? = null,
     val sourceId: String,
-    val verificationStatus: String = "calculated"
+    val verificationStatus: String = "calculated",
+    /** Primary-label rank from the pipeline (regional major > national > other). */
+    val priority: Int = 0,
+    /** Rule that produced this date (provenance; kept for auditability). */
+    val ruleId: String = "",
+    /** Conflict note for review-needed rows (quotes both candidate dates). */
+    val notes: String? = null
 )
 
 @Serializable

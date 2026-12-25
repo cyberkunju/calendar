@@ -2,8 +2,10 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "app/**"]
+    tags: ["*-v*"]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   calendar-data:

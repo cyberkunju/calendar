@@ -259,7 +259,7 @@ private fun MonthEraAndStats(
         .take(4)
         .joinToString("  ·  ") { festival ->
             val date = LocalDate.ofEpochDay(festival.epochDay)
-            "${date.dayOfMonth} ${festival.nameNative}"
+            "${date.dayOfMonth} ${strings.text(strings.festivalName(festival))}"
         }
     val counts = Copy(
         native = listOf(
@@ -267,8 +267,8 @@ private fun MonthEraAndStats(
             strings.holidayCountLabel(holidays)
         ).joinToString("  ·  "),
         english = listOf(
-            strings.formatIn(strings.copy.festivalsCount, true, festivals),
-            strings.formatIn(strings.copy.holidaysCount, true, holidays)
+            strings.festivalCountLabel(festivals, english = true),
+            strings.holidayCountLabel(holidays, english = true)
         ).joinToString("  ·  ")
     )
 

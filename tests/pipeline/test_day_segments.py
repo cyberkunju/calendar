@@ -229,5 +229,5 @@ def test_csv_contains_segment_columns(datasets, region):
 @pytest.mark.parametrize("region", REGIONS)
 def test_dataset_revision_bumped(datasets, region):
     dataset = datasets[region]
-    assert dataset["datasetId"] == f"{region}-2027.2"
-    assert dataset["generatorVersion"] == "1.1.0"
+    assert dataset["datasetId"] == f"{region}-2027.3"
+    assert dataset["generatorVersion"] == "1.2.0"

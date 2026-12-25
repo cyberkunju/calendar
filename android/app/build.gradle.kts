@@ -16,8 +16,8 @@ android {
         applicationId = "com.bharatcalendar"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.1.3"
+        versionCode = 6
+        versionName = "1.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += listOf("en", "ml", "gu")
     }
@@ -46,7 +46,7 @@ android {
             applicationId = "com.bharatcalendar.malayalam"
             resValue("string", "app_name", "മലയാളം കലണ്ടർ 2027")
             buildConfigField("String", "REGION_ID", "\"malayalam\"")
-            buildConfigField("String", "DATASET_ID", "\"malayalam-2027.2\"")
+            buildConfigField("String", "DATASET_ID", "\"malayalam-2027.3\"")
             buildConfigField("String", "UI_LOCALE", "\"ml\"")
             buildConfigField("String", "ACCENT_HEX", "\"#B3261E\"")
             buildConfigField("String", "ACCENT_SECONDARY_HEX", "\"#B7791F\"")
@@ -56,7 +56,7 @@ android {
             applicationId = "com.bharatcalendar.gujarati"
             resValue("string", "app_name", "ગુજરાતી કેલેન્ડર 2027")
             buildConfigField("String", "REGION_ID", "\"gujarati\"")
-            buildConfigField("String", "DATASET_ID", "\"gujarati-2027.2\"")
+            buildConfigField("String", "DATASET_ID", "\"gujarati-2027.3\"")
             buildConfigField("String", "UI_LOCALE", "\"gu\"")
             buildConfigField("String", "ACCENT_HEX", "\"#A63A1B\"")
             buildConfigField("String", "ACCENT_SECONDARY_HEX", "\"#C18A2E\"")
@@ -98,8 +98,10 @@ android {
     }
 
     lint {
-        abortOnError = false
-        checkReleaseBuilds = false
+        // Lint errors must fail the build (the previous config let them pass).
+        abortOnError = true
+        checkReleaseBuilds = true
+        warningsAsErrors = false
     }
 }
 
@@ -184,6 +186,7 @@ tasks.withType<Test>().configureEach {
         unitTestTemp.get().asFile.mkdirs()
     }
 }
+
 
 
 

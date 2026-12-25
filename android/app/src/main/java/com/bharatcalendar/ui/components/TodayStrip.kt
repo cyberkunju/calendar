@@ -316,13 +316,17 @@ fun MonthHeader(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                Text(
-                    text = strings.englishMonth(month.monthValue).uppercase(),
-                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.8.sp),
-                    color = accents.red,
-                    textAlign = TextAlign.Center,
-                    maxLines = 1
-                )
+                // The small-caps English line is the bilingual counterpart of a
+                // native month title; in English mode it would just repeat the title.
+                if (strings.mode != com.bharatcalendar.model.AppLanguageMode.ENGLISH) {
+                    Text(
+                        text = strings.englishMonth(month.monthValue).uppercase(),
+                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.8.sp),
+                        color = accents.red,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1
+                    )
+                }
             }
             MonthArrow(
                 previous = false,

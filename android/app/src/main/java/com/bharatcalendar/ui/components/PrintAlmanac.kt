@@ -141,6 +141,17 @@ fun PrintFestivalItem(
                 style = MaterialTheme.typography.labelSmall,
                 color = accents.festivalText
             )
+            // The conflict note quotes both candidate dates and their sources, so a
+            // "review needed" row is never a bare label.
+            val note = festival.notes?.takeIf { it.isNotBlank() }
+            if (note != null) {
+                Spacer(Modifier.height(3.dp))
+                Text(
+                    text = note,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onSurfaceVariant
+                )
+            }
             Spacer(Modifier.height(4.dp))
         }
         if (showDivider) {

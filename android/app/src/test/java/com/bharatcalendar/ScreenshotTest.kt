@@ -265,6 +265,26 @@ class ScreenshotTest {
         val file = File(dir, name)
         FileOutputStream(file).use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
         check(file.length() > 10_000) { "Screenshot looks empty: ${file.length()} bytes" }
+        // Stronger than a byte-count check: the frame must be a real rendered page
+        // with the brand masthead, not a blank or single-colour bitmap.
+        val pixels = IntArray(bitmap.width * bitmap.height)
+        bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+        val distinctColours = pixels.toHashSet().size
+        check(distinctColours > 200) {
+            "Screenshot $name looks blank: only $distinctColours distinct colours"
+        }
+        val masthead = bitmap.getPixel(bitmap.width / 2, 80)
+        val red = android.graphics.Color.red(masthead)
+        val green = android.graphics.Color.green(masthead)
+        val blue = android.graphics.Color.blue(masthead)
+        check(red > green && red > blue) {
+            "Screenshot $name: masthead pixel is not vermilion/maroon (r=$red g=$green b=$blue)"
+        }
+        // A quarter-width sample sits between tab labels, on the bottom-bar paper.
+        val bottomBar = bitmap.getPixel(bitmap.width / 4, bitmap.height - 120)
+        check(bottomBar != masthead) {
+            "Screenshot $name: bottom bar is missing or same colour as the masthead"
+        }
     }
 
     private fun monthDays(): List<DayEntity> = seed.days.filter {

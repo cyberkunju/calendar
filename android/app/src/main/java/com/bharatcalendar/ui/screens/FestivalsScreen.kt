@@ -1,6 +1,8 @@
 package com.bharatcalendar.ui.screens
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -9,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -16,6 +19,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
@@ -31,7 +35,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -130,7 +137,10 @@ fun FestivalsScreen(
                     else -> null
                 },
                 onAction = when {
-                    hasQuery -> ({ onQueryChange("") })
+                    hasQuery -> ({
+                        onQueryChange("")
+                        if (hasFilter) onFilterChange(FestivalFilter.ALL)
+                    })
                     hasFilter -> ({ onFilterChange(FestivalFilter.ALL) })
                     else -> null
                 },
@@ -182,14 +192,18 @@ private fun SearchLine(
                 modifier = Modifier.size(18.dp)
             )
             Spacer(Modifier.width(8.dp))
+            val focusManager = LocalFocusManager.current
             BasicTextField(
                 value = query,
                 onValueChange = onQueryChange,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier
+                    .weight(1f)
+                    .semantics { contentDescription = strings.text(strings.copy.searchFestivals) },
                 singleLine = true,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = scheme.onSurface),
                 cursorBrush = SolidColor(accents.red),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
                 decorationBox = { innerTextField ->
                     if (query.isEmpty()) {
                         Text(
@@ -233,7 +247,7 @@ private fun FilterTabs(
     val scheme = MaterialTheme.colorScheme
     val accents = LocalCalendarAccents.current
     Row(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(0.dp)
     ) {
         FestivalFilter.entries.forEach { filter ->
@@ -241,7 +255,9 @@ private fun FilterTabs(
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .clickable(
+                    .heightIn(min = 48.dp)
+                    .selectable(
+                        selected = isSelected,
                         role = Role.Tab,
                         onClick = { onFilterChange(filter) }
                     )
