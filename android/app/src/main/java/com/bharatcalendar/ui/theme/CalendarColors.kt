@@ -17,49 +17,50 @@ import com.bharatcalendar.model.RegionConfig
  * by [readableOn], so regional accent changes cannot create unreadable text.
  */
 object CalendarPalette {
-    // Paper / ink
-    val Paper = Color(0xFFF7F0E2)
-    val PaperWhite = Color(0xFFFFFCF5)
-    val PaperTint = Color(0xFFF0E7D7)
-    val PaperDeep = Color(0xFFE6DBC8)
-    val PaperEdge = Color(0xFFD7CAB4)
+    // Clean white stock, black ink, one red accent. No cream/beige tints: the page
+    // is a crisp modern calendar sheet, not aged paper.
+    val Paper = Color(0xFFFFFFFF)
+    val PaperWhite = Color(0xFFFFFFFF)
+    val PaperTint = Color(0xFFF6F5F3)
+    val PaperDeep = Color(0xFFEFEDE9)
+    val PaperEdge = Color(0xFFE4E1DB)
 
-    val Ink = Color(0xFF1A1511)
-    val InkMuted = Color(0xFF55483A)
-    val InkFaint = Color(0xFF736553)
-    val Outline = Color(0xFF8E7F6A)
-    val Line = Color(0xFFCBBFA9)
-    val LineStrong = Color(0xFF8E7F6A)
+    val Ink = Color(0xFF161616)
+    val InkMuted = Color(0xFF5A5A5A)
+    val InkFaint = Color(0xFF767676)
+    val Outline = Color(0xFF8A8A8A)
+    val Line = Color(0xFFE6E3DE)
+    val LineStrong = Color(0xFFB8B2AA)
 
-    val Vermilion = Color(0xFFB3261E)
-    val VermilionDark = Color(0xFF8B1C17)
-    val Ochre = Color(0xFF9C6A10)
+    val Vermilion = Color(0xFFC62828)
+    val VermilionDark = Color(0xFF8E1B16)
+    val Ochre = Color(0xFFC9973B)
     val SaffronInk = Color(0xFF7E5409)
-    val OchreSoft = Color(0xFFE9D6AE)
+    val OchreSoft = Color(0xFFF3E7C8)
 
     // Editorial fills
-    val HolidayWash = Color(0xFFF3E1DC)
-    val TodayWash = Color(0xFFF6EEDC)
+    val HolidayWash = Color(0xFFFDECEA)
+    val TodayWash = Color(0xFFFFF3E0)
 
-    // Night edition: still paper and ink, just under a dark lamp.
-    val Night = Color(0xFF14110E)
-    val NightPaper = Color(0xFF1C1814)
-    val NightPaperHigh = Color(0xFF26211B)
-    val NightPaperHighest = Color(0xFF312A23)
-    val NightInk = Color(0xFFF1E7D7)
-    val NightInkMuted = Color(0xFFC7BAA7)
-    val NightInkFaint = Color(0xFFA99B87)
-    val NightLine = Color(0xFF4B4136)
-    val NightLineStrong = Color(0xFF7A6B58)
-    val NightVermilion = Color(0xFFF06A5E)
-    val NightVermilionDeep = Color(0xFF3B1E1A)
+    // Night edition: near-black, warm ink, red accent.
+    val Night = Color(0xFF0E0E0F)
+    val NightPaper = Color(0xFF161617)
+    val NightPaperHigh = Color(0xFF1E1E20)
+    val NightPaperHighest = Color(0xFF27272A)
+    val NightInk = Color(0xFFF3F1ED)
+    val NightInkMuted = Color(0xFFB9B5AE)
+    val NightInkFaint = Color(0xFF8F8B84)
+    val NightLine = Color(0xFF2E2E31)
+    val NightLineStrong = Color(0xFF55555A)
+    val NightVermilion = Color(0xFFFF6B5E)
+    val NightVermilionDeep = Color(0xFF4A1512)
     val NightOchre = Color(0xFFE0B45F)
-    val NightHolidayWash = Color(0xFF2D1D1A)
-    val NightTodayWash = Color(0xFF2C271E)
+    val NightHolidayWash = Color(0xFF2A1614)
+    val NightTodayWash = Color(0xFF2A2018)
 
-    val ErrorLight = Color(0xFF9A2B24)
+    val ErrorLight = Color(0xFFB3261E)
     val ErrorDark = Color(0xFFF2B8B5)
-    val ErrorContainerLight = Color(0xFFF7E2DF)
+    val ErrorContainerLight = Color(0xFFFCE8E6)
     val ErrorContainerDark = Color(0xFF4A211C)
 }
 

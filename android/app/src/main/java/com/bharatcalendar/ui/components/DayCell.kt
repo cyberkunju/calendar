@@ -74,6 +74,15 @@ fun DayCell(
     val accents = LocalCalendarAccents.current
     val density = LocalDensity.current
     val showTertiary = density.fontScale < 1.3f
+    // At very large system font scales the base sizes step down so the whole month
+    // still fits one screen without clipping (the effective size stays large).
+    val compact = density.fontScale >= 1.5f
+    val numeralSize = if (compact) 21.sp else 27.sp
+    val numeralLine = if (compact) 23.sp else 29.sp
+    val subSize = if (compact) 11.5.sp else 13.5.sp
+    val subLine = if (compact) 14.sp else 16.sp
+    val tertiarySize = if (compact) 10.sp else 11.sp
+    val tertiaryLine = if (compact) 12.sp else 13.5.sp
 
     val isHoliday = day?.isHoliday == true || festivals.any { it.isPublicHoliday }
     val containerColor = when {
@@ -126,13 +135,13 @@ fun DayCell(
     val redTertiaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(
         fontFamily = NativeSerif,
         fontWeight = FontWeight.Bold,
-        fontSize = 11.sp,
-        lineHeight = 14.sp,
+        fontSize = tertiarySize,
+        lineHeight = tertiaryLine,
         letterSpacing = 0.sp
     )
     val nakshatraStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(
-        fontSize = 11.sp,
-        lineHeight = 14.sp,
+        fontSize = tertiarySize,
+        lineHeight = tertiaryLine,
         letterSpacing = 0.sp
     )
     fun fitsOneLine(text: String, style: TextStyle): Boolean =
@@ -172,9 +181,14 @@ fun DayCell(
         density.fontScale > 1.0f && tertiary?.contains(' ') != true -> 1
         else -> 2
     }
-    // A fourth line is only justified when the third line is a red observance and
-    // the nakshatra fits underneath. Ordinary days stay at three lines.
-    val secondaryDetail = if (tertiary != null && tertiary != nakshatraText && nakshatraFits) {
+    // A fourth line is only justified when the third line is a single-line red
+    // observance and the nakshatra fits underneath. When a red name wraps to two
+    // lines the cell already has four lines, so the nakshatra is dropped to keep
+    // the whole month inside one screen without clipping. Ordinary days stay at
+    // three lines.
+    val secondaryDetail = if (
+        tertiary != null && tertiary != nakshatraText && nakshatraFits && tertiaryMaxLines == 1
+    ) {
         nakshatraText
     } else {
         null
@@ -184,7 +198,6 @@ fun DayCell(
 
     Column(
         modifier = modifier
-            .heightIn(min = 86.dp)
             .fillMaxHeight()
             .background(containerColor)
             .then(
@@ -203,9 +216,9 @@ fun DayCell(
                 contentDescription = description
                 selected = isSelected
             }
-            .padding(horizontal = 2.dp, vertical = 4.dp),
+            .padding(horizontal = 2.dp, vertical = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Top
+        verticalArrangement = Arrangement.Center
     ) {
         Text(
             text = date.dayOfMonth.toString(),
@@ -217,8 +230,8 @@ fun DayCell(
                 } else {
                     FontWeight.SemiBold
                 },
-                fontSize = 30.sp,
-                lineHeight = 32.sp
+                fontSize = numeralSize,
+                lineHeight = numeralLine
             ),
             color = primaryContent,
             maxLines = 1,
@@ -232,8 +245,8 @@ fun DayCell(
             style = MaterialTheme.typography.labelSmall.copy(
                 fontFamily = NativeSerif,
                 fontWeight = FontWeight.Bold,
-                fontSize = 15.sp,
-                lineHeight = 18.sp,
+                fontSize = subSize,
+                lineHeight = subLine,
                 letterSpacing = 0.sp
             ),
             color = secondaryContent,
