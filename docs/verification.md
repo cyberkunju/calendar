@@ -84,18 +84,23 @@ is part of the review gate.
 - Lint: **0 errors** in both flavours. Remaining warnings are dependency-version
   advisories and unused-API attributes.
 - Both release builds succeed with R8 and resource shrinking.
-- Release APK size: **2,262,674 bytes** (Malayalam) /
-  **2,295,442 bytes** (Gujarati), including the ~1.3 MB JSON, the Noto Serif regional
-  font and custom vector icons. Screenshots do not ship.
-- Debug APK: ≈19.8 MB.
+- Release APK size: **1,849,252 bytes** (Malayalam) /
+  **1,869,732 bytes** (Gujarati) — down from 2,262,674 / 2,295,442 in v1.1.3 after
+  the launcher artwork and About logo moved from PNG to WebP q88 (−435 / −446 KB).
+  Includes the ~1.3 MB JSON, the Noto Serif regional font and custom vector icons.
+  Screenshots do not ship.
+- Debug APK: ≈20.3 MB.
+- Build provenance: both APKs were built from a clean tree at the tagged commit
+  (`malayalam-v1.2.0` → `57e2de8`, `gujarati-v1.2.0` → `8c6ca96`); the embedded
+  `META-INF/version-control-info.textproto` revision equals the tag commit.
 - APKs are zipaligned and signed with a local demo key; `apksigner verify`
   confirms v2 + v3 signatures.
 
 Final checksums:
 
 ```
-5461d0861ff104cae5385343e9d540d657b667c5d7c21f0aa29e45c11e9eaf57  GujaratiCalendar-2027-v1.1.3-release.apk
-430c3f6cfd030adeeb6fd0ef75cabe4f00e1ab3be6a7da29eaa52e755974632e  MalayalamCalendar-2027-v1.1.3-release.apk
+7dd9d7422007c381a92afec5c89b13eccc6d90860da55e2ab7f3c7c77c171888  GujaratiCalendar-2027-v1.2.0-release.apk
+fb87a1dfcf0e0d6e6ac50a1a8a5cd115f575f7ff546e63fa065dfbbd332ade08  MalayalamCalendar-2027-v1.2.0-release.apk
 ```
 
 ## 5. What was verified for the redesign
