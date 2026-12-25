@@ -55,8 +55,8 @@ The release APKs are about **2.3 MB** each including the full 2026–2028 datase
 Signed demo builds are in [`dist/`](dist/):
 
 ```powershell
-adb install -r dist\MalayalamCalendar-2027-v1.2.0-release.apk
-adb install -r dist\GujaratiCalendar-2027-v1.2.0-release.apk
+adb install -r dist\MalayalamCalendar-2027-v2.0.0-release.apk
+adb install -r dist\GujaratiCalendar-2027-v2.0.0-release.apk
 ```
 
 They are signed with a **local demo key** so they can be installed side by side;
@@ -220,7 +220,7 @@ Latest results:
 | Release build | both flavours succeed, R8 + resource shrinking |
 | Release APK size | ≈2.3 MB each (debug ≈19.9 MB) |
 | Lint | 0 errors after resource/API fixes |
-| Emulator run (v1.2.0) | **Android 16 (API 36), 1080×2400** — launch, grid, day page, favourite, share, month nav, search, language, dark mode, extra-large text, launcher icon, 200 % system font, 2029 clock, process-death restore; empty crash log |
+| Emulator run (v2.0.0) | **Android 16 (API 36), 1080×2400** — launch, grid, day page, favourite, share, month nav, search, language, dark mode, extra-large text, launcher icon, 200 % system font, 2029 clock, process-death restore; empty crash log |
 
 Evidence and limitation notes: [docs/verification.md](docs/verification.md) and
 [docs/device-testing.md](docs/device-testing.md).
@@ -232,9 +232,17 @@ exercised on it; device testing found and fixed four issues (Gujarati month-star
 duplicate, dark-mode masthead contrast, grid text truncation, selected-cell
 contrast). Device captures are in [docs/device-screenshots/](docs/device-screenshots/).
 
-v1.2.0 follows a five-track deep audit (data, UI/UX, accessibility/i18n, state,
+v1.2.0 followed a five-track deep audit (data, UI/UX, accessibility/i18n, state,
 performance) — 120 findings, with the critical and high items fixed. See
 [docs/audit/README.md](docs/audit/README.md) for the index and disposition.
+
+**v2.0.0 — clean white calendar, single-screen month.** The cream paper look is
+replaced by a pure-white page with red ink and a red masthead (near-black dark
+mode). The month page now fits one screen without scrolling: compact today bar,
+month masthead with a Today pill, era/counts line, tappable key-date chips, a
+height-filling ruled table, compact legend and an info sheet. Swipe left/right to
+change month; tap the month title to jump; tap ⓘ for marks, tips and data. See
+[docs/design-v2.md](docs/design-v2.md).
 
 **Still not verified:** a physical phone (OEM launcher masks, low-end cold start,
 real touch latency), Android 8–12, and native-speaker sign-off. Those remain the

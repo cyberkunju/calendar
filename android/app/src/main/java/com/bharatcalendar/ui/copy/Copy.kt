@@ -115,6 +115,14 @@ data class AppCopy(
     val festivalsCount: Copy,
     val festivalsCountOne: Copy,
     val monthHighlights: Copy,
+    val monthInfoTitle: Copy,
+    val monthInfoMarks: Copy,
+    val monthInfoHowTo: Copy,
+    val monthInfoData: Copy,
+    val tipTapDay: Copy,
+    val tipSwipe: Copy,
+    val tipMonthTitle: Copy,
+    val noSpecialDays: Copy,
     val openMonth: Copy,
     val openDayDetails: Copy,
     val viewMonth: Copy,
@@ -126,6 +134,9 @@ data class AppCopy(
     val shareWith: Copy,
     val legendFestival: Copy,
     val legendToday: Copy,
+    val legendFestivalShort: Copy,
+    val legendTodayShort: Copy,
+    val legendHolidayShort: Copy,
     val languageSection: Copy,
     val languageNativeOption: Copy,
     val languageEnglishOption: Copy,
@@ -243,6 +254,23 @@ val MalayalamCopy: AppCopy = AppCopy(
     festivalsCount = Copy("%1\$d ഉത്സവങ്ങൾ", "%1\$d festivals"),
     festivalsCountOne = Copy("%1\$d ഉത്സവം", "%1\$d festival"),
     monthHighlights = Copy("പ്രധാന ദിവസങ്ങൾ", "Key dates"),
+    monthInfoTitle = Copy("ഈ മാസത്തെക്കുറിച്ച്", "About this month"),
+    monthInfoMarks = Copy("അടയാളങ്ങൾ", "Marks"),
+    monthInfoHowTo = Copy("ഉപയോഗിക്കുന്നത് എങ്ങനെ", "How to use"),
+    monthInfoData = Copy("ഡാറ്റ", "Data"),
+    tipTapDay = Copy(
+        "ദിവസത്തിൽ ടാപ്പ് ചെയ്താൽ പഞ്ചാംഗവും സമയങ്ങളും കാണാം.",
+        "Tap a day to see its panchang and timings."
+    ),
+    tipSwipe = Copy(
+        "മാസം മാറ്റാൻ ഇടത്തോട്ടോ വലത്തോട്ടോ സ്വൈപ്പ് ചെയ്യുക.",
+        "Swipe left or right to change the month."
+    ),
+    tipMonthTitle = Copy(
+        "ഏത് മാസത്തിലും പോകാൻ മാസത്തിന്റെ പേരിൽ ടാപ്പ് ചെയ്യുക.",
+        "Tap the month title to jump to any month."
+    ),
+    noSpecialDays = Copy("ഈ മാസം പ്രത്യേക ദിവസങ്ങളില്ല", "No special days this month"),
     openMonth = Copy("%1\$s കലണ്ടറിൽ തുറക്കുക", "Open %1\$s in the calendar"),
     openDayDetails = Copy("ദിവസ വിവരങ്ങൾ തുറക്കുക", "Open day details"),
     viewMonth = Copy("മാസം കാണുക", "View month"),
@@ -254,6 +282,9 @@ val MalayalamCopy: AppCopy = AppCopy(
     shareWith = Copy("പങ്കിടാൻ തിരഞ്ഞെടുക്കുക", "Share with"),
     legendFestival = Copy("ഉത്സവമുള്ള ദിവസം", "Festival day"),
     legendToday = Copy("ഇന്നത്തെ ദിവസം", "Today"),
+    legendFestivalShort = Copy("ഉത്സവം", "Festival"),
+    legendTodayShort = Copy("ഇന്ന്", "Today"),
+    legendHolidayShort = Copy("അവധി", "Holiday"),
     languageSection = Copy("ഭാഷ", "Language"),
     languageNativeOption = Copy("മലയാളം", "Malayalam"),
     languageEnglishOption = Copy("English", "English"),
@@ -392,6 +423,23 @@ val GujaratiCopy: AppCopy = AppCopy(
     festivalsCount = Copy("%1\$d તહેવારો", "%1\$d festivals"),
     festivalsCountOne = Copy("%1\$d તહેવાર", "%1\$d festival"),
     monthHighlights = Copy("મુખ્ય દિવસો", "Key dates"),
+    monthInfoTitle = Copy("આ મહિના વિશે", "About this month"),
+    monthInfoMarks = Copy("ચિહ્નો", "Marks"),
+    monthInfoHowTo = Copy("કેવી રીતે વાપરવું", "How to use"),
+    monthInfoData = Copy("ડેટા", "Data"),
+    tipTapDay = Copy(
+        "દિવસ પર ટૅપ કરો તો પંચાંગ અને સમય જોવા મળે.",
+        "Tap a day to see its panchang and timings."
+    ),
+    tipSwipe = Copy(
+        "મહિનો બદલવા ડાબે કે જમણે સ્વાઇપ કરો.",
+        "Swipe left or right to change the month."
+    ),
+    tipMonthTitle = Copy(
+        "કોઈપણ મહિનામાં જવા મહિનાના નામ પર ટૅપ કરો.",
+        "Tap the month title to jump to any month."
+    ),
+    noSpecialDays = Copy("આ મહિને કોઈ ખાસ દિવસ નથી", "No special days this month"),
     openMonth = Copy("%1\$s મહિનો કેલેન્ડરમાં ખોલો", "Open %1\$s in the calendar"),
     openDayDetails = Copy("દિવસની વિગતો ખોલો", "Open day details"),
     viewMonth = Copy("મહિનો જુઓ", "View month"),
@@ -403,6 +451,9 @@ val GujaratiCopy: AppCopy = AppCopy(
     shareWith = Copy("શેર કરવા માટે પસંદ કરો", "Share with"),
     legendFestival = Copy("તહેવારવાળો દિવસ", "Festival day"),
     legendToday = Copy("આજનો દિવસ", "Today"),
+    legendFestivalShort = Copy("તહેવાર", "Festival"),
+    legendTodayShort = Copy("આજે", "Today"),
+    legendHolidayShort = Copy("રજા", "Holiday"),
     languageSection = Copy("ભાષા", "Language"),
     languageNativeOption = Copy("ગુજરાતી", "Gujarati"),
     languageEnglishOption = Copy("English", "English"),
