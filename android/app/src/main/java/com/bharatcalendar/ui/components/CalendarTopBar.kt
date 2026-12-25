@@ -64,7 +64,7 @@ fun CalendarTopBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .statusBarsPadding()
-                .heightIn(min = 58.dp)
+                .heightIn(min = 48.dp)
                 .padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -100,7 +100,9 @@ fun CalendarTopBar(
                 Text(
                     text = strings.text(title),
                     style = MaterialTheme.typography.titleMedium.copy(
-                        fontFamily = com.bharatcalendar.ui.theme.NativeSerif
+                        fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+                        fontSize = 17.sp,
+                        lineHeight = 21.sp
                     ),
                     fontWeight = FontWeight.Bold,
                     color = accents.onMasthead,
@@ -117,8 +119,9 @@ fun CalendarTopBar(
                     Text(
                         text = eyebrow.uppercase(),
                         style = MaterialTheme.typography.labelSmall.copy(
-                            letterSpacing = 1.6.sp,
-                            fontSize = 11.sp
+                            letterSpacing = 1.5.sp,
+                            fontSize = 10.sp,
+                            lineHeight = 12.sp
                         ),
                         color = accents.onMasthead,
                         maxLines = 1

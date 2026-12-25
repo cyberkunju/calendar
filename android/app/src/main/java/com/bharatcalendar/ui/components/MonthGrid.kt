@@ -2,6 +2,7 @@ package com.bharatcalendar.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,13 +15,18 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -32,7 +38,6 @@ import androidx.compose.ui.unit.sp
 import com.bharatcalendar.data.local.DayEntity
 import com.bharatcalendar.data.local.FestivalEntity
 import com.bharatcalendar.ui.copy.Copy
-import com.bharatcalendar.ui.copy.CopyText
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
 import java.time.LocalDate
@@ -41,9 +46,10 @@ import java.time.YearMonth
 /**
  * Sunday-start seven-column table, ruled like a printed month page.
  *
- * Rows are auto-height, so large text makes the page taller rather than clipping.
- * Three short lines per cell carry the at-a-glance almanac; the full panchang lives
- * on the day page.
+ * With [fillHeight] the rows share the available height equally, so the whole month
+ * fits one screen without scrolling. Without it rows are auto-height (used by
+ * previews/tests). Three short lines per cell carry the at-a-glance almanac; the
+ * full panchang lives on the day page.
  */
 @Composable
 fun MonthGrid(
@@ -53,7 +59,8 @@ fun MonthGrid(
     today: LocalDate,
     selectedDate: LocalDate?,
     onOpenDay: (LocalDate) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    fillHeight: Boolean = false
 ) {
     val strings = LocalAppStrings.current
     val accents = LocalCalendarAccents.current
@@ -77,6 +84,7 @@ fun MonthGrid(
     Column(
         modifier = modifier
             .fillMaxWidth()
+            .then(if (fillHeight) Modifier.fillMaxHeight() else Modifier)
             .border(width = 0.8.dp, color = accents.ruleStrong)
     ) {
         if (traditionalMonthStarts.isNotEmpty()) {
@@ -84,8 +92,8 @@ fun MonthGrid(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(scheme.surfaceContainerLow)
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
+                    .padding(horizontal = 8.dp, vertical = 2.dp),
+                verticalArrangement = Arrangement.spacedBy(1.dp)
             ) {
                 traditionalMonthStarts.forEach { day ->
                     val date = LocalDate.ofEpochDay(day.epochDay)
@@ -112,7 +120,9 @@ fun MonthGrid(
                                 modifier = Modifier.padding(horizontal = 8.dp),
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     letterSpacing = 0.2.sp,
-                                    fontWeight = FontWeight.SemiBold
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 11.sp,
+                                    lineHeight = 14.sp
                                 ),
                                 color = accents.red,
                                 textAlign = TextAlign.Center,
@@ -135,7 +145,7 @@ fun MonthGrid(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(scheme.surfaceContainerLow)
-                .padding(vertical = 5.dp)
+                .padding(vertical = 3.dp)
         ) {
             repeat(7) { index ->
                 val weekday = strings.weekdayHeading(index)
@@ -148,7 +158,9 @@ fun MonthGrid(
                         .semantics { contentDescription = fullLabel },
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontWeight = FontWeight.SemiBold,
-                        letterSpacing = 0.2.sp
+                        letterSpacing = 0.2.sp,
+                        fontSize = 11.sp,
+                        lineHeight = 14.sp
                     ),
                     color = if (index == 0) accents.sunday else scheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -163,7 +175,10 @@ fun MonthGrid(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(IntrinsicSize.Min)
+                    .then(
+                        if (fillHeight) Modifier.weight(1f)
+                        else Modifier.height(IntrinsicSize.Min)
+                    )
             ) {
                 for (column in 0 until 7) {
                     if (column > 0) {
@@ -205,57 +220,65 @@ fun MonthGrid(
     }
 }
 
-/** Explains the print marks in words; colour is never the only carrier of meaning. */
+/**
+ * Compact one-line legend under the table plus the info button that opens the
+ * "About this month" sheet. Colour is never the only carrier of meaning.
+ */
 @Composable
-fun CalendarLegend(modifier: Modifier = Modifier) {
-    val strings = LocalAppStrings.current
-    val accents = LocalCalendarAccents.current
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        LegendRow(
-            swatch = { Box(Modifier.size(7.dp).background(accents.red)) },
-            text = strings.copy.legendFestival
-        )
-        LegendRow(
-            swatch = { Box(Modifier.size(11.dp).border(1.5.dp, accents.red)) },
-            text = strings.copy.legendToday
-        )
-        LegendRow(
-            swatch = { Box(Modifier.size(11.dp).background(accents.holidayWash)) },
-            text = strings.copy.publicHoliday
-        )
-    }
-}
-
-private fun String.takeGraphemes(max: Int): String {
-    val iterator = java.text.BreakIterator.getCharacterInstance(java.util.Locale.ROOT)
-    iterator.setText(this)
-    var end = iterator.next()
-    var count = 1
-    while (end != java.text.BreakIterator.DONE && count < max) {
-        end = iterator.next()
-        count++
-    }
-    return if (end == java.text.BreakIterator.DONE) this else substring(0, end)
-}
-
-@Composable
-private fun LegendRow(
-    swatch: @Composable () -> Unit,
-    text: Copy
+fun MonthLegendRow(
+    onInfo: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val strings = LocalAppStrings.current
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        swatch()
-        Spacer(Modifier.width(8.dp))
-        CopyText(
-            value = text,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            secondaryStyle = MaterialTheme.typography.labelSmall,
-            secondaryColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val accents = LocalCalendarAccents.current
+    val scheme = MaterialTheme.colorScheme
+    // At large text the full legend labels do not fit one line; use the short forms
+    // (the info sheet still spells out the full wording).
+    val compactLegend = LocalDensity.current.fontScale >= 1.25f
+    val festivalLabel = if (compactLegend) strings.copy.legendFestivalShort else strings.copy.legendFestival
+    val todayLabel = if (compactLegend) strings.copy.legendTodayShort else strings.copy.legendToday
+    val holidayLabel = if (compactLegend) strings.copy.legendHolidayShort else strings.copy.publicHoliday
+    Row(
+        modifier = modifier.fillMaxWidth().padding(vertical = 1.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(Modifier.size(7.dp).background(accents.red))
+        Spacer(Modifier.width(4.dp))
+        Text(
+            text = strings.text(festivalLabel),
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp),
+            color = scheme.onSurfaceVariant,
+            maxLines = 1
         )
+        Spacer(Modifier.width(10.dp))
+        Box(Modifier.size(10.dp).border(1.5.dp, accents.red))
+        Spacer(Modifier.width(4.dp))
+        Text(
+            text = strings.text(todayLabel),
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp),
+            color = scheme.onSurfaceVariant,
+            maxLines = 1
+        )
+        Spacer(Modifier.width(10.dp))
+        Box(Modifier.size(10.dp).background(accents.holidayWash))
+        Spacer(Modifier.width(4.dp))
+        Text(
+            text = strings.text(holidayLabel),
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp),
+            color = scheme.onSurfaceVariant,
+            maxLines = 1
+        )
+        Spacer(Modifier.weight(1f))
+        IconButton(
+            onClick = onInfo,
+            modifier = Modifier.size(40.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Info,
+                contentDescription = strings.text(strings.copy.monthInfoTitle),
+                tint = accents.red,
+                modifier = Modifier.size(20.dp)
+            )
+        }
     }
 }

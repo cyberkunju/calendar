@@ -1,4 +1,4 @@
-# Verification record — v1.2.0 (2026-12-25)
+# Verification record — v2.0.0 (2026-12-26)
 
 Environment: Windows 11, AMD Ryzen 7 7840HS, JDK 21.0.13, Android SDK 36
 (platform `android-36`, build-tools `36.0.0`), AGP 8.13.2, Gradle 8.13,
@@ -154,6 +154,27 @@ critical/high items fixed in v1.2.0:
   commit (embedded VCS revision checked).
 
 Deferred items are listed in [audit/README.md](audit/README.md).
+
+## 5c. Design v2 — clean white calendar, single-screen month (v2.0.0)
+
+- **Theme**: pure white page (`#FFFFFF`), ink `#161616`, red accent, light-grey
+  rules; dark mode near-black `#0E0E0F` with deep-maroon masthead. The cream/beige
+  paper palette is gone. See [design-v2.md](design-v2.md).
+- **Single-screen month**: the month page no longer scrolls. Today bar, month
+  masthead (with Today pill), era/counts line, key-date chips, a height-filling
+  ruled table (rows share the remaining height equally for 5- and 6-row months),
+  compact legend and info button all fit a 411×914 dp phone. Only the chip strip
+  scrolls horizontally when a month has more observances than fit.
+- **New interactions**: swipe left/right on the table to change month; tappable
+  key-date chips; Today pill when browsing another month; ⓘ info sheet with marks,
+  how-to tips, era and data.
+- **Cell tuning**: 27 sp numeral, 13.5 sp traditional day, 11 sp detail; a two-line
+  red name drops the nakshatra line so no cell exceeds four lines; compact scale at
+  ≥1.5× system font; short legend labels at ≥1.25×.
+- **Verified on the emulator** (Android 16, 1080×2400): Malayalam December 2026
+  (5 rows) and January 2027 (6 rows) fit without scrolling; info sheet; day page;
+  month picker; swipe; dark mode; Gujarati December 2026. Robolectric renders for
+  both flavours (light, dark, large text, Today, Festivals, Settings).
 
 ## 6. Emulator run (v1.2.0, 2026-12-25)
 
