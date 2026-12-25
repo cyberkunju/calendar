@@ -14,7 +14,7 @@ platform history with `main`; it is not a forked codebase. See
 | Dataset | `malayalam-2027.3` (1,096 days, 2026-01-01…2028-12-31) |
 | Calendar | Kollavarsham solar, 12 sidereal months, rule C |
 | Reference location | Thiruvananthapuram (8.5241 N, 76.9366 E) |
-| Release asset | `MalayalamCalendar-2027-v1.2.0-release.apk` |
+| Release asset | `MalayalamCalendar-2027-v2.0.0-release.apk` |
 
 ## Release checklist
 
@@ -30,18 +30,14 @@ platform history with `main`; it is not a forked codebase. See
 
 ## Current release
 
-**v1.2.0** — deep-audit edition. Five read-only audits (data, UI/UX, accessibility,
-state, performance; 120 findings) plus an emulator matrix. Highlights: Gujarati
-Diwali now follows Kartika Amavasya at pradosh and kshaya-Pratipada months start on
-day 1 (dataset `malayalam-2027.3`); honest 2026/2028 provenance; primary-festival
-priority; conflict notes shown; error states + working retry; request-keyed payloads;
-coverage clamping and out-of-range Today; SavedStateHandle restore; midnight ticker;
-DataStore corruption handler; search normalisation; "Cultural" filter by category;
-singular/plural counts; English key dates and nakshatras; XL red-dot festival marker;
-dialog system bars; 48 dp selectable filter tabs; search semantics; Gujarati Settings
-contents; WebP artwork; hoisted TextMeasurer; blocking lint; clean-tree build from
-the tagged commit. Full index: [`docs/audit/README.md`](../docs/audit/README.md).
-Signed with a local demo key (not Play production). See the repository
+**v2.0.0** — clean white calendar, single-screen month. The cream paper look is
+replaced by a pure-white page with red ink and a red masthead (near-black dark
+mode). The month page now fits one screen without scrolling: compact today bar,
+month masthead with a Today pill, era/counts line, tappable key-date chips, a
+height-filling ruled table, compact legend and an info sheet. Swipe left/right to
+change month; tap the month title to jump; tap ⓘ for marks, tips and data. See
+[`docs/design-v2.md`](../docs/design-v2.md). Dataset `malayalam-2027.3`. Signed with
+a local demo key (not Play production). See the repository
 [Releases](https://github.com/cyberkunju/calendar/releases) and
 [`docs/device-testing.md`](../docs/device-testing.md).
 
