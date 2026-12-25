@@ -414,7 +414,19 @@ def _kartak_start(ctx: CalendarContext, year: int) -> date:
 
 
 def _gen_diwali(ctx: CalendarContext, year: int) -> list[date]:
-    return [_kartak_start(ctx, year) - timedelta(days=1)]
+    """Diwali = the day whose pradosh window contains Kartika Amavasya.
+
+    Not simply "the day before Kartak 1": when the new moon falls during the
+    daytime (2026-11-09 12:32 IST, 2028-10-18 08:26 IST) Amavasya is current at
+    the previous evening's pradosh and the next sunset is already Shukla
+    Pratipada.  Drik, Prokerala and the Gujarat holiday lists put Diwali on that
+    pradosh day (2026-11-08, 2028-10-17); 2027 coincides because the new moon is
+    after sunset (19:06 IST).
+    """
+    start = _kartak_start(ctx, year)
+    window = [start - timedelta(days=i) for i in range(4, -1, -1)]
+    day = _day_with_amavasya_at_pradosh(ctx, window)
+    return _single_required(day, "Diwali", year)
 
 
 def _gen_bhai_beej(ctx: CalendarContext, year: int) -> list[date]:
@@ -435,11 +447,26 @@ def _gen_dev_diwali(ctx: CalendarContext, year: int) -> list[date]:
     return _single_required(day, "Dev Diwali", year)
 
 
+def _first_day_with_pradosh_tithi(
+    ctx: CalendarContext, days: list[date], tithi_index: int
+) -> date | None:
+    """First day on which ``tithi_index`` is current at any time in pradosh."""
+    for day in days:
+        start, end = ctx.panchanga.pradosh_window(day)
+        if ctx.panchanga.tithi_present(tithi_index, start, end):
+            return day
+    return None
+
+
 def _gen_pre_diwali_tithi(tithi_index: int):
     def generate(ctx: CalendarContext, year: int) -> list[date]:
-        diwali = _kartak_start(ctx, year) - timedelta(days=1)
+        diwali = _gen_diwali(ctx, year)[0]
         window = [diwali - timedelta(days=i) for i in range(5, -1, -1)]
-        day = _first_day_with_sunrise_tithi(ctx, window, tithi_index)
+        # Vagh Baras / Dhanteras / Kali Chaudas are observed on the day whose
+        # *pradosh* contains Krishna Dwadashi / Trayodashi / Chaturdashi.  Sunrise
+        # tithi is one day early whenever the tithi begins during the day (e.g.
+        # Dhanteras 2026-11-06, 2028-10-15).
+        day = _first_day_with_pradosh_tithi(ctx, window, tithi_index)
         return _single_required(day, f"pre-Diwali tithi {tithi_index}", year)
 
     return generate
@@ -624,7 +651,7 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="EASTER-COMPUTATIO",
             source_id="imd-rp-1948se-en",
             generator=_gen_good_friday,
-            status_other_years="reference-verified",
+            status_other_years="calculated",
             description_english="Friday before Western Easter (Gregorian computus).",
         ),
         FestivalRule(
@@ -636,7 +663,7 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="EASTER-COMPUTATIO",
             source_id="imd-rp-1948se-en",
             generator=_gen_easter,
-            status_other_years="reference-verified",
+            status_other_years="calculated",
             description_english="Western Easter Sunday (Gregorian computus).",
         ),
         FestivalRule(
@@ -704,7 +731,7 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="FIXED-NATIONAL",
             source_id="imd-rp-1948se-en",
             generator=_fixed_date_factory(1, 26),
-            status_other_years="reference-verified",
+            status_other_years="calculated",
             statutory=True,
         ),
         FestivalRule(
@@ -716,7 +743,7 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="FIXED-NATIONAL",
             source_id="imd-rp-1948se-en",
             generator=_fixed_date_factory(8, 15),
-            status_other_years="reference-verified",
+            status_other_years="calculated",
             statutory=True,
         ),
         FestivalRule(
@@ -728,7 +755,7 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="FIXED-NATIONAL",
             source_id="imd-rp-1948se-en",
             generator=_fixed_date_factory(10, 2),
-            status_other_years="reference-verified",
+            status_other_years="calculated",
             statutory=True,
         ),
         FestivalRule(
@@ -740,7 +767,7 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="FIXED-NATIONAL",
             source_id="imd-rp-1948se-en",
             generator=_fixed_date_factory(4, 14),
-            status_other_years="reference-verified",
+            status_other_years="calculated",
             statutory=True,
         ),
         FestivalRule(
@@ -752,7 +779,7 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="FIXED-NATIONAL",
             source_id="calendarlabs-kerala-2027",
             generator=_fixed_date_factory(5, 1),
-            status_other_years="reference-verified",
+            status_other_years="calculated",
             statutory=True,
         ),
         FestivalRule(
@@ -764,7 +791,7 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="FIXED-DATE",
             source_id="imd-rp-1948se-en",
             generator=_fixed_date_factory(12, 25),
-            status_other_years="reference-verified",
+            status_other_years="calculated",
             statutory=True,
         ),
     ]
@@ -859,7 +886,7 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="EASTER-COMPUTATIO",
             source_id="imd-rp-1948se-en",
             generator=_gen_good_friday,
-            status_other_years="reference-verified",
+            status_other_years="calculated",
         ),
         FestivalRule(
             key="chaitra-navratri-begins",
@@ -1069,7 +1096,7 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="FIXED-NATIONAL",
             source_id="imd-rp-1948se-en",
             generator=_fixed_date_factory(1, 26),
-            status_other_years="reference-verified",
+            status_other_years="calculated",
             statutory=True,
         ),
         FestivalRule(
@@ -1081,7 +1108,7 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="FIXED-NATIONAL",
             source_id="imd-rp-1948se-en",
             generator=_fixed_date_factory(8, 15),
-            status_other_years="reference-verified",
+            status_other_years="calculated",
             statutory=True,
         ),
         FestivalRule(
@@ -1093,7 +1120,7 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="FIXED-NATIONAL",
             source_id="imd-rp-1948se-en",
             generator=_fixed_date_factory(10, 2),
-            status_other_years="reference-verified",
+            status_other_years="calculated",
             statutory=True,
         ),
         FestivalRule(
@@ -1105,7 +1132,7 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="FIXED-NATIONAL",
             source_id="imd-rp-1948se-en",
             generator=_fixed_date_factory(4, 14),
-            status_other_years="reference-verified",
+            status_other_years="calculated",
             statutory=True,
         ),
         FestivalRule(
@@ -1117,7 +1144,7 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="FIXED-DATE",
             source_id="imd-rp-1948se-en",
             generator=_fixed_date_factory(12, 25),
-            status_other_years="reference-verified",
+            status_other_years="calculated",
             statutory=True,
         ),
     ]

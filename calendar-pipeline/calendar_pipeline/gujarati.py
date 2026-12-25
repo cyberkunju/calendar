@@ -65,11 +65,16 @@ class GujaratiMonthStart:
 class GujaratiDay:
     day: date
     month: GujaratiMonthStart
-    tithi_index: int  # 1..30
+    tithi_index: int  # 1..30 (sunrise tithi)
     paksha_index: int  # 1 = Shukla (Sud), 2 = Krishna (Vad)
     tithi_in_paksha: int  # 1..15
     traditional_day: int  # 1..30 amanta day number
     nakshatra_index: int  # 1..27
+    #: Paksha / tithi printed in the *regional date* (e.g. "Aso Sud 1").  Differs
+    #: from the sunrise paksha only on a kshaya-Pratipada month-start day, where
+    #: the sunrise tithi is Amavasya (30) but the regional date is Shukla 1.
+    traditional_paksha_index: int = 1
+    traditional_tithi_in_paksha: int = 1
 
 
 class GujaratiCalendar:
@@ -150,14 +155,19 @@ class GujaratiCalendar:
         tithi = self.panchanga.tithi_at_sunrise(when)
         paksha = 1 if tithi <= 15 else 2
         in_paksha = tithi if tithi <= 15 else tithi - 15
+        # Kshaya-Pratipada month start: the sunrise tithi is still Amavasya (30),
+        # but the regional date is the new month's Shukla Pratipada (day 1).
+        kshaya_start = when == month.start_day and tithi == 30
         return GujaratiDay(
             day=when,
             month=month,
             tithi_index=tithi,
             paksha_index=paksha,
             tithi_in_paksha=in_paksha,
-            traditional_day=tithi,
+            traditional_day=1 if kshaya_start else tithi,
             nakshatra_index=self.panchanga.nakshatra_at_sunrise(when),
+            traditional_paksha_index=1 if kshaya_start else paksha,
+            traditional_tithi_in_paksha=1 if kshaya_start else in_paksha,
         )
 
     def days_in_month(self, start: GujaratiMonthStart) -> list[date]:

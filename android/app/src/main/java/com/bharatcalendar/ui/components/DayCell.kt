@@ -5,7 +5,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -18,12 +21,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -60,6 +64,9 @@ fun DayCell(
     isToday: Boolean,
     isSelected: Boolean,
     onClick: () -> Unit,
+    // One measurer per month grid (hoisted by MonthGrid); the default keeps the
+    // composable usable on its own in previews/tests.
+    textMeasurer: TextMeasurer = rememberTextMeasurer(),
     modifier: Modifier = Modifier
 ) {
     val strings = LocalAppStrings.current
@@ -106,14 +113,12 @@ fun DayCell(
     }
 
     // --- measured text fitting -------------------------------------------------
-    val textMeasurer = rememberTextMeasurer()
-    val configuration = LocalConfiguration.current
+    val windowWidthPx = LocalWindowInfo.current.containerSize.width
     // Grid: 8dp page padding each side, 0.8dp border each side, six 0.6dp column
-    // rules, 3dp inner padding each side of a cell.
-    val cellInnerWidthPx = remember(configuration.screenWidthDp, density) {
-        with(density) {
-            (((configuration.screenWidthDp - 16f - 1.6f - 3.6f) / 7f) - 4f).dp.toPx()
-        }
+    // rules, 2dp inner padding each side of a cell.
+    val cellInnerWidthPx = remember(windowWidthPx, density) {
+        val widthDp = windowWidthPx / density.density
+        with(density) { (((widthDp - 16f - 1.6f - 3.6f) / 7f) - 4f).dp.toPx() }
     }
     // Red observances use the 11sp floor so more names fit on one line and
     // multi-word names break at the space instead of mid-word. Nakshatras stay
@@ -138,7 +143,9 @@ fun DayCell(
             softWrap = false
         ).size.width <= cellInnerWidthPx
 
-    val nakshatraText = day?.nakshatraNative?.takeIf { it.isNotBlank() }
+    val nakshatraText = strings.nakshatraCopy(day)
+        ?.let { strings.text(it) }
+        ?.takeIf { it.isNotBlank() }
     val nakshatraFits = remember(nakshatraText, nakshatraStyle, cellInnerWidthPx) {
         nakshatraText != null && fitsOneLine(nakshatraText, nakshatraStyle)
     }
@@ -156,10 +163,15 @@ fun DayCell(
     val tertiaryFits = remember(tertiary, tertiaryStyle, cellInnerWidthPx) {
         tertiary != null && fitsOneLine(tertiary, tertiaryStyle)
     }
-    // Red observances may wrap to two lines so the full name is visible; the
-    // longest names ellipsize here and appear in full in the month key-date strip
-    // and on the day page. A nakshatra-only tertiary already fits on one line.
-    val tertiaryMaxLines = if (tertiaryIsRed && !tertiaryFits) 2 else 1
+    // Red observances may wrap to two lines so the full name is visible. At larger
+    // text sizes a single long word is not split mid-word ("Amavasy / a"); it
+    // ellipsizes on one line instead and the full name stays in the month key-date
+    // strip and on the day page. Multi-word names still break at the space.
+    val tertiaryMaxLines = when {
+        !tertiaryIsRed || tertiaryFits -> 1
+        density.fontScale > 1.0f && tertiary?.contains(' ') != true -> 1
+        else -> 2
+    }
     // A fourth line is only justified when the third line is a red observance and
     // the nakshatra fits underneath. Ordinary days stay at three lines.
     val secondaryDetail = if (tertiary != null && tertiary != nakshatraText && nakshatraFits) {
@@ -229,6 +241,16 @@ fun DayCell(
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center
         )
+        if (!showTertiary && tertiaryIsRed) {
+            // Extra-large text hides the detail lines; a red dot keeps festival and
+            // holiday days visible at a glance (the legend explains the marker).
+            Box(
+                modifier = Modifier
+                    .padding(top = 3.dp)
+                    .size(6.dp)
+                    .background(if (isSelected) accents.onMasthead else accents.red, CircleShape)
+            )
+        }
         if (showTertiary && tertiary != null) {
             Text(
                 text = tertiary,

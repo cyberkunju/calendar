@@ -295,13 +295,36 @@ class LunarCalendar:
         return marked
 
     def _month_start_day(self, new_moon: datetime) -> date:
-        """First civil day whose sunrise is after the new-moon instant."""
+        """Civil day on which an amanta month begins.
+
+        Normally this is the first civil day whose sunrise is after the new-moon
+        instant (its sunrise tithi is Shukla Pratipada, 1).
+
+        When Shukla Pratipada is *kshaya* — it begins after that sunrise and ends
+        before the next one, so it touches no sunrise — the month still begins on
+        the civil day on which Pratipada starts, i.e. the new-moon day itself.
+        Drik Panchang and Prokerala's Gujarati calendar both print that day as the
+        new month's day 1 (with the sunrise tithi still shown as Amavasya); the
+        following day is day 2.  Without this rule the month would start on day 2
+        and day 1 would never exist (e.g. Aso 1 2027-09-30, Kartak 1 2028-10-18).
+        """
         day = new_moon.date() - timedelta(days=1)
         for _ in range(6):
             if self.panchanga.sunrise(day) > new_moon:
-                return day
+                break
             day += timedelta(days=1)
-        raise RuntimeError(f"could not find month start for new moon {new_moon}")  # pragma: no cover
+        else:  # pragma: no cover - defensive
+            raise RuntimeError(f"could not find month start for new moon {new_moon}")
+        try:
+            sunrise_tithi = self.panchanga.tithi_at_sunrise(day)
+        except KeyError:
+            # The padded window only caches sunrise tithis for coverage days;
+            # months that begin just before coverage need a direct lookup.
+            sunrise_tithi = self.panchanga.tithi_at(self.panchanga.sunrise(day))
+        if sunrise_tithi != 1:
+            # Pratipada is kshaya: the month starts on the day it begins.
+            return new_moon.date()
+        return day
 
     def month_for(self, day: date) -> LunarMonth:
         current = None

@@ -68,6 +68,67 @@ class DayRecord:
         return dict(self.__dict__)
 
 
+#: Regional-major festivals that should be the primary label when several
+#: festivals share a civil day.  National days rank next, then other observances.
+#: (Without this, the primary label fell back to alphabetical order and Onam 2026
+#: showed "Milad-un-Nabi", Vishu 2026/2028 showed "Ambedkar Jayanti".)
+_PRIMARY_RULE_KEYS = {
+    # Malayalam
+    "vishu",
+    "thiruvonam-onam",
+    "first-onam",
+    "deepavali-kerala",
+    "vijayadashami-vidyarambham",
+    "mahanavami",
+    "krishna-janmashtami",
+    "kerala-vinayaka-chaturthi",
+    "maha-shivaratri",
+    "id-ul-fitr",
+    "bakrid-id-ul-adha",
+    "christmas",
+    "guruvayur-ekadasi",
+    "mandala-pooja",
+    "makaravilakku",
+    "karkidaka-vavu",
+    "chingam-1",
+    "ashtami-rohini-kerala-sri-krishna-jayanthi",
+    # Gujarati
+    "uttarayan-makar-sankranti",
+    "holi-dhuleti",
+    "diwali-lakshmi-puja",
+    "bestu-varas-gujarati-new-year",
+    "dussehra-vijayadashami",
+    "shardiya-navratri-begins",
+    "chaitra-navratri-begins",
+    "janmashtami",
+    "ganesh-chaturthi",
+    "ram-navami",
+    "ramzan-id-ramazan-idul-fitr",
+    "raksha-bandhan",
+    "bhai-beej",
+    "dhanteras",
+    "kali-chaudas-roop-chaudas-naraka-chaturdashi",
+    "vagh-baras",
+    "labh-pancham",
+    "dev-diwali",
+    "durga-ashtami",
+    "vasant-panchami",
+    "holika-dahan",
+    "vasi-uttarayan",
+}
+
+
+def _festival_priority(key: str, category: str) -> int:
+    """Primary-label rank: regional major > national day > other observance."""
+    if key in _PRIMARY_RULE_KEYS:
+        return 100
+    if category == "national":
+        return 60
+    if category in {"religious", "cultural"}:
+        return 50
+    return 0
+
+
 @dataclass(frozen=True)
 class FestivalRecord:
     id: str
@@ -82,6 +143,10 @@ class FestivalRecord:
     descriptionNative: str | None = None
     descriptionEnglish: str | None = None
     ruleId: str = ""
+    #: Primary-label rank (higher wins) used to order same-day festivals.
+    priority: int = 0
+    #: Conflict note for review-needed rows (quotes both candidate dates).
+    notes: str | None = None
 
     def as_dict(self) -> dict:
         return dict(self.__dict__)
@@ -129,6 +194,8 @@ def build_festival_records(
                 descriptionNative=instance.description_native,
                 descriptionEnglish=instance.description_english,
                 ruleId=instance.rule_id,
+                priority=_festival_priority(instance.key, instance.category),
+                notes=instance.notes,
             )
         )
     records.sort(key=lambda r: (r.epochDay, r.id))
@@ -139,17 +206,20 @@ def _day_status(festivals: list[FestivalRecord]) -> str:
     """Aggregate per-day status using the maximum-status rule.
 
     Contract vocabulary for ``DayRecord.dataStatus`` is ``verified``,
-    ``calculated`` or ``review-needed``.  A day with no festival has no externally
-    verified content (its panchang fields are astronomically calculated for the
-    reference location), so it is ``calculated``.  A day that carries a
-    reference-verified festival is ``verified`` unless something on it is
-    ``review-needed``, which wins.
+    ``calculated`` or ``review-needed``.  The day takes the *weakest* component
+    status: any ``review-needed`` festival wins; otherwise any ``calculated``
+    festival makes the whole day ``calculated``; only a day whose every festival
+    is reference-verified is ``verified``.  A day with no festival has no
+    externally verified content (its panchang fields are astronomically
+    calculated for the reference location), so it is ``calculated``.
     """
     if not festivals:
         return "calculated"
     if any(f.verificationStatus == "review-needed" for f in festivals):
         return "review-needed"
-    if any(
+    if any(f.verificationStatus == "calculated" for f in festivals):
+        return "calculated"
+    if all(
         f.verificationStatus in {"reference-verified", "verified"} for f in festivals
     ):
         return "verified"
@@ -167,7 +237,17 @@ def build_day_records(
     records: list[DayRecord] = []
     for day in ctx.panchanga.days:
         key = epoch_day(day)
-        day_festivals = sorted(by_epoch.get(key, []), key=lambda f: f.id)
+        # Primary label: regional major first, then national days, then other
+        # observances; public holidays before non-holidays; then name for stability.
+        day_festivals = sorted(
+            by_epoch.get(key, []),
+            key=lambda f: (
+                -f.priority,
+                0 if f.isPublicHoliday else 1,
+                f.nameEnglish,
+                f.id,
+            ),
+        )
         tithi_index = ctx.panchanga.tithi_at_sunrise(day)
         nakshatra_index = ctx.panchanga.nakshatra_at_sunrise(day)
         paksha_native, paksha_english, tithi_native, tithi_english = tithi_display_names(
@@ -200,6 +280,15 @@ def build_day_records(
         else:
             guj = ctx.gujarati.day(day)
             guj_month = GUJARATI_MONTHS[guj.month.month_index - 1]
+            # The regional date uses the traditional paksha/tithi, which on a
+            # kshaya-Pratipada month-start day is Shukla 1 even though the sunrise
+            # tithi (shown in the panchang rows) is Amavasya.
+            (
+                trad_paksha_native,
+                trad_paksha_english,
+                _,
+                _,
+            ) = tithi_display_names(ctx.region.key, guj.traditional_paksha_index * 15 - 14)
             traditional = dict(
                 traditionalYear=guj.month.samvat_year,
                 traditionalYearLabelNative=(
@@ -211,11 +300,11 @@ def build_day_records(
                 traditionalDay=guj.traditional_day,
                 traditionalDateNative=(
                     f"{gujarati_number(guj.month.samvat_year)} {guj.month.native_name} "
-                    f"{paksha_native} {gujarati_number(guj.tithi_in_paksha)}"
+                    f"{trad_paksha_native} {gujarati_number(guj.traditional_tithi_in_paksha)}"
                 ),
                 traditionalDateEnglish=(
-                    f"{guj.tithi_in_paksha} {guj.month.english_name} "
-                    f"({paksha_english}) {guj.month.samvat_year}"
+                    f"{guj.traditional_tithi_in_paksha} {guj.month.english_name} "
+                    f"({trad_paksha_english}) {guj.month.samvat_year}"
                 ),
             )
             _ = guj_month

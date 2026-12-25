@@ -6,8 +6,8 @@ applications that the blueprint asks for first:
 
 | App | Package | Region | Calendar | 2027 dataset |
 |---|---|---|---|---|
-| Malayalam Calendar 2027 | `com.bharatcalendar.malayalam` | Kerala | Kollavarsham solar, 12 sidereal months | `malayalam-2027.2` |
-| Gujarati Calendar 2027 | `com.bharatcalendar.gujarati` | Gujarat | Vikram Samvat, amanta lunar, Kartakadi | `gujarati-2027.2` |
+| Malayalam Calendar 2027 | `com.bharatcalendar.malayalam` | Kerala | Kollavarsham solar, 12 sidereal months | `malayalam-2027.3` |
+| Gujarati Calendar 2027 | `com.bharatcalendar.gujarati` | Gujarat | Vikram Samvat, amanta lunar, Kartakadi | `gujarati-2027.3` |
 
 This is intentionally **not** 32 near-identical shipping apps yet. The architecture,
 data contract, build flavour machinery and accuracy process are in place for all 32;
@@ -55,8 +55,8 @@ The release APKs are about **2.3 MB** each including the full 2026–2028 datase
 Signed demo builds are in [`dist/`](dist/):
 
 ```powershell
-adb install -r dist\MalayalamCalendar-2027-v1.1.3-release.apk
-adb install -r dist\GujaratiCalendar-2027-v1.1.3-release.apk
+adb install -r dist\MalayalamCalendar-2027-v1.2.0-release.apk
+adb install -r dist\GujaratiCalendar-2027-v1.2.0-release.apk
 ```
 
 They are signed with a **local demo key** so they can be installed side by side;
@@ -147,7 +147,7 @@ Full audit trail, page-level citations and the source registry:
 │   ├── gujarati/
 │   └── reference/              researched 2027 festival CSVs, month starts, sources
 ├── docs/                       contract, accuracy notes, sources, UI/branching notes
-├── tests/pipeline/             150 pytest checks
+├── tests/pipeline/             158 pytest checks
 ├── tools/validate_seed.py      independent contract validator for app seeds
 ├── screenshots/                rendered screens (Robolectric native graphics)
 ├── branding/                   supplied logo concepts + derived launcher/store assets
@@ -213,14 +213,14 @@ Latest results:
 
 | Check | Result |
 |---|---|
-| Pipeline pytest | **150 passed**, ~30 s |
+| Pipeline pytest | **158 passed**, ~34 s |
 | Independent seed validator | 2 × 1,096 days, 76/93 festivals, 43 sources, full coverage |
-| Robolectric runtime seed tests | **5 per flavour**, both pass (real assets + Room + dataset-version update) |
+| Robolectric runtime seed tests | **9 per flavour**, both pass (real assets + Room + dataset-version update + coverage + search + priority + DB repair) |
 | Screenshot harness | **6 per flavour**, 12 PNGs with full app chrome |
 | Release build | both flavours succeed, R8 + resource shrinking |
 | Release APK size | ≈2.3 MB each (debug ≈19.9 MB) |
 | Lint | 0 errors after resource/API fixes |
-| Emulator run (v1.1.3) | **Android 16 (API 36), 1080×2400** — launch, grid, day page, favourite, share, month nav, search, language, dark mode, extra-large text, launcher icon; empty crash log |
+| Emulator run (v1.2.0) | **Android 16 (API 36), 1080×2400** — launch, grid, day page, favourite, share, month nav, search, language, dark mode, extra-large text, launcher icon, 200 % system font, 2029 clock, process-death restore; empty crash log |
 
 Evidence and limitation notes: [docs/verification.md](docs/verification.md) and
 [docs/device-testing.md](docs/device-testing.md).
@@ -231,6 +231,10 @@ The bundled Android 16 emulator now boots under WHPX. v1.1.3 was installed and
 exercised on it; device testing found and fixed four issues (Gujarati month-start
 duplicate, dark-mode masthead contrast, grid text truncation, selected-cell
 contrast). Device captures are in [docs/device-screenshots/](docs/device-screenshots/).
+
+v1.2.0 follows a five-track deep audit (data, UI/UX, accessibility/i18n, state,
+performance) — 120 findings, with the critical and high items fixed. See
+[docs/audit/README.md](docs/audit/README.md) for the index and disposition.
 
 **Still not verified:** a physical phone (OEM launcher masks, low-end cold start,
 real touch latency), Android 8–12, and native-speaker sign-off. Those remain the

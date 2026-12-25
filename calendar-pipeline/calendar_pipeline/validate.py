@@ -942,12 +942,13 @@ def validate_payload(
 
 
 def validate_region_files(region_key: str) -> tuple[dict, ValidationReport]:
+    from .anchors import anchors_for
     from .config import get_region
 
     region = get_region(region_key)
     paths = region.output_paths
     dataset = load_dataset(paths["json"])
-    report = validate_payload(dataset, paths["sqlite"])
+    report = validate_payload(dataset, paths["sqlite"], anchors_for(region_key))
     return dataset, report
 
 

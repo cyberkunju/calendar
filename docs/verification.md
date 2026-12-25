@@ -1,4 +1,4 @@
-# Verification record — v1.1.3 (2026-12-25)
+# Verification record — v1.2.0 (2026-12-25)
 
 Environment: Windows 11, AMD Ryzen 7 7840HS, JDK 21.0.13, Android SDK 36
 (platform `android-36`, build-tools `36.0.0`), AGP 8.13.2, Gradle 8.13,
@@ -11,10 +11,10 @@ $env:PYTHONPATH="$PWD\.pylibs;$PWD\calendar-pipeline"
 python -m pytest tests/pipeline -q
 ```
 
-Result: **150 passed, 0 failed, 6 warnings in 33 s**. Warnings are a Skyfield
+Result: **158 passed, 0 failed, 7 warnings in 34 s**. Warnings are a Skyfield
 NumPy 2.5 deprecation inside the astronomy library, not our code.
 
-Datasets (revision `.2`):
+Datasets (revision `.3`, generator 1.2.0):
 
 | Region | Days | Festivals | Sources | Coverage | Verification |
 |---|---:|---:|---:|---|---|
@@ -122,7 +122,35 @@ Final checksums:
 - 50 dp minimum touch cells; 48 dp minimum actions; 11 sp text floor; 13 sp
   body/label floor; no fake controls.
 
-## 6. Emulator run (v1.1.3, 2026-12-25)
+## 5b. Deep audit (v1.2.0)
+
+Five read-only audits (data, UI/UX, accessibility/i18n, state, performance) produced
+120 findings; the index and disposition is [audit/README.md](audit/README.md). The
+critical/high items fixed in v1.2.0:
+
+- **Gujarati calendar rules** — Diwali is now Kartika Amavasya at pradosh
+  (2026-11-08, 2027-10-29, 2028-10-17); the pre-Diwali sequence uses pradosh tithi;
+  kshaya-Pratipada months start on the new-moon day (7 starts, incl. Aso 1
+  2027-09-30 and Kartak 1 / VS 2085 / Bestu Varas 2028-10-18).
+- **Provenance** — 2026/2028 rule-generated festivals are `calculated`; `dataStatus`
+  is the weakest component; primary-festival ordering puts regional majors first;
+  `priority`, `ruleId` and conflict `notes` reach Room and the UI.
+- **State** — errors are caught per request and `retry()` works; payloads carry their
+  request key; navigation is clamped to coverage; out-of-range "today" has an explicit
+  state; `SavedStateHandle` restores month/search/filter/open day; midnight ticker;
+  DataStore corruption handler + non-fatal write failures; search normalisation;
+  "Cultural" filters the cultural category.
+- **UI/a11y** — singular/plural counts in three languages; English key dates and
+  nakshatras; XL red-dot festival marker; dialog system bars; 48 dp selectable filter
+  tabs; search field semantics; Gujarati Settings contents; day-cell description no
+  longer repeats the weekday; conflict notes shown for review-needed rows.
+- **Build** — WebP launcher artwork (−435–446 KB per APK); one TextMeasurer per grid;
+  blocking lint; stronger screenshot assertions; clean-tree build from the tagged
+  commit (embedded VCS revision checked).
+
+Deferred items are listed in [audit/README.md](audit/README.md).
+
+## 6. Emulator run (v1.2.0, 2026-12-25)
 
 The bundled Android 16 (API 36) emulator booted under WHPX. Both release APKs were
 installed and exercised: cold launch, month grid, day page, favourite toggle,
@@ -132,6 +160,14 @@ Device testing found and fixed four issues: Gujarati month-start banner duplicat
 dark-mode masthead contrast, grid text truncation, selected-cell contrast. Full
 report: [device-testing.md](device-testing.md); captures in
 [device-screenshots/](device-screenshots/).
+
+v1.2.0 was additionally exercised on the emulator for: English mode (English key
+dates, nakshatras, singular counts), Cultural filter (3 Malayalam cultural
+festivals), singular native counts, Gujarati Settings contents, the XL red-dot
+marker, the "at sunrise" caption, a 2029-01-01 device clock (lands on December 2028;
+Today shows the out-of-range card), and process-death restore (month + open day
+restored). A 200 % system font-scale run was also captured: grid numerals fit on
+411 dp; the top-bar eyebrow is now hidden at ≥1.5× to avoid clipping.
 
 ## 7. What was not verified (release blockers)
 

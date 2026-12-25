@@ -55,6 +55,7 @@ fun IndiaCalendarApp(
     val festivalsState by viewModel.festivalsState.collectAsStateWithLifecycle()
     val dayDetail by viewModel.dayDetail.collectAsStateWithLifecycle()
     val datasetInfo by viewModel.datasetInfo.collectAsStateWithLifecycle()
+    val datasetInfoError by viewModel.datasetInfoError.collectAsStateWithLifecycle()
     val globalError by viewModel.globalError.collectAsStateWithLifecycle()
 
     val copy = remember(regionConfig.id, regionConfig.uiLocale) {
@@ -95,7 +96,12 @@ fun IndiaCalendarApp(
                                 navController.navigate(CalendarRoutes.SETTINGS) { launchSingleTop = true }
                             }
                         },
-                        onBack = { navController.popBackStack() }
+                        onBack = {
+                            // Idempotent: a rapid double tap must pop only Settings.
+                            if (isSettingsRoute) {
+                                navController.popBackStack(CalendarRoutes.SETTINGS, inclusive = true)
+                            }
+                        }
                     )
                 },
                 bottomBar = {
@@ -123,7 +129,7 @@ fun IndiaCalendarApp(
                     ) {
                         composable(CalendarRoutes.CALENDAR) {
                             CalendarScreen(
-                                month = month,
+                                month = monthState.month,
                                 monthState = monthState,
                                 today = today,
                                 todayState = todayState,
@@ -144,7 +150,9 @@ fun IndiaCalendarApp(
                                 datasetInfo = datasetInfo,
                                 onOpenDay = viewModel::openDay,
                                 onViewMonth = {
-                                    viewModel.showMonth(YearMonth.from(todayState.date))
+                                    viewModel.showMonth(
+                                        CalendarCoverage.clampMonth(YearMonth.from(todayState.date))
+                                    )
                                     navigateToPrimary(CalendarRoutes.CALENDAR)
                                 },
                                 onRetry = viewModel::retry
@@ -169,9 +177,11 @@ fun IndiaCalendarApp(
                             SettingsScreen(
                                 settings = settings,
                                 datasetInfo = datasetInfo,
+                                datasetInfoError = datasetInfoError,
                                 onLanguageModeChange = viewModel::setLanguageMode,
                                 onThemeModeChange = viewModel::setThemeMode,
-                                onTextSizeChange = viewModel::setTextSize
+                                onTextSizeChange = viewModel::setTextSize,
+                                onRetry = viewModel::retry
                             )
                         }
                     }
@@ -194,3 +204,4 @@ fun IndiaCalendarApp(
         }
     }
 }
+

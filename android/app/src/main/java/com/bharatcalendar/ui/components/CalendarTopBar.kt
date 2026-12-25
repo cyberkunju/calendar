@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -106,7 +107,13 @@ fun CalendarTopBar(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
-                if (currentRoute == CalendarRoutes.CALENDAR) {
+                // The eyebrow is the English brand line under a native title. In
+                // English mode it would repeat the title, and at very large font
+                // scales it would be clipped by the masthead rule.
+                val showEyebrow = currentRoute == CalendarRoutes.CALENDAR &&
+                    !eyebrow.equals(strings.text(title), ignoreCase = true) &&
+                    LocalDensity.current.fontScale < 1.5f
+                if (showEyebrow) {
                     Text(
                         text = eyebrow.uppercase(),
                         style = MaterialTheme.typography.labelSmall.copy(

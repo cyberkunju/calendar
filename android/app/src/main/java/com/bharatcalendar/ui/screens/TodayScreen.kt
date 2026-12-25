@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bharatcalendar.model.DatasetInfo
 import com.bharatcalendar.ui.TodayUiState
+import com.bharatcalendar.ui.components.EmptyStateCard
 import com.bharatcalendar.ui.components.ErrorCard
 import com.bharatcalendar.ui.components.PrintFestivalItem
 import com.bharatcalendar.ui.components.PrintSectionTitle
@@ -76,6 +77,18 @@ fun TodayScreen(
                 technicalDetail = todayState.error,
                 onRetry = onRetry
             )
+            todayState.outOfRange -> {
+                // The device date is outside the bundled 2026-2028 edition. Show an
+                // explicit notice and a way to the nearest covered month instead of a
+                // half-empty almanac.
+                Spacer(Modifier.height(24.dp))
+                EmptyStateCard(
+                    title = strings.copy.noDataForMonth,
+                    body = strings.copy.aboutCoverage,
+                    actionLabel = strings.copy.viewMonth,
+                    onAction = onViewMonth
+                )
+            }
             else -> {
                 TodayHero(
                     todayState = todayState,

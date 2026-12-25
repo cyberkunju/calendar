@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -59,6 +60,8 @@ fun MonthGrid(
     val scheme = MaterialTheme.colorScheme
     val largeText = LocalDensity.current.fontScale >= 1.25f
     val daysByEpoch = days.associateBy { it.epochDay }
+    // One TextMeasurer for the whole grid instead of one per cell.
+    val textMeasurer = rememberTextMeasurer()
     val leadingBlanks = month.atDay(1).dayOfWeek.value % 7 // Sunday-first: Sun(7)->0
     val monthLength = month.lengthOfMonth()
     val rowCount = (leadingBlanks + monthLength + 6) / 7
@@ -182,7 +185,8 @@ fun MonthGrid(
                             isToday = date == today,
                             isSelected = date == selectedDate,
                             onClick = { onOpenDay(date) },
-                            modifier = Modifier.weight(1f).fillMaxHeight()
+                            modifier = Modifier.weight(1f).fillMaxHeight(),
+                            textMeasurer = textMeasurer
                         )
                     } else {
                         Box(
