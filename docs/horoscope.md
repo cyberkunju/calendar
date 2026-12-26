@@ -54,8 +54,9 @@ automatically.
 - Rashi picker: horizontally scrollable chips of the 12 rashis in the app language
   (മേടം … മീനം / મેષ … મીન / Aries … Pisces).
 - Period tabs: ദിവസം · മാസം · വർഷം (Daily · Monthly · Yearly), 48 dp, selectable.
-- Reading: a golden zodiac emblem (`ic_horoscope_emblem.xml`, 54 dp) beside the
-  rashi name and date label, rashi line, red section bands with body text,
+- Reading: the selected rashi's own zodiac glyph (46 sp, vermilion) in the 54 dp
+  slot beside the rashi name and date label, rashi line, red section bands with
+  body text,
   tarot card block (daily), lucky colour / lucky number chips (daily), and a source
   note (`kexhost.com · machine translated`, plus `Offline copy` when applicable).
 - Loading skeleton, translating indicator, error card with retry.
