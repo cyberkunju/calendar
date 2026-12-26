@@ -1,6 +1,5 @@
 package com.bharatcalendar.ui.screens
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -14,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -32,7 +32,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -40,7 +39,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.bharatcalendar.R
 import com.bharatcalendar.data.horoscope.HoroscopeContent
 import com.bharatcalendar.data.horoscope.HoroscopePeriod
 import com.bharatcalendar.data.horoscope.RashiSign
@@ -239,27 +237,29 @@ private fun HoroscopeContentColumn(
             .padding(horizontal = 16.dp)
             .padding(top = 10.dp, bottom = 28.dp)
     ) {
-        // Heading: zodiac emblem + native rashi name + date label
+        // Heading: the rashi's own zodiac glyph (large, in the old emblem's spot)
+        // + native rashi name + date label.
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Image(
-                painter = painterResource(id = R.drawable.ic_horoscope_emblem),
-                contentDescription = null,
-                modifier = Modifier.size(54.dp)
-            )
-            Spacer(Modifier.width(10.dp))
+            Box(
+                modifier = Modifier.size(54.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = content.sign.glyph,
+                    // Optical centring: the glyph's ink sits a touch high inside its
+                    // line box, so nudge it down to sit centred on the two-line heading.
+                    modifier = Modifier.offset(y = 1.dp),
+                    style = MaterialTheme.typography.headlineLarge.copy(
+                        fontSize = 46.sp,
+                        lineHeight = 50.sp
+                    ),
+                    color = accents.red,
+                    maxLines = 1
+                )
+            }
+            Spacer(Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.Bottom) {
-                    Text(
-                        text = content.sign.glyph,
-                        modifier = Modifier.padding(bottom = 2.dp),
-                        style = MaterialTheme.typography.headlineMedium.copy(
-                            fontSize = 30.sp,
-                            lineHeight = 34.sp
-                        ),
-                        color = accents.red,
-                        maxLines = 1
-                    )
-                    Spacer(Modifier.width(6.dp))
                     Text(
                         text = rashiName,
                         style = MaterialTheme.typography.headlineMedium.copy(

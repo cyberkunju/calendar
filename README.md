@@ -59,8 +59,8 @@ The release APKs are about **2.3 MB** each including the full 2026–2028 datase
 Signed demo builds are in [`dist/`](dist/):
 
 ```powershell
-adb install -r dist\MalayalamCalendar-2027-v2.1.0-release.apk
-adb install -r dist\GujaratiCalendar-2027-v2.1.0-release.apk
+adb install -r dist\MalayalamCalendar-2027-v2.1.1-release.apk
+adb install -r dist\GujaratiCalendar-2027-v2.1.1-release.apk
 ```
 
 They are signed with a **local demo key** so they can be installed side by side;
@@ -239,6 +239,8 @@ contrast). Device captures are in [docs/device-screenshots/](docs/device-screens
 v1.2.0 followed a five-track deep audit (data, UI/UX, accessibility/i18n, state,
 performance) — 120 findings, with the critical and high items fixed. See
 [docs/audit/README.md](docs/audit/README.md) for the index and disposition.
+
+**v2.1.1 — horoscope polish.** The round zodiac emblem on the horoscope heading is gone; the selected rashi's own glyph (♈ … ♓) now takes that 54 dp slot, large and optically centred. The masthead calendar mark and gear are now quiet flat cream icons instead of the gradient versions.
 
 **v2.1.0 — horoscope + illustrated icons.** A fourth bottom tab shows daily,
 monthly and yearly readings for all 12 rashis from the public kexhost API. The API

@@ -24,14 +24,15 @@ Selection is carried by the red top marker, the bold red label and full opacity
 
 | Element | File | Illustration |
 |---|---|---|
-| Brand mark | `ic_topbar_logo.xml` | Cream calendar page with a deep-maroon header band, gold rings and rule, red "1", gold sparkle — the app's small emblem on the vermilion masthead |
-| Settings | `ic_topbar_settings.xml` | Ornate eight-tooth gear: gold gradient with a cream hub and red centre |
+| Brand mark | `ic_topbar_logo.xml` | Quiet flat cream calendar outline: rounded body, two binding rings, header rule and a single gold "1" — no gradients, no sparkle (v2.1.1) |
+| Settings | `ic_topbar_settings.xml` | Flat cream eight-tooth gear with a cut-out hub — no gradient, no red centre (v2.1.1) |
 
-## Horoscope emblem
+## Rashi glyph in the horoscope heading
 
-`ic_horoscope_emblem.xml` (64×64 viewport, shown at 54 dp) — a golden zodiac wheel
-with twelve spokes, rim dots, a red eight-point star with a cream gem at its heart,
-and two sparkles. It sits beside the rashi name at the top of every reading.
+The circular zodiac emblem of v2.1.0 was removed in v2.1.1. In its place — the same
+54 dp slot at the left of the reading heading — sits the **selected rashi's own
+zodiac glyph**, large (46 sp) in vermilion, optically centred against the two-line
+heading (name + rashi line).
 
 ## Rashi glyphs (horoscope)
 
@@ -42,8 +43,8 @@ palette instead of the colour-emoji style:
 
 - **Rashi chips** show the glyph before the name (red on paper, cream on the
   selected red chip).
-- **Reading heading** shows the glyph large in red before the rashi name, next to
-  the golden zodiac emblem.
+- **Reading heading** shows the glyph large in red in the 54 dp slot before the
+  rashi name (replacing the old round emblem).
 
 The glyph strings live on `RashiSign.glyph` in `data/horoscope/HoroscopeModels.kt`.
 

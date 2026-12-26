@@ -1,39 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ornate gold gear with a cream hub and red centre, for the masthead. -->
+<!-- Masthead settings mark, quiet version: a flat cream gear with a cut-out hub.
+     No gradients, no red centre. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="32dp"
     android:height="32dp"
     android:viewportWidth="32"
     android:viewportHeight="32">
-
-    <path android:pathData="M13.53,5.69 L13.90,2.76 L18.10,2.76 L18.47,5.69 L21.54,6.96 L23.88,5.16 L26.84,8.12 L25.04,10.46 L26.31,13.53 L29.24,13.90 L29.24,18.10 L26.31,18.47 L25.04,21.54 L26.84,23.88 L23.88,26.84 L21.54,25.04 L18.47,26.31 L18.10,29.24 L13.90,29.24 L13.53,26.31 L10.46,25.04 L8.12,26.84 L5.16,23.88 L6.96,21.54 L5.69,18.47 L2.76,18.10 L2.76,13.90 L5.69,13.53 L6.96,10.46 L5.16,8.12 L8.12,5.16 L10.46,6.96 Z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:startX="6" android:startY="4"
-                android:endX="26" android:endY="28"
-                android:type="linear">
-                <item android:offset="0" android:color="#FFFFF59D" />
-                <item android:offset="0.45" android:color="#FFFFD54F" />
-                <item android:offset="1" android:color="#FFC9973B" />
-            </gradient>
-        </aapt:attr>
-    </path>
-    <path
-        android:fillColor="@android:color/transparent"
-        android:strokeColor="#FF8A6A1E"
-        android:strokeWidth="0.8"
-        android:strokeLineJoin="round"
-        android:pathData="M13.53,5.69 L13.90,2.76 L18.10,2.76 L18.47,5.69 L21.54,6.96 L23.88,5.16 L26.84,8.12 L25.04,10.46 L26.31,13.53 L29.24,13.90 L29.24,18.10 L26.31,18.47 L25.04,21.54 L26.84,23.88 L23.88,26.84 L21.54,25.04 L18.47,26.31 L18.10,29.24 L13.90,29.24 L13.53,26.31 L10.46,25.04 L8.12,26.84 L5.16,23.88 L6.96,21.54 L5.69,18.47 L2.76,18.10 L2.76,13.90 L5.69,13.53 L6.96,10.46 L5.16,8.12 L8.12,5.16 L10.46,6.96 Z" />
-
-    <!-- cream hub -->
     <path
         android:fillColor="#FFFFF8E7"
-        android:strokeColor="#FF8A6A1E"
-        android:strokeWidth="0.8"
-        android:pathData="M16,10.6 A5.4,5.4 0 1 1 15.99,10.6 Z" />
-    <!-- red centre -->
-    <path
-        android:fillColor="#FFC62828"
-        android:pathData="M16,13.4 A2.6,2.6 0 1 1 15.99,13.4 Z" />
+        android:fillType="evenOdd"
+        android:pathData="M13.53,5.69 L13.90,2.76 L18.10,2.76 L18.47,5.69 L21.54,6.96 L23.88,5.16 L26.84,8.12 L25.04,10.46 L26.31,13.53 L29.24,13.90 L29.24,18.10 L26.31,18.47 L25.04,21.54 L26.84,23.88 L23.88,26.84 L21.54,25.04 L18.47,26.31 L18.10,29.24 L13.90,29.24 L13.53,26.31 L10.46,25.04 L8.12,26.84 L5.16,23.88 L6.96,21.54 L5.69,18.47 L2.76,18.10 L2.76,13.90 L5.69,13.53 L6.96,10.46 L5.16,8.12 L8.12,5.16 L10.46,6.96 Z M16,11.2 A4.8,4.8 0 1 1 15.99,11.2 Z" />
 </vector>
