@@ -1,4 +1,4 @@
-# Verification record — v2.1.1 (2026-12-26)
+# Verification record — v2.1.2 (2026-12-26)
 
 Environment: Windows 11, AMD Ryzen 7 7840HS, JDK 21.0.13, Android SDK 36
 (platform `android-36`, build-tools `36.0.0`), AGP 8.13.2, Gradle 8.13,
@@ -85,13 +85,11 @@ is part of the review gate.
   advisories and unused-API attributes.
 - Both release builds succeed with R8 and resource shrinking.
 - Release APK size: **1,911,868 bytes** (Malayalam) /
-  **1,932,348 bytes** (Gujarati) — v2.1.0 was 1,916,412 / 1,940,988; v2.1.1 removes
-  the round emblem drawable and simplifies the masthead icons. Includes the
-  ~1.3 MB JSON, the Noto Serif regional font and custom vector icons. Screenshots
-  do not ship.
+  **1,932,348 bytes** (Gujarati). Includes the ~1.3 MB JSON, the Noto Serif
+  regional font and custom vector icons. Screenshots do not ship.
 - Debug APK: ≈20.6 MB.
 - Build provenance: both APKs were built from a clean tree at the tagged commit
-  (`malayalam-v2.1.1` → `d4f3ec4`, `gujarati-v2.1.1` → `e34752e`); the embedded
+  (`malayalam-v2.1.2` → `6d1ff26`, `gujarati-v2.1.2` → `dbcfd75`); the embedded
   `META-INF/version-control-info.textproto` revision equals the tag commit.
 - APKs are zipaligned and signed with a local demo key; `apksigner verify`
   confirms v2 + v3 signatures.
@@ -99,8 +97,8 @@ is part of the review gate.
 Final checksums:
 
 ```
-e70181f16b7776b074fb113066c91e357f8329a64954cf11b994c159520d9f97  GujaratiCalendar-2027-v2.1.1-release.apk
-d836c480e287286c3981973b3b0bc9064d5d3008163c3f579ee9923faaadbb86  MalayalamCalendar-2027-v2.1.1-release.apk
+4ec5a94f0367f4e534bcc4932622f478b0856e3584cab89c5bb218a06bcacb74  GujaratiCalendar-2027-v2.1.2-release.apk
+4c91e16bee6da4b21bd58454b37685371ff83c1b107faed6bf5ae4b73fd44f3c  MalayalamCalendar-2027-v2.1.2-release.apk
 ```
 
 ## 5. What was verified for the redesign
@@ -229,6 +227,14 @@ Robolectric screenshots for both flavours.
   with quiet masthead — verified; empty crash log. Robolectric screenshots
   regenerated for both flavours (7 per flavour); 9 runtime + 7 screenshot tests per
   flavour, 0 failures.
+
+## 5f. v2.1.2 — glyph optical centring
+
+Measured on-device (pixel ink bounds of the glyph vs the heading's name + rashi
+line): the glyph ink sat +2.1 dp (Aries) to +5 dp (descender glyphs) below the
+heading ink centre. The glyph is now lifted 1.5 dp (`Modifier.offset(y = (-1.5).dp)`).
+After: Aries −0.6 dp, Cancer −0.2 dp. All twelve rashis measured; the remaining
+spread is ±2 dp (descender glyphs ♌ ♍ ♏ ♑ sit slightly lower by design).
 
 ## 6. Emulator run (v1.2.0, 2026-12-25)
 
