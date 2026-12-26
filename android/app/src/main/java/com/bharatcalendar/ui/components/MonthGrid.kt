@@ -5,11 +5,13 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -33,11 +35,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bharatcalendar.data.local.DayEntity
 import com.bharatcalendar.data.local.FestivalEntity
 import com.bharatcalendar.ui.copy.Copy
+import com.bharatcalendar.R
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
 import java.time.LocalDate
@@ -81,10 +86,21 @@ fun MonthGrid(
             (index == 0 || days[index - 1].traditionalMonthIndex != day.traditionalMonthIndex)
     }
 
-    Column(
+    BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
             .then(if (fillHeight) Modifier.fillMaxHeight() else Modifier)
+    ) {
+    // Rows share the remaining height; the row height tells the cell how dense it
+    // may be (6-row months are tighter than 5-row months).
+    val rowHeight: Dp = if (fillHeight) {
+        ((maxHeight - 46.dp) / rowCount).coerceAtLeast(64.dp)
+    } else {
+        105.dp
+    }
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
             .border(width = 0.8.dp, color = accents.ruleStrong)
     ) {
         if (traditionalMonthStarts.isNotEmpty()) {
@@ -157,12 +173,12 @@ fun MonthGrid(
                         .weight(1f)
                         .semantics { contentDescription = fullLabel },
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         letterSpacing = 0.2.sp,
-                        fontSize = 11.sp,
+                        fontSize = 11.5.sp,
                         lineHeight = 14.sp
                     ),
-                    color = if (index == 0) accents.sunday else scheme.onSurfaceVariant,
+                    color = if (index == 0) accents.sunday else scheme.onSurface,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -201,7 +217,8 @@ fun MonthGrid(
                             isSelected = date == selectedDate,
                             onClick = { onOpenDay(date) },
                             modifier = Modifier.weight(1f).fillMaxHeight(),
-                            textMeasurer = textMeasurer
+                            textMeasurer = textMeasurer,
+                            rowHeight = rowHeight
                         )
                     } else {
                         Box(
@@ -217,6 +234,7 @@ fun MonthGrid(
                 HorizontalDivider(color = accents.rule, thickness = 0.6.dp)
             }
         }
+    }
     }
 }
 
@@ -274,10 +292,10 @@ fun MonthLegendRow(
             modifier = Modifier.size(40.dp)
         ) {
             Icon(
-                imageVector = Icons.Outlined.Info,
+                painter = painterResource(id = R.drawable.ic_info_art),
                 contentDescription = strings.text(strings.copy.monthInfoTitle),
                 tint = accents.red,
-                modifier = Modifier.size(20.dp)
+                modifier = Modifier.size(22.dp)
             )
         }
     }

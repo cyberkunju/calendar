@@ -1,0 +1,469 @@
+package com.bharatcalendar.ui.screens
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.bharatcalendar.R
+import com.bharatcalendar.data.horoscope.HoroscopeContent
+import com.bharatcalendar.data.horoscope.HoroscopePeriod
+import com.bharatcalendar.data.horoscope.RashiSign
+import com.bharatcalendar.model.AppLanguageMode
+import com.bharatcalendar.ui.HoroscopeUiState
+import com.bharatcalendar.ui.components.ErrorCard
+import com.bharatcalendar.ui.components.PrintSectionTitle
+import com.bharatcalendar.ui.components.SkeletonLine
+import com.bharatcalendar.ui.copy.AppCopy
+import com.bharatcalendar.ui.copy.Copy
+import com.bharatcalendar.ui.copy.LocalAppStrings
+import com.bharatcalendar.ui.theme.LocalCalendarAccents
+
+/**
+ * Horoscope destination: pick a rashi, pick daily / monthly / yearly, read the
+ * phalam. Text comes from the public kexhost API (English) and is machine-translated
+ * into the app language when the app is in Malayalam or Gujarati.
+ */
+@Composable
+fun HoroscopeScreen(
+    state: HoroscopeUiState,
+    regionId: String,
+    onSelectSign: (RashiSign) -> Unit,
+    onSelectPeriod: (HoroscopePeriod) -> Unit,
+    onRetry: () -> Unit
+) {
+    val strings = LocalAppStrings.current
+    val scheme = MaterialTheme.colorScheme
+    val accents = LocalCalendarAccents.current
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        // --- rashi picker ------------------------------------------------------
+        Text(
+            text = strings.text(strings.copy.horoscopeChooseSign),
+            modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 4.dp),
+            style = MaterialTheme.typography.labelSmall.copy(
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.0.sp,
+                fontSize = 11.sp
+            ),
+            color = accents.red
+        )
+        LazyRow(
+            modifier = Modifier.fillMaxWidth(),
+            contentPadding = PaddingValues(horizontal = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            items(RashiSign.entries, key = { it.apiKey }) { sign ->
+                RashiChip(
+                    sign = sign,
+                    regionId = regionId,
+                    selected = sign == state.sign,
+                    onClick = { onSelectSign(sign) }
+                )
+            }
+        }
+
+        Spacer(Modifier.height(6.dp))
+
+        // --- period tabs -------------------------------------------------------
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp)
+                .selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(0.dp)
+        ) {
+            HoroscopePeriod.entries.forEach { period ->
+                val selected = period == state.period
+                val label = when (period) {
+                    HoroscopePeriod.DAILY -> strings.copy.horoscopeDaily
+                    HoroscopePeriod.MONTHLY -> strings.copy.horoscopeMonthly
+                    HoroscopePeriod.YEARLY -> strings.copy.horoscopeYearly
+                }
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .selectable(
+                            selected = selected,
+                            role = Role.Tab,
+                            onClick = { onSelectPeriod(period) }
+                        )
+                        .padding(top = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = strings.text(label),
+                        style = MaterialTheme.typography.labelLarge.copy(
+                            fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                        ),
+                        color = if (selected) accents.red else scheme.onSurfaceVariant,
+                        maxLines = 1
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    HorizontalDivider(
+                        color = if (selected) accents.red else accents.rule,
+                        thickness = if (selected) 2.dp else 0.6.dp
+                    )
+                }
+            }
+        }
+
+        // --- content -----------------------------------------------------------
+        when {
+            state.loading -> HoroscopeSkeleton()
+            state.error != null -> ErrorCard(
+                title = strings.copy.horoscopeErrorTitle,
+                body = strings.copy.horoscopeErrorBody,
+                technicalDetail = null,
+                onRetry = onRetry,
+                modifier = Modifier.padding(14.dp)
+            )
+            state.content != null -> HoroscopeContentColumn(
+                content = state.content,
+                state = state,
+                regionId = regionId,
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
+}
+
+@Composable
+private fun RashiChip(
+    sign: RashiSign,
+    regionId: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    val strings = LocalAppStrings.current
+    val scheme = MaterialTheme.colorScheme
+    val accents = LocalCalendarAccents.current
+    val label = if (strings.mode == AppLanguageMode.ENGLISH) sign.englishName else sign.nativeName(regionId)
+    Box(
+        modifier = Modifier
+            .heightIn(min = 44.dp)
+            .clip(RoundedCornerShape(50))
+            .background(if (selected) accents.masthead else scheme.surfaceContainerLow)
+            .border(
+                width = 1.dp,
+                color = if (selected) accents.masthead else accents.rule,
+                shape = RoundedCornerShape(50)
+            )
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .padding(horizontal = 14.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge.copy(
+                fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                fontSize = 14.sp
+            ),
+            color = if (selected) accents.onMasthead else scheme.onSurface,
+            maxLines = 1
+        )
+    }
+}
+
+@Composable
+private fun HoroscopeContentColumn(
+    content: HoroscopeContent,
+    state: HoroscopeUiState,
+    regionId: String,
+    modifier: Modifier = Modifier
+) {
+    val strings = LocalAppStrings.current
+    val scheme = MaterialTheme.colorScheme
+    val accents = LocalCalendarAccents.current
+    val rashiName = if (strings.mode == AppLanguageMode.ENGLISH) {
+        content.sign.englishName
+    } else {
+        content.sign.nativeName(regionId)
+    }
+    val isEnglish = state.language == AppLanguageMode.ENGLISH
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp)
+            .padding(top = 10.dp, bottom = 28.dp)
+    ) {
+        // Heading: zodiac emblem + native rashi name + date label
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Image(
+                painter = painterResource(id = R.drawable.ic_horoscope_emblem),
+                contentDescription = null,
+                modifier = Modifier.size(54.dp)
+            )
+            Spacer(Modifier.width(10.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(
+                        text = rashiName,
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+                            fontWeight = FontWeight.Bold
+                        ),
+                        color = scheme.onSurface,
+                        maxLines = 1
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = content.dateLabel,
+                        modifier = Modifier.padding(bottom = 4.dp),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = accents.red,
+                        maxLines = 2
+                    )
+                }
+                if (content.rashiLine.isNotBlank()) {
+                    Text(
+                        text = content.rashiLine,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = scheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+
+        if (state.translating) {
+            Spacer(Modifier.height(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(14.dp),
+                    strokeWidth = 2.dp,
+                    color = accents.red
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = strings.text(strings.copy.horoscopeTranslating),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = accents.red
+                )
+            }
+        } else if (!isEnglish && !content.translated) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = strings.text(strings.copy.horoscopeEnglishFallback),
+                style = MaterialTheme.typography.labelSmall,
+                color = accents.red
+            )
+        }
+
+        Spacer(Modifier.height(10.dp))
+        HorizontalDivider(color = accents.red, thickness = 2.dp)
+        Spacer(Modifier.height(4.dp))
+
+        // Sections
+        content.sections.forEach { section ->
+            Spacer(Modifier.height(10.dp))
+            PrintSectionTitle(sectionTitle(section.key, strings.copy))
+            Text(
+                text = section.body,
+                modifier = Modifier.padding(top = 8.dp),
+                style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 22.sp),
+                color = scheme.onSurface
+            )
+        }
+
+        // Tarot (daily)
+        if (content.period == HoroscopePeriod.DAILY && !content.tarotBody.isNullOrBlank()) {
+            Spacer(Modifier.height(14.dp))
+            PrintSectionTitle(strings.copy.horoscopeTarot)
+            if (!content.tarotCard.isNullOrBlank()) {
+                Text(
+                    text = content.tarotCard,
+                    modifier = Modifier.padding(top = 8.dp),
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+                        fontWeight = FontWeight.Bold
+                    ),
+                    color = accents.red
+                )
+            }
+            Text(
+                text = content.tarotBody,
+                modifier = Modifier.padding(top = 4.dp),
+                style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 22.sp),
+                color = scheme.onSurface
+            )
+            TarotSub(strings.copy.horoscopeTarotCareer, content.tarotCareer)
+            TarotSub(strings.copy.horoscopeTarotLove, content.tarotLove)
+            TarotSub(strings.copy.horoscopeTarotHealth, content.tarotHealth)
+        }
+
+        // Today at a glance (daily)
+        if (content.period == HoroscopePeriod.DAILY &&
+            (content.luckyColour != null || content.luckyNumber != null)
+        ) {
+            Spacer(Modifier.height(14.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                content.luckyColour?.let { colour ->
+                    GlanceChip(
+                        label = strings.text(strings.copy.horoscopeLuckyColour),
+                        value = colour,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                content.luckyNumber?.let { number ->
+                    GlanceChip(
+                        label = strings.text(strings.copy.horoscopeLuckyNumber),
+                        value = number.toString(),
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+        }
+
+        Spacer(Modifier.height(16.dp))
+        HorizontalDivider(color = accents.rule, thickness = 0.7.dp)
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = buildString {
+                append(strings.text(strings.copy.horoscopeSource))
+                if (content.offline) {
+                    append(" · ")
+                    append(strings.text(strings.copy.horoscopeOffline))
+                }
+            },
+            style = MaterialTheme.typography.labelSmall,
+            color = scheme.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
+private fun TarotSub(label: Copy, body: String?) {
+    if (body.isNullOrBlank()) return
+    val strings = LocalAppStrings.current
+    val scheme = MaterialTheme.colorScheme
+    val accents = LocalCalendarAccents.current
+    Column(modifier = Modifier.padding(top = 8.dp)) {
+        Text(
+            text = strings.text(label).uppercase(),
+            style = MaterialTheme.typography.labelSmall.copy(
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.8.sp,
+                fontSize = 11.sp
+            ),
+            color = accents.red
+        )
+        Text(
+            text = body,
+            modifier = Modifier.padding(top = 2.dp),
+            style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 22.sp),
+            color = scheme.onSurface
+        )
+    }
+}
+
+@Composable
+private fun GlanceChip(label: String, value: String, modifier: Modifier = Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    val accents = LocalCalendarAccents.current
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(8.dp))
+            .background(accents.holidayWash)
+            .padding(horizontal = 12.dp, vertical = 8.dp)
+    ) {
+        Text(
+            text = label.uppercase(),
+            style = MaterialTheme.typography.labelSmall.copy(
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.8.sp,
+                fontSize = 10.sp
+            ),
+            color = accents.red
+        )
+        Text(
+            text = value,
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+            color = scheme.onSurface
+        )
+    }
+}
+
+@Composable
+private fun HoroscopeSkeleton() {
+    val scheme = MaterialTheme.colorScheme
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        SkeletonLine(widthFraction = 0.45f, height = 26.dp)
+        SkeletonLine(widthFraction = 0.7f, height = 14.dp)
+        Spacer(Modifier.height(6.dp))
+        repeat(3) {
+            SkeletonLine(widthFraction = 0.35f, height = 18.dp)
+            SkeletonLine(widthFraction = 1f, height = 12.dp)
+            SkeletonLine(widthFraction = 0.95f, height = 12.dp)
+            SkeletonLine(widthFraction = 0.8f, height = 12.dp)
+            Spacer(Modifier.height(4.dp))
+        }
+    }
+    @Suppress("UNUSED_VARIABLE")
+    val unused = scheme
+}
+
+private fun sectionTitle(key: String, copy: AppCopy): Copy = when (key) {
+    "positive" -> copy.horoscopePositive
+    "negative" -> copy.horoscopeNegative
+    "career" -> copy.horoscopeCareer
+    "love" -> copy.horoscopeLove
+    "health" -> copy.horoscopeHealth
+    "general" -> copy.horoscopeGeneral
+    "finance" -> copy.horoscopeFinance
+    "family" -> copy.horoscopeFamily
+    "advice" -> copy.horoscopeAdvice
+    "business" -> copy.horoscopeBusiness
+    "property" -> copy.horoscopeProperty
+    "education" -> copy.horoscopeEducation
+    "marriage" -> copy.horoscopeMarriage
+    "remedies" -> copy.horoscopeRemedies
+    else -> Copy(key.replaceFirstChar { it.uppercase() }, key.replaceFirstChar { it.uppercase() })
+}

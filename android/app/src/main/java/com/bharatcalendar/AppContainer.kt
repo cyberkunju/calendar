@@ -3,6 +3,7 @@ package com.bharatcalendar
 import android.content.Context
 import com.bharatcalendar.data.CalendarRepository
 import com.bharatcalendar.data.SettingsRepository
+import com.bharatcalendar.data.horoscope.HoroscopeRepository
 import com.bharatcalendar.data.local.CalendarDatabase
 import com.bharatcalendar.model.RegionConfig
 
@@ -23,6 +24,11 @@ class AppContainer(context: Context) {
 
     val settingsRepository: SettingsRepository by lazy {
         SettingsRepository(applicationContext)
+    }
+
+    /** Online horoscope (kexhost API) + on-device translation cache. */
+    val horoscopeRepository: HoroscopeRepository by lazy {
+        HoroscopeRepository(applicationContext, BuildConfig.REGION_ID)
     }
 
     val regionConfig: RegionConfig = RegionConfig(

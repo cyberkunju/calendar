@@ -32,11 +32,13 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bharatcalendar.model.AppLanguageMode
 import com.bharatcalendar.ui.TodayUiState
 import com.bharatcalendar.ui.copy.CopyText
+import com.bharatcalendar.R
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
 import java.time.YearMonth
@@ -392,14 +394,12 @@ private fun MonthArrow(
         modifier = Modifier.size(48.dp)
     ) {
         Icon(
-            imageVector = if (previous) {
-                Icons.AutoMirrored.Outlined.KeyboardArrowLeft
-            } else {
-                Icons.AutoMirrored.Outlined.KeyboardArrowRight
-            },
+            painter = painterResource(
+                id = if (previous) R.drawable.ic_chevron_left_art else R.drawable.ic_chevron_right_art
+            ),
             contentDescription = description,
             tint = if (enabled) accents.red else scheme.onSurfaceVariant.copy(alpha = 0.38f),
-            modifier = Modifier.size(28.dp)
+            modifier = Modifier.size(26.dp)
         )
     }
 }

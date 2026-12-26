@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Horoscope emblem: a golden zodiac wheel with twelve spokes, rim dots and a
+     red eight-point star at its heart. Used on the Horoscope screen. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+
+    <!-- outer ring -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFD9A22B"
+        android:strokeWidth="2.0"
+        android:pathData="M32,2.4 A29.6,29.6 0 1 1 31.99,2.4 Z" />
+    <!-- second ring -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFE0A82E"
+        android:strokeWidth="1.2"
+        android:pathData="M32,6.5 A25.5,25.5 0 1 1 31.99,6.5 Z" />
+    <!-- spokes -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFD9A22B"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:pathData="M32.00,12.60 L32.00,6.50 M41.70,15.20 L44.75,9.92 M48.80,22.30 L54.08,19.25 M51.40,32.00 L57.50,32.00 M48.80,41.70 L54.08,44.75 M41.70,48.80 L44.75,54.08 M32.00,51.40 L32.00,57.50 M22.30,48.80 L19.25,54.08 M15.20,41.70 L9.92,44.75 M12.60,32.00 L6.50,32.00 M15.20,22.30 L9.92,19.25 M22.30,15.20 L19.25,9.92" />
+    <!-- rim dots -->
+    <path
+        android:fillColor="#FFE8A317"
+        android:pathData="M38.04,5.53 a1.05,1.05 0 1 0 2.1,0 a1.05,1.05 0 1 0 -2.1,0 M50.32,12.63 a1.05,1.05 0 1 0 2.1,0 a1.05,1.05 0 1 0 -2.1,0 M57.42,24.91 a1.05,1.05 0 1 0 2.1,0 a1.05,1.05 0 1 0 -2.1,0 M57.42,39.09 a1.05,1.05 0 1 0 2.1,0 a1.05,1.05 0 1 0 -2.1,0 M50.32,51.37 a1.05,1.05 0 1 0 2.1,0 a1.05,1.05 0 1 0 -2.1,0 M38.04,58.47 a1.05,1.05 0 1 0 2.1,0 a1.05,1.05 0 1 0 -2.1,0 M23.86,58.47 a1.05,1.05 0 1 0 2.1,0 a1.05,1.05 0 1 0 -2.1,0 M11.58,51.37 a1.05,1.05 0 1 0 2.1,0 a1.05,1.05 0 1 0 -2.1,0 M4.48,39.09 a1.05,1.05 0 1 0 2.1,0 a1.05,1.05 0 1 0 -2.1,0 M4.48,24.91 a1.05,1.05 0 1 0 2.1,0 a1.05,1.05 0 1 0 -2.1,0 M11.58,12.63 a1.05,1.05 0 1 0 2.1,0 a1.05,1.05 0 1 0 -2.1,0 M23.86,5.53 a1.05,1.05 0 1 0 2.1,0 a1.05,1.05 0 1 0 -2.1,0" />
+    <!-- inner ring -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFE0A82E"
+        android:strokeWidth="1.4"
+        android:pathData="M32,12.8 A19.2,19.2 0 1 1 31.99,12.8 Z" />
+
+    <!-- red eight-point star -->
+    <path android:pathData="M32.00,15.50 L34.60,25.72 L43.67,20.33 L38.28,29.40 L48.50,32.00 L38.28,34.60 L43.67,43.67 L34.60,38.28 L32.00,48.50 L29.40,38.28 L20.33,43.67 L25.72,34.60 L15.50,32.00 L25.72,29.40 L20.33,20.33 L29.40,25.72 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="32" android:startY="15.5"
+                android:endX="32" android:endY="48.5"
+                android:type="linear">
+                <item android:offset="0" android:color="#FFFF5252" />
+                <item android:offset="0.55" android:color="#FFD32F2F" />
+                <item android:offset="1" android:color="#FF8E1B1B" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFD54F"
+        android:strokeWidth="1.0"
+        android:strokeLineJoin="round"
+        android:pathData="M32.00,15.50 L34.60,25.72 L43.67,20.33 L38.28,29.40 L48.50,32.00 L38.28,34.60 L43.67,43.67 L34.60,38.28 L32.00,48.50 L29.40,38.28 L20.33,43.67 L25.72,34.60 L15.50,32.00 L25.72,29.40 L20.33,20.33 L29.40,25.72 Z" />
+    <!-- centre gem -->
+    <path
+        android:fillColor="#FFFFF59D"
+        android:pathData="M32,27.4 A4.6,4.6 0 1 1 31.99,27.4 Z" />
+
+    <!-- sparkles -->
+    <path
+        android:fillColor="#FFE8A317"
+        android:pathData="M8.2,3.4 L9.3,6.7 L12.6,7.8 L9.3,8.9 L8.2,12.2 L7.1,8.9 L3.8,7.8 L7.1,6.7 Z" />
+    <path
+        android:fillColor="#FFE8A317"
+        android:pathData="M56.6,51.6 L57.5,54.3 L60.2,55.2 L57.5,56.1 L56.6,58.8 L55.7,56.1 L53.0,55.2 L55.7,54.3 Z" />
+</vector>
