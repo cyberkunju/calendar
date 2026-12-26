@@ -32,7 +32,9 @@ Selection is carried by the red top marker, the bold red label and full opacity
 The circular zodiac emblem of v2.1.0 was removed in v2.1.1. In its place — the same
 54 dp slot at the left of the reading heading — sits the **selected rashi's own
 zodiac glyph**, large (46 sp) in vermilion, optically centred against the two-line
-heading (name + rashi line).
+heading (name + rashi line). Measured on-device, the glyph ink sat ~3 dp below the
+heading's ink centre, so it is lifted 1.5 dp (`Modifier.offset(y = (-1.5).dp)`) —
+Aries and Cancer now land within 0.6 dp of centre.
 
 ## Rashi glyphs (horoscope)
 

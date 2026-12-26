@@ -246,9 +246,10 @@ private fun HoroscopeContentColumn(
             ) {
                 Text(
                     text = content.sign.glyph,
-                    // Optical centring: the glyph's ink sits a touch high inside its
-                    // line box, so nudge it down to sit centred on the two-line heading.
-                    modifier = Modifier.offset(y = 1.dp),
+                    // Optical centring: measured on-device, the glyph ink sits ~3 dp
+                    // below the centre of the two-line heading, so lift it to sit
+                    // visually centred between the name line and the rashi line.
+                    modifier = Modifier.offset(y = (-1.5).dp),
                     style = MaterialTheme.typography.headlineLarge.copy(
                         fontSize = 46.sp,
                         lineHeight = 50.sp
