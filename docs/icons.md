@@ -33,6 +33,20 @@ Selection is carried by the red top marker, the bold red label and full opacity
 with twelve spokes, rim dots, a red eight-point star with a cream gem at its heart,
 and two sparkles. It sits beside the rashi name at the top of every reading.
 
+## Rashi glyphs (horoscope)
+
+Each of the twelve rashis carries its classical zodiac glyph — ♈ Aries, ♉ Taurus,
+♊ Gemini, ♋ Cancer, ♌ Leo, ♍ Virgo, ♎ Libra, ♏ Scorpio, ♐ Sagittarius, ♑ Capricorn,
+♒ Aquarius, ♓ Pisces — rendered in text presentation (U+FE0E) so it takes the app
+palette instead of the colour-emoji style:
+
+- **Rashi chips** show the glyph before the name (red on paper, cream on the
+  selected red chip).
+- **Reading heading** shows the glyph large in red before the rashi name, next to
+  the golden zodiac emblem.
+
+The glyph strings live on `RashiSign.glyph` in `data/horoscope/HoroscopeModels.kt`.
+
 ## Day sheet & lists
 
 | Element | File | Illustration |
