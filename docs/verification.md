@@ -1,4 +1,4 @@
-# Verification record — v2.0.0 (2026-12-26)
+# Verification record — v2.1.0 (2026-12-26)
 
 Environment: Windows 11, AMD Ryzen 7 7840HS, JDK 21.0.13, Android SDK 36
 (platform `android-36`, build-tools `36.0.0`), AGP 8.13.2, Gradle 8.13,
@@ -84,14 +84,14 @@ is part of the review gate.
 - Lint: **0 errors** in both flavours. Remaining warnings are dependency-version
   advisories and unused-API attributes.
 - Both release builds succeed with R8 and resource shrinking.
-- Release APK size: **1,849,252 bytes** (Malayalam) /
-  **1,869,732 bytes** (Gujarati) — down from 2,262,674 / 2,295,442 in v1.1.3 after
-  the launcher artwork and About logo moved from PNG to WebP q88 (−435 / −446 KB).
-  Includes the ~1.3 MB JSON, the Noto Serif regional font and custom vector icons.
-  Screenshots do not ship.
-- Debug APK: ≈20.3 MB.
+- Release APK size: **1,916,412 bytes** (Malayalam) /
+  **1,940,988 bytes** (Gujarati) — v2.0.0 was 1,849,252 / 1,869,732; the growth is
+  the horoscope feature (network + translation + cache) and the illustrated icon
+  set. Includes the ~1.3 MB JSON, the Noto Serif regional font and custom vector
+  icons. Screenshots do not ship.
+- Debug APK: ≈20.6 MB.
 - Build provenance: both APKs were built from a clean tree at the tagged commit
-  (`malayalam-v2.0.0` → `a6a528b`, `gujarati-v2.0.0` → `9b30399`); the embedded
+  (`malayalam-v2.1.0` → `0d3c744`, `gujarati-v2.1.0` → `dbef3aa`); the embedded
   `META-INF/version-control-info.textproto` revision equals the tag commit.
 - APKs are zipaligned and signed with a local demo key; `apksigner verify`
   confirms v2 + v3 signatures.
@@ -99,8 +99,8 @@ is part of the review gate.
 Final checksums:
 
 ```
-a178096398191fb8b57030340fc627e598097a61f80f6d7884fa9a31c88faf4f  GujaratiCalendar-2027-v2.0.0-release.apk
-e8fc9578ba3bfb27747d9675345bdf7c6d97d3d8123d8282060a0e712fc4375a  MalayalamCalendar-2027-v2.0.0-release.apk
+aeb53a6cbd9f14f6558a547ee8757d4e0f29f2d2ea89f6444bd4a483661f3922  GujaratiCalendar-2027-v2.1.0-release.apk
+bd6202185436077adc4e595c9db5c83dd52775cba0df9c841ea0e540369019e6  MalayalamCalendar-2027-v2.1.0-release.apk
 ```
 
 ## 5. What was verified for the redesign
@@ -175,6 +175,45 @@ Deferred items are listed in [audit/README.md](audit/README.md).
   (5 rows) and January 2027 (6 rows) fit without scrolling; info sheet; day page;
   month picker; swipe; dark mode; Gujarati December 2026. Robolectric renders for
   both flavours (light, dark, large text, Today, Festivals, Settings).
+
+## 5d. v2.1.0 — horoscope, realistic almanac grid, illustrated icons
+
+**Horoscope (both flavours).** Fourth bottom tab (ഫലം / ફળ / Horoscope) reading
+`https://kexhost.com/api/astro/` for 12 rashis × daily / monthly / yearly.
+
+- Daily: positive, negative, career, love, health, tarot (card + body + career +
+  love + health), lucky colour + lucky number. Monthly: 7 sections. Yearly: 10
+  sections. All parsed from the live API shapes (verified against the real
+  responses on 2026-12-26).
+- **Adaptive language:** English mode shows the API text; Malayalam/Gujarati app
+  machine-translates the reading (Google Translate `client=gtx`, MyMemory fallback)
+  and caches each string by language + SHA-256. Switching language in Settings
+  re-renders the reading in the new language. Translation failure falls back to
+  English with a visible note.
+- **Cache / offline:** raw responses cached (daily 3 h + same IST date; monthly /
+  yearly 6 h); network failure falls back to the cached reading with an "Offline
+  copy" note; no cache → error card with Retry. 503 → "not ready" error.
+- **Emulator (Android 16, 1080×2400):** daily, monthly and yearly fetched and
+  translated to Malayalam; rashi switch to Leo; English mode; airplane-mode error
+  card for an uncached sign; cached Leo yearly shown offline. Empty crash log.
+- **Tests:** `horoscopeScreen` screenshot test per flavour (7 screenshots per
+  flavour, 14 PNGs); 9 runtime + 7 screenshot tests per flavour, 0 failures.
+- **Permission:** `android.permission.INTERNET` added (horoscope + translation
+  only). No account, analytics or location.
+
+**Realistic almanac grid.** Month cells now show numeral (34 sp; 30 sp in 6-row
+months) → traditional day → festival (red, up to 2 lines) → nakshatra → tithi (red
+for Purnima/Amavasya); fine print 10 sp stepping to 9 / 8.5 sp for the longest
+names; darker rules; bolder weekday header; today bar removed so the table gets the
+full height. Verified on the emulator for December 2026 (5 rows) and January 2027
+(6 rows) — still one screen, no scrolling.
+
+**Illustrated icons.** 20 new vector drawables (`docs/icons.md`): tear-off
+calendar, sun, diya, zodiac wheel (bottom bar); calendar brand mark + gold gear
+(masthead); 64-unit zodiac emblem (horoscope heading); gold star filled/outline,
+share, search, info, chevrons. Rashi glyphs ♈…♓ (text presentation) in the chips
+and heading. Verified in light and dark themes on the emulator and in the
+Robolectric screenshots for both flavours.
 
 ## 6. Emulator run (v1.2.0, 2026-12-25)
 
