@@ -8,20 +8,22 @@ enum class RashiSign(
     val apiKey: String,
     val englishName: String,
     val malayalamName: String,
-    val gujaratiName: String
+    val gujaratiName: String,
+    /** The classical zodiac glyph for this rashi (♈ … ♓). */
+    val glyph: String
 ) {
-    ARIES("aries", "Aries", "മേടം", "મેષ"),
-    TAURUS("taurus", "Taurus", "ഇടവം", "વૃષભ"),
-    GEMINI("gemini", "Gemini", "മിഥുനം", "મિથુન"),
-    CANCER("cancer", "Cancer", "കർക്കിടകം", "કર્ક"),
-    LEO("leo", "Leo", "ചിങ്ങം", "સિંહ"),
-    VIRGO("virgo", "Virgo", "കന്നി", "કન્યા"),
-    LIBRA("libra", "Libra", "തുലാം", "તુલા"),
-    SCORPIO("scorpio", "Scorpio", "വൃശ്ചികം", "વૃશ્ચિક"),
-    SAGITTARIUS("sagittarius", "Sagittarius", "ധനു", "ધન"),
-    CAPRICORN("capricorn", "Capricorn", "മകരം", "મકર"),
-    AQUARIUS("aquarius", "Aquarius", "കുംഭം", "કુંભ"),
-    PISCES("pisces", "Pisces", "മീനം", "મીન");
+    ARIES("aries", "Aries", "മേടം", "મેષ", "♈\uFE0E"),
+    TAURUS("taurus", "Taurus", "ഇടവം", "વૃષભ", "♉\uFE0E"),
+    GEMINI("gemini", "Gemini", "മിഥുനം", "મિથુન", "♊\uFE0E"),
+    CANCER("cancer", "Cancer", "കർക്കിടകം", "કર્ક", "♋\uFE0E"),
+    LEO("leo", "Leo", "ചിങ്ങം", "સિંહ", "♌\uFE0E"),
+    VIRGO("virgo", "Virgo", "കന്നി", "કન્યા", "♍\uFE0E"),
+    LIBRA("libra", "Libra", "തുലാം", "તુલા", "♎\uFE0E"),
+    SCORPIO("scorpio", "Scorpio", "വൃശ്ചികം", "વૃશ્ચિક", "♏\uFE0E"),
+    SAGITTARIUS("sagittarius", "Sagittarius", "ധനു", "ધન", "♐\uFE0E"),
+    CAPRICORN("capricorn", "Capricorn", "മകരം", "મકર", "♑\uFE0E"),
+    AQUARIUS("aquarius", "Aquarius", "കുംഭം", "કુંભ", "♒\uFE0E"),
+    PISCES("pisces", "Pisces", "മീനം", "મીન", "♓\uFE0E");
 
     fun nativeName(regionId: String): String =
         if (regionId == "gujarati") gujaratiName else malayalamName

@@ -190,16 +190,28 @@ private fun RashiChip(
             .padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelLarge.copy(
-                fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                fontSize = 14.sp
-            ),
-            color = if (selected) accents.onMasthead else scheme.onSurface,
-            maxLines = 1
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = sign.glyph,
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontSize = 17.sp,
+                    lineHeight = 20.sp
+                ),
+                color = if (selected) accents.onMasthead else accents.red,
+                maxLines = 1
+            )
+            Spacer(Modifier.width(5.dp))
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge.copy(
+                    fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                    fontSize = 14.sp
+                ),
+                color = if (selected) accents.onMasthead else scheme.onSurface,
+                maxLines = 1
+            )
+        }
     }
 }
 
@@ -237,6 +249,17 @@ private fun HoroscopeContentColumn(
             Spacer(Modifier.width(10.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.Bottom) {
+                    Text(
+                        text = content.sign.glyph,
+                        modifier = Modifier.padding(bottom = 2.dp),
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontSize = 30.sp,
+                            lineHeight = 34.sp
+                        ),
+                        color = accents.red,
+                        maxLines = 1
+                    )
+                    Spacer(Modifier.width(6.dp))
                     Text(
                         text = rashiName,
                         style = MaterialTheme.typography.headlineMedium.copy(
