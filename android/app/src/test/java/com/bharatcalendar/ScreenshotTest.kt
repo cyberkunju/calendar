@@ -11,6 +11,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.core.app.ApplicationProvider
+import com.bharatcalendar.data.horoscope.HoroscopeContent
+import com.bharatcalendar.data.horoscope.HoroscopePeriod
+import com.bharatcalendar.data.horoscope.HoroscopeSection
+import com.bharatcalendar.data.horoscope.RashiSign
 import com.bharatcalendar.data.local.DayEntity
 import com.bharatcalendar.data.local.FestivalEntity
 import com.bharatcalendar.data.seed.CalendarSeedDto
@@ -21,6 +25,7 @@ import com.bharatcalendar.model.RegionConfig
 import com.bharatcalendar.model.TextSizeOption
 import com.bharatcalendar.model.ThemeMode
 import com.bharatcalendar.ui.FestivalFilter
+import com.bharatcalendar.ui.HoroscopeUiState
 import com.bharatcalendar.ui.FestivalsUiState
 import com.bharatcalendar.ui.MonthUiState
 import com.bharatcalendar.ui.TodayUiState
@@ -32,6 +37,7 @@ import com.bharatcalendar.ui.copy.appCopyFor
 import com.bharatcalendar.ui.navigation.CalendarRoutes
 import com.bharatcalendar.ui.screens.CalendarScreen
 import com.bharatcalendar.ui.screens.FestivalsScreen
+import com.bharatcalendar.ui.screens.HoroscopeScreen
 import com.bharatcalendar.ui.screens.SettingsScreen
 import com.bharatcalendar.ui.screens.TodayScreen
 import com.bharatcalendar.ui.theme.CalendarTheme
@@ -150,6 +156,56 @@ class ScreenshotTest {
             )
         }
         capture("${region.id}-settings-light.png")
+    }
+
+    @Test
+    fun horoscopeScreen() {
+        val ml = region.id == "malayalam"
+        val sample = HoroscopeContent(
+            sign = RashiSign.ARIES,
+            period = HoroscopePeriod.DAILY,
+            dateLabel = if (ml) "26 ഡിസംബർ 2026" else "26 ડિસેમ્બર 2026",
+            rashiLine = if (ml) "മേശ രാശി · ചൊവ്വ ഭരിക്കുന്നത്" else "મેષ રાશિ · મંગળ શાસક",
+            sections = listOf(
+                HoroscopeSection(
+                    "positive",
+                    if (ml) "പുതിയ പദ്ധതികൾ രൂപപ്പെടുകയും നിങ്ങൾക്ക് പ്രയോജനകരമാകുകയും ചെയ്യും. നിങ്ങളുടെ ജീവിതശൈലിയും സംസാരരീതിയും മറ്റുള്ളവരെ നിങ്ങളിലേക്ക് ആകർഷിക്കും."
+                    else "નવી યોજનાઓ આકાર લેશે અને તમારા માટે ફાયદાકારક સાબિત થશે. તમારી જીવનશૈલી અને બોલવાની રીત અન્યને તમારી તરફ આકર્ષશે."
+                ),
+                HoroscopeSection(
+                    "negative",
+                    if (ml) "ചെലവുകൾ കൂടുന്നത് ആശങ്കയുണ്ടാക്കാം; സമതുലിതമായ ബജറ്റ് പാലിക്കുക. കുടുംബകാര്യങ്ങളിൽ പുറത്തുനിന്നുള്ള ഇടപെടൽ ഒഴിവാക്കുക."
+                    else "ખર્ચ વધવાથી ચિંતા થઈ શકે છે; સંતુલિત બજેટ રાખો. પારિવારિક બાબતોમાં બહારની દખલ ટાળો."
+                ),
+                HoroscopeSection(
+                    "career",
+                    if (ml) "നിശ്ചലമായിരുന്ന ജോലികൾ വീണ്ടും ചലനാത്മകമാകും. സ്വാധീനമുള്ള ഒരാളുടെ മാർഗനിർദേശം നിങ്ങൾക്ക് വലിയ നേട്ടമുണ്ടാക്കും."
+                    else "અટકેલી કામગીરી ફરી ગતિ પકડશે. પ્રભાવશાળી વ્યક્તિનું માર્ગદર્શન તમને મોટી સિદ્ધિ અપાવશે."
+                )
+            ),
+            tarotCard = if (ml) "വാൻഡുകളുടെ രാജാവ്" else "વાન્ડ્સનો રાજા",
+            tarotBody = if (ml) "കുടുംബത്തിലെ മുതിർന്നവരുമായി ഒരു പ്രധാന കാര്യത്തെക്കുറിച്ചുള്ള അന്തിമ ചർച്ചകൾ നടക്കും."
+            else "પરિવારના વડીલો સાથે એક મહત્વપૂર્ણ બાબતની અંતિમ ચર્ચા થશે.",
+            luckyColour = if (ml) "മഞ്ഞ" else "પીળો",
+            luckyNumber = 9,
+            translated = true
+        )
+        render(route = CalendarRoutes.HOROSCOPE) {
+            HoroscopeScreen(
+                state = HoroscopeUiState(
+                    sign = RashiSign.ARIES,
+                    period = HoroscopePeriod.DAILY,
+                    loading = false,
+                    content = sample,
+                    language = AppLanguageMode.NATIVE
+                ),
+                regionId = region.id,
+                onSelectSign = {},
+                onSelectPeriod = {},
+                onRetry = {}
+            )
+        }
+        capture("${region.id}-horoscope-light.png")
     }
 
     @Test

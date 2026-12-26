@@ -114,10 +114,6 @@ fun CalendarScreen(
         if (showSkeleton) {
             CalendarSkeleton(modifier = Modifier.padding(top = 4.dp))
         } else {
-            TodayBar(
-                todayState = todayState,
-                onClick = onOpenToday
-            )
             MonthHeader(
                 month = month,
                 canGoPrevious = canGoPrevious,
@@ -170,7 +166,7 @@ fun CalendarScreen(
                         onOpenDay = onOpenDay,
                         modifier = Modifier
                             .weight(1f)
-                            .padding(horizontal = 8.dp)
+                            .padding(horizontal = 6.dp)
                     )
                 }
             }

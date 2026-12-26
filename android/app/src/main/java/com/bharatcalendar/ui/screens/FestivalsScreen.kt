@@ -44,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bharatcalendar.data.local.FestivalEntity
@@ -55,6 +56,7 @@ import com.bharatcalendar.ui.components.ListSkeleton
 import com.bharatcalendar.ui.copy.AppStrings
 import com.bharatcalendar.ui.copy.Copy
 import com.bharatcalendar.ui.copy.CopyText
+import com.bharatcalendar.R
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
 import java.time.LocalDate
@@ -186,10 +188,10 @@ private fun SearchLine(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.Outlined.Search,
+                painter = painterResource(id = R.drawable.ic_search_art),
                 contentDescription = null,
                 tint = accents.red,
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(20.dp)
             )
             Spacer(Modifier.width(8.dp))
             val focusManager = LocalFocusManager.current

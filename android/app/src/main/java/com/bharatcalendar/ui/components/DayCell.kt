@@ -4,16 +4,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,8 +20,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -34,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bharatcalendar.data.local.DayEntity
@@ -44,17 +44,20 @@ import com.bharatcalendar.ui.theme.NativeSerif
 import java.time.LocalDate
 
 /**
- * One printed-calendar cell: Gregorian numeral, traditional day/tithi, a fixed
- * at-a-glance line (festival, holiday or nakshatra), and ruled paper states.
+ * One printed-calendar cell, set like a real Malayalam month sheet:
  *
- * Text fitting is measured against the real cell width instead of guessed from
- * character counts: Malayalam/Gujarati conjuncts and vowel signs make code-point
- * length a poor proxy for rendered width. Red observances may wrap to two lines so
- * the full name is shown; nakshatra names are only printed when they fit on one
- * line, otherwise the day page carries them. Nothing is silently ellipsized.
+ * ```
+ *      25          ← large Gregorian numeral (red on Sundays)
+ *      10          ← traditional day (Malayalam day / Gujarati paksha+tithi)
+ *   ക്രിസ്മസ്        ← festival name in red (up to two lines)
+ *   പുനർതം         ← nakshatra
+ *   ദ്വിതീയ         ← tithi (red for Purnima / Amavasya)
+ * ```
  *
- * The merged accessibility description always carries the full date, traditional
- * date and every festival. Colour alone is never the only signal.
+ * Text fitting is measured against the real cell width. In dense (6-row) months the
+ * tithi line is dropped on festival days so the whole month still fits one screen;
+ * at ≥1.3× text the detail lines become a red dot. The merged accessibility
+ * description always carries the full date, traditional date and every festival.
  */
 @Composable
 fun DayCell(
@@ -67,22 +70,44 @@ fun DayCell(
     // One measurer per month grid (hoisted by MonthGrid); the default keeps the
     // composable usable on its own in previews/tests.
     textMeasurer: TextMeasurer = rememberTextMeasurer(),
+    rowHeight: Dp = 105.dp,
     modifier: Modifier = Modifier
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
     val accents = LocalCalendarAccents.current
     val density = LocalDensity.current
-    val showTertiary = density.fontScale < 1.3f
+    val fontScale = density.fontScale
+    val showDetail = fontScale < 1.3f
     // At very large system font scales the base sizes step down so the whole month
     // still fits one screen without clipping (the effective size stays large).
-    val compact = density.fontScale >= 1.5f
-    val numeralSize = if (compact) 21.sp else 27.sp
-    val numeralLine = if (compact) 23.sp else 29.sp
-    val subSize = if (compact) 11.5.sp else 13.5.sp
-    val subLine = if (compact) 14.sp else 16.sp
-    val tertiarySize = if (compact) 10.sp else 11.sp
-    val tertiaryLine = if (compact) 12.sp else 13.5.sp
+    val compact = fontScale >= 1.5f
+    // Six-row months get shorter rows: slightly smaller numeral and tighter lines.
+    val dense = rowHeight < 100.dp && !compact
+    val numeralSize = when {
+        compact -> 24.sp
+        dense -> 30.sp
+        else -> 34.sp
+    }
+    val numeralLine = when {
+        compact -> 26.sp
+        dense -> 32.sp
+        else -> 36.sp
+    }
+    val subSize = when {
+        compact -> 12.sp
+        dense -> 13.sp
+        else -> 13.5.sp
+    }
+    val subLine = when {
+        compact -> 14.sp
+        dense -> 15.sp
+        else -> 16.sp
+    }
+    // Fine-print almanac lines (nakshatra, tithi): 10 sp like a printed calendar's
+    // small type, so the longest names (തിരുവോണം, അമാവാസി, ത്രയോദശി) still fit.
+    val smallSize = if (compact) 9.5.sp else 10.sp
+    val smallLine = if (compact) 11.5.sp else 12.5.sp
 
     val isHoliday = day?.isHoliday == true || festivals.any { it.isPublicHoliday }
     val containerColor = when {
@@ -101,9 +126,13 @@ fun DayCell(
         isHoliday -> accents.festivalText
         else -> scheme.onSurfaceVariant
     }
-    val tertiaryContent = when {
+    val festivalContent = when {
         isSelected -> accents.onMasthead
         else -> accents.festivalText
+    }
+    val mutedContent = when {
+        isSelected -> accents.onMasthead.copy(alpha = 0.86f)
+        else -> scheme.onSurfaceVariant
     }
 
     // Malayalam cells show the solar day-of-month. Gujarati panchang cells show
@@ -127,21 +156,18 @@ fun DayCell(
     // rules, 2dp inner padding each side of a cell.
     val cellInnerWidthPx = remember(windowWidthPx, density) {
         val widthDp = windowWidthPx / density.density
-        with(density) { (((widthDp - 16f - 1.6f - 3.6f) / 7f) - 4f).dp.toPx() }
+        with(density) { (((widthDp - 12f - 1.6f - 3.6f) / 7f) - 2f).dp.toPx() }
     }
-    // Red observances use the 11sp floor so more names fit on one line and
-    // multi-word names break at the space instead of mid-word. Nakshatras stay
-    // at 12sp and are only shown when they measure as fitting.
-    val redTertiaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(
+    val festivalStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(
         fontFamily = NativeSerif,
         fontWeight = FontWeight.Bold,
-        fontSize = tertiarySize,
-        lineHeight = tertiaryLine,
+        fontSize = smallSize,
+        lineHeight = smallLine,
         letterSpacing = 0.sp
     )
-    val nakshatraStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(
-        fontSize = tertiarySize,
-        lineHeight = tertiaryLine,
+    val smallStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(
+        fontSize = smallSize,
+        lineHeight = smallLine,
         letterSpacing = 0.sp
     )
     fun fitsOneLine(text: String, style: TextStyle): Boolean =
@@ -152,47 +178,42 @@ fun DayCell(
             softWrap = false
         ).size.width <= cellInnerWidthPx
 
+    val primaryFestival = festivals.firstOrNull()
+    val festivalText: String? = primaryFestival?.let { strings.text(strings.festivalName(it)) }
+    val festivalFits = remember(festivalText, festivalStyle, cellInnerWidthPx) {
+        festivalText != null && fitsOneLine(festivalText, festivalStyle)
+    }
+    // Red observances may wrap to two lines so the full name is visible.
+    val festivalMaxLines = if (festivalText != null && !festivalFits) 2 else 1
+
+    // Fine print may step down from 10 sp to 9 sp for the longest names
+    // (തിരുവോണം, അമാവാസി, ത്രയോദശി, പൂരുരുട്ടാതി) so the printed almanac stays
+    // complete; anything that still does not fit is left to the day page.
+    val tinyStyle: TextStyle = smallStyle.copy(fontSize = 9.sp, lineHeight = 11.5.sp)
+    val microStyle: TextStyle = smallStyle.copy(fontSize = 8.5.sp, lineHeight = 11.sp)
+    fun fitStyle(text: String?): TextStyle? = when {
+        text == null -> null
+        fitsOneLine(text, smallStyle) -> smallStyle
+        fitsOneLine(text, tinyStyle) -> tinyStyle
+        fitsOneLine(text, microStyle) -> microStyle
+        else -> null
+    }
+
     val nakshatraText = strings.nakshatraCopy(day)
         ?.let { strings.text(it) }
         ?.takeIf { it.isNotBlank() }
-    val nakshatraFits = remember(nakshatraText, nakshatraStyle, cellInnerWidthPx) {
-        nakshatraText != null && fitsOneLine(nakshatraText, nakshatraStyle)
-    }
-    val primaryFestival = festivals.firstOrNull()
-    val specialTithi = strings.specialTithiLabel(day)
-    val tertiary: String? = when {
-        primaryFestival != null -> strings.text(strings.festivalName(primaryFestival))
-        day?.isHoliday == true -> strings.text(strings.copy.publicHoliday)
-        specialTithi != null -> strings.text(specialTithi)
-        nakshatraFits -> nakshatraText
-        else -> null
-    }
-    val tertiaryIsRed = primaryFestival != null || day?.isHoliday == true || specialTithi != null
-    val tertiaryStyle = if (tertiaryIsRed) redTertiaryStyle else nakshatraStyle
-    val tertiaryFits = remember(tertiary, tertiaryStyle, cellInnerWidthPx) {
-        tertiary != null && fitsOneLine(tertiary, tertiaryStyle)
-    }
-    // Red observances may wrap to two lines so the full name is visible. At larger
-    // text sizes a single long word is not split mid-word ("Amavasy / a"); it
-    // ellipsizes on one line instead and the full name stays in the month key-date
-    // strip and on the day page. Multi-word names still break at the space.
-    val tertiaryMaxLines = when {
-        !tertiaryIsRed || tertiaryFits -> 1
-        density.fontScale > 1.0f && tertiary?.contains(' ') != true -> 1
-        else -> 2
-    }
-    // A fourth line is only justified when the third line is a single-line red
-    // observance and the nakshatra fits underneath. When a red name wraps to two
-    // lines the cell already has four lines, so the nakshatra is dropped to keep
-    // the whole month inside one screen without clipping. Ordinary days stay at
-    // three lines.
-    val secondaryDetail = if (
-        tertiary != null && tertiary != nakshatraText && nakshatraFits && tertiaryMaxLines == 1
-    ) {
-        nakshatraText
-    } else {
-        null
-    }
+    val nakshatraStyle = remember(nakshatraText, smallStyle, cellInnerWidthPx) { fitStyle(nakshatraText) }
+
+    val tithiText = strings.panchangCopy(day)?.tithi?.let { strings.text(it) }?.takeIf { it.isNotBlank() }
+    val tithiStyle = remember(tithiText, smallStyle, cellInnerWidthPx) { fitStyle(tithiText) }
+    val tithiIsSpecial = day?.tithiIndex == 15 || day?.tithiIndex == 30
+
+    // A two-line festival already fills the cell; the tithi line is dropped there.
+    // In dense (6-row) months the tithi is also dropped on festival days so the
+    // whole month still fits one screen. The day page always carries everything.
+    val showTithi = showDetail && tithiStyle != null && festivalMaxLines == 1 &&
+        (!dense || festivalText == null)
+    val showNakshatra = showDetail && nakshatraStyle != null
 
     val description = strings.dayCellDescription(date, day, festivals, isToday)
 
@@ -216,7 +237,7 @@ fun DayCell(
                 contentDescription = description
                 selected = isSelected
             }
-            .padding(horizontal = 2.dp, vertical = 2.dp),
+            .padding(horizontal = 1.dp, vertical = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -254,42 +275,47 @@ fun DayCell(
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center
         )
-        if (!showTertiary && tertiaryIsRed) {
-            // Extra-large text hides the detail lines; a red dot keeps festival and
-            // holiday days visible at a glance (the legend explains the marker).
-            Box(
-                modifier = Modifier
-                    .padding(top = 3.dp)
-                    .size(6.dp)
-                    .background(if (isSelected) accents.onMasthead else accents.red, CircleShape)
-            )
-        }
-        if (showTertiary && tertiary != null) {
+        if (showDetail && festivalText != null) {
             Text(
-                text = tertiary,
-                modifier = Modifier.fillMaxWidth().padding(top = 1.dp),
-                style = tertiaryStyle.copy(
-                    fontWeight = if (tertiaryIsRed) FontWeight.Bold else FontWeight.Medium
-                ),
-                color = when {
-                    isSelected -> accents.onMasthead
-                    tertiaryIsRed -> tertiaryContent
-                    else -> scheme.onSurfaceVariant
-                },
-                maxLines = tertiaryMaxLines,
+                text = festivalText,
+                modifier = Modifier.fillMaxWidth(),
+                style = festivalStyle,
+                color = festivalContent,
+                maxLines = festivalMaxLines,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center
             )
         }
-        if (showTertiary && secondaryDetail != null) {
+        if (showNakshatra && nakshatraText != null && nakshatraStyle != null) {
             Text(
-                text = secondaryDetail,
+                text = nakshatraText,
                 modifier = Modifier.fillMaxWidth(),
                 style = nakshatraStyle,
-                color = if (isSelected) accents.onMasthead.copy(alpha = 0.86f) else scheme.onSurfaceVariant,
+                color = mutedContent,
                 maxLines = 1,
                 overflow = TextOverflow.Clip,
                 textAlign = TextAlign.Center
+            )
+        }
+        if (showTithi && tithiText != null && tithiStyle != null) {
+            Text(
+                text = tithiText,
+                modifier = Modifier.fillMaxWidth(),
+                style = tithiStyle,
+                color = if (tithiIsSpecial) festivalContent else mutedContent,
+                maxLines = 1,
+                overflow = TextOverflow.Clip,
+                textAlign = TextAlign.Center
+            )
+        }
+        if (!showDetail && (festivalText != null || isHoliday || tithiIsSpecial)) {
+            // Extra-large text hides the detail lines; a red dot keeps festival,
+            // holiday and Purnima/Amavasya days visible at a glance.
+            Box(
+                modifier = Modifier
+                    .padding(top = 2.dp)
+                    .size(6.dp)
+                    .background(if (isSelected) accents.onMasthead else accents.red, CircleShape)
             )
         }
     }

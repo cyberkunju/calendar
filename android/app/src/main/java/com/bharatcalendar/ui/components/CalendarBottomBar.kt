@@ -1,5 +1,6 @@
 package com.bharatcalendar.ui.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -25,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -115,11 +117,14 @@ private fun CalendarNavigationItem(
             modifier = Modifier.padding(horizontal = 2.dp, vertical = 5.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Icon(
+            // Illustrated, full-colour tab art (not a tinted glyph). Selection is
+            // carried by the red top marker, the bold red label and full opacity.
+            Image(
                 painter = painterResource(id = destination.iconRes),
                 contentDescription = null,
-                tint = contentColor,
-                modifier = Modifier.size(22.dp)
+                modifier = Modifier
+                    .size(27.dp)
+                    .alpha(if (selected) 1f else 0.82f)
             )
             Spacer(Modifier.height(2.dp))
             Text(
