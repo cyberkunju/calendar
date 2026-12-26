@@ -40,6 +40,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
@@ -55,6 +56,7 @@ import com.bharatcalendar.ui.components.PrintValueRow
 import com.bharatcalendar.ui.copy.AppStrings
 import com.bharatcalendar.ui.copy.Copy
 import com.bharatcalendar.ui.copy.CopyText
+import com.bharatcalendar.R
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
 import com.bharatcalendar.ui.util.sharePlainText
@@ -158,9 +160,9 @@ fun DayDetailSheet(
                         modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Share,
+                            painter = painterResource(id = R.drawable.ic_share_art),
                             contentDescription = strings.text(strings.copy.share),
-                            tint = accents.onMasthead
+                            tint = Color.Unspecified
                         )
                     }
                     IconToggleButton(
@@ -169,13 +171,11 @@ fun DayDetailSheet(
                         modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
-                            imageVector = if (state.isFavorite) {
-                                Icons.Filled.Star
-                            } else {
-                                Icons.Outlined.StarBorder
-                            },
+                            painter = painterResource(
+                                id = if (state.isFavorite) R.drawable.ic_star_filled_art else R.drawable.ic_star_outline_art
+                            ),
                             contentDescription = favouriteDescription,
-                            tint = accents.onMasthead
+                            tint = Color.Unspecified
                         )
                     }
                 }

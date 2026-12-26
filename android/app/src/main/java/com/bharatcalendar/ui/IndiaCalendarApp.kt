@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -27,6 +28,7 @@ import com.bharatcalendar.ui.navigation.CalendarRoutes
 import com.bharatcalendar.ui.screens.CalendarScreen
 import com.bharatcalendar.ui.screens.DayDetailSheet
 import com.bharatcalendar.ui.screens.FestivalsScreen
+import com.bharatcalendar.ui.screens.HoroscopeScreen
 import com.bharatcalendar.ui.screens.SettingsScreen
 import com.bharatcalendar.ui.screens.TodayScreen
 import com.bharatcalendar.ui.theme.CalendarTheme
@@ -57,6 +59,8 @@ fun IndiaCalendarApp(
     val datasetInfo by viewModel.datasetInfo.collectAsStateWithLifecycle()
     val datasetInfoError by viewModel.datasetInfoError.collectAsStateWithLifecycle()
     val globalError by viewModel.globalError.collectAsStateWithLifecycle()
+    val horoscopeViewModel: HoroscopeViewModel = viewModel(factory = HoroscopeViewModel.Factory)
+    val horoscopeState by horoscopeViewModel.uiState.collectAsStateWithLifecycle()
 
     val copy = remember(regionConfig.id, regionConfig.uiLocale) {
         appCopyFor(regionConfig.id, regionConfig.uiLocale)
@@ -171,6 +175,15 @@ fun IndiaCalendarApp(
                                     navigateToPrimary(CalendarRoutes.CALENDAR)
                                 },
                                 onRetry = viewModel::retry
+                            )
+                        }
+                        composable(CalendarRoutes.HOROSCOPE) {
+                            HoroscopeScreen(
+                                state = horoscopeState,
+                                regionId = regionConfig.id,
+                                onSelectSign = horoscopeViewModel::selectSign,
+                                onSelectPeriod = horoscopeViewModel::selectPeriod,
+                                onRetry = horoscopeViewModel::retry
                             )
                         }
                         composable(CalendarRoutes.SETTINGS) {

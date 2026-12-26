@@ -29,7 +29,7 @@ object CalendarPalette {
     val InkMuted = Color(0xFF5A5A5A)
     val InkFaint = Color(0xFF767676)
     val Outline = Color(0xFF8A8A8A)
-    val Line = Color(0xFFE6E3DE)
+    val Line = Color(0xFFCFCAC2)
     val LineStrong = Color(0xFFB8B2AA)
 
     val Vermilion = Color(0xFFC62828)

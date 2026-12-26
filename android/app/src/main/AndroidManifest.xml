@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Horoscope only: the calendar itself is fully offline. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:name=".BharatCalendarApplication"
         android:allowBackup="true"

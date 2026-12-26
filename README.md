@@ -45,6 +45,10 @@ More screenshots: [Malayalam Today](screenshots/malayalam-today-light.png) ·
 - Read the interface in the **native language by default**, switch to English or
   bilingual mode, choose large/extra-large text, and use dark mode.
 - Work fully offline after install. The shipped data covers 1,096 days.
+- Read the **horoscope** (ഭാവിഫലം / ભવિષ્યફળ) for any of the 12 rashis — daily,
+  monthly or yearly — from the public kexhost API, **machine-translated into the
+  app language** (Malayalam / Gujarati) and cached for offline reading. This is the
+  only feature that uses the network; see [docs/horoscope.md](docs/horoscope.md).
 
 The release APKs are about **2.3 MB** each including the full 2026–2028 dataset and bundled regional serif fonts.
 
@@ -55,8 +59,8 @@ The release APKs are about **2.3 MB** each including the full 2026–2028 datase
 Signed demo builds are in [`dist/`](dist/):
 
 ```powershell
-adb install -r dist\MalayalamCalendar-2027-v2.0.0-release.apk
-adb install -r dist\GujaratiCalendar-2027-v2.0.0-release.apk
+adb install -r dist\MalayalamCalendar-2027-v2.1.0-release.apk
+adb install -r dist\GujaratiCalendar-2027-v2.1.0-release.apk
 ```
 
 They are signed with a **local demo key** so they can be installed side by side;
@@ -174,7 +178,7 @@ Key choices:
   database identity-hash trap while keeping startup offline and instant (≈1,200 rows).
 - **User data is separate.** Preferences and favourites live in DataStore, so future
   dataset updates cannot erase them.
-- **No backend, no account, no network permission.** Today, 2027 and the adjacent
+- **No backend, no account; calendar data needs no network.** Today, 2027 and the adjacent
   year transitions work without connectivity.
 - **One shared UI, regional identity.** Accent colour, script, date rules, festival
   data and launcher identity are flavour inputs; the navigation and accessibility
@@ -216,11 +220,11 @@ Latest results:
 | Pipeline pytest | **158 passed**, ~34 s |
 | Independent seed validator | 2 × 1,096 days, 76/93 festivals, 43 sources, full coverage |
 | Robolectric runtime seed tests | **9 per flavour**, both pass (real assets + Room + dataset-version update + coverage + search + priority + DB repair) |
-| Screenshot harness | **6 per flavour**, 12 PNGs with full app chrome |
+| Screenshot harness | **7 per flavour**, 14 PNGs with full app chrome (incl. horoscope) |
 | Release build | both flavours succeed, R8 + resource shrinking |
 | Release APK size | ≈2.3 MB each (debug ≈19.9 MB) |
 | Lint | 0 errors after resource/API fixes |
-| Emulator run (v2.0.0) | **Android 16 (API 36), 1080×2400** — launch, grid, day page, favourite, share, month nav, search, language, dark mode, extra-large text, launcher icon, 200 % system font, 2029 clock, process-death restore; empty crash log |
+| Emulator run (v2.1.0) | **Android 16 (API 36), 1080×2400** — launch, grid, day page, favourite, share, month nav, search, language, dark mode, extra-large text, launcher icon, 200 % system font, 2029 clock, process-death restore; empty crash log |
 
 Evidence and limitation notes: [docs/verification.md](docs/verification.md) and
 [docs/device-testing.md](docs/device-testing.md).
@@ -235,6 +239,21 @@ contrast). Device captures are in [docs/device-screenshots/](docs/device-screens
 v1.2.0 followed a five-track deep audit (data, UI/UX, accessibility/i18n, state,
 performance) — 120 findings, with the critical and high items fixed. See
 [docs/audit/README.md](docs/audit/README.md) for the index and disposition.
+
+**v2.1.0 — horoscope + illustrated icons.** A fourth bottom tab shows daily,
+monthly and yearly readings for all 12 rashis from the public kexhost API. The API
+is English-only, so the app machine-translates the reading into Malayalam or
+Gujarati when the app language is native, caches the translation, and falls back to
+English with a note if translation fails. Readings are cached for offline use; an
+error card with Retry appears when offline with no cache. This adds the INTERNET
+permission (horoscope + translation only — the calendar stays offline). See
+[docs/horoscope.md](docs/horoscope.md).
+
+The generic Material glyphs are replaced by a hand-drawn, multi-colour icon set in
+the red / gold / cream palette: a tear-off calendar, a golden sun, a brass diya and
+a zodiac wheel in the bottom bar; a calendar brand mark and an ornate gold gear in
+the masthead; a 64-unit zodiac emblem on the horoscope screen; gold star, share,
+search, info and chevron art elsewhere. See [docs/icons.md](docs/icons.md).
 
 **v2.0.0 — clean white calendar, single-screen month.** The cream paper look is
 replaced by a pure-white page with red ink and a red masthead (near-black dark
