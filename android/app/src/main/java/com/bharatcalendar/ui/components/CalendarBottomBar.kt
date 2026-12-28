@@ -21,19 +21,16 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.bharatcalendar.ui.copy.Copy
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.navigation.CalendarDestination
@@ -129,28 +126,26 @@ private fun CalendarNavigationItem(
                     .alpha(if (selected) 1f else 0.82f)
             )
             Spacer(Modifier.height(2.dp))
-            val allowTwoLines = LocalDensity.current.fontScale >= 1.3f
-            Text(
+            FitText(
                 text = strings.text(label),
                 style = MaterialTheme.typography.labelMedium.copy(
                     fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
                     fontWeight = if (selected) androidx.compose.ui.text.font.FontWeight.Bold
-                    else androidx.compose.ui.text.font.FontWeight.Medium
+                    else androidx.compose.ui.text.font.FontWeight.Medium,
+                    letterSpacing = 0.sp
                 ),
                 color = contentColor,
-                textAlign = TextAlign.Center,
-                maxLines = if (allowTwoLines) 2 else 1,
-                overflow = TextOverflow.Ellipsis
+                modifier = Modifier.fillMaxWidth(),
+                // Low enough for "ഉത്സവങ്ങൾ" to stay whole at 200 % system text.
+                minFontSize = 6.sp
             )
             val secondary = strings.secondary(label)
             if (secondary != null) {
-                Text(
+                FitText(
                     text = secondary,
                     style = MaterialTheme.typography.labelSmall,
                     color = scheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
         }

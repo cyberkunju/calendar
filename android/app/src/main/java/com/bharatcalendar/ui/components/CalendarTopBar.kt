@@ -5,6 +5,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -63,6 +68,9 @@ fun CalendarTopBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .statusBarsPadding()
+                // In landscape the system buttons sit at the side; keep the
+                // gear and back arrow clear of them and of camera cutouts.
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
                 .heightIn(min = 48.dp)
                 .padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -99,7 +107,7 @@ fun CalendarTopBar(
                 Text(
                     text = strings.text(title),
                     style = MaterialTheme.typography.titleMedium.copy(
-                        fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+                        fontFamily = strings.headingFont,
                         fontSize = 17.sp,
                         lineHeight = 21.sp
                     ),

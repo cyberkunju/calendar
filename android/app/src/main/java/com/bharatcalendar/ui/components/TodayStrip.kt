@@ -66,7 +66,8 @@ fun TodayHero(
             )
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            // Room for Indic marks that rise above the month name's line box.
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             verticalAlignment = Alignment.Bottom
         ) {
             Text(
@@ -80,18 +81,20 @@ fun TodayHero(
                 Text(
                     text = strings.text(monthYear),
                     style = MaterialTheme.typography.headlineLarge.copy(
-                        fontFamily = com.bharatcalendar.ui.theme.NativeSerif
+                        fontFamily = strings.headingFont
                     ),
                     color = scheme.onSurface,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
-                Text(
-                    text = strings.englishMonth(date.monthValue).uppercase() + " " + date.year,
-                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.3.sp),
-                    color = accents.red,
-                    maxLines = 1
-                )
+                if (strings.mode != AppLanguageMode.ENGLISH) {
+                    Text(
+                        text = strings.englishMonth(date.monthValue).uppercase() + " " + date.year,
+                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.3.sp),
+                        color = accents.red,
+                        maxLines = 1
+                    )
+                }
                 Spacer(Modifier.height(2.dp))
                 CopyText(
                     value = strings.weekdayCopy(date),
@@ -108,7 +111,7 @@ fun TodayHero(
         if (traditional != null) {
             CopyText(
                 value = strings.copy.traditionalDate,
-                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.8.sp),
+                style = MaterialTheme.typography.labelSmall,
                 color = accents.red,
                 secondaryStyle = MaterialTheme.typography.labelSmall,
                 secondaryColor = accents.red
@@ -116,7 +119,7 @@ fun TodayHero(
             CopyText(
                 value = traditional,
                 style = MaterialTheme.typography.titleLarge.copy(
-                    fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+                    fontFamily = strings.headingFont,
                     fontWeight = FontWeight.Bold
                 ),
                 color = scheme.onSurface,
@@ -178,7 +181,7 @@ fun HolidayBadge(modifier: Modifier = Modifier) {
             .padding(horizontal = 6.dp, vertical = 2.dp),
         style = MaterialTheme.typography.labelSmall.copy(
             fontSize = 11.sp,
-            letterSpacing = 0.6.sp
+            letterSpacing = 0.sp
         ),
         color = accents.onMasthead,
         maxLines = 1
@@ -229,18 +232,18 @@ fun MonthHeader(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
-                Text(
+                FitText(
                     text = "${strings.monthName(month.monthValue)} ${month.year}",
                     style = MaterialTheme.typography.headlineMedium.copy(
-                        fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+                        fontFamily = strings.headingFont,
                         fontWeight = FontWeight.Bold,
                         fontSize = 26.sp,
-                        lineHeight = 32.sp
+                        lineHeight = 32.sp,
+                        letterSpacing = 0.sp
                     ),
                     color = scheme.onSurface,
-                    textAlign = TextAlign.Center,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    modifier = Modifier.fillMaxWidth(),
+                    minFontSize = 14.sp
                 )
                 // The small-caps English line is the bilingual counterpart of a
                 // native month title; in English mode it would just repeat the title.

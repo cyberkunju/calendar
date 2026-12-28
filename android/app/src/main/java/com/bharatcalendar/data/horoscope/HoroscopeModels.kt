@@ -212,7 +212,8 @@ fun HoroscopeRaw.toContent(
         sign = sign,
         period = period,
         dateLabel = dateLabel.orEmpty(),
-        rashiLine = rashi.orEmpty(),
+        // The provider title-cases the preposition ("Ruled By Mars").
+        rashiLine = rashi.orEmpty().replace("Ruled By", "Ruled by"),
         sections = keys.mapNotNull { key -> bodies[key]?.takeIf { it.isNotBlank() }?.let { HoroscopeSection(key, it) } },
         tarotCard = tarot?.card,
         tarotBody = tarot?.body,

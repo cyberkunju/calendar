@@ -9,36 +9,33 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.DialogWindowProvider
-import androidx.core.view.WindowCompat
 import com.bharatcalendar.R
 import com.bharatcalendar.model.DatasetInfo
 import com.bharatcalendar.ui.MonthUiState
@@ -51,6 +48,7 @@ import java.time.YearMonth
  * "About this month" sheet: explains the marks, how to use the calendar, any
  * review-needed dates in this month, and the data behind it.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MonthInfoSheet(
     month: YearMonth,
@@ -65,60 +63,32 @@ fun MonthInfoSheet(
         monthState.festivalsByDay.values.flatten().count { it.verificationStatus == "review-needed" }
     }
 
-    Dialog(
+    // A bottom sheet (not a dialog) so it sits on the bottom edge and can be
+    // dragged down. It is a separate window, hence KeepTextScale.
+    val appDensity = LocalDensity.current
+    ModalBottomSheet(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(
-            usePlatformDefaultWidth = false,
-            decorFitsSystemWindows = false,
-            dismissOnClickOutside = true
-        )
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+        containerColor = scheme.surface,
+        contentColor = scheme.onSurface,
+        tonalElevation = 0.dp
     ) {
-        val dialogView = LocalView.current
-        val isDarkPage = scheme.background.luminance() < 0.5f
-        SideEffect {
-            val window = (dialogView.parent as? DialogWindowProvider)?.window ?: return@SideEffect
-            val controller = WindowCompat.getInsetsController(window, dialogView)
-            controller.isAppearanceLightStatusBars = false
-            controller.isAppearanceLightNavigationBars = !isDarkPage
-        }
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(max = 720.dp)
-                .padding(top = 72.dp),
-            contentAlignment = Alignment.BottomCenter
-        ) {
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
-                color = scheme.surface,
-                contentColor = scheme.onSurface,
-                tonalElevation = 0.dp,
-                shadowElevation = 12.dp
-            ) {
+        KeepTextScale(appDensity) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .navigationBarsPadding()
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = 20.dp)
-                        .padding(top = 8.dp, bottom = 16.dp)
+                        .padding(bottom = 16.dp)
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.CenterHorizontally)
-                            .width(36.dp)
-                            .height(4.dp)
-                            .clip(RoundedCornerShape(2.dp))
-                            .background(accents.ruleStrong)
-                    )
                     Spacer(Modifier.height(8.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = strings.text(strings.copy.monthInfoTitle),
                                 style = MaterialTheme.typography.titleLarge.copy(
-                                    fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+                                    fontFamily = strings.headingFont,
                                     fontWeight = FontWeight.Bold
                                 ),
                                 color = scheme.onSurface
@@ -141,7 +111,7 @@ fun MonthInfoSheet(
                     Spacer(Modifier.height(6.dp))
                     InfoSectionTitle(strings.text(strings.copy.monthInfoMarks))
                     LegendLine(
-                        swatch = { Box(Modifier.size(8.dp).background(accents.red)) },
+                        swatch = { Box(Modifier.size(8.dp).background(accents.red, CircleShape)) },
                         text = strings.copy.legendFestival
                     )
                     LegendLine(
@@ -151,6 +121,17 @@ fun MonthInfoSheet(
                     LegendLine(
                         swatch = { Box(Modifier.size(12.dp).background(accents.holidayWash)) },
                         text = strings.copy.publicHoliday
+                    )
+                    LegendLine(
+                        swatch = {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_star_filled_art),
+                                contentDescription = null,
+                                tint = Color.Unspecified,
+                                modifier = Modifier.size(14.dp)
+                            )
+                        },
+                        text = strings.copy.legendFavourite
                     )
 
                     Spacer(Modifier.height(12.dp))
@@ -181,7 +162,7 @@ fun MonthInfoSheet(
                         )
                         PrintValueRow(
                             strings.copy.referenceLocation,
-                            datasetInfo.referenceLocationName
+                            strings.text(strings.locationCopy(datasetInfo.referenceLocationName))
                         )
                     } else {
                         Text(
@@ -204,7 +185,6 @@ fun MonthInfoSheet(
                         )
                     }
                 }
-            }
         }
     }
 }
@@ -217,7 +197,7 @@ private fun InfoSectionTitle(text: String) {
         modifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
         style = MaterialTheme.typography.labelSmall.copy(
             fontWeight = FontWeight.Bold,
-            letterSpacing = 1.2.sp,
+            letterSpacing = 0.sp,
             fontSize = 11.sp
         ),
         color = accents.red

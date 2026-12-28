@@ -135,7 +135,8 @@ fun IndiaCalendarApp(
                         .padding(innerPadding)
                 ) {
                     GlobalErrorBanner(
-                        message = globalError,
+                        // The only global failure is a settings/favourite write.
+                        message = globalError?.let { strings.text(strings.copy.saveError) },
                         onDismiss = viewModel::clearError
                     )
                     NavHost(
@@ -155,7 +156,8 @@ fun IndiaCalendarApp(
                                 onShowMonth = viewModel::showMonth,
                                 onGoToToday = viewModel::goToToday,
                                 onOpenDay = viewModel::openDay,
-                                onRetry = viewModel::retry
+                                onRetry = viewModel::retry,
+                                favoriteDays = settings.favoriteDays
                             )
                         }
                         composable(CalendarRoutes.TODAY) {
@@ -185,7 +187,8 @@ fun IndiaCalendarApp(
                                     viewModel.showMonth(targetMonth)
                                     navigateToPrimary(CalendarRoutes.CALENDAR)
                                 },
-                                onRetry = viewModel::retry
+                                onRetry = viewModel::retry,
+                                today = today
                             )
                         }
                         composable(CalendarRoutes.HOROSCOPE) {

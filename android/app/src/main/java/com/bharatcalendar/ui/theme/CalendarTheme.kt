@@ -133,6 +133,11 @@ private fun ApplySystemBarAppearance(darkTheme: Boolean) {
         // The masthead is always vermilion, so status-bar icons are always light.
         controller.isAppearanceLightStatusBars = false
         controller.isAppearanceLightNavigationBars = !darkTheme
+        // Every screen paints its own background behind the system buttons. The
+        // automatic scrim only washed out the red masthead corner in landscape.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = false
+        }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             @Suppress("DEPRECATION")
             window.navigationBarColor = (

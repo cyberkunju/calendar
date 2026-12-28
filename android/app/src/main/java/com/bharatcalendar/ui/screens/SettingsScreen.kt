@@ -146,7 +146,6 @@ fun SettingsScreen(
             ErrorCard(
                 title = strings.copy.errorCalendarTitle,
                 body = strings.copy.errorCalendarBody,
-                technicalDetail = datasetInfoError,
                 onRetry = onRetry,
                 modifier = Modifier.padding(vertical = 8.dp)
             )
@@ -179,7 +178,7 @@ fun SettingsScreen(
             PrintValueRow(strings.copy.datasetContents, strings.text(contents))
             PrintValueRow(
                 strings.copy.referenceLocation,
-                strings.text(referenceLocationCopy(datasetInfo))
+                strings.text(strings.locationCopy(datasetInfo.referenceLocationName))
             )
         }
 
@@ -232,14 +231,6 @@ fun SettingsScreen(
                                     color = scheme.onSurfaceVariant
                                 )
                             }
-                            source.notes?.takeIf { it.isNotBlank() }?.let { note ->
-                                Text(
-                                    text = note,
-                                    modifier = Modifier.padding(top = 2.dp),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = scheme.onSurfaceVariant
-                                )
-                            }
                         }
                         if (index < sources.lastIndex) {
                             HorizontalDivider(color = accents.rule, thickness = 0.6.dp)
@@ -288,12 +279,12 @@ fun SettingsScreen(
             HorizontalDivider(color = accents.rule, thickness = 0.7.dp)
             Text(
                 text = strings.text(strings.copy.appTitle),
-                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.5.sp),
+                style = MaterialTheme.typography.labelSmall,
                 color = accents.red
             )
             Text(
                 text = "v${BuildConfig.VERSION_NAME} · ${strings.text(strings.copy.editionLabel)}",
-                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.4.sp),
+                style = MaterialTheme.typography.labelSmall,
                 color = scheme.onSurfaceVariant
             )
         }
@@ -351,15 +342,15 @@ private fun ChoiceRow(
             Box(
                 modifier = Modifier
                     .size(19.dp)
-                    .border(1.dp, if (selected) accents.red else accents.ruleStrong)
-                    .background(if (selected) accents.red else MaterialTheme.colorScheme.surface),
+                    .border(1.dp, if (selected) accents.masthead else accents.ruleStrong)
+                    .background(if (selected) accents.masthead else MaterialTheme.colorScheme.surface),
                 contentAlignment = Alignment.Center
             ) {
                 if (selected) {
                     Icon(
                         painter = painterResource(id = R.drawable.ic_check),
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimary,
+                        tint = accents.onMasthead,
                         modifier = Modifier.size(14.dp)
                     )
                 }
@@ -377,9 +368,4 @@ private fun contentsCopy(info: DatasetInfo, strings: AppStrings): Copy = Copy(
     native = "${strings.festivalCountLabel(info.festivalCount)} · ${strings.dayCountLabel(info.dayCount)}",
     english = "${strings.festivalCountLabel(info.festivalCount, english = true)} · " +
         strings.dayCountLabel(info.dayCount, english = true)
-)
-
-private fun referenceLocationCopy(info: DatasetInfo): Copy = Copy(
-    native = info.referenceLocationName,
-    english = info.referenceLocationName
 )

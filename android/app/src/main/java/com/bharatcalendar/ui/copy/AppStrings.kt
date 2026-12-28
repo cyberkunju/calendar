@@ -1,5 +1,7 @@
 package com.bharatcalendar.ui.copy
 
+import androidx.compose.ui.text.font.FontFamily
+import com.bharatcalendar.ui.theme.NativeSerif
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.bharatcalendar.data.local.DayEntity
@@ -30,6 +32,13 @@ class AppStrings(
     val mode: AppLanguageMode
 ) {
     // ---------------------------------------------------------------- resolution
+
+    /**
+     * Headings use the bundled regional serif. That face has no Latin letters, so
+     * English would mix sans letters with serif digits; it gets the system serif.
+     */
+    val headingFont: FontFamily
+        get() = if (mode == AppLanguageMode.ENGLISH) FontFamily.Serif else NativeSerif
 
     fun text(value: Copy): String = when (mode) {
         AppLanguageMode.ENGLISH -> value.english
@@ -65,17 +74,31 @@ class AppStrings(
 
     // -------------------------------------------------------------------- names
 
+    /**
+     * Traditional day under the numeral. Malayalam cells show the solar day of the
+     * month; Gujarati panchang cells show paksha + tithi, in Gujarati digits to
+     * match the dates everywhere else, or "Sud/Vad 8" in English mode.
+     */
+    fun cellDayLabel(day: DayEntity?): String {
+        if (day == null) return ""
+        val tithi = day.tithiIndex
+        if (copy.regionId != "gujarati" || tithi == null) return day.traditionalDay.toString()
+        val pakshaDay = if (tithi == 15 || tithi == 30) 15 else tithi % 15
+        return if (mode == AppLanguageMode.ENGLISH) {
+            "${if (tithi <= 15) "Sud" else "Vad"} $pakshaDay"
+        } else {
+            val digits = pakshaDay.toString().map { '\u0AE6' + (it - '0') }.joinToString("")
+            "${day.pakshaNative?.trim().orEmpty()} $digits".trim()
+        }
+    }
+
+    /** Native city name for the dataset's reference location. */
+    fun locationCopy(name: String): Copy =
+        if (name == copy.referenceCity.english) copy.referenceCity else Copy(name, name)
+
     fun monthName(month: Int): String = when (mode) {
         AppLanguageMode.ENGLISH -> copy.names.monthsEnglish[month - 1]
         else -> copy.names.monthsNative[month - 1]
-    }
-
-    fun monthNameSecondary(month: Int): String? =
-        if (mode == AppLanguageMode.BILINGUAL) copy.names.monthsEnglish[month - 1] else null
-
-    fun weekdayFull(isoWeekday: Int): String = when (mode) {
-        AppLanguageMode.ENGLISH -> copy.names.weekdaysEnglishFull[isoWeekday - 1]
-        else -> copy.names.weekdaysNativeFull[isoWeekday - 1]
     }
 
     fun weekdayShort(isoWeekday: Int): String = when (mode) {
@@ -186,13 +209,6 @@ class AppStrings(
         return "$first – $second"
     }
 
-    /** Purnima/Amavasya labels are for the grid and day page; they are derived from tithi. */
-    fun specialTithiLabel(day: DayEntity?): Copy? = when (day?.tithiIndex) {
-        15 -> copy.purnima
-        30 -> copy.amavasya
-        else -> null
-    }
-
     fun weekdayCopy(date: LocalDate): Copy = Copy(
         native = copy.names.weekdaysNativeFull[date.dayOfWeek.value - 1],
         english = copy.names.weekdaysEnglishFull[date.dayOfWeek.value - 1]
@@ -230,8 +246,24 @@ class AppStrings(
     fun festivalName(festival: FestivalEntity): Copy =
         Copy(native = festival.nameNative, english = festival.nameEnglish)
 
-    fun festivalDescription(festival: FestivalEntity): Copy? =
-        pairCopy(festival.descriptionNative, festival.descriptionEnglish)
+    /** Null rather than an English paragraph on a native-language screen. */
+    fun festivalDescription(festival: FestivalEntity): Copy? {
+        if (mode != AppLanguageMode.ENGLISH && festival.descriptionNative.isNullOrBlank()) return null
+        return pairCopy(festival.descriptionNative, festival.descriptionEnglish)
+    }
+
+    /**
+     * Plain-language note for a date that sources disagree on. The dataset's own
+     * `notes` field holds research codes and is not shown to readers.
+     */
+    fun reviewNote(festival: FestivalEntity): Copy {
+        val alternate = festival.altDate?.let(::parseIsoDate) ?: return copy.confirmLocallyNote
+        val date = monthDayCopy(alternate)
+        return Copy(
+            native = formatIn(copy.alternateDateNote, english = false, date.native),
+            english = formatIn(copy.alternateDateNote, english = true, date.english)
+        )
+    }
 
     fun festivalDateCopy(festival: FestivalEntity): Copy =
         gregorianDateCopy(LocalDate.ofEpochDay(festival.epochDay))
@@ -283,7 +315,8 @@ class AppStrings(
         date: LocalDate,
         day: DayEntity?,
         festivals: List<FestivalEntity>,
-        isToday: Boolean
+        isToday: Boolean,
+        isFavorite: Boolean = false
     ): String = buildString {
         append(text(gregorianDateCopy(date)))
         traditionalDateCopy(day)?.let {
@@ -295,23 +328,23 @@ class AppStrings(
             append(", ")
             append(text(copy.navToday))
         }
+        if (day?.tithiIndex == 15 || day?.tithiIndex == 30) {
+            pairCopy(day.tithiNative, day.tithiEnglish)?.let {
+                append(", ")
+                append(text(it))
+            }
+        }
         if (day?.isHoliday == true) {
             append(", ")
             append(text(copy.publicHoliday))
         }
+        if (isFavorite) {
+            append(", ")
+            append(text(copy.legendFavourite))
+        }
         if (festivals.isNotEmpty()) {
             append(", ")
             append(festivals.joinToString(separator = ", ") { text(festivalName(it)) })
-        }
-    }
-
-    fun festivalRowDescription(festival: FestivalEntity): String = buildString {
-        append(text(festivalName(festival)))
-        append(", ")
-        append(text(festivalDateCopy(festival)))
-        if (festival.isPublicHoliday) {
-            append(", ")
-            append(text(copy.publicHoliday))
         }
     }
 

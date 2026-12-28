@@ -21,6 +21,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bharatcalendar.data.local.FestivalEntity
+import com.bharatcalendar.model.AppLanguageMode
 import com.bharatcalendar.ui.copy.Copy
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
@@ -44,10 +45,11 @@ fun PrintSectionTitle(
             style = MaterialTheme.typography.labelMedium.copy(
                 fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
                 fontWeight = FontWeight.Bold,
-                letterSpacing = 1.0.sp
+                // Letter spacing pulls Indic clusters apart; English only.
+                letterSpacing = if (strings.mode == AppLanguageMode.ENGLISH) 1.0.sp else 0.sp
             ),
             color = accents.onMasthead,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
         HorizontalDivider(color = accents.ruleStrong, thickness = 1.dp)
@@ -123,7 +125,7 @@ fun PrintFestivalItem(
                     text = strings.text(strings.copy.publicHoliday).uppercase(),
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontSize = 11.sp,
-                        letterSpacing = 0.5.sp
+                        letterSpacing = 0.sp
                     ),
                     color = accents.onMasthead,
                     modifier = Modifier
@@ -146,17 +148,12 @@ fun PrintFestivalItem(
                 style = MaterialTheme.typography.labelSmall,
                 color = accents.festivalText
             )
-            // The conflict note quotes both candidate dates and their sources, so a
-            // "review needed" row is never a bare label.
-            val note = festival.notes?.takeIf { it.isNotBlank() }
-            if (note != null) {
-                Spacer(Modifier.height(3.dp))
-                Text(
-                    text = note,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = scheme.onSurfaceVariant
-                )
-            }
+            Spacer(Modifier.height(3.dp))
+            Text(
+                text = strings.text(strings.reviewNote(festival)),
+                style = MaterialTheme.typography.bodySmall,
+                color = scheme.onSurfaceVariant
+            )
             Spacer(Modifier.height(4.dp))
         }
         if (showDivider) {

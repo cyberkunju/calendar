@@ -34,14 +34,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.bharatcalendar.R
 import com.bharatcalendar.ui.copy.CopyText
 import com.bharatcalendar.ui.copy.LocalAppStrings
+import com.bharatcalendar.ui.theme.LocalCalendarAccents
 import java.time.YearMonth
 
 /**
@@ -63,6 +66,7 @@ fun MonthYearPickerDialog(
     var year by rememberSaveable { mutableIntStateOf(initialMonth.year.coerceIn(safeRange.first, safeRange.last)) }
     var monthValue by rememberSaveable { mutableIntStateOf(initialMonth.monthValue) }
     val scheme = MaterialTheme.colorScheme
+    val appDensity = LocalDensity.current
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -72,6 +76,7 @@ fun MonthYearPickerDialog(
         titleContentColor = scheme.onSurface,
         textContentColor = scheme.onSurfaceVariant,
         title = {
+            KeepTextScale(appDensity) {
             CopyText(
                 value = strings.copy.monthPickerTitle,
                 style = MaterialTheme.typography.titleLarge,
@@ -80,8 +85,10 @@ fun MonthYearPickerDialog(
                 secondaryColor = scheme.onSurfaceVariant,
                 heading = true
             )
+            }
         },
         text = {
+            KeepTextScale(appDensity) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -155,18 +162,19 @@ fun MonthYearPickerDialog(
                     Spacer(Modifier.height(6.dp))
                 }
             }
+            }
         },
         confirmButton = {
             TextButton(
                 onClick = { onSelect(YearMonth.of(year, monthValue)) },
                 modifier = Modifier.heightIn(min = 48.dp)
             ) {
-                Text(strings.text(strings.copy.select))
+                KeepTextScale(appDensity) { Text(strings.text(strings.copy.select)) }
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text(strings.text(strings.copy.cancel))
+                KeepTextScale(appDensity) { Text(strings.text(strings.copy.cancel)) }
             }
         }
     )
@@ -181,6 +189,7 @@ private fun MonthChoice(
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
+    val accents = LocalCalendarAccents.current
     Surface(
         modifier = modifier
             .heightIn(min = 48.dp)
@@ -193,30 +202,30 @@ private fun MonthChoice(
                 indication = LocalIndication.current
             ),
         shape = MaterialTheme.shapes.small,
-        color = if (selected) scheme.primary else scheme.surface,
-        contentColor = if (selected) scheme.onPrimary else scheme.onSurface,
+        color = if (selected) accents.masthead else scheme.surface,
+        contentColor = if (selected) accents.onMasthead else scheme.onSurface,
         border = BorderStroke(
             width = if (selected) 1.5.dp else 1.dp,
-            color = if (selected) scheme.primary else scheme.outlineVariant.copy(alpha = 0.8f)
+            color = if (selected) accents.masthead else scheme.outlineVariant.copy(alpha = 0.8f)
         )
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
+            FitText(
                 text = strings.monthName(monthValue),
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.bodyLarge,
-                color = if (selected) scheme.onPrimary else scheme.onSurface,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
+                color = if (selected) accents.onMasthead else scheme.onSurface,
+                textAlign = TextAlign.Start,
+                minFontSize = 11.sp
             )
             if (selected) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_check),
                     contentDescription = null,
-                    tint = scheme.onPrimary,
+                    tint = accents.onMasthead,
                     modifier = Modifier.size(18.dp)
                 )
             }

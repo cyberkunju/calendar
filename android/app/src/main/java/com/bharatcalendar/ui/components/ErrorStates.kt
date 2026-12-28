@@ -10,7 +10,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -29,6 +30,7 @@ import com.bharatcalendar.R
 import com.bharatcalendar.ui.copy.Copy
 import com.bharatcalendar.ui.copy.CopyText
 import com.bharatcalendar.ui.copy.LocalAppStrings
+import com.bharatcalendar.ui.theme.LocalCalendarAccents
 
 /**
  * Non-blocking banner for view-model errors (seed import failure, database read
@@ -61,21 +63,12 @@ fun GlobalErrorBanner(
                 modifier = Modifier.size(20.dp)
             )
             Spacer(Modifier.width(10.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                CopyText(
-                    value = strings.copy.dataUnavailable,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = scheme.onErrorContainer,
-                    secondaryStyle = MaterialTheme.typography.labelSmall,
-                    secondaryColor = scheme.onErrorContainer
-                )
-                Text(
-                    text = message,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = scheme.onErrorContainer,
-                    maxLines = 3
-                )
-            }
+            Text(
+                text = message,
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.bodyMedium,
+                color = scheme.onErrorContainer
+            )
             IconButton(onClick = onDismiss) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_close),
@@ -96,12 +89,12 @@ fun ErrorCard(
     title: Copy,
     modifier: Modifier = Modifier,
     body: Copy? = null,
-    technicalDetail: String? = null,
     onRetry: (() -> Unit)? = null,
     onDismiss: (() -> Unit)? = null
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
+    val accents = LocalCalendarAccents.current
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -139,19 +132,17 @@ fun ErrorCard(
                     secondaryColor = scheme.onSurfaceVariant
                 )
             }
-            if (!technicalDetail.isNullOrBlank()) {
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = technicalDetail,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = scheme.onSurfaceVariant
-                )
-            }
             if (onRetry != null || onDismiss != null) {
                 Spacer(Modifier.height(14.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (onRetry != null) {
-                        FilledTonalButton(onClick = onRetry) {
+                        Button(
+                            onClick = onRetry,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = accents.masthead,
+                                contentColor = accents.onMasthead
+                            )
+                        ) {
                             Text(strings.text(strings.copy.retry))
                         }
                     }

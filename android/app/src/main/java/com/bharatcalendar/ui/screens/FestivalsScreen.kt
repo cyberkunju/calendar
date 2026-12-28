@@ -1,11 +1,14 @@
 package com.bharatcalendar.ui.screens
 
+import com.bharatcalendar.model.AppLanguageMode
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,11 +35,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -46,7 +54,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -57,6 +64,7 @@ import com.bharatcalendar.ui.FestivalFilter
 import com.bharatcalendar.ui.FestivalsUiState
 import com.bharatcalendar.ui.components.EmptyStateCard
 import com.bharatcalendar.ui.components.ErrorCard
+import com.bharatcalendar.ui.components.FitText
 import com.bharatcalendar.ui.components.ListSkeleton
 import com.bharatcalendar.ui.copy.AppStrings
 import com.bharatcalendar.ui.copy.Copy
@@ -78,7 +86,8 @@ fun FestivalsScreen(
     onOpenFestival: (FestivalEntity) -> Unit,
     onOpenMonth: (YearMonth) -> Unit,
     onRetry: () -> Unit,
-    onYearChange: (Int?) -> Unit = {}
+    onYearChange: (Int?) -> Unit = {},
+    today: LocalDate = LocalDate.now()
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
@@ -93,10 +102,23 @@ fun FestivalsScreen(
     val hasFilter = state.filter != FestivalFilter.ALL
     val yearLabel = state.selectedYear?.toString() ?: strings.text(strings.copy.allYears)
 
-    LaunchedEffect(state.query, state.filter, state.selectedYear) {
-        if (listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0) {
-            listState.scrollToItem(0)
+    // Open on what is coming up, jump to the top when the list changes, and keep
+    // the reader's place when they come back to this tab.
+    val listKey = "${state.query}|${state.filter}|${state.selectedYear}"
+    var shownKey by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(listKey, state.loading) {
+        if (state.loading || listKey == shownKey) return@LaunchedEffect
+        val firstOpen = shownKey == null
+        val inView = state.selectedYear == null || state.selectedYear == today.year
+        var index = 0
+        if (firstOpen && inView && !hasQuery) {
+            for ((_, festivals) in grouped) {
+                if (festivals.any { it.epochDay >= today.toEpochDay() }) break
+                index += festivals.size + 1
+            }
         }
+        listState.scrollToItem(index)
+        shownKey = listKey
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -125,14 +147,14 @@ fun FestivalsScreen(
             if (!state.loading && state.error == null) {
                 Text(
                     text = strings.festivalCountLabel(state.visibleFestivals.size),
-                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.5.sp),
+                    style = MaterialTheme.typography.labelSmall,
                     color = accents.red
                 )
             }
             Spacer(Modifier.weight(1f))
             Text(
                 text = yearLabel,
-                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.2.sp),
+                style = MaterialTheme.typography.labelSmall,
                 color = scheme.onSurfaceVariant
             )
         }
@@ -147,7 +169,6 @@ fun FestivalsScreen(
             state.error != null -> ErrorCard(
                 title = strings.copy.errorFestivalsTitle,
                 body = strings.copy.errorCalendarBody,
-                technicalDetail = state.error,
                 onRetry = onRetry,
                 modifier = Modifier.padding(16.dp)
             )
@@ -233,14 +254,13 @@ private fun YearSelectorRow(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
+                FitText(
                     text = label,
                     style = MaterialTheme.typography.labelMedium.copy(
                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                     ),
                     color = if (selected) accents.onMasthead else scheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    modifier = Modifier.padding(horizontal = 4.dp)
                 )
             }
         }
@@ -339,15 +359,27 @@ private fun FilterTabs(
                     .padding(top = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(
-                    text = strings.compact(filterCopy(filter, strings)),
-                    style = MaterialTheme.typography.labelMedium,
+                val label = filterCopy(filter, strings)
+                // A fixed line height keeps the three underlines level when the
+                // labels shrink by different amounts.
+                val labelHeight = with(LocalDensity.current) { 20.sp.toDp() }
+                FitText(
+                    text = strings.text(label),
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                        letterSpacing = 0.sp
+                    ),
                     color = if (isSelected) accents.red else scheme.onSurfaceVariant,
-                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.Center
+                    modifier = Modifier.fillMaxWidth().height(labelHeight).padding(horizontal = 2.dp)
                 )
+                strings.secondary(label)?.let { english ->
+                    FitText(
+                        text = english,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = scheme.onSurfaceVariant,
+                        modifier = Modifier.fillMaxWidth().height(labelHeight).padding(horizontal = 2.dp)
+                    )
+                }
                 Spacer(Modifier.height(5.dp))
                 HorizontalDivider(
                     color = if (isSelected) accents.red else accents.rule,
@@ -364,6 +396,7 @@ private fun filterCopy(filter: FestivalFilter, strings: AppStrings): Copy = when
     FestivalFilter.CULTURAL -> strings.copy.filterCultural
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun MonthSectionHeader(
     month: YearMonth,
@@ -384,36 +417,43 @@ private fun MonthSectionHeader(
             )
             .padding(start = 14.dp, end = 14.dp, top = 16.dp, bottom = 4.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = strings.text(monthYear),
-                modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.headlineSmall.copy(
-                    fontFamily = com.bharatcalendar.ui.theme.NativeSerif
-                ),
-                color = scheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = strings.festivalCountLabel(festivalCount),
-                style = MaterialTheme.typography.labelSmall,
-                color = accents.red
-            )
-            Spacer(Modifier.width(2.dp))
-            Icon(
-                painter = painterResource(id = R.drawable.ic_chevron_right_art),
-                contentDescription = null,
-                tint = accents.red,
-                modifier = Modifier.size(16.dp)
-            )
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            itemVerticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.padding(end = 8.dp)) {
+                Text(
+                    text = strings.text(monthYear),
+                    style = MaterialTheme.typography.headlineSmall.copy(
+                        fontFamily = strings.headingFont
+                    ),
+                    color = scheme.onSurface
+                )
+                if (strings.mode != AppLanguageMode.ENGLISH) {
+                    Text(
+                        text = strings.englishMonth(month.monthValue).uppercase() + " " + month.year,
+                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.5.sp),
+                        color = accents.red,
+                        maxLines = 1
+                    )
+                }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = strings.festivalCountLabel(festivalCount),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = accents.red
+                )
+                Spacer(Modifier.width(2.dp))
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_chevron_right_art),
+                    contentDescription = null,
+                    tint = accents.red,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
         }
-        Text(
-            text = strings.englishMonth(month.monthValue).uppercase() + " " + month.year,
-            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.5.sp),
-            color = accents.red,
-            maxLines = 1
-        )
         Spacer(Modifier.height(4.dp))
         HorizontalDivider(color = accents.red, thickness = 1.4.dp)
     }
@@ -485,7 +525,7 @@ private fun FestivalIndexRow(
                 Text(
                     text = strings.text(strings.copy.publicHoliday).uppercase(),
                     modifier = Modifier.padding(top = 3.dp),
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, letterSpacing = 0.6.sp),
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                     color = accents.red
                 )
             }

@@ -74,7 +74,6 @@ fun TodayScreen(
             todayState.error != null -> ErrorCard(
                 title = strings.copy.errorTodayTitle,
                 body = strings.copy.errorCalendarBody,
-                technicalDetail = todayState.error,
                 onRetry = onRetry
             )
             todayState.outOfRange -> {
@@ -163,7 +162,10 @@ fun TodayScreen(
                 )
                 if (locationName != null) {
                     Text(
-                        text = strings.format(strings.copy.sunriseSunsetReference, locationName),
+                        text = strings.format(
+                            strings.copy.sunriseSunsetReference,
+                            strings.text(strings.locationCopy(locationName))
+                        ),
                         modifier = Modifier.padding(top = 7.dp),
                         style = MaterialTheme.typography.labelSmall,
                         color = scheme.onSurfaceVariant
@@ -177,7 +179,7 @@ fun TodayScreen(
                 ) {
                     Text(
                         text = strings.text(strings.copy.viewMonth).uppercase(),
-                        style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.9.sp),
+                        style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.sp),
                         color = accents.red
                     )
                 }

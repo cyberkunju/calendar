@@ -78,7 +78,6 @@ data class AppCopy(
     val errorFestivalsTitle: Copy,
     val noDataForMonth: Copy,
     val traditionalDate: Copy,
-    val dateLabel: Copy,
     val panchang: Copy,
     val tithi: Copy,
     val paksha: Copy,
@@ -95,7 +94,6 @@ data class AppCopy(
     val specialObservances: Copy,
     val holidaysCount: Copy,
     val holidaysCountOne: Copy,
-    val panchangUnavailable: Copy,
     val referenceLocation: Copy,
     val sunriseSunsetReference: Copy,
     val todayFestivals: Copy,
@@ -162,7 +160,6 @@ data class AppCopy(
     val openMonth: Copy,
     val openDayDetails: Copy,
     val viewMonth: Copy,
-    val viewToday: Copy,
     val dayDetails: Copy,
     val addFavourite: Copy,
     val removeFavourite: Copy,
@@ -214,6 +211,11 @@ data class AppCopy(
     val dataStatusReview: Copy,
     val dayDataStatus: Copy,
     val panchangFootnote: Copy,
+    val legendFavourite: Copy,
+    val referenceCity: Copy,
+    val saveError: Copy,
+    val alternateDateNote: Copy,
+    val confirmLocallyNote: Copy,
     val names: CalendarNames
 )
 
@@ -253,7 +255,6 @@ val MalayalamCopy: AppCopy = AppCopy(
         "This month is outside the bundled data range"
     ),
     traditionalDate = Copy("പരമ്പരാഗത തീയതി", "Traditional date"),
-    dateLabel = Copy("തീയതി", "Date"),
     panchang = Copy("പഞ്ചാംഗം", "Panchang"),
     tithi = Copy("തിഥി", "Tithi"),
     paksha = Copy("പക്ഷം", "Paksha"),
@@ -270,10 +271,6 @@ val MalayalamCopy: AppCopy = AppCopy(
     specialObservances = Copy("പ്രധാന വിശേഷങ്ങൾ", "Special observances"),
     holidaysCount = Copy("%1\$d അവധികൾ", "%1\$d holidays"),
     holidaysCountOne = Copy("%1\$d അവധി", "%1\$d holiday"),
-    panchangUnavailable = Copy(
-        "ഈ ദിവസത്തിന് പഞ്ചാംഗ വിവരങ്ങൾ ലഭ്യമല്ല",
-        "Panchang details are not available for this day"
-    ),
     referenceLocation = Copy("കണക്കാക്കിയ സ്ഥലം", "Reference location"),
     sunriseSunsetReference = Copy(
         "സൂര്യോദയവും സൂര്യാസ്തമയവും %1\$s അടിസ്ഥാനമാക്കി കണക്കാക്കിയതാണ് (IST)",
@@ -297,10 +294,7 @@ val MalayalamCopy: AppCopy = AppCopy(
     monthInfoMarks = Copy("അടയാളങ്ങൾ", "Marks"),
     monthInfoHowTo = Copy("ഉപയോഗിക്കുന്നത് എങ്ങനെ", "How to use"),
     monthInfoData = Copy("ഡാറ്റ", "Data"),
-    reviewNeededMonthNote = Copy(
-        "ഈ മാസത്തിൽ %1\$d തീയതി(കൾ) പരിശോധന ബാക്കിയാണ്",
-        "%1\$d date(s) in this month need review"
-    ),
+    reviewNeededMonthNote = Copy("ഈ മാസത്തിലെ %1\$d തീയതി(കൾ) ചില പഞ്ചാംഗങ്ങളിൽ വ്യത്യസ്തമാകാം", "%1\$d date(s) this month may differ in some calendars"),
     tipTapDay = Copy(
         "ദിവസത്തിൽ ടാപ്പ് ചെയ്താൽ പഞ്ചാംഗവും സമയങ്ങളും കാണാം.",
         "Tap a day to see its panchang and timings."
@@ -314,7 +308,7 @@ val MalayalamCopy: AppCopy = AppCopy(
         "Tap the month title to jump to any month."
     ),
     noSpecialDays = Copy("ഈ മാസം പ്രത്യേക ദിവസങ്ങളില്ല", "No special days this month"),
-    navHoroscope = Copy("ഫലം", "Horoscope"),
+    navHoroscope = Copy("ഭാവിഫലം", "Horoscope"),
     horoscopeTitle = Copy("ഭാവിഫലം", "Horoscope"),
     horoscopeDaily = Copy("ദിവസം", "Daily"),
     horoscopeMonthly = Copy("മാസം", "Monthly"),
@@ -373,7 +367,6 @@ val MalayalamCopy: AppCopy = AppCopy(
     openMonth = Copy("%1\$s കലണ്ടറിൽ തുറക്കുക", "Open %1\$s in the calendar"),
     openDayDetails = Copy("ദിവസ വിവരങ്ങൾ തുറക്കുക", "Open day details"),
     viewMonth = Copy("മാസം കാണുക", "View month"),
-    viewToday = Copy("ഇന്ന് കാണുക", "View today"),
     dayDetails = Copy("ദിവസ വിവരങ്ങൾ", "Day details"),
     addFavourite = Copy("പ്രിയപ്പെട്ടതാക്കുക", "Add to favourites"),
     removeFavourite = Copy("പ്രിയപ്പെട്ടതിൽ നിന്ന് നീക്കുക", "Remove from favourites"),
@@ -408,7 +401,7 @@ val MalayalamCopy: AppCopy = AppCopy(
     loadingDataset = Copy("ഡാറ്റാസെറ്റ് വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു…", "Loading dataset information…"),
     aboutSection = Copy("ഈ കലണ്ടറിനെക്കുറിച്ച്", "About this calendar"),
     aboutCalculated = Copy(
-        "തിഥി, പഞ്ചാംഗം, നക്ഷത്രം, സൂര്യോദയം, സൂര്യാസ്തമയം തുടങ്ങിയ മൂല്യങ്ങൾ ജ്യോതിഷ കണക്കുകൂട്ടലുകളുടെ അടിസ്ഥാനത്തിൽ തയ്യാറാക്കിയതാണ്. പ്രാദേശിക പാരമ്പര്യങ്ങൾക്കനുസരിച്ച് ചെറിയ വ്യത്യാസങ്ങൾ ഉണ്ടായേക്കാം.",
+        "തിഥി, പഞ്ചാംഗം, നക്ഷത്രം, സൂര്യോദയം, സൂര്യാസ്തമയം തുടങ്ങിയ മൂല്യങ്ങൾ ജ്യോതിശാസ്ത്ര കണക്കുകൂട്ടലുകളുടെ അടിസ്ഥാനത്തിൽ തയ്യാറാക്കിയതാണ്. പ്രാദേശിക പാരമ്പര്യങ്ങൾക്കനുസരിച്ച് ചെറിയ വ്യത്യാസങ്ങൾ ഉണ്ടായേക്കാം.",
         "Tithi, panchang, nakshatra, sunrise and sunset values are calculated from astronomical rules. Small differences from local tradition are possible."
     ),
     aboutOffline = Copy(
@@ -430,15 +423,26 @@ val MalayalamCopy: AppCopy = AppCopy(
     ),
     verificationCalculated = Copy("കണക്കാക്കിയതും പരിശോധിച്ചതും", "Calculated and cross-checked"),
     verificationReference = Copy("അവലംബങ്ങളുമായി പരിശോധിച്ചത്", "Reference verified"),
-    verificationReview = Copy("പരിശോധന ബാക്കി", "Review needed"),
+    verificationReview = Copy("തീയതി വ്യത്യാസപ്പെടാം", "Date may differ"),
     verificationUnknown = Copy("വിവരമില്ല", "Unknown"),
     dataStatusVerified = Copy("പരിശോധിച്ചത്", "Verified"),
     dataStatusCalculated = Copy("കണക്കാക്കിയത്", "Calculated"),
-    dataStatusReview = Copy("പരിശോധന ആവശ്യം", "Review needed"),
+    dataStatusReview = Copy("തീയതി വ്യത്യാസപ്പെടാം", "Date may differ"),
     dayDataStatus = Copy("ഡാറ്റ നില: %1\$s", "Data status: %1\$s"),
     panchangFootnote = Copy(
-        "പഞ്ചാംഗ മൂല്യങ്ങൾ ജ്യോതിഷ കണക്കുകൂട്ടലുകളുടെ അടിസ്ഥാനത്തിൽ തയ്യാറാക്കിയതാണ്; സൂര്യോദയവും സൂര്യാസ്തമയവും %1\$s അടിസ്ഥാനമാക്കിയതാണ്.",
+        "പഞ്ചാംഗ മൂല്യങ്ങൾ ജ്യോതിശാസ്ത്ര കണക്കുകൂട്ടലുകളുടെ അടിസ്ഥാനത്തിൽ തയ്യാറാക്കിയതാണ്; സൂര്യോദയവും സൂര്യാസ്തമയവും %1\$s അടിസ്ഥാനമാക്കിയതാണ്.",
         "Panchang values are calculated from astronomical rules; sunrise and sunset are computed for %1\$s."
+    ),
+    legendFavourite = Copy("പ്രിയപ്പെട്ടത്", "Favourite"),
+    referenceCity = Copy("തിരുവനന്തപുരം", "Thiruvananthapuram"),
+    saveError = Copy(
+        "മാറ്റം സേവ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+        "Could not save your change. Please try again."
+    ),
+    alternateDateNote = Copy("ചില പഞ്ചാംഗങ്ങളിൽ തീയതി %1\$s ആണ്.", "Some calendars give %1\$s."),
+    confirmLocallyNote = Copy(
+        "പ്രാദേശികമായി തീയതി ഉറപ്പാക്കുക.",
+        "Please confirm the date locally."
     ),
     names = CalendarNames(
         monthsNative = listOf(
@@ -488,7 +492,6 @@ val GujaratiCopy: AppCopy = AppCopy(
         "This month is outside the bundled data range"
     ),
     traditionalDate = Copy("પરંપરાગત તારીખ", "Traditional date"),
-    dateLabel = Copy("તારીખ", "Date"),
     panchang = Copy("પંચાંગ", "Panchang"),
     tithi = Copy("તિથિ", "Tithi"),
     paksha = Copy("પક્ષ", "Paksha"),
@@ -505,10 +508,6 @@ val GujaratiCopy: AppCopy = AppCopy(
     specialObservances = Copy("મુખ્ય વિશેષો", "Special observances"),
     holidaysCount = Copy("%1\$d રજાઓ", "%1\$d holidays"),
     holidaysCountOne = Copy("%1\$d રજા", "%1\$d holiday"),
-    panchangUnavailable = Copy(
-        "આ દિવસ માટે પંચાંગ વિગતો ઉપલબ્ધ નથી",
-        "Panchang details are not available for this day"
-    ),
     referenceLocation = Copy("ગણતરીનું સ્થળ", "Reference location"),
     sunriseSunsetReference = Copy(
         "સૂર્યોદય અને સૂર્યાસ્ત %1\$s ના આધારે ગણતરી કરેલા છે (IST)",
@@ -532,10 +531,7 @@ val GujaratiCopy: AppCopy = AppCopy(
     monthInfoMarks = Copy("ચિહ્નો", "Marks"),
     monthInfoHowTo = Copy("કેવી રીતે વાપરવું", "How to use"),
     monthInfoData = Copy("ડેટા", "Data"),
-    reviewNeededMonthNote = Copy(
-        "આ મહિનામાં %1\$d તારીખ(ઓ)ની સમીક્ષા બાકી છે",
-        "%1\$d date(s) in this month need review"
-    ),
+    reviewNeededMonthNote = Copy("આ મહિનાની %1\$d તારીખ(ઓ) કેટલાક પંચાંગોમાં જુદી હોઈ શકે", "%1\$d date(s) this month may differ in some calendars"),
     tipTapDay = Copy(
         "દિવસ પર ટૅપ કરો તો પંચાંગ અને સમય જોવા મળે.",
         "Tap a day to see its panchang and timings."
@@ -549,7 +545,7 @@ val GujaratiCopy: AppCopy = AppCopy(
         "Tap the month title to jump to any month."
     ),
     noSpecialDays = Copy("આ મહિને કોઈ ખાસ દિવસ નથી", "No special days this month"),
-    navHoroscope = Copy("ફળ", "Horoscope"),
+    navHoroscope = Copy("ભવિષ્યફળ", "Horoscope"),
     horoscopeTitle = Copy("ભવિષ્યફળ", "Horoscope"),
     horoscopeDaily = Copy("દૈનિક", "Daily"),
     horoscopeMonthly = Copy("માસિક", "Monthly"),
@@ -608,7 +604,6 @@ val GujaratiCopy: AppCopy = AppCopy(
     openMonth = Copy("%1\$s મહિનો કેલેન્ડરમાં ખોલો", "Open %1\$s in the calendar"),
     openDayDetails = Copy("દિવસની વિગતો ખોલો", "Open day details"),
     viewMonth = Copy("મહિનો જુઓ", "View month"),
-    viewToday = Copy("આજ જુઓ", "View today"),
     dayDetails = Copy("દિવસની વિગતો", "Day details"),
     addFavourite = Copy("મનપસંદમાં ઉમેરો", "Add to favourites"),
     removeFavourite = Copy("મનપસંદમાંથી દૂર કરો", "Remove from favourites"),
@@ -643,7 +638,7 @@ val GujaratiCopy: AppCopy = AppCopy(
     loadingDataset = Copy("ડેટાસેટ માહિતી લોડ થઈ રહી છે…", "Loading dataset information…"),
     aboutSection = Copy("આ કેલેન્ડર વિશે", "About this calendar"),
     aboutCalculated = Copy(
-        "તિથિ, પંચાંગ, નક્ષત્ર, સૂર્યોદય અને સૂર્યાસ્તની ગણતરી જ્યોતિષીય નિયમોના આધારે કરવામાં આવી છે. સ્થાનિક પરંપરા મુજબ નાના ફરક જણાઈ શકે છે.",
+        "તિથિ, પંચાંગ, નક્ષત્ર, સૂર્યોદય અને સૂર્યાસ્તની ગણતરી ખગોળશાસ્ત્રીય નિયમોના આધારે કરવામાં આવી છે. સ્થાનિક પરંપરા મુજબ નાના ફરક જણાઈ શકે છે.",
         "Tithi, panchang, nakshatra, sunrise and sunset values are calculated from astronomical rules. Small differences from local tradition are possible."
     ),
     aboutOffline = Copy(
@@ -665,15 +660,26 @@ val GujaratiCopy: AppCopy = AppCopy(
     ),
     verificationCalculated = Copy("ગણતરી કરેલ અને ચકાસાયેલ", "Calculated and cross-checked"),
     verificationReference = Copy("સંદર્ભ સાથે ચકાસાયેલ", "Reference verified"),
-    verificationReview = Copy("સમીક્ષા બાકી", "Review needed"),
+    verificationReview = Copy("તારીખમાં ફેર હોઈ શકે", "Date may differ"),
     verificationUnknown = Copy("અજ્ઞાત", "Unknown"),
     dataStatusVerified = Copy("ચકાસાયેલ", "Verified"),
     dataStatusCalculated = Copy("ગણતરી કરેલ", "Calculated"),
-    dataStatusReview = Copy("સમીક્ષા જરૂરી", "Review needed"),
+    dataStatusReview = Copy("તારીખમાં ફેર હોઈ શકે", "Date may differ"),
     dayDataStatus = Copy("ડેટા સ્થિતિ: %1\$s", "Data status: %1\$s"),
     panchangFootnote = Copy(
-        "પંચાંગ મૂલ્યો જ્યોતિષીય ગણતરીના આધારે તૈયાર કરેલા છે; સૂર્યોદય અને સૂર્યાસ્ત %1\$s ના આધારે ગણતરી કરેલા છે.",
+        "પંચાંગ મૂલ્યો ખગોળશાસ્ત્રીય ગણતરીના આધારે તૈયાર કરેલા છે; સૂર્યોદય અને સૂર્યાસ્ત %1\$s ના આધારે ગણતરી કરેલા છે.",
         "Panchang values are calculated from astronomical rules; sunrise and sunset are computed for %1\$s."
+    ),
+    legendFavourite = Copy("મનપસંદ", "Favourite"),
+    referenceCity = Copy("અમદાવાદ", "Ahmedabad"),
+    saveError = Copy(
+        "ફેરફાર સાચવી શકાયો નથી. ફરી પ્રયાસ કરો.",
+        "Could not save your change. Please try again."
+    ),
+    alternateDateNote = Copy("કેટલાક પંચાંગોમાં તારીખ %1\$s છે.", "Some calendars give %1\$s."),
+    confirmLocallyNote = Copy(
+        "સ્થાનિક રીતે તારીખની ખાતરી કરો.",
+        "Please confirm the date locally."
     ),
     names = CalendarNames(
         monthsNative = listOf(

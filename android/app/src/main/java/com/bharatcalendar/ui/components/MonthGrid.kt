@@ -7,7 +7,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -17,8 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -66,7 +67,8 @@ fun MonthGrid(
     selectedDate: LocalDate?,
     onOpenDay: (LocalDate) -> Unit,
     modifier: Modifier = Modifier,
-    fillHeight: Boolean = false
+    fillHeight: Boolean = false,
+    favoriteDays: Set<Long> = emptySet()
 ) {
     val strings = LocalAppStrings.current
     val accents = LocalCalendarAccents.current
@@ -94,22 +96,21 @@ fun MonthGrid(
             .fillMaxWidth()
             .then(if (fillHeight) Modifier.fillMaxHeight() else Modifier)
     ) {
-    // Rows share the remaining height on normal phones; on very short viewports
-    // (landscape / split-screen), switch to vertical scroll instead of clipping.
-    val scrollableShort = fillHeight && maxHeight < (rowCount * 64 + 48).dp
-    val effectiveFillHeight = fillHeight && !scrollableShort
-    val rowHeight: Dp = if (effectiveFillHeight) {
-        ((maxHeight - 46.dp) / rowCount).coerceAtLeast(64.dp)
-    } else if (scrollableShort) {
-        72.dp
+    // Rows share the remaining height when the screen has room. Short screens use
+    // fixed, taller rows inside the screen's own scroll (see CalendarScreen).
+    val fontScale = LocalDensity.current.fontScale
+    val rowHeight: Dp = if (fillHeight) {
+        ((maxHeight - 46.dp) / rowCount).coerceAtLeast(48.dp)
     } else {
-        105.dp
+        96.dp * (0.65f + 0.35f * fontScale.coerceAtLeast(1f))
     }
-    val columnBase = Modifier
-        .then(if (effectiveFillHeight) Modifier.fillMaxSize() else Modifier.fillMaxWidth())
-        .then(if (scrollableShort) Modifier.verticalScroll(rememberScrollState()) else Modifier)
-        .border(width = 0.8.dp, color = accents.ruleStrong)
-    Column(modifier = columnBase) {
+    // 0.8 dp border each side and six 0.6 dp column rules.
+    val cellWidth: Dp = (maxWidth - 5.2.dp) / 7
+    Column(
+        modifier = Modifier
+            .then(if (fillHeight) Modifier.fillMaxSize() else Modifier.fillMaxWidth())
+            .border(width = 0.8.dp, color = accents.ruleStrong)
+    ) {
         if (traditionalMonthStarts.isNotEmpty()) {
             Column(
                 modifier = Modifier
@@ -142,14 +143,14 @@ fun MonthGrid(
                                 ),
                                 modifier = Modifier.padding(horizontal = 8.dp),
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    letterSpacing = 0.2.sp,
+                                    letterSpacing = 0.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     fontSize = 11.sp,
                                     lineHeight = 14.sp
                                 ),
                                 color = accents.red,
                                 textAlign = TextAlign.Center,
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
                             HorizontalDivider(
@@ -181,7 +182,7 @@ fun MonthGrid(
                         .semantics { contentDescription = fullLabel },
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontWeight = FontWeight.Bold,
-                        letterSpacing = 0.2.sp,
+                        letterSpacing = 0.sp,
                         fontSize = 11.5.sp,
                         lineHeight = 14.sp
                     ),
@@ -199,9 +200,7 @@ fun MonthGrid(
                 modifier = Modifier
                     .fillMaxWidth()
                     .then(
-                        if (effectiveFillHeight) Modifier.weight(1f)
-                        else if (scrollableShort) Modifier.height(rowHeight)
-                        else Modifier.height(IntrinsicSize.Min)
+                        if (fillHeight) Modifier.weight(1f) else Modifier.height(rowHeight)
                     )
             ) {
                 for (column in 0 until 7) {
@@ -226,7 +225,9 @@ fun MonthGrid(
                             onClick = { onOpenDay(date) },
                             modifier = Modifier.weight(1f).fillMaxHeight(),
                             textMeasurer = textMeasurer,
-                            rowHeight = rowHeight
+                            rowHeight = rowHeight,
+                            cellWidth = cellWidth,
+                            isFavorite = epochDay in favoriteDays
                         )
                     } else {
                         Box(
@@ -247,19 +248,21 @@ fun MonthGrid(
 }
 
 /**
- * Compact one-line legend under the table plus the info button that opens the
- * "About this month" sheet. Colour is never the only carrier of meaning.
+ * Compact legend under the table plus the info button that opens the "About this
+ * month" sheet. Entries wrap onto a second line rather than being cut off. Colour
+ * is never the only carrier of meaning.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MonthLegendRow(
     onInfo: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showFavourite: Boolean = false
 ) {
     val strings = LocalAppStrings.current
     val accents = LocalCalendarAccents.current
-    val scheme = MaterialTheme.colorScheme
-    // At large text the full legend labels do not fit one line; use the short forms
-    // (the info sheet still spells out the full wording).
+    // At large text the full legend labels are long; use the short forms (the
+    // info sheet still spells out the full wording).
     val compactLegend = LocalDensity.current.fontScale >= 1.25f
     val festivalLabel = if (compactLegend) strings.copy.legendFestivalShort else strings.copy.legendFestival
     val todayLabel = if (compactLegend) strings.copy.legendTodayShort else strings.copy.legendToday
@@ -268,33 +271,31 @@ fun MonthLegendRow(
         modifier = modifier.fillMaxWidth().padding(vertical = 1.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(7.dp).background(accents.red))
-        Spacer(Modifier.width(4.dp))
-        Text(
-            text = strings.text(festivalLabel),
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp),
-            color = scheme.onSurfaceVariant,
-            maxLines = 1
-        )
-        Spacer(Modifier.width(10.dp))
-        Box(Modifier.size(10.dp).border(1.5.dp, accents.red))
-        Spacer(Modifier.width(4.dp))
-        Text(
-            text = strings.text(todayLabel),
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp),
-            color = scheme.onSurfaceVariant,
-            maxLines = 1
-        )
-        Spacer(Modifier.width(10.dp))
-        Box(Modifier.size(10.dp).background(accents.holidayWash))
-        Spacer(Modifier.width(4.dp))
-        Text(
-            text = strings.text(holidayLabel),
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp),
-            color = scheme.onSurfaceVariant,
-            maxLines = 1
-        )
-        Spacer(Modifier.weight(1f))
+        FlowRow(
+            modifier = Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            LegendEntry(strings.text(festivalLabel)) {
+                Box(Modifier.size(7.dp).background(accents.red, CircleShape))
+            }
+            LegendEntry(strings.text(todayLabel)) {
+                Box(Modifier.size(10.dp).border(1.5.dp, accents.red))
+            }
+            LegendEntry(strings.text(holidayLabel)) {
+                Box(Modifier.size(10.dp).background(accents.holidayWash).border(0.6.dp, accents.rule))
+            }
+            if (showFavourite) {
+                LegendEntry(strings.text(strings.copy.legendFavourite)) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_star_filled_art),
+                        contentDescription = null,
+                        tint = Color.Unspecified,
+                        modifier = Modifier.size(11.dp)
+                    )
+                }
+            }
+        }
         IconButton(
             onClick = onInfo,
             modifier = Modifier.size(48.dp)
@@ -306,5 +307,23 @@ fun MonthLegendRow(
                 modifier = Modifier.size(22.dp)
             )
         }
+    }
+}
+
+@Composable
+private fun LegendEntry(label: String, swatch: @Composable () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        swatch()
+        Spacer(Modifier.width(4.dp))
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall.copy(
+                fontSize = 11.sp,
+                lineHeight = 14.sp,
+                letterSpacing = 0.sp
+            ),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1
+        )
     }
 }

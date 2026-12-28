@@ -77,8 +77,10 @@ data class FestivalEntity(
     val priority: Int = 0,
     /** Rule that produced this date (provenance; kept for auditability). */
     val ruleId: String = "",
-    /** Conflict note for review-needed rows (quotes both candidate dates). */
-    val notes: String? = null
+    /** Conflict note for review-needed rows (research record, not shown to readers). */
+    val notes: String? = null,
+    /** The other date some sources give (ISO), for review-needed rows. */
+    val altDate: String? = null
 )
 
 @Serializable

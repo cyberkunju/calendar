@@ -1,5 +1,7 @@
 package com.bharatcalendar.ui.screens
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -80,7 +82,6 @@ fun HoroscopeScreen(
             modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 4.dp),
             style = MaterialTheme.typography.labelSmall.copy(
                 fontWeight = FontWeight.Bold,
-                letterSpacing = 1.0.sp,
                 fontSize = 11.sp
             ),
             color = accents.red
@@ -153,7 +154,6 @@ fun HoroscopeScreen(
             state.error != null -> ErrorCard(
                 title = strings.copy.horoscopeErrorTitle,
                 body = errorBody(state.error, strings.copy),
-                technicalDetail = null,
                 onRetry = onRetry,
                 modifier = Modifier.padding(14.dp)
             )
@@ -276,7 +276,7 @@ private fun HoroscopeContentColumn(
                     Text(
                         text = rashiName,
                         style = MaterialTheme.typography.headlineMedium.copy(
-                            fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+                            fontFamily = strings.headingFont,
                             fontWeight = FontWeight.Bold
                         ),
                         color = scheme.onSurface,
@@ -382,21 +382,21 @@ private fun HoroscopeContentColumn(
         ) {
             Spacer(Modifier.height(14.dp))
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 content.luckyColour?.let { colour ->
                     GlanceChip(
                         label = strings.text(strings.copy.horoscopeLuckyColour),
                         value = colour,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f).fillMaxHeight()
                     )
                 }
                 content.luckyNumber?.let { number ->
                     GlanceChip(
                         label = strings.text(strings.copy.horoscopeLuckyNumber),
                         value = number.toString(),
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f).fillMaxHeight()
                     )
                 }
             }
@@ -435,7 +435,6 @@ private fun TarotSub(label: Copy, body: String?) {
             text = strings.text(label).uppercase(),
             style = MaterialTheme.typography.labelSmall.copy(
                 fontWeight = FontWeight.Bold,
-                letterSpacing = 0.8.sp,
                 fontSize = 11.sp
             ),
             color = accents.red
@@ -463,7 +462,6 @@ private fun GlanceChip(label: String, value: String, modifier: Modifier = Modifi
             text = label.uppercase(),
             style = MaterialTheme.typography.labelSmall.copy(
                 fontWeight = FontWeight.Bold,
-                letterSpacing = 0.8.sp,
                 fontSize = 11.sp
             ),
             color = accents.red

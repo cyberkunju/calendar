@@ -1,11 +1,15 @@
 package com.bharatcalendar.ui.screens
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,7 +17,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -74,7 +78,8 @@ fun CalendarScreen(
     onShowMonth: (YearMonth) -> Unit,
     onGoToToday: () -> Unit,
     onOpenDay: (LocalDate) -> Unit,
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
+    favoriteDays: Set<Long> = emptySet()
 ) {
     val strings = LocalAppStrings.current
     var showMonthPicker by rememberSaveable { mutableStateOf(false) }
@@ -99,7 +104,17 @@ fun CalendarScreen(
     val showSkeleton = monthState.loading && monthState.days.isEmpty() && monthState.error == null
     val showEmpty = !monthState.loading && monthState.error == null && monthState.days.isEmpty()
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+    // Landscape, split screen, small phones and very large text: the whole page
+    // scrolls with full-height rows instead of squeezing the month into slivers.
+    val fontScale = LocalDensity.current.fontScale
+    val scrolls = maxHeight < 500.dp * (fontScale * 0.85f).coerceAtLeast(1f)
+    val pageScroll = remember(month) { ScrollState(0) }
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .then(if (scrolls) Modifier.verticalScroll(pageScroll) else Modifier)
+    ) {
         if (showSkeleton) {
             CalendarSkeleton(modifier = Modifier.padding(top = 4.dp))
         } else {
@@ -121,6 +136,7 @@ fun CalendarScreen(
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 3.dp)
                 )
                 KeyDateChips(
+                    month = monthState.month,
                     monthState = monthState,
                     onOpenDay = onOpenDay,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 2.dp)
@@ -131,7 +147,6 @@ fun CalendarScreen(
                 monthState.error != null -> ErrorCard(
                     title = strings.copy.errorCalendarTitle,
                     body = strings.copy.errorCalendarBody,
-                    technicalDetail = monthState.error,
                     onRetry = onRetry,
                     modifier = Modifier.padding(14.dp)
                 )
@@ -153,8 +168,10 @@ fun CalendarScreen(
                         onPreviousMonth = onPreviousMonth,
                         onNextMonth = onNextMonth,
                         onOpenDay = onOpenDay,
+                        favoriteDays = favoriteDays,
+                        fillHeight = !scrolls,
                         modifier = Modifier
-                            .weight(1f)
+                            .then(if (scrolls) Modifier else Modifier.weight(1f))
                             .padding(horizontal = 6.dp)
                     )
                 }
@@ -162,9 +179,11 @@ fun CalendarScreen(
 
             MonthLegendRow(
                 onInfo = { showInfo = true },
-                modifier = Modifier.padding(horizontal = 10.dp)
+                modifier = Modifier.padding(horizontal = 10.dp),
+                showFavourite = monthState.days.any { it.epochDay in favoriteDays }
             )
         }
+    }
     }
 
     if (showMonthPicker) {
@@ -205,6 +224,8 @@ private fun SwipeableMonthTable(
     onPreviousMonth: () -> Unit,
     onNextMonth: () -> Unit,
     onOpenDay: (LocalDate) -> Unit,
+    favoriteDays: Set<Long>,
+    fillHeight: Boolean,
     modifier: Modifier = Modifier
 ) {
     val density = LocalDensity.current
@@ -234,8 +255,9 @@ private fun SwipeableMonthTable(
             today = today,
             selectedDate = selectedDate,
             onOpenDay = onOpenDay,
-            fillHeight = true,
-            modifier = Modifier.fillMaxSize()
+            fillHeight = fillHeight,
+            favoriteDays = favoriteDays,
+            modifier = if (fillHeight) Modifier.fillMaxSize() else Modifier.fillMaxWidth()
         )
     }
 }
@@ -243,6 +265,7 @@ private fun SwipeableMonthTable(
 /**
  * One compact line: era on the left, festival/holiday counts on the right.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun MonthMetaLine(
     monthState: MonthUiState,
@@ -266,6 +289,8 @@ private fun MonthMetaLine(
             "$first – ${last.substringAfterLast(' ')}"
         }
     }
+    // Keep the English era readable: a bare "2083" does not say which calendar.
+    val eraMark = if (strings.copy.regionId == "gujarati") "VS" else "ME"
     val era = Copy(
         native = buildString {
             append(nativeYearLabel)
@@ -273,6 +298,8 @@ private fun MonthMetaLine(
             append(monthsNative.joinToString(" – "))
         },
         english = buildString {
+            append(eraMark)
+            append(' ')
             append(yearsEnglish.joinToString("–"))
             append(" · ")
             append(monthsEnglish.joinToString(" – "))
@@ -290,31 +317,30 @@ private fun MonthMetaLine(
             strings.holidayCountLabel(holidays, english = true)
         ).joinToString("  ·  ")
     )
-    Row(
+    FlowRow(
         modifier = modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+        horizontalArrangement = Arrangement.SpaceBetween,
+        itemVerticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             text = strings.text(era),
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.padding(end = 8.dp),
             style = MaterialTheme.typography.labelSmall.copy(
                 fontWeight = FontWeight.Medium,
                 fontSize = 11.sp,
-                lineHeight = 14.sp
+                lineHeight = 14.sp,
+                letterSpacing = 0.sp
             ),
-            color = scheme.onSurfaceVariant,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            color = scheme.onSurfaceVariant
         )
-        Spacer(Modifier.width(8.dp))
         Text(
             text = strings.text(counts),
             style = MaterialTheme.typography.labelSmall.copy(
                 fontSize = 11.sp,
-                lineHeight = 14.sp
+                lineHeight = 14.sp,
+                letterSpacing = 0.sp
             ),
-            color = accents.red,
-            maxLines = 1
+            color = accents.red
         )
     }
 }
@@ -325,6 +351,7 @@ private fun MonthMetaLine(
  */
 @Composable
 private fun KeyDateChips(
+    month: YearMonth,
     monthState: MonthUiState,
     onOpenDay: (LocalDate) -> Unit,
     modifier: Modifier = Modifier
@@ -345,10 +372,11 @@ private fun KeyDateChips(
         )
         return
     }
+    val chipScroll = remember(month) { ScrollState(0) }
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .horizontalScroll(rememberScrollState()),
+            .horizontalScroll(chipScroll),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
