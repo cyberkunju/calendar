@@ -9,8 +9,8 @@ Both sides must not drift from it without updating this file.
 - Full offline daily data from **2026-01-01 through 2028-12-31** (1,096 days), so
   "today" (2026-11-01), every 2027 date, and both year transitions work offline.
 - Native-language-first UI, optional English, large-text mode, dark mode.
-- Calendar / Today / Festivals / Settings.
-- No account, no network requirement, no location permission.
+- Calendar / Today / Festivals / Horoscope, with Settings in the top bar.
+- No account and no location permission. Calendar data needs no network.
 
 ## 2. Pipeline outputs
 
@@ -29,7 +29,7 @@ content/<region>/manifest.json          # version + checksums + coverage
 ```jsonc
 {
   "schemaVersion": 1,
-  "datasetId": "malayalam-2027.2",
+  "datasetId": "malayalam-2027.5",
   "region": "malayalam",
   "locale": "ml-IN",
   "timezone": "Asia/Kolkata",
@@ -38,7 +38,7 @@ content/<region>/manifest.json          # version + checksums + coverage
   "calendarNameEnglish": "Malayalam Calendar",
   "coverage": { "start": "2026-01-01", "end": "2028-12-31" },
   "generatedAt": "2026-11-01T00:00:00+05:30",
-  "generatorVersion": "1.1.0",
+  "generatorVersion": "1.2.2",
   "verification": "calculated-and-cross-checked", // or "reference-verified"
   "days": [ /* DayRecord */ ],
   "festivals": [ /* FestivalRecord */ ],
@@ -82,17 +82,21 @@ content/<region>/manifest.json          # version + checksums + coverage
 
 | key | type | required | notes |
 |---|---|---|---|
-| `id` | string | yes | stable slug, e.g. `ml-onam-2027` |
+| `id` | string | yes | stable slug, e.g. `ml-thiruvonam-onam-2027` |
 | `epochDay` | int | yes | |
 | `date` | string | yes | ISO |
 | `nameNative` | string | yes | |
 | `nameEnglish` | string | yes | |
 | `category` | string | yes | `religious`, `national`, `harvest`, `cultural`, `observance` |
 | `isPublicHoliday` | bool | yes | |
-| `descriptionNative` | string? | no | one short sentence, reviewed copy |
-| `descriptionEnglish` | string? | no | |
+| `descriptionNative` | string? | no | plain wording; required when `descriptionEnglish` is set |
+| `descriptionEnglish` | string? | no | plain wording, no internal codes |
 | `sourceId` | string | yes | FK to `SourceRecord.id` |
 | `verificationStatus` | string | yes | `reference-verified`, `calculated`, `review-needed` |
+| `ruleId` | string | yes | rule that produced the date |
+| `priority` | int | yes | higher is listed first on a shared day |
+| `notes` | string? | no | research note on a conflict or correction; required when `review-needed` |
+| `altDate` | string? | no | ISO date given by another source or convention; only on `review-needed` rows; null or absent if there is none |
 
 ### SourceRecord
 
@@ -118,6 +122,9 @@ datasets atomically by version. Room remains the runtime source of truth.
    referential integrity, known anchor dates, and coverage boundaries.
 7. A date is not `reference-verified` unless it was compared against a citable
    external authority and the evidence is recorded in the source registry.
+8. For 2026 and 2027, official Gujarat and Kerala holiday lists correct dates and holiday
+   flags through `content/reference/official-holiday-overrides.csv`, citing the list.
+9. Rebuilding unchanged data leaves every file under `content/` unchanged.
 
 ## 5. Android baseline
 
@@ -127,7 +134,7 @@ datasets atomically by version. Room remains the runtime source of truth.
 - Package root `com.bharatcalendar`
 - Flavours: `malayalam`, `gujarati`
 - App IDs: `com.bharatcalendar.malayalam`, `com.bharatcalendar.gujarati`
-- Offline only: no INTERNET permission in milestone 1.
+- `INTERNET` is used only by the horoscope and its translation; the calendar works offline.
 - Accessibility: 48dp touch targets, scalable text, content descriptions,
   no colour-only meaning, dark/light contrast >= 4.5:1 for body text.
 
@@ -135,7 +142,7 @@ datasets atomically by version. Room remains the runtime source of truth.
 
 - Familiar printed-calendar feel, not a dashboard.
 - Today immediately visible on open; native traditional date as a first-class line.
-- Exactly three bottom destinations: **Calendar, Today, Festivals**.
+- Four bottom destinations: **Calendar, Today, Festivals, Horoscope**.
 - Settings via top-bar icon.
 - Month grid: seven columns, large Gregorian numeral, small native date, dot for
   festival, clear today ring.

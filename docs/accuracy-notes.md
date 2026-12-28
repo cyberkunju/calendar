@@ -10,6 +10,22 @@ Positional Astronomy Centre / India Meteorological Department, published 2025.
 
 ---
 
+## Update for dataset `.5` (2026-12-29)
+
+The sections below record the 2026-11-01 research. Since then:
+
+- State holiday lists were applied to 2026 and 2027: Gujarat GS/22/2025/JSR/2025/509/GH and
+  GS/34/2026/GAD/PBH/e-file/1/2026/4611, Kerala G.O.(P) No. 14/2025/GAD and 22/2026/GAD
+  (source ids `*-gad-holidays-*`). The corrections are listed in
+  `content/reference/official-holiday-overrides.csv`.
+- **A-05 changed:** Uttarayan 2027 is now **14 January** (Gujarat's notified holiday) and Vasi
+  Uttarayan 15 January. The row is `review-needed` with 15 January as `altDate`.
+- Kerala Milad-un-Nabi 2027 is **14 August** (Kerala list); Gujarat stays 15 August.
+- Rules changed for Navratri, Ram Navami, Ganesh Chaturthi, Durga Ashtami, Vishu and
+  Makaravilakku; see `calendar-pipeline/README.md` section 7.
+
+---
+
 ## 1. What "official for 2027" means right now
 
 - Official latest edition: **Saka 1948 (2026-03-22 .. 2027-04-20)**.

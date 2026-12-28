@@ -53,7 +53,7 @@ LEGACY_COVERAGE_START = date(2026, 12, 1)
 LEGACY_COVERAGE_END = date(2028, 1, 31)
 
 SCHEMA_VERSION = 1
-GENERATOR_VERSION = "1.2.1"
+GENERATOR_VERSION = "1.2.2"
 
 #: Dataset-level verification label.  Honest status: official Indian government
 #: panchang data (Rashtriya Panchang, Saka 1948) only covers 2026-03-22..2027-04-20,
@@ -137,7 +137,7 @@ class RegionConfig:
 
 MALAYALAM = RegionConfig(
     key="malayalam",
-    dataset_id="malayalam-2027.4",
+    dataset_id="malayalam-2027.5",
     locale="ml-IN",
     calendar_name_native="മലയാളം കലണ്ടർ",
     calendar_name_english="Malayalam Calendar",
@@ -152,7 +152,7 @@ MALAYALAM = RegionConfig(
 
 GUJARATI = RegionConfig(
     key="gujarati",
-    dataset_id="gujarati-2027.4",
+    dataset_id="gujarati-2027.5",
     locale="gu-IN",
     calendar_name_native="ગુજરાતી કેલેન્ડર",
     calendar_name_english="Gujarati Calendar",

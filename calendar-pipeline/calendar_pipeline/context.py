@@ -57,6 +57,51 @@ def load_reference_festivals(region_key: str) -> list[ReferenceFestival]:
     return rows
 
 
+@dataclass(frozen=True)
+class OfficialOverride:
+    """A correction backed by an official state holiday list.
+
+    Empty CSV cells are ``None`` and leave the generated value untouched.
+    """
+
+    year: int
+    name_english: str
+    day: date | None
+    is_public_holiday: bool | None
+    verification_status: str | None
+    alt_date: date | None
+    source_id: str | None
+    notes: str | None
+
+
+def load_official_overrides(region_key: str) -> list[OfficialOverride]:
+    """Rows of ``content/reference/official-holiday-overrides.csv`` for a region."""
+    path = REFERENCE_DIR / "official-holiday-overrides.csv"
+    if not path.exists():
+        return []
+
+    def day_or_none(value: str) -> date | None:
+        return date.fromisoformat(value) if value else None
+
+    with path.open(encoding="utf-8", newline="") as fh:
+        return [
+            OfficialOverride(
+                year=int(row["year"]),
+                name_english=row["name_english"],
+                day=day_or_none(row["date_iso"]),
+                is_public_holiday=(
+                    row["is_public_holiday"] == "true" if row["is_public_holiday"] else None
+                ),
+                verification_status=row["verification_status"] or None,
+                alt_date=day_or_none(row["alt_date_iso"]),
+                source_id=row["source_id"] or None,
+                notes=row["notes"] or None,
+            )
+            for row in csv.DictReader(fh)
+            if row["region"] == region_key
+        ]
+
+
 def load_reference_sources() -> list[dict]:
     """Load the researched source registry (list of contract ``SourceRecord``s)."""
     path = REFERENCE_DIR / "sources.json"
@@ -101,6 +146,10 @@ class CalendarContext:
     @cached_property
     def reference_festivals(self) -> list[ReferenceFestival]:
         return load_reference_festivals(self.region.key)
+
+    @cached_property
+    def official_overrides(self) -> list[OfficialOverride]:
+        return load_official_overrides(self.region.key)
 
     @cached_property
     def reference_sources(self) -> list[dict]:

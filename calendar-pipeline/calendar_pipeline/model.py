@@ -147,6 +147,8 @@ class FestivalRecord:
     priority: int = 0
     #: Conflict note for review-needed rows (quotes both candidate dates).
     notes: str | None = None
+    #: The other date found for a review-needed row (ISO), if there is one.
+    altDate: str | None = None
 
     def as_dict(self) -> dict:
         return dict(self.__dict__)
@@ -196,6 +198,7 @@ def build_festival_records(
                 ruleId=instance.rule_id,
                 priority=_festival_priority(instance.key, instance.category),
                 notes=instance.notes,
+                altDate=instance.alt_date.isoformat() if instance.alt_date else None,
             )
         )
     records.sort(key=lambda r: (r.epochDay, r.id))

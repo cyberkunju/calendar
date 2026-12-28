@@ -6,8 +6,8 @@ applications that the blueprint asks for first:
 
 | App | Package | Region | Calendar | 2027 dataset |
 |---|---|---|---|---|
-| Malayalam Calendar 2027 | `com.bharatcalendar.malayalam` | Kerala | Kollavarsham solar, 12 sidereal months | `malayalam-2027.4` |
-| Gujarati Calendar 2027 | `com.bharatcalendar.gujarati` | Gujarat | Vikram Samvat, amanta lunar, Kartakadi | `gujarati-2027.4` |
+| Malayalam Calendar 2027 | `com.bharatcalendar.malayalam` | Kerala | Kollavarsham solar, 12 sidereal months | `malayalam-2027.5` |
+| Gujarati Calendar 2027 | `com.bharatcalendar.gujarati` | Gujarat | Vikram Samvat, amanta lunar, Kartakadi | `gujarati-2027.5` |
 
 This is intentionally **not** 32 near-identical shipping apps yet. The architecture,
 data contract, build flavour machinery and accuracy process are in place for all 32;
@@ -56,15 +56,18 @@ The release APKs are about **1.9 MB** each including the full 2026–2028 datase
 
 ## Install
 
-Signed demo builds are in [`dist/`](dist/):
+Signed demo builds are attached to
+[GitHub Releases](https://github.com/cyberkunju/calendar/releases); they are not committed.
+After downloading:
 
 ```powershell
-adb install -r dist\MalayalamCalendar-2027-v2.1.2-release.apk
-adb install -r dist\GujaratiCalendar-2027-v2.1.2-release.apk
+adb install -r MalayalamCalendar-2027-v2.1.2-release.apk
+adb install -r GujaratiCalendar-2027-v2.1.2-release.apk
 ```
 
 They are signed with a **local demo key** so they can be installed side by side;
-this key is not a Play release key. `dist/SHA256SUMS.txt` has the APK checksums.
+this key is not a Play release key. [`dist/SHA256SUMS.txt`](dist/SHA256SUMS.txt) has the
+APK checksums.
 
 ## Build from source
 
@@ -114,14 +117,19 @@ overstated.
   table to **< 1 arcsecond**.
 - All **12/12 Malayalam 2027 month starts** reproduce the researched reference
   table exactly.
-- 2027 festival dates are copied from the researched authority layer; 2026 and
-  2028 dates are rule-generated and marked `calculated` (never claimed verified).
-- Conflicts are kept visible instead of silently resolved. These remain
-  `review-needed` in the shipped data:
-  - Chingam 1 2027: **18 Aug** working value (17 Aug alternative)
-  - Vishu 2027: **15 Apr** working value (IMD festival list says 14 Apr)
-  - Kerala Deepavali 2027: **28 Oct** working value (29 Oct alternative)
-  - Gujarat Dussehra 2027: **9 Oct** working value (10 Oct alternative)
+- 2027 festival dates come from the researched reference layer; 2026 and 2028 dates
+  are rule-generated and marked `calculated` or `review-needed`.
+- Where the official Gujarat or Kerala holiday lists for 2026 and 2027 differ, the
+  list is applied (for example Uttarayan 14 January 2027 and Kerala Milad-un-Nabi
+  14 August 2027).
+- Conflicts are kept visible instead of silently resolved. These 2027 rows remain
+  `review-needed`, with the other date in `altDate`:
+  - Chingam 1: **18 Aug** (17 Aug alternative)
+  - Vishu: **15 Apr** (IMD festival list says 14 Apr)
+  - Kerala Deepavali: **28 Oct** (29 Oct alternative)
+  - Uttarayan: **14 Jan** (15 Jan alternative)
+  - Gujarat Dussehra: **9 Oct** (10 Oct alternative)
+  - Dev Diwali: **13 Nov** (14 Nov alternative)
 - Sunrise/sunset, tithi, nakshatra and month boundaries are for the reference
   location only: **Thiruvananthapuram** for Malayalam, **Ahmedabad** for Gujarati.
   The UI labels this explicitly.
@@ -145,13 +153,13 @@ Full audit trail, page-level citations and the source registry:
 │       ├── data/               Room entities/DAO, seed importer, DataStore settings
 │       ├── model/              settings, dataset metadata, region config
 │       └── ui/                 Compose theme, copy catalogues, screens, components
-├── calendar-pipeline/          Python + Skyfield data production engine (18 modules)
+├── calendar-pipeline/          Python + Skyfield data production engine
 ├── content/
 │   ├── malayalam/              canonical 2026–2028 seed + CSV/SQLite QA artifacts
 │   ├── gujarati/
-│   └── reference/              researched 2027 festival CSVs, month starts, sources
+│   └── reference/              2027 festival CSVs, official-list corrections, sources
 ├── docs/                       contract, accuracy notes, sources, UI/branching notes
-├── tests/pipeline/             158 pytest checks
+├── tests/pipeline/             178 pytest checks
 ├── tools/validate_seed.py      independent contract validator for app seeds
 ├── screenshots/                rendered screens (Robolectric native graphics)
 ├── branding/                   supplied logo concepts + derived launcher/store assets
@@ -214,18 +222,15 @@ python tools\validate_seed.py --full content\malayalam\calendar-2027.json conten
 .\scripts\gradle.ps1 :app:testMalayalamDebugUnitTest :app:testGujaratiDebugUnitTest
 ```
 
-Latest results:
+Data checks for dataset revision `.5`:
 
 | Check | Result |
 |---|---|
-| Pipeline pytest | **158 passed**, ~34 s |
-| Independent seed validator | 2 × 1,096 days, 76/93 festivals, 43 sources, full coverage |
-| Robolectric runtime seed tests | **9 per flavour**, both pass (real assets + Room + dataset-version update + coverage + search + priority + DB repair) |
-| Screenshot harness | **7 per flavour**, 14 PNGs with full app chrome (incl. horoscope) |
-| Release build | both flavours succeed, R8 + resource shrinking |
-| Release APK size | ≈1.9 MB each (debug ≈20 MB) |
-| Lint | 0 errors after resource/API fixes |
-| Emulator run (v2.1.0) | **Android 16 (API 36), 1080×2400** — launch, grid, day page, favourite, share, month nav, search, language, dark mode, extra-large text, launcher icon, 200 % system font, 2029 clock, process-death restore; empty crash log |
+| Pipeline pytest | **178 passed**, ~45 s |
+| Independent seed validator | 2 × 1,096 days, 76/93 festivals, 47 sources, full coverage |
+
+Android build, unit-test, lint and emulator results from earlier releases are recorded
+in [docs/verification.md](docs/verification.md).
 
 Evidence and limitation notes: [docs/verification.md](docs/verification.md) and
 [docs/device-testing.md](docs/device-testing.md).
@@ -276,7 +281,7 @@ next release gates.
 
 ## What is next
 
-1. Native-speaker review of the two 2027 datasets and UI copy; close A-01…A-06.
+1. Native-speaker review of the two datasets and UI copy; close the `review-needed` rows.
 2. Re-verify 2027 against the Saka 1949 Rashtriya Panchang when it publishes.
 3. Add the home-screen **Glance** widget, opt-in festival reminders, and a
    multi-city sunrise/sunset selector (the data contract already supports adding a

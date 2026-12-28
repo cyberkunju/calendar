@@ -48,7 +48,7 @@ android {
             applicationId = "com.bharatcalendar.malayalam"
             resValue("string", "app_name", "മലയാളം കലണ്ടർ 2027")
             buildConfigField("String", "REGION_ID", "\"malayalam\"")
-            buildConfigField("String", "DATASET_ID", "\"malayalam-2027.4\"")
+            buildConfigField("String", "DATASET_ID", "\"malayalam-2027.5\"")
             buildConfigField("String", "UI_LOCALE", "\"ml\"")
             buildConfigField("String", "ACCENT_HEX", "\"#B3261E\"")
             buildConfigField("String", "ACCENT_SECONDARY_HEX", "\"#B7791F\"")
@@ -58,7 +58,7 @@ android {
             applicationId = "com.bharatcalendar.gujarati"
             resValue("string", "app_name", "ગુજરાતી કેલેન્ડર 2027")
             buildConfigField("String", "REGION_ID", "\"gujarati\"")
-            buildConfigField("String", "DATASET_ID", "\"gujarati-2027.4\"")
+            buildConfigField("String", "DATASET_ID", "\"gujarati-2027.5\"")
             buildConfigField("String", "UI_LOCALE", "\"gu\"")
             buildConfigField("String", "ACCENT_HEX", "\"#A63A1B\"")
             buildConfigField("String", "ACCENT_SECONDARY_HEX", "\"#C18A2E\"")

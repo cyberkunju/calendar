@@ -463,7 +463,8 @@ A JSON array of `SourceRecord` objects with exactly the contract keys:
 | `ML-SANKRANTI-RULE-C` | Malayalam solar month start at the rule-C cutoff; used in the 2027 month-start reference CSV | research |
 | `ML-SANKRANTI-SUNSET` | Alternative IMD 1948 SE rule A cutoff (used where IMD's own table is the evidence) | research |
 | `ML-ONAM-THIRUVONAM` | Thiruvonam nakshatra prevailing in Chingam at sunrise, Thiruvananthapuram | pipeline |
-| `ML-MAKARAM-1` | Makaravilakku: Makaram 1 | pipeline |
+| `ML-MAKARAM-1` | Makaravilakku: Makaram 1 (2027 reference row) | pipeline |
+| `ML-MAKARA-SANKRANTI` | Makaravilakku: Makara sankranti day; after sunset → next day | pipeline |
 | `ML-KARKIDAKA-VAVU` | Karkidakam amavasya | pipeline |
 | `ML-AMAVASYA-SUNRISE` | generic amavasya at sunrise | pipeline |
 | `ML-EKADASI-SUNRISE` | generic Ekadasi at sunrise (e.g. Guruvayur Ekadasi) | pipeline |
@@ -586,7 +587,7 @@ Required assertions, in addition to the technical contract §4.6 invariants:
 |---|---|---|---|
 | Makara sankranti (instant) | 2027-01-14 21:10 IST | reference-verified | IMD 1948 SE daily panchang, p. 78 |
 | Makaram 1 / Thai 1 (Kerala/Tamil) | 2027-01-15 | reference-verified | IMD 1948 SE Regional Calendar – Kerala |
-| Uttarayan (Gujarat observance) | 2027-01-15 | reference-verified (rank-B ×2) | Drik + Prokerala; IMD transit 14 Jan |
+| Uttarayan (Gujarat observance) | 2027-01-14 (alt 15 Jan) | review-needed | Gujarat 2027 holiday list; Drik + Prokerala give 15 Jan |
 | Republic Day | 2027-01-26 | reference-verified | IMD 1948 SE principal festivals, entry 73 |
 | Maha Shivaratri | 2027-03-06 | reference-verified | IMD 1948 SE entry 81 |
 | Id-ul-Fitr | 2027-03-10 | reference-verified | IMD 1948 SE entry 83 |

@@ -15,16 +15,21 @@ Two layers:
 
 Outside 2027 every festival is ``calculated`` (or ``review-needed`` where the
 underlying convention is itself disputed, e.g. Chingam 1 / Vishu / Kerala
-Deepavali / Gujarat Dussehra), because no citable external reference exists for
-2026 or 2028 in this workspace.  Nothing is invented: festivals whose rule cannot
-be stated precisely are omitted for those years and listed in the validation
-report (currently only Kerala *Ashtami Rohini*).
+Deepavali / Gujarat Dussehra), because no festival reference exists for 2026 or
+2028.  Nothing is invented: festivals whose rule cannot be stated precisely are
+omitted for those years and listed in the validation report (currently only
+Kerala *Ashtami Rohini*).
+
+3. **Official holiday lists (2026 and 2027).**  Where a Gujarat or Kerala
+   government list differs from layers 1 and 2, the row in
+   ``content/reference/official-holiday-overrides.csv`` is applied on top.  The
+   same file records the other date for disputed rows.
 """
 
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from typing import Callable
 
@@ -72,6 +77,9 @@ class FestivalRule:
     description_native: str | None = None
     description_english: str | None = None
     notes: str | None = None
+    #: date under the other observed convention; published as ``altDate`` when a
+    #: review-needed row's date differs from it
+    alternate: Generator | None = None
 
 
 @dataclass(frozen=True)
@@ -88,7 +96,7 @@ class FestivalInstance:
     description_native: str | None = None
     description_english: str | None = None
     notes: str | None = None
-    notes: str | None = None
+    alt_date: date | None = None
 
     @property
     def year(self) -> int:
@@ -105,20 +113,6 @@ class Finding:
 # --------------------------------------------------------------------------- #
 # Search helpers
 # --------------------------------------------------------------------------- #
-
-
-def _month_days_extended(
-    ctx: CalendarContext, classical_name: str, gregorian_year: int, pad: int = 3
-) -> list[date]:
-    """Days of a classical amanta month, padded on both sides.
-
-    Festivals such as Shardiya Navratri can begin on the amavasya day *before* the
-    amanta month's first sunrise, so the month's day list is widened by ``pad`` days.
-    """
-    days = ctx.classical_month_days(classical_name, gregorian_year)
-    return [
-        days[0] - timedelta(days=i) for i in range(pad, 0, -1)
-    ] + days + [days[-1] + timedelta(days=i) for i in range(1, pad + 1)]
 
 
 def _first_day_with_sunrise_tithi(
@@ -169,24 +163,27 @@ def _first_day_with_nishita_tithi(
     return None
 
 
-def _first_day_with_tithi_at_sunrise_or_early(
+def _first_day_with_madhyahna_tithi(
     ctx: CalendarContext, days: list[date], tithi_index: int
 ) -> date | None:
-    """Ghatasthapana-style rule: tithi current at sunrise or by the end of the
-    first third of daylight."""
+    """Day on which ``tithi_index`` holds at midday (Ram Navami, Ganesh Chaturthi).
+
+    Falls back to any part of *madhyahna*, the middle fifth of daylight, and then
+    to the sunrise rule.  Sunrise alone is a day late whenever the tithi begins in
+    the morning and ends before the next sunrise is past (Ganesh Chaturthi
+    2026-09-14, Ram Navami 2026-03-26 and 2028-04-03).
+    """
+    day = _first_day_with_midday_tithi(ctx, days, tithi_index)
+    if day is not None:
+        return day
     for day in days:
-        window = ctx.panchanga
-        start = window.sunrise(day)
-        end = start + wire_daylight(ctx, day) / 3
-        if window.tithi_at(start) == tithi_index or window.tithi_present(
-            tithi_index, start, end
+        if ctx.panchanga.tithi_present(
+            tithi_index,
+            ctx.panchanga.daylight_fraction_time(day, 0.4),
+            ctx.panchanga.daylight_fraction_time(day, 0.6),
         ):
             return day
-    return None
-
-
-def wire_daylight(ctx: CalendarContext, day: date) -> timedelta:
-    return ctx.panchanga.daylight(day)
+    return _first_day_with_sunrise_tithi(ctx, days, tithi_index)
 
 
 def _day_with_amavasya_at_pradosh(ctx: CalendarContext, days: list[date]) -> date | None:
@@ -225,6 +222,36 @@ def _ml_month_start_factory(month_index: int):
     return generate
 
 
+def _gen_makaravilakku(ctx: CalendarContext, year: int) -> list[date]:
+    # The sankranti day, which is not always Makaram 1 (2026: 14 vs 15 January).
+    return [_makar_sankranti_day(ctx, year)]
+
+
+def _gen_vishu(ctx: CalendarContext, year: int) -> list[date]:
+    # Vishukkani is seen at the first sunrise after the Mesha sankranti.  That is
+    # Medam 2 when the Sun moves after sunrise but before the month-start cutoff
+    # (2026-04-15, matching Kerala's 2026 holiday list).
+    instant = _ingress_instant(ctx, 0, year)
+    day = instant.date()
+    if instant >= ctx.panchanga.sunrise(day):
+        day += timedelta(days=1)
+    return [day]
+
+
+def _alt_vishu(ctx: CalendarContext, year: int) -> list[date]:
+    return [_sankranti_day(ctx, 0, year)]  # sunset cutoff, as the IMD list uses
+
+
+def _alt_chingam(ctx: CalendarContext, year: int) -> list[date]:
+    return [_sankranti_day(ctx, 4, year)]  # sunset cutoff, IMD rule A
+
+
+def _alt_deepavali_kerala(ctx: CalendarContext, year: int) -> list[date]:
+    window = ctx.classical_month_days("Ashwina", year)[-5:]
+    day = _day_with_amavasya_at_pradosh(ctx, window)  # Lakshmi Puja day
+    return _single_required(day, "Lakshmi Puja", year)
+
+
 def _gen_onam(ctx: CalendarContext, year: int) -> list[date]:
     days = ctx.malayalam_month_days(1, year)  # Chingam
     day = _day_with_last_sunrise_nakshatra(ctx, days, 22)  # Shravana = Thiruvonam
@@ -260,7 +287,7 @@ def _gen_janmashtami(ctx: CalendarContext, year: int) -> list[date]:
 
 def _gen_vinayaka(ctx: CalendarContext, year: int) -> list[date]:
     days = ctx.classical_month_days("Bhadrapada", year)
-    day = _first_day_with_sunrise_tithi(ctx, days, 4)
+    day = _first_day_with_madhyahna_tithi(ctx, days, 4)
     return _single_required(day, "Vinayaka Chaturthi", year)
 
 
@@ -325,15 +352,25 @@ def _islamic_factory(hijri_month: int, hijri_day: int):
 # --------------------------------------------------------------------------- #
 
 
-def _makar_sankranti_day(ctx: CalendarContext, year: int) -> date:
-    """Gujarat Uttarayan: Makara ingress day unless it happens after sunset."""
+def _ingress_instant(ctx: CalendarContext, sign_index: int, year: int):
     for ingress in ctx.ingresses.ingresses:
-        if ingress.sign_index == 9 and ingress.instant.year == year:  # Makara
-            day = ingress.instant.date()
-            if ingress.instant >= ctx.panchanga.sunset(day):
-                return day + timedelta(days=1)
-            return day
-    raise RuntimeError(f"no Makara sankranti in {year}")  # pragma: no cover
+        if ingress.sign_index == sign_index and ingress.instant.year == year:
+            return ingress.instant
+    raise RuntimeError(f"no ingress into sign {sign_index} in {year}")  # pragma: no cover
+
+
+def _sankranti_day(ctx: CalendarContext, sign_index: int, year: int) -> date:
+    """Ingress day, or the next day when the ingress is after sunset."""
+    instant = _ingress_instant(ctx, sign_index, year)
+    day = instant.date()
+    if instant >= ctx.panchanga.sunset(day):
+        return day + timedelta(days=1)
+    return day
+
+
+def _makar_sankranti_day(ctx: CalendarContext, year: int) -> date:
+    """Makara sankranti observance: Uttarayan and Makaravilakku."""
+    return _sankranti_day(ctx, 9, year)
 
 
 def _gen_uttarayan(ctx: CalendarContext, year: int) -> list[date]:
@@ -362,14 +399,14 @@ def _gen_holi(ctx: CalendarContext, year: int) -> list[date]:
 
 def _gen_ram_navami(ctx: CalendarContext, year: int) -> list[date]:
     days = ctx.classical_month_days("Chaitra", year)
-    day = _first_day_with_sunrise_tithi(ctx, days, 9)
+    day = _first_day_with_madhyahna_tithi(ctx, days, 9)
     return _single_required(day, "Ram Navami", year)
 
 
 def _gen_chaitra_navratri(ctx: CalendarContext, year: int) -> list[date]:
-    days = _month_days_extended(ctx, "Chaitra", year)
-    day = _first_day_with_tithi_at_sunrise_or_early(ctx, days, 1)
-    return _single_required(day, "Chaitra Navratri", year)
+    # Day 1 of the month, so Navratri can never fall on an Amas-dated day of the
+    # previous month (2028: 27 March, not 26).
+    return [ctx.classical_month("Chaitra", year).start_day]
 
 
 def _gen_rakhi(ctx: CalendarContext, year: int) -> list[date]:
@@ -380,20 +417,18 @@ def _gen_rakhi(ctx: CalendarContext, year: int) -> list[date]:
 
 def _gen_ganesh_chaturthi(ctx: CalendarContext, year: int) -> list[date]:
     days = ctx.classical_month_days("Bhadrapada", year)
-    day = _first_day_with_sunrise_tithi(ctx, days, 4)
+    day = _first_day_with_madhyahna_tithi(ctx, days, 4)
     return _single_required(day, "Ganesh Chaturthi", year)
 
 
 def _gen_navratri(ctx: CalendarContext, year: int) -> list[date]:
-    days = _month_days_extended(ctx, "Ashwina", year)
-    day = _first_day_with_tithi_at_sunrise_or_early(ctx, days, 1)
-    return _single_required(day, "Shardiya Navratri", year)
+    return [ctx.classical_month("Ashwina", year).start_day]
 
 
 def _gen_durga_ashtami(ctx: CalendarContext, year: int) -> list[date]:
     start = _gen_navratri(ctx, year)[0]
     window = [start + timedelta(days=i) for i in range(5, 10)]
-    day = _first_day_with_aparahna_tithi(ctx, window, 8)
+    day = _first_day_with_sunrise_tithi(ctx, window, 8)
     return _single_required(day, "Durga Ashtami", year)
 
 
@@ -402,6 +437,12 @@ def _gen_dussehra(ctx: CalendarContext, year: int) -> list[date]:
     window = [start + timedelta(days=i) for i in range(8, 12)]
     day = _first_day_with_aparahna_tithi(ctx, window, 10)
     return _single_required(day, "Dussehra", year)
+
+
+def _alt_dussehra(ctx: CalendarContext, year: int) -> list[date]:
+    days = ctx.classical_month_days("Ashwina", year)
+    day = _first_day_with_sunrise_tithi(ctx, days, 10)
+    return _single_required(day, "sunrise Dashami", year)
 
 
 def _gen_bestu_varas(ctx: CalendarContext, year: int) -> list[date]:
@@ -491,8 +532,9 @@ def malayalam_rules() -> list[FestivalRule]:
             source_id="drik-malayalam-calendar-2027",
             generator=_ml_month_start_factory(1),
             status_other_years="review-needed",
-            description_native="കൊല്ലവർഷത്തിലെ ആദ്യ ദിവസം; സിംഹ സംക്രാന്തിയോട് തുടങ്ങുന്നു.",
-            description_english="First day of the Kollavarsham year, starting at Simha sankranti.",
+            alternate=_alt_chingam,
+            description_english="The first day of the Malayalam New Year, at the start of the month of Chingam.",
+            description_native="ചിങ്ങമാസം തുടങ്ങുന്ന ദിവസം; മലയാള പുതുവർഷാരംഭം.",
             notes=(
                 "CONFLICT A-01 / A-03: Month-start cutoff convention (rule C at 0.6 of "
                 "daylight vs IMD rule A sunset cutoff) can shift Chingam 1 by 1 day; "
@@ -505,11 +547,11 @@ def malayalam_rules() -> list[FestivalRule]:
             name_english="Makaravilakku",
             category="religious",
             is_public_holiday=False,
-            rule_id="ML-MAKARAM-1",
+            rule_id="ML-MAKARA-SANKRANTI",
             source_id="imd-rp-1948se-en",
-            generator=_ml_month_start_factory(6),
-            description_english="Sabarimala Makaravilakku, on the first day of Makaram.",
-            description_native="ശബരിമല മകരവിളക്ക്; മകരം ഒന്നിന്.",
+            generator=_gen_makaravilakku,
+            description_english="The Makaravilakku festival at Sabarimala, held for Makara Sankranti.",
+            description_native="മകരസംക്രാന്തിയോടനുബന്ധിച്ച് ശബരിമലയിൽ നടക്കുന്ന ഉത്സവം.",
         ),
         FestivalRule(
             key="vishu",
@@ -519,10 +561,11 @@ def malayalam_rules() -> list[FestivalRule]:
             is_public_holiday=True,
             rule_id="ML-VISHU",
             source_id="drik-vishu-2027",
-            generator=_ml_month_start_factory(9),
+            generator=_gen_vishu,
             status_other_years="review-needed",
-            description_native="മേടം ഒന്ന്; കേരളത്തിലെ വിഷു.",
-            description_english="Medam 1, the Kerala astronomical new year.",
+            alternate=_alt_vishu,
+            description_english="Kerala's traditional new year, when the Sun enters Medam. The day begins with the sight of the Vishukkani.",
+            description_native="സൂര്യൻ മേടം രാശിയിൽ കടക്കുന്നതോടെ ആഘോഷിക്കുന്ന കേരളത്തിന്റെ പരമ്പരാഗത പുതുവർഷം. വിഷുക്കണി കണ്ടാണ് ദിവസം തുടങ്ങുന്നത്.",
             notes=(
                 "CONFLICT A-02: Transit-day observance (IMD festival list convention) "
                 "vs Medam 1 solar month-start convention can differ by 1 day; "
@@ -538,8 +581,8 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="prokerala-ml-2027-09",
             generator=_gen_first_onam,
-            description_english="Uthradam nakshatra day in the month of Chingam, the first Onam day.",
-            description_native="ചിങ്ങത്തിലെ ഉത്രാടം നക്ഷത്രദിവസം; ഓണത്തിന്റെ ഒന്നാം ദിവസം.",
+            description_english="Uthradam, the first day of Onam, when homes get ready for Thiruvonam.",
+            description_native="ഉത്രാടം നാൾ; തിരുവോണത്തിനായി വീടുകൾ ഒരുങ്ങുന്ന ഒന്നാം ഓണം.",
         ),
         FestivalRule(
             key="thiruvonam-onam",
@@ -550,20 +593,20 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="ML-ONAM-THIRUVONAM",
             source_id="drik-onam-2027",
             generator=_gen_onam,
-            description_native="ചിങ്ങത്തിലെ തിരുവോണം നക്ഷത്രദിവസം; ഓണത്തിന്റെ പ്രധാന ദിവസം.",
-            description_english="Shravana (Thiruvonam) nakshatra day in Chingam, the main Onam day.",
+            description_english="The main day of Onam, Kerala's harvest festival, with flower carpets and the Onam feast.",
+            description_native="കേരളത്തിന്റെ വിളവെടുപ്പ് ഉത്സവമായ ഓണത്തിന്റെ പ്രധാന ദിവസം; പൂക്കളവും ഓണസദ്യയും ഒരുക്കുന്നു.",
         ),
         FestivalRule(
             key="karkidaka-vavu",
             name_native="കർക്കിടക വാവ്",
             name_english="Karkidaka Vavu",
             category="religious",
-            is_public_holiday=False,
+            is_public_holiday=True,
             rule_id="ML-KARKIDAKA-VAVU",
             source_id="prokerala-ml-2027-08",
             generator=_gen_karkidaka_vavu,
-            description_english="Amavasya of the month of Karkidakam (Bali offerings).",
-            description_native="കർക്കിടക മാസത്തിലെ അമാവാസി.",
+            description_english="The new moon day in Karkidakam, when people make offerings for their ancestors.",
+            description_native="പിതൃക്കൾക്കായി ബലിതർപ്പണം നടത്തുന്ന കർക്കിടകത്തിലെ അമാവാസി ദിവസം.",
         ),
         FestivalRule(
             key="ashtami-rohini-kerala-sri-krishna-jayanthi",
@@ -575,11 +618,8 @@ def malayalam_rules() -> list[FestivalRule]:
             source_id="drik-malayalam-calendar-2027",
             generator=lambda ctx, year: [],
             include_in_other_years=False,
-            description_english=(
-                "Kerala solar-calendar Sri Krishna Jayanthi. The published 2027 date "
-                "does not follow from a simple Ashtami+Rohini combination, so it is "
-                "omitted for 2026/2028 rather than guessed."
-            ),
+            description_english="Lord Krishna's birthday as Kerala celebrates it, known as Ashtami Rohini.",
+            description_native="കേരളത്തിൽ അഷ്ടമി രോഹിണിയായി ആഘോഷിക്കുന്ന ശ്രീകൃഷ്ണ ജയന്തി.",
         ),
         FestivalRule(
             key="krishna-janmashtami",
@@ -590,8 +630,8 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="prokerala-ml-2027-08",
             generator=_gen_janmashtami,
-            description_english="Shravana Krishna Ashtami prevailing at sunrise (Smarta date).",
-            description_native="ശ്രാവണ കൃഷ്ണ അഷ്ടമി.",
+            description_english="Lord Krishna's birthday by the lunar calendar, on the eighth day of the waning moon.",
+            description_native="ചാന്ദ്രമാസ കണക്കനുസരിച്ചുള്ള ശ്രീകൃഷ്ണ ജയന്തി; കൃഷ്ണപക്ഷ അഷ്ടമി.",
         ),
         FestivalRule(
             key="kerala-vinayaka-chaturthi",
@@ -602,8 +642,8 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="drik-malayalam-calendar-2027",
             generator=_gen_vinayaka,
-            description_english="Bhadrapada Shukla Chaturthi at sunrise.",
-            description_native="ഭാദ്രപദ ശുക്ല ചതുർത്ഥി.",
+            description_english="Lord Ganesha's birthday, on the fourth day of the waxing moon.",
+            description_native="ഗണപതിയുടെ ജന്മദിനം; ശുക്ലപക്ഷ ചതുർഥി നാളിൽ ആഘോഷിക്കുന്നു.",
         ),
         FestivalRule(
             key="mahanavami",
@@ -614,8 +654,8 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="prokerala-ml-2027-10",
             generator=_gen_mahanavami,
-            description_english="Ashwina Shukla Navami at sunrise.",
-            description_native="ആശ്വിന ശുക്ല നവമി.",
+            description_english="The ninth day of Navaratri, when books and tools are placed for worship.",
+            description_native="നവരാത്രിയുടെ ഒമ്പതാം നാൾ; പുസ്തകങ്ങളും പണിയായുധങ്ങളും പൂജയ്ക്ക് വെക്കുന്നു.",
         ),
         FestivalRule(
             key="vijayadashami-vidyarambham",
@@ -626,8 +666,8 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="prokerala-ml-2027-10",
             generator=_gen_vijayadashami_kerala,
-            description_english="Ashwina Shukla Dashami at sunrise (Kerala Vidyarambham).",
-            description_native="ആശ്വിന ശുക്ല ദശമി; വിദ്യാരംഭം.",
+            description_english="The day young children are first taught to write letters (Vidyarambham).",
+            description_native="കുഞ്ഞുങ്ങളെ എഴുത്തിനിരുത്തുന്ന വിദ്യാരംഭ ദിവസം.",
         ),
         FestivalRule(
             key="deepavali-kerala",
@@ -639,8 +679,9 @@ def malayalam_rules() -> list[FestivalRule]:
             source_id="prokerala-ml-2027-10",
             generator=_gen_deepavali_kerala,
             status_other_years="review-needed",
-            description_english="Kerala Naraka Chaturdashi (Kartika Krishna Chaturdashi).",
-            description_native="കേരളത്തിൽ നരക ചതുർദശി.",
+            alternate=_alt_deepavali_kerala,
+            description_english="The festival of lights, remembering Lord Krishna's victory over the demon Narakasura.",
+            description_native="നരകാസുരനെതിരെ ശ്രീകൃഷ്ണൻ നേടിയ വിജയം ഓർക്കുന്ന ദീപങ്ങളുടെ ഉത്സവം.",
             notes=(
                 "CONFLICT A-04: Kerala Naraka Chaturdashi vs Lakshmi Puja day can "
                 "differ by 1 day across calendars; native reviewer confirmation required."
@@ -655,8 +696,8 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="imd-rp-1948se-en",
             generator=_gen_shivaratri,
-            description_english="Magha Krishna Chaturdashi prevailing at Vedic midnight.",
-            description_native="മാഘ കൃഷ്ണ ചതുർദശി; രാത്രിയുടെ നിശീഥകാലത്ത്.",
+            description_english="A night dedicated to Lord Shiva, marked by fasting and staying awake.",
+            description_native="ശിവഭക്തർ വ്രതമെടുത്ത് രാത്രി ഉറക്കമൊഴിയുന്ന ദിവസം.",
         ),
         FestivalRule(
             key="good-friday",
@@ -668,7 +709,8 @@ def malayalam_rules() -> list[FestivalRule]:
             source_id="imd-rp-1948se-en",
             generator=_gen_good_friday,
             status_other_years="calculated",
-            description_english="Friday before Western Easter (Gregorian computus).",
+            description_english="Christians remember the crucifixion of Jesus.",
+            description_native="യേശുക്രിസ്തുവിന്റെ കുരിശുമരണം അനുസ്മരിക്കുന്ന ദിവസം.",
         ),
         FestivalRule(
             key="easter-sunday",
@@ -680,7 +722,8 @@ def malayalam_rules() -> list[FestivalRule]:
             source_id="imd-rp-1948se-en",
             generator=_gen_easter,
             status_other_years="calculated",
-            description_english="Western Easter Sunday (Gregorian computus).",
+            description_english="Christians celebrate the resurrection of Jesus.",
+            description_native="യേശുക്രിസ്തുവിന്റെ ഉയിർത്തെഴുന്നേൽപ്പ് ആഘോഷിക്കുന്ന ദിവസം.",
         ),
         FestivalRule(
             key="id-ul-fitr",
@@ -691,7 +734,8 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="MOON-SIGHTING",
             source_id="imd-rp-1948se-en",
             generator=_islamic_factory(10, 1),
-            description_english="1 Shawwal (arithmetic Hijri; subject to crescent sighting +/-1 day).",
+            description_english="The festival marking the end of the Ramadan fast. The date depends on the sighting of the moon.",
+            description_native="റമസാൻ വ്രതത്തിന്റെ സമാപനമായി ആഘോഷിക്കുന്ന പെരുന്നാൾ. ചന്ദ്രപ്പിറവി കാണുന്നതനുസരിച്ച് തീയതി മാറാം.",
         ),
         FestivalRule(
             key="bakrid-id-ul-adha",
@@ -702,7 +746,8 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="MOON-SIGHTING",
             source_id="prokerala-ml-2027-05",
             generator=_islamic_factory(12, 10),
-            description_english="10 Dhu al-Hijjah (arithmetic Hijri; sighting dependent).",
+            description_english="The Festival of Sacrifice. The date depends on the sighting of the moon.",
+            description_native="ത്യാഗത്തിന്റെ സ്മരണ പുതുക്കുന്ന ബലിപെരുന്നാൾ. ചന്ദ്രപ്പിറവി കാണുന്നതനുസരിച്ച് തീയതി മാറാം.",
         ),
         FestivalRule(
             key="milad-un-nabi",
@@ -713,7 +758,8 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="MOON-SIGHTING",
             source_id="calendarlabs-kerala-2027",
             generator=_islamic_factory(3, 12),
-            description_english="12 Rabi al-Awwal (arithmetic Hijri; sighting dependent).",
+            description_english="The birthday of Prophet Muhammad. The date depends on the sighting of the moon.",
+            description_native="പ്രവാചകൻ മുഹമ്മദ് നബിയുടെ ജന്മദിനം. ചന്ദ്രപ്പിറവി കാണുന്നതനുസരിച്ച് തീയതി മാറാം.",
         ),
         FestivalRule(
             key="guruvayur-ekadasi",
@@ -724,8 +770,8 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="ML-EKADASI-SUNRISE",
             source_id="drik-malayalam-calendar-2027",
             generator=_gen_guruvayur_ekadasi,
-            description_english="Vrischikam Shukla Ekadashi at sunrise.",
-            description_native="വൃശ്ചിക ശുക്ല ഏകാദശി.",
+            description_english="The most important Ekadasi at the Guruvayur temple, in the month of Vrischikam.",
+            description_native="ഗുരുവായൂർ ക്ഷേത്രത്തിലെ ഏറ്റവും പ്രധാനപ്പെട്ട ഏകാദശി; വൃശ്ചികമാസത്തിൽ.",
         ),
         FestivalRule(
             key="mandala-pooja",
@@ -736,7 +782,8 @@ def malayalam_rules() -> list[FestivalRule]:
             rule_id="ML-MANDALA-POOJA",
             source_id="prokerala-ml-2027-12",
             generator=_gen_mandala_pooja,
-            description_english="Forty-first day of the Sabarimala Mandalam (Vrischikam 1 + 40).",
+            description_english="The Sabarimala worship that closes the 41-day Mandalam season.",
+            description_native="41 ദിവസത്തെ മണ്ഡലകാലത്തിന്റെ സമാപനമായി ശബരിമലയിൽ നടക്കുന്ന പൂജ.",
         ),
         FestivalRule(
             key="republic-day",
@@ -824,8 +871,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="GUJ-UTTARAYAN",
             source_id="drik-makar-sankranti-2027",
             generator=_gen_uttarayan,
-            description_english="Day of the Sun's entry into Makara; moved to the next day if the ingress is after sunset.",
-            description_native="સૂર્ય મકર રાશિમાં પ્રવેશે તે દિવસે; સૂર્યાસ્ત પછી પ્રવેશ હોય તો બીજા દિવસે.",
+            description_english="Marks the Sun moving into Makar (Capricorn). Gujarat celebrates by flying kites.",
+            description_native="સૂર્યના મકર રાશિમાં પ્રવેશનો તહેવાર. ગુજરાતમાં પતંગ ચગાવીને ઊજવાય છે.",
         ),
         FestivalRule(
             key="vasi-uttarayan",
@@ -836,7 +883,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="GUJ-UTTARAYAN",
             source_id="prokerala-gu-2027-01",
             generator=_gen_vasi_uttarayan,
-            description_english="Second day of the Uttarayan observance.",
+            description_english="The day after Uttarayan, when the kite flying goes on.",
+            description_native="ઉત્તરાયણનો બીજો દિવસ. પતંગબાજી આ દિવસે પણ ચાલુ રહે છે.",
         ),
         FestivalRule(
             key="vasant-panchami",
@@ -847,7 +895,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="imd-rp-1948se-en",
             generator=_gen_vasant_panchami,
-            description_english="Magha Shukla Panchami at sunrise.",
+            description_english="Welcomes spring. Goddess Saraswati is worshipped.",
+            description_native="વસંત ઋતુને આવકારવાનો દિવસ. આ દિવસે સરસ્વતી માતાની પૂજા થાય છે.",
         ),
         FestivalRule(
             key="maha-shivaratri",
@@ -858,7 +907,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="imd-rp-1948se-en",
             generator=_gen_shivaratri,
-            description_english="Magha Krishna Chaturdashi prevailing at Vedic midnight.",
+            description_english="A night dedicated to Lord Shiva, marked by fasting and staying awake.",
+            description_native="ભગવાન શિવની આરાધનાનો દિવસ. ભક્તો ઉપવાસ અને રાત્રિ જાગરણ કરે છે.",
         ),
         FestivalRule(
             key="ramzan-id-ramazan-idul-fitr",
@@ -869,7 +919,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="MOON-SIGHTING",
             source_id="imd-rp-1948se-en",
             generator=_islamic_factory(10, 1),
-            description_english="1 Shawwal (arithmetic Hijri; subject to crescent sighting +/-1 day).",
+            description_english="The festival marking the end of the Ramadan fast. The date depends on the sighting of the moon.",
+            description_native="રમઝાનના રોજા પૂરા થતાં ઊજવાતો તહેવાર. તારીખ ચંદ્રદર્શન પર આધાર રાખે છે.",
         ),
         FestivalRule(
             key="holika-dahan",
@@ -880,7 +931,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="GUJ-HOLI",
             source_id="imd-rp-1948se-en",
             generator=_gen_holika_dahan,
-            description_english="Phalguna Purnima evening bonfire (rule checks sunrise Purnima).",
+            description_english="The Holi bonfire, lit on the evening of the Fagan full moon.",
+            description_native="ફાગણ પૂનમની સાંજે હોળી પ્રગટાવવામાં આવે છે.",
         ),
         FestivalRule(
             key="holi-dhuleti",
@@ -891,7 +943,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="GUJ-HOLI",
             source_id="imd-rp-1948se-en",
             generator=_gen_holi,
-            description_english="The day after Holika Dahan (Dhulandi).",
+            description_english="The festival of colours, the day after Holika Dahan.",
+            description_native="રંગોનો તહેવાર. હોળી દહનના બીજા દિવસે રંગે રમાય છે.",
         ),
         FestivalRule(
             key="good-friday",
@@ -913,7 +966,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="imd-rp-1948se-en",
             generator=_gen_chaitra_navratri,
-            description_english="Chaitra Shukla Pratipada (Gudi Padwa / Ugadi day).",
+            description_english="The first day of the month of Chaitra and of the nine nights of Chaitra Navratri.",
+            description_native="ચૈત્ર સુદ એકમથી ચૈત્રી નવરાત્રિ શરૂ થાય છે.",
         ),
         FestivalRule(
             key="ram-navami",
@@ -924,7 +978,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="imd-rp-1948se-en",
             generator=_gen_ram_navami,
-            description_english="Chaitra Shukla Navami at sunrise.",
+            description_english="Lord Rama's birthday, on the ninth day of Chaitra.",
+            description_native="ભગવાન શ્રીરામનો જન્મોત્સવ. ચૈત્ર સુદ નોમના દિવસે ઊજવાય છે.",
         ),
         FestivalRule(
             key="bakrid-id-ul-adha",
@@ -935,7 +990,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="MOON-SIGHTING",
             source_id="calendarlabs-gujarat-2027",
             generator=_islamic_factory(12, 10),
-            description_english="10 Dhu al-Hijjah (arithmetic Hijri; sighting dependent).",
+            description_english="The Festival of Sacrifice. The date depends on the sighting of the moon.",
+            description_native="કુરબાનીનો તહેવાર. તારીખ ચંદ્રદર્શન પર આધાર રાખે છે.",
         ),
         FestivalRule(
             key="raksha-bandhan",
@@ -946,7 +1002,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="drik-gujarati-calendar-2027",
             generator=_gen_rakhi,
-            description_english="Shravana Purnima at sunrise.",
+            description_english="Sisters tie a rakhi on their brothers' wrists, on the full moon of Shravan.",
+            description_native="શ્રાવણ પૂનમે બહેન ભાઈના હાથે રાખડી બાંધે છે.",
         ),
         FestivalRule(
             key="janmashtami",
@@ -957,7 +1014,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="GUJ-JANMASHTAMI",
             source_id="drik-janmashtami-2027",
             generator=_gen_janmashtami,
-            description_english="Shravana Krishna Ashtami (rule checks sunrise; Gujarat observes midnight).",
+            description_english="Lord Krishna's birth, celebrated at midnight on the eighth day of the waning moon in Shravan.",
+            description_native="શ્રીકૃષ્ણનો જન્મોત્સવ. શ્રાવણ વદ આઠમે મધરાતે ઊજવાય છે.",
         ),
         FestivalRule(
             key="milad-un-nabi",
@@ -968,7 +1026,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="MOON-SIGHTING",
             source_id="calendarlabs-gujarat-2027",
             generator=_islamic_factory(3, 12),
-            description_english="12 Rabi al-Awwal (arithmetic Hijri; sighting dependent).",
+            description_english="The birthday of Prophet Muhammad. The date depends on the sighting of the moon.",
+            description_native="પયગંબર મુહમ્મદ સાહેબનો જન્મદિવસ. તારીખ ચંદ્રદર્શન પર આધાર રાખે છે.",
         ),
         FestivalRule(
             key="ganesh-chaturthi",
@@ -979,7 +1038,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="drik-gujarati-calendar-2027",
             generator=_gen_ganesh_chaturthi,
-            description_english="Bhadrapada Shukla Chaturthi at sunrise.",
+            description_english="Lord Ganesha's birthday, on the fourth day of Bhadarvo.",
+            description_native="ગણપતિ બાપ્પાનો જન્મોત્સવ. ભાદરવા સુદ ચોથના દિવસે ઊજવાય છે.",
         ),
         FestivalRule(
             key="shardiya-navratri-begins",
@@ -990,7 +1050,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="GUJ-NAVRATRI",
             source_id="drik-gujarati-calendar-2027",
             generator=_gen_navratri,
-            description_english="Ashwina Shukla Pratipada (Ghatasthapana).",
+            description_english="The nine nights of Navratri begin, with garba in honour of the Goddess.",
+            description_native="આસો સુદ એકમથી નવરાત્રિ શરૂ થાય છે. માતાજીની આરાધનામાં ગરબા રમાય છે.",
         ),
         FestivalRule(
             key="durga-ashtami",
@@ -1001,7 +1062,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="drik-gujarati-calendar-2027",
             generator=_gen_durga_ashtami,
-            description_english="Ashwina Shukla Ashtami in the aparahna (Gujarat observance).",
+            description_english="The eighth day of Navratri, with special worship of Goddess Durga.",
+            description_native="નવરાત્રિની આઠમ. દુર્ગા માતાની વિશેષ પૂજા થાય છે.",
         ),
         FestivalRule(
             key="dussehra-vijayadashami",
@@ -1013,7 +1075,9 @@ def gujarati_rules() -> list[FestivalRule]:
             source_id="drik-gujarati-calendar-2027",
             generator=_gen_dussehra,
             status_other_years="review-needed",
-            description_english="Ashwina Shukla Dashami in the aparahna (Gujarat Vijayadashami).",
+            alternate=_alt_dussehra,
+            description_english="Celebrates Lord Rama's victory over Ravana.",
+            description_native="ભગવાન શ્રીરામના રાવણ પરના વિજયનો તહેવાર.",
             notes=(
                 "CONFLICT A-06: Aparahna Dashami (Gujarat convention) vs sunrise "
                 "Dashami can differ by 1 day across calendars; native reviewer confirmation required."
@@ -1028,7 +1092,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="drik-gujarati-calendar-2027",
             generator=_gen_pre_diwali_tithi(27),
-            description_english="Krishna Dwadashi before Diwali (Govatsa Dwadashi).",
+            description_english="Cows and calves are worshipped as the Diwali days begin.",
+            description_native="દિવાળીના દિવસોની શરૂઆત. ગાય અને વાછરડાની પૂજા થાય છે.",
         ),
         FestivalRule(
             key="dhanteras",
@@ -1039,7 +1104,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="drik-gujarati-calendar-2027",
             generator=_gen_pre_diwali_tithi(28),
-            description_english="Krishna Trayodashi before Diwali.",
+            description_english="Lakshmi and Dhanvantari are worshipped. Many people buy gold or new utensils.",
+            description_native="લક્ષ્મીજી અને ધન્વંતરિ ભગવાનની પૂજાનો દિવસ. ઘણા લોકો સોનું કે નવાં વાસણ ખરીદે છે.",
         ),
         FestivalRule(
             key="kali-chaudas-roop-chaudas-naraka-chaturdashi",
@@ -1050,7 +1116,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="drik-gujarati-calendar-2027",
             generator=_gen_pre_diwali_tithi(29),
-            description_english="Krishna Chaturdashi before Diwali.",
+            description_english="Goddess Kali and Hanuman are worshipped, just before Diwali.",
+            description_native="દિવાળી પહેલાંની ચૌદશ. મહાકાળી માતા અને હનુમાનજીની પૂજા થાય છે.",
         ),
         FestivalRule(
             key="diwali-lakshmi-puja",
@@ -1061,7 +1128,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="GUJ-DIWALI",
             source_id="drik-gujarati-diwali-calendar-2027",
             generator=_gen_diwali,
-            description_english="Kartika amavasya at pradosh.",
+            description_english="The festival of lights, with Lakshmi Puja on the new moon evening.",
+            description_native="દીવાઓનો તહેવાર. અમાસની સાંજે લક્ષ્મી પૂજન થાય છે.",
         ),
         FestivalRule(
             key="bestu-varas-gujarati-new-year",
@@ -1072,7 +1140,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="GUJ-BESTU-VARAS",
             source_id="drik-gujarati-newyear-2027",
             generator=_gen_bestu_varas,
-            description_english="Kartak Shukla Pratipada; the Gujarati accounting new year.",
+            description_english="The Gujarati New Year, the first day of Kartak.",
+            description_native="ગુજરાતી નવું વર્ષ. કારતક સુદ એકમના દિવસે ઊજવાય છે.",
         ),
         FestivalRule(
             key="bhai-beej",
@@ -1083,7 +1152,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="drik-gujarati-calendar-2027",
             generator=_gen_bhai_beej,
-            description_english="Kartika Shukla Dwitiya, the day after the Gujarati new year.",
+            description_english="Brothers visit their sisters for a meal, and sisters pray for their long life.",
+            description_native="ભાઈ બહેનના ઘરે જમવા જાય છે અને બહેન તેના દીર્ઘાયુષ્ય માટે પ્રાર્થના કરે છે.",
         ),
         FestivalRule(
             key="labh-pancham",
@@ -1094,7 +1164,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="drik-gujarati-calendar-2027",
             generator=_gen_labh_pancham,
-            description_english="Kartika Shukla Panchami after the new year.",
+            description_english="A lucky day to reopen shops and start business again after Diwali.",
+            description_native="દિવાળી પછી વેપાર-ધંધા ફરી શરૂ કરવાનો શુભ દિવસ.",
         ),
         FestivalRule(
             key="dev-diwali",
@@ -1105,7 +1176,8 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="LUNAR-FESTIVAL-TITHI",
             source_id="drik-gujarati-calendar-2027",
             generator=_gen_dev_diwali,
-            description_english="Kartika Purnima.",
+            description_english="A festival of lamps on the full moon of Kartak.",
+            description_native="કારતક પૂનમે દીવા પ્રગટાવીને ઊજવાતો તહેવાર.",
         ),
         FestivalRule(
             key="republic-day",
@@ -1282,6 +1354,7 @@ def build_festivals(
 
         reference = reference_by_year[year]
         rules_by_key = {rule.key: rule for rule in rules_for(ctx.region)}
+        rules_by_slug = {slugify(rule.name_english): rule for rule in rules_for(ctx.region)}
         by_name = {slugify(row.name_english): row for row in reference}
         generated_by_name = {slugify(i.name_english): i for i in in_coverage}
 
@@ -1303,7 +1376,7 @@ def build_festivals(
                 source_id = fallback_source
             # Also match Ramzan Id key differences (e.g. id-ul-fitr alias).
             row_key = slugify(row.name_english)
-            fallback_rule = rules_by_key.get(row_key)
+            fallback_rule = rules_by_key.get(row_key) or rules_by_slug.get(row_key)
             if fallback_rule is None and "id-ul-fitr" in row_key:
                 fallback_rule = rules_by_key.get("ramzan-id-ramazan-idul-fitr")
             instance = _reference_instance(row, source_id, fallback_rule=fallback_rule)
@@ -1368,11 +1441,79 @@ def build_festivals(
                     )
                 )
 
+    _apply_official_overrides(ctx, instances, start, end, findings)
+    _fill_alternate_dates(ctx, instances)
+
     # Validate the Kollavarsham month starts against the research CSV.
     findings.extend(validate_month_starts(ctx))
-
     instances.sort(key=lambda i: (i.day, i.key))
     return instances, findings
+
+
+def _apply_official_overrides(
+    ctx: CalendarContext,
+    instances: list[FestivalInstance],
+    start: date,
+    end: date,
+    findings: list[Finding],
+) -> None:
+    """Apply ``official-holiday-overrides.csv`` in place."""
+    index = {(slugify(i.name_english), i.day.year): n for n, i in enumerate(instances)}
+    for override in ctx.official_overrides:
+        position = index.get((slugify(override.name_english), override.year))
+        if position is None:
+            # Only an error when the whole year was generated.
+            if start <= date(override.year, 1, 1) and date(override.year, 12, 31) <= end:
+                findings.append(
+                    Finding(
+                        code="OFFICIAL_OVERRIDE_UNMATCHED",
+                        severity="error",
+                        message=f"no festival {override.name_english!r} in {override.year}",
+                    )
+                )
+            continue
+        current = instances[position]
+        changes = {
+            field: value
+            for field, value in (
+                ("day", override.day),
+                ("is_public_holiday", override.is_public_holiday),
+                ("verification_status", override.verification_status),
+                ("alt_date", override.alt_date),
+                ("source_id", override.source_id),
+                ("notes", override.notes),
+            )
+            if value is not None
+        }
+        instances[position] = replace(current, **changes)
+        findings.append(
+            Finding(
+                code="OFFICIAL_LIST_OVERRIDE",
+                severity="info",
+                message=(
+                    f"{current.name_english} {override.year}: "
+                    + ", ".join(
+                        f"{field} {getattr(current, field)} -> {value}"
+                        for field, value in changes.items()
+                        if field != "notes" and getattr(current, field) != value
+                    )
+                ),
+            )
+        )
+
+
+def _fill_alternate_dates(ctx: CalendarContext, instances: list[FestivalInstance]) -> None:
+    """Give review-needed rows the date under the other convention, if it differs."""
+    rules = {slugify(rule.name_english): rule for rule in rules_for(ctx.region)}
+    for position, instance in enumerate(instances):
+        if instance.verification_status != "review-needed" or instance.alt_date:
+            continue
+        rule = rules.get(slugify(instance.name_english))
+        if rule is None or rule.alternate is None:
+            continue
+        other = rule.alternate(ctx, instance.day.year)[0]
+        if other != instance.day:
+            instances[position] = replace(instance, alt_date=other)
 
 
 def validate_month_starts(ctx: CalendarContext) -> list[Finding]:

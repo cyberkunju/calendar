@@ -1,9 +1,9 @@
 {
-  "datasetId": "malayalam-2027.4",
+  "datasetId": "malayalam-2027.5",
   "region": "malayalam",
   "schemaVersion": 1,
-  "generatorVersion": "1.2.1",
-  "generatedAt": "2026-12-28T15:28:47+05:30",
+  "generatorVersion": "1.2.2",
+  "generatedAt": "2026-12-29T02:15:59+05:30",
   "coverage": {
     "start": "2026-01-01",
     "end": "2028-12-31",
@@ -12,14 +12,14 @@
   "counts": {
     "days": 1096,
     "festivals": 76,
-    "sources": 43,
-    "holidays": 49
+    "sources": 47,
+    "holidays": 56
   },
   "verification": "calculated-and-cross-checked",
   "dataStatus": {
-    "calculated": 1070,
+    "calculated": 1069,
     "review-needed": 9,
-    "verified": 17
+    "verified": 18
   },
   "festivalVerification": {
     "calculated": 49,
@@ -30,32 +30,33 @@
     {
       "kind": "json",
       "path": "calendar-2027.json",
-      "bytes": 1320469,
-      "sha256": "f7cf456911fa697f7ca1240aec84fc93f737b83d4e7448d85d7c073d2b059f89"
+      "bytes": 1332366,
+      "sha256": "7486509f15f3d98d41734429501d33fdfb6cf6ca546ee47ef24cc2434894198f"
     },
     {
       "kind": "days_csv",
       "path": "days.csv",
-      "bytes": 523834,
-      "sha256": "d76ae6bf49c5488c4711ac90e199299f6e703da3f5cb57110ffc61c3c8148af4"
+      "bytes": 523916,
+      "sha256": "6b94195c0e4cada66873ad3e2db21502e5e1707c88cab22cdabc0bf6cf284b3e"
     },
     {
       "kind": "festivals_csv",
       "path": "festivals.csv",
-      "bytes": 24125,
-      "sha256": "39ae503c326c141f6849127491fc59994433cc87994113b33a5c765f98ceb52c"
+      "bytes": 33183,
+      "sha256": "f6506be29b31450dfc09aa2f5657e6f5cd7bee17497c76b4f58702ef6dced339"
     },
     {
       "kind": "sqlite",
       "path": "calendar-2027.sqlite",
-      "bytes": 618496,
-      "sha256": "334c323a952eda34604911b6e05e88c36fd828e2b47df3ccd805906e5c7e6297"
+      "bytes": 626688,
+      "sha256": "21d604e9207efa1565ec05ee9bf8be9cd8fd11df2c913128a467769b86136ad3"
     }
   ],
   "notes": [
     "Dates are computed from JPL DE421 via Skyfield with the Lahiri/Chitrapaksha ayanamsa (IAU 2006 precession anchored on the published 2000.0 value); no calendar date is hard-coded.",
     "Official Indian government panchang data (Rashtriya Panchang, Saka 1948) covers only 2026-03-22..2027-04-20, so the dataset verification is 'calculated-and-cross-checked' rather than 'reference-verified'.",
     "2027 festival dates and their verification statuses are copied from the researched reference CSVs in content/reference/; 2026 and 2028 festival dates are produced by the same rules and are labelled calculated or review-needed.",
+    "Where an official Gujarat or Kerala holiday list for 2026 or 2027 differs from the calculated or researched value, the list is applied from content/reference/official-holiday-overrides.csv.",
     "Sunrise/sunset, tithi, nakshatra and month boundaries are calculated for the regional reference location only and will differ elsewhere; the app must label them accordingly.",
     "Native-script orthography is standard printed-calendar usage but has not been signed off by a native reviewer.",
     "The Gujarati amanta calendar marks the 2026 intercalary month (Adhika Jeth, 2026-05-17..2026-06-15) in the month name; festival rules anchor on the regular (Nija) month, so Adhika-month festival duplications are not generated.",

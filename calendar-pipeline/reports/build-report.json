@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-28T15:28:56+05:30",
+  "generatedAt": "2026-12-29T02:09:39+05:30",
   "datasets": [
     {
-      "datasetId": "malayalam-2027.4",
+      "datasetId": "malayalam-2027.5",
       "region": "malayalam",
       "verification": "calculated-and-cross-checked",
       "coverage": {
@@ -12,9 +12,9 @@
       "counts": {
         "days": 1096,
         "festivals": 76,
-        "sources": 43
+        "sources": 47
       },
-      "elapsedSeconds": 6.4,
+      "elapsedSeconds": 6.16,
       "findings": [
         {
           "severity": "info",
@@ -30,12 +30,43 @@
           "severity": "info",
           "code": "STATUTORY_ADDED",
           "message": "Gandhi Jayanti (2027-10-02) added for 2027 as a fixed statutory holiday not present in the reference CSV"
+        },
+        {
+          "severity": "info",
+          "code": "OFFICIAL_LIST_OVERRIDE",
+          "message": "Karkidaka Vavu 2026: source_id prokerala-ml-2027-08 -> kerala-gad-holidays-2026"
+        },
+        {
+          "severity": "info",
+          "code": "OFFICIAL_LIST_OVERRIDE",
+          "message": "Milad-un-Nabi 2026: day 2026-08-26 -> 2026-08-25, source_id calendarlabs-kerala-2027 -> kerala-gad-holidays-2026"
+        },
+        {
+          "severity": "info",
+          "code": "OFFICIAL_LIST_OVERRIDE",
+          "message": "Krishna Janmashtami 2026: is_public_holiday False -> True, source_id prokerala-ml-2027-08 -> kerala-gad-holidays-2026"
+        },
+        {
+          "severity": "info",
+          "code": "OFFICIAL_LIST_OVERRIDE",
+          "message": "Karkidaka Vavu 2027: is_public_holiday False -> True, source_id prokerala-ml-2027-08 -> kerala-gad-holidays-2027"
+        },
+        {
+          "severity": "info",
+          "code": "OFFICIAL_LIST_OVERRIDE",
+          "message": "Milad-un-Nabi 2027: day 2027-08-15 -> 2027-08-14, source_id calendarlabs-kerala-2027 -> kerala-gad-holidays-2027"
+        },
+        {
+          "severity": "info",
+          "code": "OFFICIAL_LIST_OVERRIDE",
+          "message": "Ashtami Rohini (Kerala Sri Krishna Jayanthi) 2027: is_public_holiday False -> True, source_id drik-malayalam-calendar-2027 -> kerala-gad-holidays-2027"
         }
       ],
       "notes": [
         "Dates are computed from JPL DE421 via Skyfield with the Lahiri/Chitrapaksha ayanamsa (IAU 2006 precession anchored on the published 2000.0 value); no calendar date is hard-coded.",
         "Official Indian government panchang data (Rashtriya Panchang, Saka 1948) covers only 2026-03-22..2027-04-20, so the dataset verification is 'calculated-and-cross-checked' rather than 'reference-verified'.",
         "2027 festival dates and their verification statuses are copied from the researched reference CSVs in content/reference/; 2026 and 2028 festival dates are produced by the same rules and are labelled calculated or review-needed.",
+        "Where an official Gujarat or Kerala holiday list for 2026 or 2027 differs from the calculated or researched value, the list is applied from content/reference/official-holiday-overrides.csv.",
         "Sunrise/sunset, tithi, nakshatra and month boundaries are calculated for the regional reference location only and will differ elsewhere; the app must label them accordingly.",
         "Native-script orthography is standard printed-calendar usage but has not been signed off by a native reviewer.",
         "The Gujarati amanta calendar marks the 2026 intercalary month (Adhika Jeth, 2026-05-17..2026-06-15) in the month name; festival rules anchor on the regular (Nija) month, so Adhika-month festival duplications are not generated.",
@@ -43,7 +74,7 @@
       ]
     },
     {
-      "datasetId": "gujarati-2027.4",
+      "datasetId": "gujarati-2027.5",
       "region": "gujarati",
       "verification": "calculated-and-cross-checked",
       "coverage": {
@@ -53,14 +84,46 @@
       "counts": {
         "days": 1096,
         "festivals": 93,
-        "sources": 43
+        "sources": 47
       },
-      "elapsedSeconds": 9.05,
-      "findings": [],
+      "elapsedSeconds": 7.77,
+      "findings": [
+        {
+          "severity": "info",
+          "code": "OFFICIAL_LIST_OVERRIDE",
+          "message": "Ramzan Id (Id-ul-Fitr) 2026: day 2026-03-20 -> 2026-03-21, source_id imd-rp-1948se-en -> gujarat-gad-holidays-2026"
+        },
+        {
+          "severity": "info",
+          "code": "OFFICIAL_LIST_OVERRIDE",
+          "message": "Dhanteras 2026: verification_status calculated -> review-needed, alt_date None -> 2026-11-07"
+        },
+        {
+          "severity": "info",
+          "code": "OFFICIAL_LIST_OVERRIDE",
+          "message": "Kali Chaudas (Roop Chaudas / Naraka Chaturdashi) 2026: verification_status calculated -> review-needed, alt_date None -> 2026-11-08"
+        },
+        {
+          "severity": "info",
+          "code": "OFFICIAL_LIST_OVERRIDE",
+          "message": "Uttarayan (Makar Sankranti) 2027: day 2027-01-15 -> 2027-01-14, verification_status reference-verified -> review-needed, alt_date None -> 2027-01-15, source_id drik-makar-sankranti-2027 -> gujarat-gad-holidays-2027"
+        },
+        {
+          "severity": "info",
+          "code": "OFFICIAL_LIST_OVERRIDE",
+          "message": "Vasi Uttarayan 2027: day 2027-01-16 -> 2027-01-15, source_id prokerala-gu-2027-01 -> gujarat-gad-holidays-2027"
+        },
+        {
+          "severity": "info",
+          "code": "OFFICIAL_LIST_OVERRIDE",
+          "message": "Dev Diwali 2027: verification_status calculated -> review-needed, alt_date None -> 2027-11-14"
+        }
+      ],
       "notes": [
         "Dates are computed from JPL DE421 via Skyfield with the Lahiri/Chitrapaksha ayanamsa (IAU 2006 precession anchored on the published 2000.0 value); no calendar date is hard-coded.",
         "Official Indian government panchang data (Rashtriya Panchang, Saka 1948) covers only 2026-03-22..2027-04-20, so the dataset verification is 'calculated-and-cross-checked' rather than 'reference-verified'.",
         "2027 festival dates and their verification statuses are copied from the researched reference CSVs in content/reference/; 2026 and 2028 festival dates are produced by the same rules and are labelled calculated or review-needed.",
+        "Where an official Gujarat or Kerala holiday list for 2026 or 2027 differs from the calculated or researched value, the list is applied from content/reference/official-holiday-overrides.csv.",
         "Sunrise/sunset, tithi, nakshatra and month boundaries are calculated for the regional reference location only and will differ elsewhere; the app must label them accordingly.",
         "Native-script orthography is standard printed-calendar usage but has not been signed off by a native reviewer.",
         "The Gujarati amanta calendar marks the 2026 intercalary month (Adhika Jeth, 2026-05-17..2026-06-15) in the month name; festival rules anchor on the regular (Nija) month, so Adhika-month festival duplications are not generated.",

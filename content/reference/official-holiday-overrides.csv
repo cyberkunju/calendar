@@ -1,0 +1,13 @@
+region,year,name_english,date_iso,is_public_holiday,verification_status,alt_date_iso,source_id,notes
+gujarati,2026,Ramzan Id (Id-ul-Fitr),2026-03-21,,,,gujarat-gad-holidays-2026,"Gujarat's 2026 public holiday list gives 21 March. The date depends on the sighting of the moon."
+gujarati,2026,Dhanteras,,,review-needed,2026-11-07,,"CONFLICT: Panchang sources give 6 November (Teras in the evening). Gujarat's 2026 optional holiday list names 7 November (Teras at sunrise)."
+gujarati,2026,Kali Chaudas (Roop Chaudas / Naraka Chaturdashi),,,review-needed,2026-11-08,,"CONFLICT: Panchang sources give 7 November (Chaudas at night). Gujarat's 2026 optional holiday list names 8 November (Chaudas at sunrise)."
+malayalam,2026,Karkidaka Vavu,,true,,,kerala-gad-holidays-2026,Public holiday in Kerala's 2026 list.
+malayalam,2026,Milad-un-Nabi,2026-08-25,,,,kerala-gad-holidays-2026,"Kerala's 2026 public holiday list gives 25 August. The date depends on the sighting of the moon."
+malayalam,2026,Krishna Janmashtami,,true,,,kerala-gad-holidays-2026,Public holiday (Sreekrishna Jayanthi) in Kerala's 2026 list.
+gujarati,2027,Uttarayan (Makar Sankranti),2027-01-14,,review-needed,2027-01-15,gujarat-gad-holidays-2027,"CONFLICT: Gujarat's 2027 public holiday list gives 14 January. Drik Panchang and Prokerala give 15 January because the Sun enters Makar after sunset on 14 January."
+gujarati,2027,Vasi Uttarayan,2027-01-15,,,,gujarat-gad-holidays-2027,"Gujarat's 2027 optional holiday list gives 15 January, the day after Makar Sankranti."
+gujarati,2027,Dev Diwali,,,review-needed,2027-11-14,,"CONFLICT: Drik Panchang gives 13 November, when the full moon is in the sky that evening. Gujarat's 2027 optional holiday list names 14 November."
+malayalam,2027,Karkidaka Vavu,,true,,,kerala-gad-holidays-2027,Public holiday in Kerala's 2027 list.
+malayalam,2027,Milad-un-Nabi,2027-08-14,,,,kerala-gad-holidays-2027,"Kerala's 2027 holiday list gives 14 August (a second Saturday). The date depends on the sighting of the moon."
+malayalam,2027,Ashtami Rohini (Kerala Sri Krishna Jayanthi),,true,,,kerala-gad-holidays-2027,Public holiday (Sreekrishna Jayanthi) in Kerala's 2027 list.

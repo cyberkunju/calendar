@@ -4,21 +4,22 @@ Builds the two shipped datasets for the *India Calendar 2027* Android app:
 
 | region | dataset id | locale | reference location | calendar |
 |---|---|---|---|---|
-| Malayalam | `malayalam-2027.2` | `ml-IN` | Thiruvananthapuram (8.5241 N, 76.9366 E, 10 m) | Kollavarsham solar (12 sidereal months) |
-| Gujarati | `gujarati-2027.2` | `gu-IN` | Ahmedabad (23.0225 N, 72.5714 E, 53 m) | Vikram Samvat, amanta lunar, Kartakadi |
+| Malayalam | `malayalam-2027.5` | `ml-IN` | Thiruvananthapuram (8.5241 N, 76.9366 E, 10 m) | Kollavarsham solar (12 sidereal months) |
+| Gujarati | `gujarati-2027.5` | `gu-IN` | Ahmedabad (23.0225 N, 72.5714 E, 53 m) | Vikram Samvat, amanta lunar, Kartakadi |
 
 Coverage: **2026-01-01 … 2028-12-31 inclusive (1,096 days)** — "today" (2026‑11‑01), the
 whole of 2027 and both year transitions. Output shapes and accuracy rules are fixed by
 [`docs/technical-contract.md`](../docs/technical-contract.md).
 
-Dataset revision **`.2`** adds the day-segment fields (`rahukalamStart`/`End`,
-`gulikakalamStart`/`End`, `yamagandamStart`/`End`) required by the print-style day page;
-generator version `1.1.0`. Festival dates and statuses are unchanged from `.1`.
+Dataset revision **`.5`** (generator `1.2.2`) corrects festival dates and rules, applies the
+official Gujarat and Kerala holiday lists for 2026 and 2027, adds `altDate` to disputed rows
+and writes every description in the native language as well as English.
 
-**Every calendar value is computed.** All planetary positions come from JPL DE421 through
+**Calendar values are computed.** All planetary positions come from JPL DE421 through
 Skyfield; month boundaries, tithis, nakshatras and sunrise/sunset are solved numerically.
-The only date *inputs* are the researched 2027 reference CSVs (authoritative for 2027
-festivals, per the research role) and fixed statutory dates such as 26 January.
+The date *inputs* are the researched 2027 reference CSVs, the official holiday-list
+corrections (`content/reference/official-holiday-overrides.csv`) and fixed statutory dates
+such as 26 January.
 
 ---
 
@@ -29,7 +30,7 @@ festivals, per the research role) and fixed statutory dates such as 26 January.
 $env:PYTHONPATH = "$PWD\.pylibs;$PWD\calendar-pipeline"   # deps + package dir
 python -m calendar_pipeline build --all   # build both regions (~15 s total)
 python -m calendar_pipeline validate --all
-python -m pytest tests/pipeline -q         # 150 tests, ~27 s
+python -m pytest tests/pipeline -q         # 178 tests, ~45 s
 ```
 
 Reproduce from a clean checkout:
@@ -85,7 +86,8 @@ Per region, in `content/<region>/`:
 Pipeline QA artifacts:
 
 * `calendar-pipeline/reports/validation-report.json` — machine-readable, per-check results
-  for both datasets (48 checks Malayalam / 49 Gujarati).
+  for both datasets (`validate`: 50 checks Malayalam / 51 Gujarati; `build` adds one for
+  rule findings).
 * `calendar-pipeline/reports/validation-report.md` — same, human-readable.
 * `calendar-pipeline/reports/build-report.json` — every rule/reference finding of the last
   build (mismatches, omissions, statutory additions) with severity and audit message.
@@ -121,8 +123,8 @@ calendar-pipeline/
     gujarati.py      Vikram Samvat amanta months, paksha/tithi days, Kartakadi year numbering
     names.py         native Malayalam/Gujarati month, nakshatra, tithi, paksha names
     segments.py      Rahukalam/Gulikakalam/Yamagandam: 8-way daytime division + weekday cycle
-    context.py       per-region context + reference-CSV loaders
-    festivals.py     festival rule engine + 2027 reference-authority layer
+    context.py       per-region context + reference-CSV and official-override loaders
+    festivals.py     festival rule engine + 2027 reference and official-list layers
     anchors.py       confirmed 2027 anchors used only by validation/tests
     model.py         contract-shaped records and the day-table builder
     output.py        JSON / CSV / SQLite / manifest writers
@@ -134,7 +136,7 @@ tests/pipeline/      pytest suite (astronomy, coverage, schema, per-region rules
 ```
 
 Pipeline flow: `CalendarContext` (astronomy + panchanga + month tables) → festival rules
-(+ 2027 reference authority) → day records (+ day segments) → writers → validator → report.
+(+ 2027 reference, then official lists) → day records (+ day segments) → writers → validator → report.
 
 ---
 
@@ -180,20 +182,20 @@ Pipeline flow: `CalendarContext` (astronomy + panchanga + month tables) → fest
 
 ### Gujarati (Vikram Samvat, amanta)
 
-* Months begin on the first sunrise after the new moon; the month name is fixed by the
-  sidereal solar sign the Sun occupies **at that new moon** (new moon in Meena → Chaitra,
-  Mesha → Vaishakha, …). This reproduces the published Gujarati starts Posh 1 = 2027‑01‑08,
-  Phaguna 1 = 2027‑03‑09, Kartak 1 = 2027‑10‑30.
+* A month begins on the first sunrise after the new moon. If Shukla Pratipada is *kshaya*
+  (it touches no sunrise), the month begins on the new-moon day itself, so day 1 always
+  exists (7 months in the window; the sunrise tithi that day is Amas). The month name is fixed
+  by the sidereal solar sign the Sun occupies **at that new moon** (new moon in Meena →
+  Chaitra, Mesha → Vaishakha, …). This reproduces the published Gujarati starts Posh 1 =
+  2027‑01‑08, Phaguna 1 = 2027‑03‑09, Kartak 1 = 2027‑10‑30.
 * **Adhika (intercalary) months:** a lunar month during which the Sun does not change sign.
   Detected on the new-moon interval, so **Adhika Jyeshtha 2026 = 2026‑05‑17…2026‑06‑15**
   (followed by Nija Jyeshtha) matches the published panchang; the month name is rendered
   `અધિક જેઠ` / "Adhika Jeth". Festival rules anchor on the regular (Nija) month.
 * Printed day tithi = tithi at sunrise. Consequently a *kshaya* tithi is skipped and a
-  *vriddhi* tithi repeats at sunrise, exactly as a printed Gujarati calendar shows
-  (7 of the ~37 months in the window begin with Sud 2 because Shukla Pratipada is kshaya;
-  in every such case the previous day is Amavasya — asserted in tests).
+  *vriddhi* tithi repeats, as a printed Gujarati calendar shows.
 * **Vikram Samvat year** turns over at Kartak (Kartak 1 of Gregorian year *Y* opens
-  *Y* + 57): 2026‑11‑10 → 2083, 2027‑10‑30 → 2084, 2028‑10‑19 → 2085.
+  *Y* + 57): 2026‑11‑10 → 2083, 2027‑10‑30 → 2084, 2028‑10‑18 → 2085.
 * `traditionalDay` is the 1..30 amanta day number (Sud 1–15 then Vad 1–15), i.e. the printed
   tithi number.
 
@@ -245,27 +247,38 @@ exactly like sunrise/sunset. Festival dates and statuses are unaffected by this 
 
 ---
 
-## 7. Festivals: rules + 2027 reference authority
+## 7. Festivals: rules, 2027 reference, official holiday lists
 
-**Two layers, deliberately kept separate.**
+**Three layers, applied in order.**
 
-1. **Rule engine** (all years). Each festival has a stable key, a rule id
-   (`ML-ONAM-THIRUVONAM`, `GUJ-DIWALI`, `LUNAR-FESTIVAL-TITHI`, `MOON-SIGHTING`,
-   `FIXED-NATIONAL`, `EASTER-COMPUTATIO`, …) and a generator that derives dates from the
-   calendar context. Muhurta criteria were **calibrated to reproduce the 2027 references**
-   and are documented with an audit table in
-   `tools/calibrate_festival_rules.py` (sunrise/midday/aparahna/pradosh/nishita windows).
-   Examples: Maha Shivaratri = Magha Krishna Chaturdashi at Vedic midnight; Janmashtami =
-   Shravana Krishna Ashtami at sunrise; Navratri = Pratipada at sunrise or by the end of the
-   first third of daylight; Diwali = day before Kartak 1; Gujarat Dussehra = Dashami in the
-   aparahna; Kerala Vijayadashami = Dashami at sunrise (regional difference preserved, never
-   cross-filled).
-2. **2027 reference authority.** The researched CSVs in `content/reference/` are
-   authoritative for 2027: names, dates, `verificationStatus`, public-holiday flags and
-   source ids are copied verbatim. The rule engine still computes 2027 so disagreements are
-   *reported* (`REFERENCE_RULE_DATE_MISMATCH` findings) instead of being silently reconciled.
-   Result: **every 2027 reference row is reproduced by the rules**; the only remaining
-   findings are the intentional ones listed below.
+1. **Rule engine** (all years). Each festival has a stable key, a rule id and a generator that
+   derives dates from the calendar context.
+
+   | festival | rule |
+   |---|---|
+   | Chaitra and Shardiya Navratri | day 1 of the Chaitra / Aso month |
+   | Ram Navami, Ganesh / Vinayaka Chaturthi | tithi at midday, else in *madhyahna* (middle fifth of daylight), else at sunrise |
+   | Durga Ashtami, Janmashtami, Kerala Vijayadashami | tithi at sunrise |
+   | Gujarat Dussehra | Dashami in *aparahna* |
+   | Maha Shivaratri | Magha Krishna Chaturdashi at Vedic midnight |
+   | Diwali | Amavasya during *pradosh* |
+   | Vishu | first sunrise after the Mesha sankranti |
+   | Uttarayan, Makaravilakku | Makara sankranti day, or the next day if the ingress is after sunset |
+
+2. **2027 reference.** The researched CSVs in `content/reference/` supply names, dates,
+   `verificationStatus`, holiday flags and source ids for 2027. The rule engine still computes
+   2027, and any disagreement is reported as `REFERENCE_RULE_DATE_MISMATCH`. There is none in
+   revision `.5`.
+3. **Official holiday lists (2026 and 2027).**
+   `content/reference/official-holiday-overrides.csv` corrects dates and holiday flags from the
+   state notifications and records the other date for disputed rows. Columns: `region`,
+   `year`, `name_english`, `date_iso`, `is_public_holiday`, `verification_status`,
+   `alt_date_iso`, `source_id`, `notes`. An empty cell keeps the generated value. An override
+   that matches no festival fails the build. A festival counts as a public holiday when the
+   list notifies it, or names it as falling on a Sunday or second/fourth Saturday.
+
+`altDate` (ISO date or null) is set only on `review-needed` rows for which another source or
+convention gives a different date. Moon-sighting observances never carry one.
 
 **Honesty rules.**
 
@@ -273,27 +286,28 @@ exactly like sunrise/sunset. Festival dates and statuses are unaffected by this 
   panchang (Saka 1948) only covers 2026‑03‑22…2027‑04‑20 and the Saka 1949 edition is not
   published yet (as of 2026‑11‑01).
 * 2027 rows carry the reference CSV status (`reference-verified`, `calculated`,
-  `review-needed`). **2026 and 2028 festivals are `calculated`** (or `review-needed` where the
-  convention itself is disputed); only fixed statutory dates and Easter computus are
-  `reference-verified` (definitional, not observational). Asserted in tests.
-* Islamic observances (`MOON-SIGHTING`) are arithmetic-Hijri derived (0 offset reproduces
-  the 2027 checks) but are never `reference-verified` outside official coverage because
-  Indian dates depend on local crescent sighting (±1 day).
+  `review-needed`) unless an override changes it. **2026 and 2028 festivals are `calculated`
+  or `review-needed`**, including fixed statutory dates. Asserted in tests.
+* Islamic observances (`MOON-SIGHTING`) are placed with the arithmetic Hijri calendar and
+  then corrected from the official lists where they differ. Indian dates depend on local
+  crescent sighting (±1 day).
 * Nothing is invented: Kerala *Ashtami Rohini* is omitted for 2026/2028 because the published
   2027 date (2027‑08‑24) does not follow from the simple Ashtami+Rohini combination, so the
   rule cannot be stated precisely; it is included for 2027 from the reference CSV. The
   omission is recorded as a finding in the validation report.
 
-**Preserved conflicts (do not silently resolve):**
+**Preserved conflicts (do not silently resolve).** All are `review-needed`.
 
-| id | issue | dataset working value |
-|---|---|---|
-| A‑01 | Chingam 1 2027: 18 Aug (Drik+Prokerala, rule C) vs 17 Aug (IMD rule-A reading) | 18 Aug, `review-needed` |
-| A‑02 | Vishu 2027: 15 Apr (Drik/Prokerala/CalendarLabs) vs 14 Apr (IMD list) | 15 Apr, `review-needed` |
-| A‑03 | Malayalam month-cutoff convention (rule A sunset vs rule C aparahna) | rule C, constant 0.6, configurable |
-| A‑04 | Kerala Deepavali: 28 Oct (Prokerala, Naraka Chaturdasi) vs 29 Oct (CalendarLabs) | 28 Oct, `review-needed` |
-| A‑05 | Gujarat Uttarayan: observance 15 Jan vs transit day 14 Jan | 15 Jan (observance), transit 14 Jan documented |
-| A‑06 | Gujarat Dussehra: 9 Oct (Drik Gujarati+Prokerala) vs 10 Oct (CalendarLabs) | 9 Oct, `review-needed` |
+| id | issue | shown | `altDate` |
+|---|---|---|---|
+| A‑01 | Chingam 1 2027: rule C (Drik, Prokerala) vs IMD rule A | 18 Aug | 17 Aug |
+| A‑02 | Vishu: 2027 (Drik, Prokerala) and 2026 vs the transit day | 15 Apr | 14 Apr |
+| A‑03 | Malayalam month-cutoff convention (rule A sunset vs rule C aparahna) | rule C, constant 0.6 | — |
+| A‑04 | Kerala Deepavali 2027: Naraka Chaturdashi vs Lakshmi Puja day | 28 Oct | 29 Oct |
+| A‑05 | Uttarayan 2027: Gujarat holiday list vs Drik (ingress after sunset) | 14 Jan | 15 Jan |
+| A‑06 | Gujarat Dussehra: aparahna vs sunrise Dashami (2026, 2027, 2028) | 20 Oct, 9 Oct, 27 Sep | +1 day |
+| — | Dhanteras and Kali Chaudas 2026: panchang vs Gujarat optional holiday list | 6 and 7 Nov | 7 and 8 Nov |
+| — | Dev Diwali 2027: Drik vs Gujarat optional holiday list | 13 Nov | 14 Nov |
 
 ---
 
@@ -304,15 +318,13 @@ exactly like sunrise/sunset. Festival dates and statuses are unaffected by this 
    especially near sunrise boundaries. The app must label them as calculated for the
    reference city (contract §4.3).
 2. **Sunrise vs muhurta criteria.** Festival dates use the traditional muhurta window where
-   the rule requires one (midnight, pradosh, aparahna, Ghatasthapana). Published panchangs can
+   the rule requires one (midnight, pradosh, aparahna, madhyahna). Published panchangs can
    still disagree for a given year when their publisher uses a different muhurta preference;
    disputed rows are `review-needed`.
-3. **2026/2028 are unverified.** No citable external 2026/2028 festival reference exists in
-   this workspace; those dates are rule-derived. Spot checks against widely published 2026
-   values agree (e.g. Onam 2026‑08‑26, Janmashtami 2026‑09‑04, Diwali 2026‑11‑08/09,
-   VS 2083 begins 2026‑11‑10), but they are not recorded as verified for every row.
-4. **Native orthography** (month/nakshatra/tithi names, festival names) is standard printed
-   usage but has **not** been signed off by a native reviewer; the reference research files
+3. **2026 is only partly checked and 2028 is unchecked.** 2026 public holidays match the
+   state lists. Other 2026 festivals and all of 2028 are rule-derived.
+4. **Native orthography** (month/nakshatra/tithi names, festival names and descriptions) is
+   standard printed usage but has **not** been signed off by a native reviewer; the reference research files
    flag the same need.
 5. **Islamic dates** are sighting-dependent; `calculated` with a documented ±1 day risk.
 6. **Ayanamsa choice.** Lahiri/Chitrapaksha (the Indian national panchang standard) is used;
@@ -328,7 +340,7 @@ exactly like sunrise/sunset. Festival dates and statuses are unaffected by this 
 
 ## 9. Test suite
 
-`tests/pipeline/` — **150 tests, ~27 s** (requires Skyfield/numpy for the astronomy tests):
+`tests/pipeline/` — **178 tests, ~45 s** (requires Skyfield/numpy for the astronomy tests):
 
 | file | covers |
 |---|---|
@@ -339,13 +351,15 @@ exactly like sunrise/sunset. Festival dates and statuses are unaffected by this 
 | `test_malayalam.py` | rule C constant, sign↔month mapping, all 12 2027 month starts vs reference CSV, month contiguity/lengths, Kollavarsham numbering, festival anchors (Onam/Vishu/Makaravilakku/Karkidaka Vavu), disputed rows, Mandala cycle |
 | `test_gujarati.py` | amanta naming, month starts vs Prokerala, kshaya Pratipada, Adhika Jyeshtha 2026, VS rollover at Kartak, paksha/tithi consistency, Diwali order, disputed rows |
 | `test_festivals.py` | every 2027 reference row present with matching status/source URL, anchors, review-needed preservation, source FK integrity, day flags, 2026/2028 honesty, sighting honesty, regional separation, counts |
+| `test_official_lists.py` | rule-engine dates for 2026–2028, official-list dates and holiday flags, `altDate`, bilingual descriptions, unchanged rebuild |
 | `test_sqlite.py` | tables, columns (incl. the six segment columns), row counts, field-by-field parity with JSON, metadata, FK integrity |
 | `test_reports.py` | validation-report artifacts, independent re-validation of shipped files, manifest sizes |
 | `test_reproducible.py` | committed JSON == fresh recomputation (anti-hardcoding guard), < 2 min runtime budget |
 
-Validation report: **48 checks (Malayalam) / 49 (Gujarati)**, all passing; includes coverage,
-contiguity, schema, native scripts, day-segment mapping/format/geometry, reference-row parity,
-source-URL parity, month starts, Adhika handling, era boundaries, anchors, SQLite parity.
+Validation report: all checks pass; they include coverage, contiguity, schema, native
+scripts and descriptions, day-segment mapping/format/geometry, reference-row and source-URL
+parity, official-list parity, `altDate`, month starts, Adhika handling, era boundaries,
+anchors and SQLite parity.
 
 ---
 
@@ -353,7 +367,8 @@ source-URL parity, month starts, Adhika handling, era boundaries, anchors, SQLit
 
 * Full two-region rebuild: **~15 s** (6 s Malayalam, 9 s Gujarati), well inside the 2‑minute
   budget. Most of it is sunrise/sunset solving for two locations over 1,196 padded days.
-* Outputs per region: JSON ~1.3 MB, `days.csv` ~0.52 MB, `festivals.csv` ~17 KB,
-  SQLite ~0.61 MB, manifest ~2.7 KB (revision `.2` adds the six day-segment fields).
-* The pipeline is deterministic: `generatedAt` is the only timestamp and the reproducibility
-  test compares the full committed records against a fresh in-memory build.
+* Outputs per region: JSON ~1.3 MB, `days.csv` ~0.52 MB, `festivals.csv` ~35 KB,
+  SQLite ~0.63 MB, manifest ~3 KB.
+* Rebuilds are reproducible: if nothing else in a dataset changed, the previous
+  `generatedAt` is kept, and the SQLite file is rewritten only when its content differs.
+  CI relies on this (`git diff --exit-code -- content/`).

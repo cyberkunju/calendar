@@ -3,7 +3,7 @@
 ## Source artwork
 
 The repository includes the supplied regional logo concepts in
-[`regional-logo-concepts/`](regional-logo-concepts/). The Malayalam and Gujarati
+[`branding/regional-logo-concepts/`](../branding/regional-logo-concepts/). The Malayalam and Gujarati
 artworks are now used for the two reference apps:
 
 - **Malayalam Calendar 2027** — `Malayalam.png`

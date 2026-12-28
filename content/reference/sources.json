@@ -270,5 +270,37 @@
     "url": "https://en.wikipedia.org/wiki/Malayalam_calendar",
     "accessedOn": "2026-11-01",
     "notes": "Rank C background only: Kollam era origin (825 CE), 12 sidereal solar months with Malayalam names and zodiac mapping, significance of Vishu/Onam/Makaravilakku, note that Medam 1 'mostly 14 April, for 2019 it was 15 April' (corroborates the afternoon-sankranti -> next-day pattern). Not used for any date claim in the dataset."
+  },
+  {
+    "id": "gujarat-gad-holidays-2026",
+    "title": "Gujarat public and optional holidays 2026 (GS/22/2025/JSR/2025/509/GH, 27 November 2025)",
+    "publisher": "General Administration Department, Government of Gujarat",
+    "url": "https://commercialtax.gujarat.gov.in/vatwebsite/download/State%20Holiday%20List.pdf",
+    "accessedOn": "2026-12-29",
+    "notes": "Official state holiday list. The government URL carries the public holidays (Part I). Optional holidays (Part II) were read from a copy of the same Gazette at https://www.datocms-assets.com/40521/1765193621-gujarat-state-list-of-holidays-2026.pdf."
+  },
+  {
+    "id": "kerala-gad-holidays-2026",
+    "title": "Kerala public holidays 2026 (G.O.(P) No. 14/2025/GAD, 31 October 2025)",
+    "publisher": "General Administration Department, Government of Kerala",
+    "url": "https://www.kerala.gov.in/assets/public_uploads/public_holiday_2026.pdf",
+    "accessedOn": "2026-12-29",
+    "notes": "Official state holiday list, Kerala Gazette Extraordinary."
+  },
+  {
+    "id": "gujarat-gad-holidays-2027",
+    "title": "Gujarat public and optional holidays 2027 (GS/34/2026/GAD/PBH/e-file/1/2026/4611, 4 November 2026)",
+    "publisher": "General Administration Department, Government of Gujarat",
+    "url": "https://labourlawreporter.net/articles/10057936.pdf",
+    "accessedOn": "2026-12-29",
+    "notes": "Scanned copy of the signed notification hosted by labourlawreporter.net; a government-hosted copy was not found."
+  },
+  {
+    "id": "kerala-gad-holidays-2027",
+    "title": "Kerala public holidays 2027 (G.O.(P) No. 22/2026/GAD, 1 October 2026)",
+    "publisher": "General Administration Department, Government of Kerala",
+    "url": "https://sankhlaco.com/assets/research-documents/notifications/kerala-government-holidays-2027-go-22-49d89d8f.pdf",
+    "accessedOn": "2026-12-29",
+    "notes": "Copy of the digitally signed Kerala Gazette hosted by sankhlaco.com; a government-hosted copy was not found."
   }
 ]

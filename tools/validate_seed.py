@@ -57,6 +57,30 @@ def require(condition: bool, msg: str) -> None:
         fail(msg)
 
 
+def report_path(path: Path) -> str:
+    """Forward slashes, relative to the working directory when possible."""
+    try:
+        return path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
+def write_report(out: Path, reports: list[dict]) -> bool:
+    """Merge ``reports`` into ``out`` by region; write only if something changed."""
+    try:
+        previous = json.loads(out.read_text(encoding="utf-8"))["reports"]
+    except (OSError, ValueError, KeyError):
+        previous = []
+    merged = {entry["region"]: entry for entry in previous}
+    merged.update({entry["region"]: entry for entry in reports})
+    order = ["malayalam", "gujarati"]
+    result = [merged[region] for region in order if region in merged]
+    if result == previous:
+        return False
+    out.write_text(json.dumps({"reports": result}, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return True
+
+
 def validate_file(path: Path, full_coverage: bool) -> dict:
     text = path.read_text(encoding="utf-8")
     try:
@@ -154,6 +178,18 @@ def validate_file(path: Path, full_coverage: bool) -> dict:
                 f"{path}: festival {festival['id']} refers to missing source {festival['sourceId']}")
         require(native_re.search(festival["nameNative"]) is not None,
                 f"{path}: festival {festival['id']} lacks native name")
+        if festival.get("descriptionEnglish"):
+            require(native_re.search(festival.get("descriptionNative") or "") is not None,
+                    f"{path}: festival {festival['id']} lacks a native description")
+        alt = festival.get("altDate")
+        if alt is not None:
+            try:
+                dt.date.fromisoformat(alt)
+            except (TypeError, ValueError):
+                fail(f"{path}: festival {festival['id']} bad altDate {alt!r}")
+            require(alt != festival["date"], f"{path}: festival {festival['id']} altDate equals date")
+            require(festival["verificationStatus"] == "review-needed",
+                    f"{path}: festival {festival['id']} has altDate but is not review-needed")
         festivals_by_day.setdefault(epoch, []).append(festival)
 
     # Cross-check derived flags.
@@ -178,7 +214,7 @@ def validate_file(path: Path, full_coverage: bool) -> dict:
 
     digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
     return {
-        "path": str(path),
+        "path": report_path(path),
         "region": region,
         "days": len(days),
         "festivals": len(festivals),
@@ -218,8 +254,8 @@ def main() -> int:
             failed = True
     if reports:
         out = Path("content/validation-report.json")
-        out.write_text(json.dumps({"reports": reports}, indent=2), encoding="utf-8")
-        print(f"report -> {out}")
+        changed = write_report(out, reports)
+        print(f"report {'->' if changed else 'unchanged:'} {out.as_posix()}")
     return 1 if failed else 0
 
 

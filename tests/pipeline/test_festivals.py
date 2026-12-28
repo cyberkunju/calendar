@@ -14,6 +14,7 @@ from calendar_pipeline.anchors import (
     anchors_for,
 )
 from calendar_pipeline.config import OFFICIAL_REFERENCE_UNTIL, REFERENCE_DIR
+from calendar_pipeline.context import load_official_overrides
 from conftest import REGIONS
 
 STATUTORY_RULE_IDS = {"FIXED-NATIONAL", "FIXED-DATE", "EASTER-COMPUTATIO"}
@@ -25,13 +26,31 @@ def _reference_rows(region: str) -> list[dict]:
         return list(csv.DictReader(handle))
 
 
+def _expected_rows(region: str) -> list[dict]:
+    """Reference rows with the official holiday list corrections applied."""
+    overrides = {o.name_english: o for o in load_official_overrides(region) if o.year == 2027}
+    rows = _reference_rows(region)
+    for row in rows:
+        override = overrides.get(row["name_english"])
+        if override is None:
+            continue
+        if override.day is not None:
+            row["date_iso"] = override.day.isoformat()
+        if override.is_public_holiday is not None:
+            row["is_public_holiday"] = str(override.is_public_holiday).lower()
+        if override.verification_status is not None:
+            row["verification_status"] = override.verification_status
+        row["official_source_id"] = override.source_id
+    return rows
+
+
 def _normalise(url: str) -> str:
     return url.split("#", 1)[0].split("?", 1)[0].rstrip("/").lower()
 
 
 @pytest.mark.parametrize("region", REGIONS)
 def test_every_reference_2027_row_is_present(datasets, region):
-    rows = _reference_rows(region)
+    rows = _expected_rows(region)
     assert len(rows) >= 25
     festivals = datasets[region]["festivals"]
     by_date: dict[str, list[dict]] = {}
@@ -65,11 +84,14 @@ def test_reference_source_ids_point_at_the_reference_urls(datasets, region):
     for festival in datasets[region]["festivals"]:
         by_date_name[(festival["date"], festival["nameEnglish"])] = festival
         by_date_native[(festival["date"], festival["nameNative"])] = festival
-    for row in _reference_rows(region):
+    for row in _expected_rows(region):
         festival = by_date_name.get((row["date_iso"], row["name_english"])) or by_date_native.get(
             (row["date_iso"], row["name_native"])
         )
         assert festival is not None
+        if row.get("official_source_id"):
+            assert festival["sourceId"] == row["official_source_id"]
+            continue
         cited = {_normalise(part.strip()) for part in row["source_url"].split(";") if part.strip()}
         assert _normalise(sources[festival["sourceId"]]) in cited, (
             f"{row['name_english']}: sourceId {festival['sourceId']} not cited by the CSV"
@@ -99,7 +121,7 @@ def test_disputed_anchors_remain_review_needed(datasets, region):
         for date_iso, message in DISPUTED_ANCHORS.items()
         if (
             (region == "malayalam" and date_iso in {"2027-08-18", "2027-04-15", "2027-10-28"})
-            or (region == "gujarati" and date_iso in {"2027-10-09"})
+            or (region == "gujarati" and date_iso in {"2027-01-14", "2027-10-09"})
         )
     }
     for date_iso in relevant:
@@ -204,7 +226,7 @@ def test_primary_festival_prefers_regional_major(datasets, region):
     by_date = {d["date"]: d for d in datasets[region]["days"]}
     if region == "malayalam":
         assert "Thiruvonam" in by_date["2026-08-26"]["primaryFestivalEnglish"]
-        assert "Vishu" in by_date["2026-04-14"]["primaryFestivalEnglish"]
+        assert "Vishu" in by_date["2026-04-15"]["primaryFestivalEnglish"]
         assert "Vishu" in by_date["2028-04-14"]["primaryFestivalEnglish"]
     # National days still lead over a co-occurring religious observance.
     assert "Independence Day" in by_date["2027-08-15"]["primaryFestivalEnglish"]

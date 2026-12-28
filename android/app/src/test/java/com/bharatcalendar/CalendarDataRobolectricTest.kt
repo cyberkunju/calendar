@@ -124,7 +124,7 @@ class CalendarDataRobolectricTest {
                 assertEquals(2084, bestu.traditionalYear)
                 assertTrue(bestu.traditionalMonthEnglish.contains("kart", ignoreCase = true))
                 assertEquals(1, bestu.traditionalDay)
-                assertTrue(dao.getFestivalsForDay(LocalDate.of(2027, 1, 15).toEpochDay())
+                assertTrue(dao.getFestivalsForDay(LocalDate.of(2027, 1, 14).toEpochDay())
                     .any { it.nameEnglish.contains("uttarayan", ignoreCase = true) })
                 assertTrue(dao.getFestivalsForDay(LocalDate.of(2027, 10, 29).toEpochDay())
                     .any { it.nameEnglish.contains("diwali", ignoreCase = true) })
@@ -186,7 +186,7 @@ class CalendarDataRobolectricTest {
             "malayalam" -> {
                 val onam = dao.getFestivalsForDay(LocalDate.of(2026, 8, 26).toEpochDay())
                 assertTrue(onam.first().nameEnglish.contains("Thiruvonam"))
-                val vishu = dao.getFestivalsForDay(LocalDate.of(2026, 4, 14).toEpochDay())
+                val vishu = dao.getFestivalsForDay(LocalDate.of(2026, 4, 15).toEpochDay())
                 assertTrue(vishu.first().nameEnglish.contains("Vishu"))
             }
             "gujarati" -> {
@@ -228,7 +228,7 @@ class CalendarDataRobolectricTest {
         }
         if (BuildConfig.REGION_ID == "malayalam") {
             assertTrue(
-                dao.getFestivalsForDay(LocalDate.of(2026, 4, 14).toEpochDay())
+                dao.getFestivalsForDay(LocalDate.of(2026, 4, 15).toEpochDay())
                     .filter { it.verificationStatus == "review-needed" }
                     .all { !it.notes.isNullOrBlank() }
             )

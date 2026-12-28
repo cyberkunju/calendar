@@ -229,10 +229,11 @@ def test_gujarati_festival_anchors_2027(datasets):
             for festival in by_date_festivals.get(date_iso, [])
         )
 
-    # Uttarayan is the day after the (after-sunset) Makara ingress: 15 Jan, not 14 Jan.
-    assert has("2027-01-15", "Uttarayan")
-    assert not has("2027-01-14", "Uttarayan")
-    assert has("2027-01-16", "Vasi Uttarayan")
+    # Gujarat's 2027 holiday list puts Uttarayan on 14 Jan (the after-sunset
+    # ingress rule alone would give 15 Jan, which is kept as altDate).
+    assert has("2027-01-14", "Uttarayan (Makar Sankranti)")
+    assert not has("2027-01-15", "Uttarayan (Makar Sankranti)")
+    assert has("2027-01-15", "Vasi Uttarayan")
     # Bestu Varas starts Vikram Samvat 2084 on 2027-10-30 (Kartak Sud 1).
     assert has("2027-10-30", "Bestu Varas")
     assert by_date["2027-10-30"]["traditionalMonthEnglish"] == "Kartak"

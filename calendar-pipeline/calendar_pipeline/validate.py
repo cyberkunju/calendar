@@ -24,6 +24,7 @@ from .config import (
     OFFICIAL_REFERENCE_UNTIL,
     PROJECT_ROOT,
 )
+from .context import load_official_overrides
 from .segments import (
     GULIKAKALAM_SEGMENT,
     RAHUKALAM_SEGMENT,
@@ -113,6 +114,8 @@ class CheckResult:
 class ValidationReport:
     dataset_id: str
     checks: list[CheckResult] = field(default_factory=list)
+    #: ``generatedAt`` of the validated dataset; dates the written report
+    dataset_generated_at: str = ""
 
     def add(self, name: str, passed: bool, detail: str = "") -> None:
         self.checks.append(CheckResult(name=name, passed=passed, detail=detail))
@@ -490,7 +493,90 @@ def validate_festivals(dataset: dict) -> ValidationReport:
         not islamic,
         "ok" if not islamic else f"{len(islamic)} sighting festivals claimed verified outside official coverage",
     )
+
+    alt_errors = [f["id"] for f in festivals if not _alt_date_ok(f)]
+    report.add(
+        "festivals.alt_date",
+        not alt_errors,
+        "ok" if not alt_errors else f"invalid altDate: {alt_errors[:5]}",
+    )
+
+    script = MALAYALAM_SCRIPT if dataset.get("region") == "malayalam" else GUJARATI_SCRIPT
+    undescribed = [
+        f["id"]
+        for f in festivals
+        if f.get("descriptionEnglish")
+        and not _script_check(f.get("descriptionNative") or "", script)
+    ]
+    report.add(
+        "festivals.native_descriptions",
+        not undescribed,
+        "ok" if not undescribed else f"{len(undescribed)} without native text: {undescribed[:5]}",
+    )
+
+    override_findings = _check_official_overrides(dataset)
+    report.add(
+        "festivals.official_holiday_lists",
+        override_findings is None,
+        override_findings or "every official-list override is reflected",
+    )
     return report
+
+
+def _alt_date_ok(festival: dict) -> bool:
+    """``altDate`` is optional; when present it is another day of a disputed row."""
+    value = festival.get("altDate")
+    if value is None:
+        return True
+    try:
+        date.fromisoformat(value)
+    except (TypeError, ValueError):
+        return False
+    return value != festival["date"] and festival["verificationStatus"] == "review-needed"
+
+
+def _overrides_by_name(dataset: dict, year: int) -> dict:
+    return {
+        o.name_english: o
+        for o in load_official_overrides(dataset.get("region"))
+        if o.year == year
+    }
+
+
+def _expected_2027_date(row: dict, overrides: dict) -> str:
+    """The reference CSV date, unless an official holiday list moved it."""
+    override = overrides.get(row["name_english"])
+    if override is not None and override.day is not None:
+        return override.day.isoformat()
+    return row["date_iso"]
+
+
+def _check_official_overrides(dataset: dict) -> str | None:
+    errors = []
+    for override in load_official_overrides(dataset.get("region")):
+        matches = [
+            f
+            for f in dataset.get("festivals", [])
+            if f["nameEnglish"] == override.name_english
+            and f["date"].startswith(f"{override.year}-")
+        ]
+        if len(matches) != 1:
+            errors.append(f"{override.year} {override.name_english}: {len(matches)} rows")
+            continue
+        festival = matches[0]
+        expected = (
+            ("date", override.day and override.day.isoformat()),
+            ("isPublicHoliday", override.is_public_holiday),
+            ("verificationStatus", override.verification_status),
+            ("altDate", override.alt_date and override.alt_date.isoformat()),
+            ("sourceId", override.source_id),
+        )
+        errors.extend(
+            f"{festival['id']}.{key}={festival.get(key)!r}, list says {value!r}"
+            for key, value in expected
+            if value is not None and festival.get(key) != value
+        )
+    return f"{len(errors)} mismatch(es): {errors[:5]}" if errors else None
 
 
 def _check_reference_source_urls(dataset: dict) -> str | None:
@@ -513,12 +599,17 @@ def _check_reference_source_urls(dataset: dict) -> str | None:
         return url.split("#", 1)[0].split("?", 1)[0].rstrip("/").lower()
 
     errors = []
+    overrides = _overrides_by_name(dataset, 2027)
     for row in csv.DictReader(path.open(encoding="utf-8")):
-        festival = by_date_name.get((row["date_iso"], row["name_english"])) or by_date_native.get(
-            (row["date_iso"], row["name_native"])
+        day = _expected_2027_date(row, overrides)
+        festival = by_date_name.get((day, row["name_english"])) or by_date_native.get(
+            (day, row["name_native"])
         )
         if festival is None:
             continue
+        override = overrides.get(row["name_english"])
+        if override is not None and festival["sourceId"] == override.source_id:
+            continue  # the official list is the source now
         cited = [normalise(part.strip()) for part in row["source_url"].split(";") if part.strip()]
         actual = normalise(sources.get(festival["sourceId"], ""))
         if actual not in cited:
@@ -542,11 +633,12 @@ def _check_reference_csv(dataset: dict) -> str | None:
     rows = list(csv.DictReader(path.open(encoding="utf-8")))
     by_date_name = {(f["date"], f["nameEnglish"]) for f in dataset.get("festivals", [])}
     by_date_native = {(f["date"], f["nameNative"]) for f in dataset.get("festivals", [])}
+    overrides = _overrides_by_name(dataset, 2027)
     missing = [
-        f"{row['date_iso']} {row['name_english']}"
+        f"{_expected_2027_date(row, overrides)} {row['name_english']}"
         for row in rows
-        if (row["date_iso"], row["name_english"]) not in by_date_name
-        and (row["date_iso"], row["name_native"]) not in by_date_native
+        if (_expected_2027_date(row, overrides), row["name_english"]) not in by_date_name
+        and (_expected_2027_date(row, overrides), row["name_native"]) not in by_date_native
     ]
     if missing:
         return f"{len(missing)} reference rows missing: {missing[:5]}"
@@ -925,7 +1017,10 @@ def validate_day_segments(dataset: dict) -> ValidationReport:
 def validate_payload(
     dataset: dict, sqlite_path: Path | None = None, anchors: dict[str, str] | None = None
 ) -> ValidationReport:
-    report = ValidationReport(dataset_id=dataset.get("datasetId", "<missing>"))
+    report = ValidationReport(
+        dataset_id=dataset.get("datasetId", "<missing>"),
+        dataset_generated_at=dataset.get("generatedAt", ""),
+    )
     report.extend(validate_dataset_shape(dataset))
     report.extend(validate_days(dataset))
     report.extend(validate_day_segments(dataset))
@@ -955,16 +1050,22 @@ def validate_region_files(region_key: str) -> tuple[dict, ValidationReport]:
 def write_reports(reports: list[ValidationReport], output_dir: Path) -> dict[str, Path]:
     output_dir.mkdir(parents=True, exist_ok=True)
     written: dict[str, Path] = {}
+    # Dated by the data, not the clock, so that an unchanged rebuild is unchanged.
+    stamps = [report.dataset_generated_at[:10] for report in reports]
     payload = {
-        "generatedAt": date.today().isoformat(),
+        "generatedAt": max(stamps, default="") or date.today().isoformat(),
         "passed": all(report.passed for report in reports),
         "datasets": [report.as_dict() for report in reports],
     }
     json_path = output_dir / "validation-report.json"
-    json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    json_path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     written["json"] = json_path
     markdown = "\n\n".join(report.to_markdown() for report in reports)
     md_path = output_dir / "validation-report.md"
-    md_path.write_text(markdown, encoding="utf-8")
+    md_path.write_text(markdown, encoding="utf-8", newline="\n")
     written["markdown"] = md_path
     return written

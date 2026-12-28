@@ -38,8 +38,8 @@ MALAYALAM_ANCHORS: dict[str, str] = {
 }
 
 GUJARATI_ANCHORS: dict[str, str] = {
-    "2027-01-15": "Uttarayan",
-    "2027-01-16": "Vasi Uttarayan",
+    "2027-01-14": "Uttarayan",
+    "2027-01-15": "Vasi Uttarayan",
     "2027-02-11": "Vasant Panchami",
     "2027-03-06": "Maha Shivaratri",
     "2027-03-10": "Ramzan Id",
@@ -75,7 +75,7 @@ DISPUTED_ANCHORS: dict[str, str] = {
     "2027-04-15": "Vishu review-needed: IMD principal-festival list prints 2027-04-14 (conflict A-02)",
     "2027-10-28": "Kerala Deepavali review-needed: CalendarLabs Kerala gives 2027-10-29 (conflict A-04)",
     "2027-10-09": "Gujarat Dussehra review-needed: CalendarLabs Gujarat gives 2027-10-10 (conflict A-06)",
-    "2027-01-14": "Uttarayan: transit day (Drik) is 2027-01-14, observance is 2027-01-15 (conflict A-05)",
+    "2027-01-14": "Uttarayan review-needed: Gujarat holiday list gives 14 Jan, Drik observance is 15 Jan (conflict A-05)",
 }
 
 

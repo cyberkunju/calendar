@@ -149,9 +149,9 @@ class CalendarDataContractTest {
         ).seedIfNeeded()
         val dao = database.calendarDao()
 
-        // Uttarayan 2027 is the observance on 15 Jan (transit was 14 Jan evening).
-        val uttarayan = dao.getFestivalsForDay(LocalDate.of(2027, 1, 15).toEpochDay())
-        assertTrue("Uttarayan missing on 2027-01-15: $uttarayan",
+        // Uttarayan 2027 is 14 Jan, as notified in Gujarat's 2027 holiday list.
+        val uttarayan = dao.getFestivalsForDay(LocalDate.of(2027, 1, 14).toEpochDay())
+        assertTrue("Uttarayan missing on 2027-01-14: $uttarayan",
             uttarayan.any { it.nameEnglish.contains("uttarayan", ignoreCase = true) })
 
         // VS 2083 -> 2084 and Kartak 1 on 2027-10-30 (Bestu Varas).

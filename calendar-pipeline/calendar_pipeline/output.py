@@ -6,6 +6,7 @@ import csv
 import hashlib
 import json
 import sqlite3
+from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 
@@ -90,7 +91,33 @@ def _column_type(value) -> str:
     return "TEXT"
 
 
+def _sqlite_dump(path: Path) -> str | None:
+    connection = sqlite3.connect(path)
+    try:
+        return "\n".join(connection.iterdump())
+    except sqlite3.DatabaseError:
+        return None
+    finally:
+        connection.close()
+
+
 def write_sqlite(dataset: Dataset, path: Path) -> Path:
+    """Write the SQLite artifact, leaving the file alone if its content is equal.
+
+    The bytes of a SQLite file depend on the library version that wrote it, so a
+    rebuild on another machine would otherwise always show as a change.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    staging = path.with_name(path.name + ".tmp")
+    _build_sqlite(dataset, staging)
+    if path.exists() and _sqlite_dump(path) == _sqlite_dump(staging):
+        staging.unlink()
+    else:
+        staging.replace(path)
+    return path
+
+
+def _build_sqlite(dataset: Dataset, path: Path) -> None:
     """SQLite QA artifact (not shipped) mirroring the JSON with snake_case columns.
 
     Ethics note: this file exists for QA/diffing only; the app ships the JSON.
@@ -175,7 +202,6 @@ def write_sqlite(dataset: Dataset, path: Path) -> Path:
         connection.commit()
     finally:
         connection.close()
-    return path
 
 
 def write_manifest(dataset: Dataset, data_paths: dict[str, Path], path: Path) -> Path:
@@ -231,6 +257,20 @@ def write_manifest(dataset: Dataset, data_paths: dict[str, Path], path: Path) ->
 
 def generated_at_now() -> str:
     return datetime.now(IST).isoformat(timespec="seconds")
+
+
+def preserve_generated_at(dataset: Dataset, json_path: Path) -> Dataset:
+    """Keep the previous ``generatedAt`` when nothing else in the dataset changed."""
+    try:
+        previous = json.loads(json_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return dataset
+    stamp = previous.pop("generatedAt", None)
+    current = json.loads(json.dumps(dataset.as_dict()))
+    current.pop("generatedAt")
+    if stamp and previous == current:
+        return replace(dataset, generated_at=stamp)
+    return dataset
 
 
 def write_all(dataset: Dataset) -> dict[str, Path]:

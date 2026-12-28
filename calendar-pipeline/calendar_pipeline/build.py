@@ -20,7 +20,7 @@ from .config import (
 from .context import CalendarContext
 from .festivals import Finding, build_festivals
 from .model import Dataset, build_day_records, build_festival_records
-from .output import generated_at_now, write_all
+from .output import generated_at_now, preserve_generated_at, write_all
 from .sources import all_sources
 from .validate import ValidationReport, validate_payload, write_reports
 
@@ -35,6 +35,9 @@ BASE_NOTES = (
     "2027 festival dates and their verification statuses are copied from the "
     "researched reference CSVs in content/reference/; 2026 and 2028 festival dates "
     "are produced by the same rules and are labelled calculated or review-needed.",
+    "Where an official Gujarat or Kerala holiday list for 2026 or 2027 differs from "
+    "the calculated or researched value, the list is applied from "
+    "content/reference/official-holiday-overrides.csv.",
     "Sunrise/sunset, tithi, nakshatra and month boundaries are calculated for the "
     "regional reference location only and will differ elsewhere; the app must label "
     "them accordingly.",
@@ -93,7 +96,26 @@ def write_build_report(results: list[BuildResult], output_dir: Path) -> Path:
     }
     output_dir.mkdir(parents=True, exist_ok=True)
     path = output_dir / "build-report.json"
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    def stable(report: dict) -> dict:
+        """The report without its timestamp and timings."""
+        return {
+            "datasets": [
+                {key: value for key, value in entry.items() if key != "elapsedSeconds"}
+                for entry in report.get("datasets", [])
+            ]
+        }
+
+    try:
+        previous = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        previous = None
+    if previous is None or stable(previous) != stable(json.loads(json.dumps(payload))):
+        path.write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
     return path
 
 
@@ -129,6 +151,7 @@ def build_region(
 
     paths: dict[str, Path] = {}
     if write:
+        dataset = preserve_generated_at(dataset, region.output_paths["json"])
         paths = write_all(dataset)
 
     report = ValidationReport(dataset_id=region.dataset_id)
