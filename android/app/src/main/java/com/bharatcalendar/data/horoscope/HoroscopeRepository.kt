@@ -5,7 +5,10 @@ import android.util.Log
 import com.bharatcalendar.BuildConfig
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -31,6 +34,7 @@ import java.net.URLEncoder
 import java.security.MessageDigest
 import java.time.Instant
 import java.time.ZoneId
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 
 @Serializable
@@ -76,6 +80,15 @@ class HoroscopeRepository internal constructor(
     private var memoryCache: LinkedHashMap<String, CacheEntry>? = null
     private var memoryTranslations: LinkedHashMap<String, String>? = null
 
+    /**
+     * Blocking socket calls ignore coroutine cancellation. They run here so a caller
+     * that moves on (another rashi tapped) stops waiting at once; the request itself
+     * finishes in the background and still fills the cache.
+     */
+    private val requestScope = CoroutineScope(SupervisorJob() + ioDispatcher)
+
+    private suspend fun httpGet(url: String): String = requestScope.async { httpGetFn(url) }.await()
+
     // ------------------------------------------------------------------ fetch
 
     suspend fun fetch(
@@ -92,12 +105,19 @@ class HoroscopeRepository internal constructor(
             }
         }
         try {
-            val body = httpGetFn("$BASE_URL?period=${period.apiKey}&sign=${sign.apiKey}")
-            val raw = json.decodeFromString(HoroscopeRaw.serializer(), body)
-            if (raw.sign.isBlank() || raw.period.isBlank()) {
+            val raw = requestScope.async {
+                val body = httpGetFn("$BASE_URL?period=${period.apiKey}&sign=${sign.apiKey}")
+                val parsed = json.decodeFromString(HoroscopeRaw.serializer(), body)
+                if (parsed.sign.isBlank() || parsed.period.isBlank()) {
+                    null
+                } else {
+                    saveCacheEntry(key, body)
+                    parsed
+                }
+            }.await()
+            if (raw == null) {
                 return@withContext Result.failure(HoroscopeException(HoroscopeError.PARSE))
             }
-            saveCacheEntry(key, body)
             Result.success(HoroscopeFetch(raw, fromCache = false, offline = false))
         } catch (e: CancellationException) {
             throw e
@@ -125,18 +145,21 @@ class HoroscopeRepository internal constructor(
         val now = nowMs()
         val age = now - entry.savedAt
         if (age < 0) return false
+        val saved = istDate(entry.savedAt)
+        val current = istDate(now)
         return when (period) {
             HoroscopePeriod.DAILY ->
-                age < TimeUnit.HOURS.toMillis(3) && sameIstDate(entry.savedAt, now)
-            else -> age < TimeUnit.HOURS.toMillis(6)
+                age < TimeUnit.HOURS.toMillis(3) && saved == current
+            HoroscopePeriod.MONTHLY ->
+                age < TimeUnit.HOURS.toMillis(6) &&
+                    saved.year == current.year && saved.month == current.month
+            HoroscopePeriod.YEARLY ->
+                age < TimeUnit.HOURS.toMillis(6) && saved.year == current.year
         }
     }
 
-    private fun sameIstDate(a: Long, b: Long): Boolean {
-        val zone = ZoneId.of("Asia/Kolkata")
-        return Instant.ofEpochMilli(a).atZone(zone).toLocalDate() ==
-            Instant.ofEpochMilli(b).atZone(zone).toLocalDate()
-    }
+    private fun istDate(millis: Long) =
+        Instant.ofEpochMilli(millis).atZone(ZoneId.of("Asia/Kolkata")).toLocalDate()
 
     // ------------------------------------------------------------------ cache
 
@@ -171,6 +194,14 @@ class HoroscopeRepository internal constructor(
     // ------------------------------------------------------------ translation
 
     /**
+     * The "Mesha Rashi · Ruled By Mars" line is fixed per sign, so it is written here
+     * in the app language instead of being machine-translated (which produced
+     * "table sign" for Mesha).
+     */
+    fun localizeFixedText(content: HoroscopeContent): HoroscopeContent =
+        content.copy(rashiLine = content.sign.nativeRashiLine(targetLanguage))
+
+    /**
      * Translates the reading into the app language. English mode returns the
      * content unchanged. Sections that fail to translate stay in English; disk
      * writes are batched once per call.
@@ -179,7 +210,6 @@ class HoroscopeRepository internal constructor(
         if (languageIsEnglish) return content.copy(translated = true, partialTranslation = false)
         val texts = buildList {
             add(content.dateLabel)
-            add(content.rashiLine)
             content.sections.forEach { add(it.body) }
             content.tarotCard?.let { add(it) }
             content.tarotBody?.let { add(it) }
@@ -188,9 +218,10 @@ class HoroscopeRepository internal constructor(
             content.tarotHealth?.let { add(it) }
             content.luckyColour?.let { add(it) }
         }.filter { it.isNotBlank() }.distinct()
-        if (texts.isEmpty()) return content.copy(translated = true, partialTranslation = false)
+        if (texts.isEmpty()) {
+            return localizeFixedText(content).copy(translated = true, partialTranslation = false)
+        }
 
-        val newEntries = LinkedHashMap<String, String>()
         val cacheHits = HashMap<String, String>()
         translationMutex.withLock {
             val map = loadTranslationsLocked()
@@ -209,39 +240,34 @@ class HoroscopeRepository internal constructor(
 
         val pending = texts.filterNot { it in cacheHits }
         val semaphore = Semaphore(4)
-        val fetchedMap: Map<String, String?> = if (pending.isEmpty()) {
-            emptyMap()
-        } else {
+        val fetched = ConcurrentHashMap<String, String>()
+        try {
             coroutineScope {
                 pending.map { text ->
                     async(ioDispatcher) {
                         semaphore.withPermit {
-                            val result = translateLongText(text.trim())
-                            text to result
+                            translateLongText(text.trim())?.let { fetched[text] = it }
                         }
                     }
-                }.awaitAll().toMap()
+                }.awaitAll()
+            }
+        } finally {
+            // Keep what was already translated even if the reader switched away.
+            if (fetched.isNotEmpty()) {
+                withContext(NonCancellable) {
+                    saveTranslationsBatch(fetched.entries.associate { cacheKey(it.key.trim()) to it.value })
+                }
             }
         }
 
-        fetchedMap.forEach { (source, translated) ->
-            if (translated != null) {
-                newEntries[cacheKey(source.trim())] = translated
-            }
-        }
-        if (newEntries.isNotEmpty()) {
-            saveTranslationsBatch(newEntries)
-        }
-
-        val resolved: Map<String, String?> = texts.associateWith { cacheHits[it] ?: fetchedMap[it] }
+        val resolved: Map<String, String?> = texts.associateWith { cacheHits[it] ?: fetched[it] }
         fun tr(value: String?): String? = value?.let { resolved[it] ?: it }
         val successCount = resolved.values.count { it != null }
         val allTranslated = successCount == texts.size
         val partial = successCount in 1 until texts.size
 
-        return content.copy(
+        return localizeFixedText(content).copy(
             dateLabel = tr(content.dateLabel) ?: content.dateLabel,
-            rashiLine = tr(content.rashiLine) ?: content.rashiLine,
             sections = content.sections.map { it.copy(body = tr(it.body) ?: it.body) },
             tarotCard = tr(content.tarotCard),
             tarotBody = tr(content.tarotBody),
@@ -270,7 +296,7 @@ class HoroscopeRepository internal constructor(
         val url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=$targetLanguage&dt=t&q=$encoded"
         repeat(2) { attempt ->
             try {
-                val body = httpGetFn(url)
+                val body = httpGet(url)
                 val segments = json.parseToJsonElement(body).jsonArray.firstOrNull() as? JsonArray ?: return null
                 val out = StringBuilder()
                 for (element in segments) {
@@ -290,12 +316,12 @@ class HoroscopeRepository internal constructor(
         return null
     }
 
-    private fun translateViaMyMemory(text: String): String? {
+    private suspend fun translateViaMyMemory(text: String): String? {
         if (text.length > MAX_CHUNK_CHARS) return null
         return try {
             val encoded = URLEncoder.encode(text, "UTF-8")
             val url = "https://api.mymemory.translated.net/get?q=$encoded&langpair=en|$targetLanguage"
-            val body = httpGetFn(url)
+            val body = httpGet(url)
             val result = json.parseToJsonElement(body)
                 .jsonObject["responseData"]
                 ?.jsonObject?.get("translatedText")

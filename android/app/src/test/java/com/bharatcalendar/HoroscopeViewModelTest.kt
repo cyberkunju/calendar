@@ -10,6 +10,7 @@ import com.bharatcalendar.model.AppSettings
 import com.bharatcalendar.ui.HoroscopeViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -97,7 +98,8 @@ class HoroscopeViewModelTest {
 
     @Test
     fun savedStateRestoresSignAndPeriodWithoutPrematureTranslation() = runTest(testDispatcher) {
-        val settingsFlow = MutableStateFlow(AppSettings(languageMode = AppLanguageMode.ENGLISH))
+        // Like DataStore, the saved settings arrive only after collection has started.
+        val settingsFlow = MutableSharedFlow<AppSettings>(replay = 1)
         val urls = mutableListOf<String>()
         val repo = HoroscopeRepository(
             cacheDir = tempFolder.newFolder(),
@@ -112,6 +114,10 @@ class HoroscopeViewModelTest {
         val saved = SavedStateHandle(mapOf("horoscope.sign" to "leo", "horoscope.period" to "monthly"))
         val vm = HoroscopeViewModel(repo, settingsFlow, saved)
         val collector = launch { vm.uiState.collect {} }
+        advanceUntilIdle()
+        assertEquals("nothing is requested before settings load", 0, urls.size)
+
+        settingsFlow.emit(AppSettings(languageMode = AppLanguageMode.ENGLISH))
         advanceUntilIdle()
         assertEquals(RashiSign.LEO, vm.uiState.value.sign)
         assertEquals(HoroscopePeriod.MONTHLY, vm.uiState.value.period)

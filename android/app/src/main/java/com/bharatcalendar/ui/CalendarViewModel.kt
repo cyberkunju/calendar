@@ -132,6 +132,7 @@ private data class DayPayload(
 
 private const val DEFAULT_FESTIVAL_YEAR = 2027
 private const val ALL_YEARS_SENTINEL = -1
+private const val AUTO_YEAR_SENTINEL = -2
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class CalendarViewModel(
@@ -168,8 +169,16 @@ class CalendarViewModel(
     private val _today = MutableStateFlow(LocalDate.now())
     val today: StateFlow<LocalDate> = _today.asStateFlow()
 
+    /** True while the user is "following today" (initial state or after Go to today). */
+    private val _followingToday = MutableStateFlow(
+        savedStateHandle.get<Boolean>(KEY_FOLLOWING_TODAY) ?: true
+    )
+
+    // A user who was following today gets today's month back after process death,
+    // even if the saved month is from before midnight.
     private val _month = MutableStateFlow(
         savedStateHandle.get<String>(KEY_MONTH)
+            ?.takeUnless { _followingToday.value }
             ?.let { runCatching { YearMonth.parse(it) }.getOrNull() }
             ?.let(CalendarCoverage::clampMonth)
             ?: CalendarCoverage.clampMonth(YearMonth.from(_today.value))
@@ -186,17 +195,12 @@ class CalendarViewModel(
     )
     val festivalFilter: StateFlow<FestivalFilter> = _festivalFilter.asStateFlow()
 
-    private val _festivalYear = MutableStateFlow(
-        savedStateHandle.get<Int>(KEY_FESTIVAL_YEAR).let { saved ->
-            when {
-                saved == null -> DEFAULT_FESTIVAL_YEAR
-                saved == ALL_YEARS_SENTINEL -> null
-                saved in CalendarCoverage.years -> saved
-                else -> DEFAULT_FESTIVAL_YEAR
-            }
-        }
+    /** A year the user picked, [ALL_YEARS_SENTINEL], or [AUTO_YEAR_SENTINEL] until they pick. */
+    private val _festivalYearChoice = MutableStateFlow(
+        savedStateHandle.get<Int>(KEY_FESTIVAL_YEAR)
+            ?.takeIf { it == ALL_YEARS_SENTINEL || it in CalendarCoverage.years }
+            ?: AUTO_YEAR_SENTINEL
     )
-    val festivalYear: StateFlow<Int?> = _festivalYear.asStateFlow()
 
     private val _detailDate = MutableStateFlow(
         savedStateHandle.get<Long>(KEY_DETAIL)
@@ -205,11 +209,6 @@ class CalendarViewModel(
             ?.takeIf(CalendarCoverage::contains)
     )
     val detailDate: StateFlow<LocalDate?> = _detailDate.asStateFlow()
-
-    /** True while the user is "following today" (initial state or after Go to today). */
-    private val _followingToday = MutableStateFlow(
-        savedStateHandle.get<Boolean>(KEY_FOLLOWING_TODAY) ?: true
-    )
 
     private val _globalError = MutableStateFlow<String?>(null)
     private val _reloadTick = MutableStateFlow(0)
@@ -220,7 +219,7 @@ class CalendarViewModel(
         viewModelScope.launch { _festivalQuery.collect { savedStateHandle[KEY_QUERY] = it } }
         viewModelScope.launch { _festivalFilter.collect { savedStateHandle[KEY_FILTER] = it.name } }
         viewModelScope.launch {
-            _festivalYear.collect { savedStateHandle[KEY_FESTIVAL_YEAR] = it ?: ALL_YEARS_SENTINEL }
+            _festivalYearChoice.collect { savedStateHandle[KEY_FESTIVAL_YEAR] = it }
         }
         viewModelScope.launch {
             _detailDate.collect { savedStateHandle[KEY_DETAIL] = it?.toEpochDay() ?: -1L }
@@ -302,10 +301,15 @@ class CalendarViewModel(
         allFestivals,
         _festivalQuery,
         _festivalFilter,
-        _festivalYear
-    ) { payload, query, filter, selectedYear ->
+        combine(_festivalYearChoice, _today) { choice, date -> choice to date }
+    ) { payload, query, filter, (yearChoice, date) ->
         val normalized = normalizeForSearch(query)
         val festivals = payload.festivals.orEmpty()
+        val selectedYear = when (yearChoice) {
+            ALL_YEARS_SENTINEL -> null
+            AUTO_YEAR_SENTINEL -> upcomingFestivalYear(festivals, date)
+            else -> yearChoice
+        }
         val yearPrefix = selectedYear?.let { "$it-" }
         val filtered = festivals
             .asSequence()
@@ -451,7 +455,8 @@ class CalendarViewModel(
         val previousToday = _today.value
         if (now == previousToday) return
         _today.value = now
-        if (_followingToday.value && _month.value == YearMonth.from(previousToday)) {
+        val previousMonth = CalendarCoverage.clampMonth(YearMonth.from(previousToday))
+        if (_followingToday.value && _month.value == previousMonth) {
             _month.value = CalendarCoverage.clampMonth(YearMonth.from(now))
         }
     }
@@ -474,7 +479,15 @@ class CalendarViewModel(
     }
 
     fun setFestivalYear(year: Int?) {
-        _festivalYear.value = year?.takeIf { it in CalendarCoverage.years }
+        _festivalYearChoice.value = year?.takeIf { it in CalendarCoverage.years } ?: ALL_YEARS_SENTINEL
+    }
+
+    /** Year of the next festival on or after [today], so the list opens on what is coming. */
+    private fun upcomingFestivalYear(festivals: List<FestivalEntity>, today: LocalDate): Int {
+        val epochDay = today.toEpochDay()
+        return festivals.filter { it.epochDay >= epochDay }.minByOrNull { it.epochDay }
+            ?.date?.take(4)?.toIntOrNull()
+            ?: CalendarCoverage.clampDate(today).year
     }
 
     // ---------------------------------------------------------------- actions

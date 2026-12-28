@@ -142,7 +142,7 @@ class HoroscopeViewModel internal constructor(
                     period = request.period,
                     loading = false,
                     translating = true,
-                    content = english,
+                    content = repository.localizeFixedText(english),
                     language = request.language
                 )
             )

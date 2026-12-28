@@ -3,6 +3,17 @@ package com.bharatcalendar.data.horoscope
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+/** Ruling planet of a rashi. */
+private enum class Graha(val malayalam: String, val gujarati: String) {
+    SUN("സൂര്യൻ", "સૂર્ય"),
+    MOON("ചന്ദ്രൻ", "ચંદ્ર"),
+    MARS("ചൊവ്വ", "મંગળ"),
+    MERCURY("ബുധൻ", "બુધ"),
+    JUPITER("വ്യാഴം", "ગુરુ"),
+    VENUS("ശുക്രൻ", "શુક્ર"),
+    SATURN("ശനി", "શનિ")
+}
+
 /** The twelve rashis, in the order the API lists them. */
 enum class RashiSign(
     val apiKey: String,
@@ -27,6 +38,25 @@ enum class RashiSign(
 
     fun nativeName(regionId: String): String =
         if (regionId == "gujarati") gujaratiName else malayalamName
+
+    /** Heading line under the rashi name, e.g. "മേടം രാശി · അധിപൻ: ചൊവ്വ". */
+    fun nativeRashiLine(language: String): String =
+        if (language == "gu") {
+            "$gujaratiName રાશિ · સ્વામી: ${lord.gujarati}"
+        } else {
+            "$malayalamName രാശി · അധിപൻ: ${lord.malayalam}"
+        }
+
+    private val lord: Graha
+        get() = when (apiKey) {
+            "aries", "scorpio" -> Graha.MARS
+            "taurus", "libra" -> Graha.VENUS
+            "gemini", "virgo" -> Graha.MERCURY
+            "cancer" -> Graha.MOON
+            "leo" -> Graha.SUN
+            "sagittarius", "pisces" -> Graha.JUPITER
+            else -> Graha.SATURN
+        }
 
     companion object {
         fun fromApi(key: String?): RashiSign? = entries.firstOrNull { it.apiKey == key }

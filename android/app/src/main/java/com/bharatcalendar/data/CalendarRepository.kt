@@ -14,6 +14,7 @@ import com.bharatcalendar.model.MonthData
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
@@ -51,6 +52,10 @@ class CalendarRepository(
     @Volatile
     private var holder: DbHolder = createHolder()
 
+    /** A holder whose queries failed; the next read rebuilds it, so Retry can succeed. */
+    @Volatile
+    private var corrupted: DbHolder? = null
+
     private fun createHolder(): DbHolder {
         val db = CalendarDatabase.build(context)
         val dao = db.calendarDao()
@@ -62,41 +67,36 @@ class CalendarRepository(
 
     suspend fun datasetInfo(): DatasetInfo = withRecovery { it.seeder.seedIfNeeded() }
 
-    fun observeMonth(month: YearMonth): Flow<MonthData> = flow {
-        val active = ensureReadyHolder()
+    fun observeMonth(month: YearMonth): Flow<MonthData> = observe { dao ->
         val start = month.atDay(1).toEpochDay()
         val end = month.atEndOfMonth().toEpochDay()
-        emitAll(
-            combine(
-                active.dao.observeDays(start, end),
-                active.dao.observeFestivals(start, end)
-            ) { days, festivals -> MonthData(days, festivals) }
-        )
-    }.flowOn(Dispatchers.IO)
+        combine(dao.observeDays(start, end), dao.observeFestivals(start, end)) { days, festivals ->
+            MonthData(days, festivals)
+        }
+    }
 
-    fun observeDay(date: LocalDate): Flow<DayDetails> = flow {
+    fun observeDay(date: LocalDate): Flow<DayDetails> = observe { dao ->
+        combine(
+            dao.observeDay(date.toEpochDay()),
+            dao.observeFestivalsForDay(date.toEpochDay())
+        ) { day, festivals -> DayDetails(day, festivals) }
+    }
+
+    fun observeAllFestivals(): Flow<List<FestivalEntity>> = observe { it.observeAllFestivals() }
+
+    fun observeAllSources(): Flow<List<SourceEntity>> = observe { it.observeAllSources() }
+
+    fun searchFestivals(query: String): Flow<List<FestivalEntity>> =
+        observe { it.searchFestivals(query.trim()) }
+
+    private fun <T> observe(query: (CalendarDao) -> Flow<T>): Flow<T> = flow {
         val active = ensureReadyHolder()
         emitAll(
-            combine(
-                active.dao.observeDay(date.toEpochDay()),
-                active.dao.observeFestivalsForDay(date.toEpochDay())
-            ) { day, festivals -> DayDetails(day, festivals) }
+            query(active.dao).catch { error ->
+                if (error is SQLiteException) corrupted = active
+                throw error
+            }
         )
-    }.flowOn(Dispatchers.IO)
-
-    fun observeAllFestivals(): Flow<List<FestivalEntity>> = flow {
-        val active = ensureReadyHolder()
-        emitAll(active.dao.observeAllFestivals())
-    }.flowOn(Dispatchers.IO)
-
-    fun observeAllSources(): Flow<List<SourceEntity>> = flow {
-        val active = ensureReadyHolder()
-        emitAll(active.dao.observeAllSources())
-    }.flowOn(Dispatchers.IO)
-
-    fun searchFestivals(query: String): Flow<List<FestivalEntity>> = flow {
-        val active = ensureReadyHolder()
-        emitAll(active.dao.searchFestivals(query.trim()))
     }.flowOn(Dispatchers.IO)
 
     suspend fun details(date: LocalDate): DayDetails = withRecovery { active ->
@@ -108,16 +108,6 @@ class CalendarRepository(
 
     suspend fun source(sourceId: String): SourceEntity? = withRecovery { active ->
         active.dao.getSource(sourceId)
-    }
-
-    /**
-     * Closes the derived database, deletes its files and rebuilds + re-seeds from
-     * the bundled asset. Only published content lives here; user data is in DataStore.
-     */
-    suspend fun resetAndReseed(): DatasetInfo = recoveryMutex.withLock {
-        val old = holder
-        val fresh = rebuildLocked(old)
-        fresh.seeder.seedIfNeeded()
     }
 
     private suspend fun rebuildLocked(failed: DbHolder): DbHolder {
@@ -132,6 +122,11 @@ class CalendarRepository(
 
     private suspend fun ensureReadyHolder(): DbHolder {
         val current = holder
+        if (corrupted === current) {
+            val rebuilt = recoveryMutex.withLock { rebuildLocked(current) }
+            rebuilt.seeder.seedIfNeeded()
+            return rebuilt
+        }
         return try {
             current.seeder.seedIfNeeded()
             current

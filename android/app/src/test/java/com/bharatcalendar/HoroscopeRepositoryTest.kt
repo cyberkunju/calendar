@@ -111,7 +111,7 @@ class HoroscopeRepositoryTest {
     }
 
     @Test
-    fun partialTranslationFailureSetsPartialFlagAndBatchesCache() = runBlocking {
+    fun partialTranslationFailureSetsPartialFlag() = runBlocking {
         val repo = HoroscopeRepository(
             cacheDir = tempFolder.newFolder(),
             targetLanguage = "ml",
