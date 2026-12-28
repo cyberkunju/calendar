@@ -18,10 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -38,10 +34,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.bharatcalendar.R
 import com.bharatcalendar.ui.copy.CopyText
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import java.time.YearMonth
@@ -99,9 +97,10 @@ fun MonthYearPickerDialog(
                         modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowLeft,
+                            painter = painterResource(id = R.drawable.ic_chevron_left_art),
                             contentDescription = strings.text(strings.copy.previousYear),
-                            tint = if (year > safeRange.first) scheme.onSurface else scheme.onSurfaceVariant.copy(alpha = 0.38f)
+                            tint = if (year > safeRange.first) scheme.onSurface else scheme.onSurfaceVariant.copy(alpha = 0.38f),
+                            modifier = Modifier.size(24.dp)
                         )
                     }
                     Column(
@@ -130,9 +129,10 @@ fun MonthYearPickerDialog(
                         modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                            painter = painterResource(id = R.drawable.ic_chevron_right_art),
                             contentDescription = strings.text(strings.copy.nextYear),
-                            tint = if (year < safeRange.last) scheme.onSurface else scheme.onSurfaceVariant.copy(alpha = 0.38f)
+                            tint = if (year < safeRange.last) scheme.onSurface else scheme.onSurfaceVariant.copy(alpha = 0.38f),
+                            modifier = Modifier.size(24.dp)
                         )
                     }
                 }
@@ -214,7 +214,7 @@ private fun MonthChoice(
             )
             if (selected) {
                 Icon(
-                    imageVector = Icons.Filled.Check,
+                    painter = painterResource(id = R.drawable.ic_check),
                     contentDescription = null,
                     tint = scheme.onPrimary,
                     modifier = Modifier.size(18.dp)

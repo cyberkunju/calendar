@@ -170,6 +170,13 @@ class AppStrings(
             count
         )
 
+    fun sourceCountLabel(count: Int, english: Boolean? = null): String =
+        formatIn(
+            if (count == 1) copy.sourcesCountOne else copy.sourcesCount,
+            english ?: (mode == AppLanguageMode.ENGLISH),
+            count
+        )
+
     /** Nakshatra name in the active language (English mode must not leak native script). */
     fun nakshatraCopy(day: DayEntity?): Copy? = pairCopy(day?.nakshatraNative, day?.nakshatraEnglish)
 

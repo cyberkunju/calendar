@@ -67,11 +67,11 @@ fun DayCell(
     isToday: Boolean,
     isSelected: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     // One measurer per month grid (hoisted by MonthGrid); the default keeps the
     // composable usable on its own in previews/tests.
     textMeasurer: TextMeasurer = rememberTextMeasurer(),
-    rowHeight: Dp = 105.dp,
-    modifier: Modifier = Modifier
+    rowHeight: Dp = 105.dp
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
@@ -286,7 +286,7 @@ fun DayCell(
                 textAlign = TextAlign.Center
             )
         }
-        if (showNakshatra && nakshatraText != null && nakshatraStyle != null) {
+        if (showNakshatra && nakshatraText != null) {
             Text(
                 text = nakshatraText,
                 modifier = Modifier.fillMaxWidth(),
@@ -297,7 +297,7 @@ fun DayCell(
                 textAlign = TextAlign.Center
             )
         }
-        if (showTithi && tithiText != null && tithiStyle != null) {
+        if (showTithi && tithiText != null) {
             Text(
                 text = tithiText,
                 modifier = Modifier.fillMaxWidth(),

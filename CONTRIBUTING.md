@@ -31,8 +31,9 @@ See [docs/branching.md](docs/branching.md).
 ## Code rules
 
 - Kotlin only in the Android module; Jetpack Compose + Material 3.
-- No new permissions without a user-facing feature that justifies them. The app
-  remains offline-first and network-free in milestone 1.
+- No new permissions without a user-facing feature that justifies them. Calendar,
+  panchang and festival features remain fully offline (`INTERNET` is used only by
+  the Horoscope tab and its translation cache).
 - Resource strings/copy live in the typed regional copy catalogues until a
   proper translation pipeline exists.
 - Do not ship a fake control. If a feature is not implemented, omit it.

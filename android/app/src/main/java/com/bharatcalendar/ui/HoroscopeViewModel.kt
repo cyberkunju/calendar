@@ -20,6 +20,7 @@ import com.bharatcalendar.data.horoscope.toContent
 import com.bharatcalendar.model.AppLanguageMode
 import com.bharatcalendar.model.AppSettings
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -29,6 +30,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicBoolean
 
 data class HoroscopeUiState(
     val sign: RashiSign = RashiSign.ARIES,
@@ -45,13 +47,22 @@ data class HoroscopeUiState(
  * Drives the Horoscope destination: selected rashi + period, fetch from the public
  * API (cached), and translation into the app language. The reading follows the app
  * language automatically — switching language in Settings re-renders it translated.
+ *
+ * Retry forces a single network refresh via [pendingForceRefresh] so subsequent
+ * sign/period/language switches keep benefiting from the cache.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-class HoroscopeViewModel(
+class HoroscopeViewModel internal constructor(
     private val repository: HoroscopeRepository,
-    private val settingsRepository: SettingsRepository,
+    settingsFlow: Flow<AppSettings>,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle()
 ) : ViewModel() {
+
+    constructor(
+        repository: HoroscopeRepository,
+        settingsRepository: SettingsRepository,
+        savedStateHandle: SavedStateHandle = SavedStateHandle()
+    ) : this(repository, settingsRepository.settings, savedStateHandle)
 
     private val _sign = MutableStateFlow(
         RashiSign.fromApi(savedStateHandle.get<String>(KEY_SIGN)) ?: RashiSign.ARIES
@@ -60,9 +71,7 @@ class HoroscopeViewModel(
         HoroscopePeriod.fromApi(savedStateHandle.get<String>(KEY_PERIOD)) ?: HoroscopePeriod.DAILY
     )
     private val _reloadTick = MutableStateFlow(0)
-
-    private val settings: StateFlow<AppSettings> = settingsRepository.settings
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppSettings())
+    private val pendingForceRefresh = AtomicBoolean(false)
 
     init {
         viewModelScope.launch { _sign.collect { savedStateHandle[KEY_SIGN] = it.apiKey } }
@@ -76,12 +85,16 @@ class HoroscopeViewModel(
         val language: AppLanguageMode
     )
 
+    // Observe settingsFlow directly (no default NATIVE initial value)
+    // so English-mode users never trigger an unwanted Google Translate call before
+    // DataStore emits their saved preference.
     val uiState: StateFlow<HoroscopeUiState> = combine(
-        _sign, _period, _reloadTick, settings
+        _sign, _period, _reloadTick, settingsFlow
     ) { sign, period, tick, currentSettings ->
         Request(sign, period, tick, currentSettings.languageMode)
     }.flatMapLatest { request ->
         flow {
+            val forceRefresh = pendingForceRefresh.getAndSet(false)
             emit(
                 HoroscopeUiState(
                     sign = request.sign,
@@ -90,7 +103,7 @@ class HoroscopeViewModel(
                     language = request.language
                 )
             )
-            val result = repository.fetch(request.sign, request.period, forceRefresh = request.tick > 0)
+            val result = repository.fetch(request.sign, request.period, forceRefresh = forceRefresh)
             val fetch = result.getOrElse { throwable ->
                 emit(
                     HoroscopeUiState(
@@ -103,14 +116,19 @@ class HoroscopeViewModel(
                 )
                 return@flow
             }
-            val english = fetch.raw.toContent(translated = false, fromCache = fetch.fromCache, offline = fetch.offline)
+            val english = fetch.raw.toContent(
+                translated = false,
+                partialTranslation = false,
+                fromCache = fetch.fromCache,
+                offline = fetch.offline
+            )
             if (request.language == AppLanguageMode.ENGLISH) {
                 emit(
                     HoroscopeUiState(
                         sign = request.sign,
                         period = request.period,
                         loading = false,
-                        content = english.copy(translated = true),
+                        content = english.copy(translated = true, partialTranslation = false),
                         language = request.language
                     )
                 )
@@ -154,6 +172,7 @@ class HoroscopeViewModel(
     }
 
     fun retry() {
+        pendingForceRefresh.set(true)
         _reloadTick.update { it + 1 }
     }
 

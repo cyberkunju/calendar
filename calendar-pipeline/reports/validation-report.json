@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-28",
   "passed": true,
   "datasets": [
     {
-      "datasetId": "malayalam-2027.3",
+      "datasetId": "malayalam-2027.4",
       "passed": true,
       "checkCount": 47,
       "failures": [],
@@ -36,7 +36,7 @@
         {
           "name": "dataset.id_format",
           "passed": true,
-          "detail": "datasetId='malayalam-2027.3' (expected <region>-2027.<revision>)"
+          "detail": "datasetId='malayalam-2027.4' (expected <region>-2027.<revision>)"
         },
         {
           "name": "days.coverage_count",
@@ -241,12 +241,12 @@
         {
           "name": "sqlite.metadata",
           "passed": true,
-          "detail": "dataset_id='malayalam-2027.3'"
+          "detail": "dataset_id='malayalam-2027.4'"
         }
       ]
     },
     {
-      "datasetId": "gujarati-2027.3",
+      "datasetId": "gujarati-2027.4",
       "passed": true,
       "checkCount": 48,
       "failures": [],
@@ -279,7 +279,7 @@
         {
           "name": "dataset.id_format",
           "passed": true,
-          "detail": "datasetId='gujarati-2027.3' (expected <region>-2027.<revision>)"
+          "detail": "datasetId='gujarati-2027.4' (expected <region>-2027.<revision>)"
         },
         {
           "name": "days.coverage_count",
@@ -489,7 +489,7 @@
         {
           "name": "sqlite.metadata",
           "passed": true,
-          "detail": "dataset_id='gujarati-2027.3'"
+          "detail": "dataset_id='gujarati-2027.4'"
         }
       ]
     }

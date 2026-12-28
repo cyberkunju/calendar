@@ -1,4 +1,4 @@
-# Verification record — v2.1.2 (2026-12-26)
+# Verification record — v2.1.3 (2026-12-28)
 
 Environment: Windows 11, AMD Ryzen 7 7840HS, JDK 21.0.13, Android SDK 36
 (platform `android-36`, build-tools `36.0.0`), AGP 8.13.2, Gradle 8.13,
@@ -11,10 +11,11 @@ $env:PYTHONPATH="$PWD\.pylibs;$PWD\calendar-pipeline"
 python -m pytest tests/pipeline -q
 ```
 
-Result: **158 passed, 0 failed, 7 warnings in 34 s**. Warnings are a Skyfield
-NumPy 2.5 deprecation inside the astronomy library, not our code.
+Result: **162 passed, 0 failed, 7 warnings in 40 s**. Warnings are a Skyfield
+NumPy 2.5 deprecation inside the astronomy library, not our code (plus one dash
+pytest plugin warning in the host environment).
 
-Datasets (revision `.3`, generator 1.2.0):
+Datasets (revision `.4`, generator 1.2.1):
 
 | Region | Days | Festivals | Sources | Coverage | Verification |
 |---|---:|---:|---:|---|---|
@@ -46,10 +47,14 @@ Robolectric imports the **real APK assets** into an in-memory Room database:
 
 | Flavour | Test class | Tests | Result |
 |---|---|---:|---|
-| Malayalam | CalendarDataRobolectricTest | 5 | PASS |
-| Malayalam | ScreenshotTest | 6 | PASS |
-| Gujarati | CalendarDataRobolectricTest | 5 | PASS |
-| Gujarati | ScreenshotTest | 6 | PASS |
+| Malayalam | CalendarDataRobolectricTest | 11 | PASS |
+| Malayalam | HoroscopeRepositoryTest | 6 | PASS |
+| Malayalam | HoroscopeViewModelTest | 2 | PASS |
+| Malayalam | ScreenshotTest | 7 | PASS |
+| Gujarati | CalendarDataRobolectricTest | 11 | PASS |
+| Gujarati | HoroscopeRepositoryTest | 6 | PASS |
+| Gujarati | HoroscopeViewModelTest | 2 | PASS |
+| Gujarati | ScreenshotTest | 7 | PASS |
 
 Anchors verified include 2027-01-15 Makaram 1 / Uttarayan, 2027-08-18 Chingam 1,
 2027-09-12 Thiruvonam, 2027-10-29 Diwali and 2027-10-30 Bestu Varas / VS 2084.
@@ -60,13 +65,14 @@ three calculated day-segment fields.
 
 `ScreenshotTest` renders the real Compose screens inside the real vermilion
 masthead, footer navigation and regional theme through Robolectric native
-graphics. Twelve PNGs are in `screenshots/`:
+graphics. Fourteen PNGs are in `screenshots/`:
 
 - `<flavour>-calendar-light.png`
 - `<flavour>-calendar-dark.png`
 - `<flavour>-calendar-large-text.png`
 - `<flavour>-today-light.png`
 - `<flavour>-festivals-light.png`
+- `<flavour>-horoscope-light.png`
 - `<flavour>-settings-light.png`
 
 The render test asserts a valid window and non-empty PNGs, so a blank screen
@@ -81,25 +87,49 @@ is part of the review gate.
                      :app:assembleMalayalamRelease :app:assembleGujaratiRelease
 ```
 
-- Lint: **0 errors** in both flavours. Remaining warnings are dependency-version
-  advisories and unused-API attributes.
+- Lint: **0 errors, 21 warnings** in both flavours (20 dependency-version advisories + 1 `ObsoleteSdkInt` on `mipmap-anydpi-v26`, required by AGP for adaptive icons).
 - Both release builds succeed with R8 and resource shrinking.
-- Release APK size: **1,911,868 bytes** (Malayalam) /
-  **1,932,348 bytes** (Gujarati). Includes the ~1.3 MB JSON, the Noto Serif
-  regional font and custom vector icons. Screenshots do not ship.
-- Debug APK: ≈20.6 MB.
-- Build provenance: both APKs were built from a clean tree at the tagged commit
-  (`malayalam-v2.1.2` → `6d1ff26`, `gujarati-v2.1.2` → `dbcfd75`); the embedded
-  `META-INF/version-control-info.textproto` revision equals the tag commit.
-- APKs are zipaligned and signed with a local demo key; `apksigner verify`
-  confirms v2 + v3 signatures.
-
-Final checksums:
+- Unsigned v2.1.3 release APK size: **1,912,257 bytes** (Malayalam) /
+  **1,933,277 bytes** (Gujarati), including the updated `.4` dataset, Noto Serif
+  regional font, custom illustrated icons and replacement core vectors (no
+  `material-icons-extended`). Screenshots do not ship. Not yet signed or tagged.
+- Debug APK: ≈20 MB.
+- Previous signed release (v2.1.2, local demo key, v2 + v3 signatures):
+  `malayalam-v2.1.2` (`6d1ff26`) and `gujarati-v2.1.2` (`dbcfd75`):
 
 ```
 4ec5a94f0367f4e534bcc4932622f478b0856e3584cab89c5bb218a06bcacb74  GujaratiCalendar-2027-v2.1.2-release.apk
 4c91e16bee6da4b21bd58454b37685371ff83c1b107faed6bf5ae4b73fd44f3c  MalayalamCalendar-2027-v2.1.2-release.apk
 ```
+
+## 5g. v2.1.3 — full audit fix pass (2026-12-28)
+
+- **Horoscope:** fresh cache hits return `offline = false`; `HoroscopeViewModel` is
+  scoped lazily to the Horoscope tab (no startup network calls) and reads
+  `settingsFlow` directly (no spurious translation calls for English-mode users);
+  `Retry` forces refresh only once; `kotlinx.serialization.json` replaces `org.json`;
+  `CancellationException` propagated; batched atomic LRU translation cache; <=450-char
+  sentence chunking; partial-translation detection; typed `HoroscopeError` messages;
+  `FlowRow` heading with baseline alignment; 48 dp rashi chips; 11 sp chips.
+- **Calendar & state:** thread-safe `CalendarRepository` recovery with `Mutex` +
+  immutable `DbHolder`; `followingToday` persisted in `SavedStateHandle`; single shared
+  `datasetInfoState`; `settingsLoaded` gate avoids cold-start default flash;
+  2026 / 2027 / 2028 / All year switcher on Festivals tab with live regions and
+  scroll-to-top; error & out-of-range states in `DayDetailSheet`; short-viewport scroll
+  fallback in `MonthGrid`; collapsible source registry and honest v2.1.3 edition note
+  in Settings; honest `aboutOffline` and English `horoscopeSourceEnglish` copy.
+- **Accessibility & build:** 48 dp touch targets across controls, 11 sp eyebrow floor,
+  `selectableGroup()` on `CalendarBottomBar`, `heading()` and `mergeDescendants` on
+  `PrintAlmanac`, `calendar.db` dropped from backup rules, dead components/drawables
+  and `material-icons-extended` removed, `mipmap-anydpi-v26` includes `<monochrome>`
+  (removing `mipmap-anydpi-v33`), zero compiler warnings.
+- **Datasets (`.4`, generator `1.2.1`):** conflict `notes` propagated to all 2026/2028
+  `review-needed` rows; 2027 `MOON-SIGHTING` observances inherit sighting descriptions;
+  Adhika-Kartak guard in `gujarati.py` and `_kartak_start`; refined `classical_month`
+  selection; `segments.py` docstring aligned; 162 pytest checks pass.
+- **Tests:** fixed `മേശ രാശി` → `മേടം രാശി` in `ScreenshotTest.kt`; added
+  `HoroscopeRepositoryTest` (6), `HoroscopeViewModelTest` (2), and 2 new checks in
+  `CalendarDataRobolectricTest` (11). Total: 26 tests per flavour (52), all passing.
 
 ## 5. What was verified for the redesign
 

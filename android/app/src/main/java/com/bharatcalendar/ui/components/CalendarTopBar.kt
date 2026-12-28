@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -42,7 +40,6 @@ fun CalendarTopBar(
     onBack: () -> Unit
 ) {
     val strings = LocalAppStrings.current
-    val scheme = MaterialTheme.colorScheme
     val accents = com.bharatcalendar.ui.theme.LocalCalendarAccents.current
     val isSettingsRoute = currentRoute == CalendarRoutes.SETTINGS
     val title = when (currentRoute) {
@@ -76,7 +73,7 @@ fun CalendarTopBar(
                     modifier = Modifier.size(48.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                        painter = painterResource(id = R.drawable.ic_arrow_back),
                         contentDescription = strings.text(strings.copy.back),
                         tint = accents.onMasthead
                     )
@@ -122,8 +119,8 @@ fun CalendarTopBar(
                         text = eyebrow.uppercase(),
                         style = MaterialTheme.typography.labelSmall.copy(
                             letterSpacing = 1.5.sp,
-                            fontSize = 10.sp,
-                            lineHeight = 12.sp
+                            fontSize = 11.sp,
+                            lineHeight = 13.sp
                         ),
                         color = accents.onMasthead,
                         maxLines = 1

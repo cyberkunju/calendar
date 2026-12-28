@@ -26,9 +26,10 @@ Rule and source
 * Segment boundaries are computed with integer microsecond arithmetic so the eight
   segments partition ``[sunrise, sunset]`` exactly: segment *i* spans boundary *i-1* to
   boundary *i*, where boundary *k* = sunrise + k × (sunset − sunrise) / 8.
-* Times are reported in Asia/Kolkata (+05:30) exactly like ``sunrise``/``sunset``, and
-  formatted with second precision (the same precision as the rest of the dataset), so the
-  end of one segment is always string-identical to the start of the next.
+* Times are derived from the published whole-second ``sunrise``/``sunset`` values
+  in Asia/Kolkata (+05:30) and formatted with integer-microsecond floor division
+  truncated to second precision, so consumers can reproduce each segment from the
+  same record's sunrise/sunset within < 1 s.
 
 This module is deliberately isolated from the festival engine: the day-segment fields are
 additive UI data and never change a festival date or status.

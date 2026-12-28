@@ -25,7 +25,7 @@ jobs:
           export PYTHONPATH="$PWD/calendar-pipeline"
           python -m calendar_pipeline build --all
           python -m calendar_pipeline validate --all
-      - name: Run 150 pipeline tests
+      - name: Run pipeline tests
         run: |
           export PYTHONPATH="$PWD/calendar-pipeline"
           python -m pytest tests/pipeline -q

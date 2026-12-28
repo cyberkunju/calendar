@@ -111,7 +111,8 @@ class GujaratiCalendar:
         December of the previous Gregorian year).
         """
         kartak_starts = sorted(
-            (s for s in starts if s.month_index == 1), key=lambda s: s.start_day
+            (s for s in starts if s.month_index == 1 and not s.is_adhika),
+            key=lambda s: s.start_day,
         )
         if not kartak_starts:  # pragma: no cover - a 3-year window always has one
             raise RuntimeError("no Kartak month start in the computed window")

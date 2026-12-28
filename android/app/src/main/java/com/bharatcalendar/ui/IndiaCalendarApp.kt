@@ -1,5 +1,8 @@
 package com.bharatcalendar.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -31,15 +34,19 @@ import com.bharatcalendar.ui.screens.FestivalsScreen
 import com.bharatcalendar.ui.screens.HoroscopeScreen
 import com.bharatcalendar.ui.screens.SettingsScreen
 import com.bharatcalendar.ui.screens.TodayScreen
+import com.bharatcalendar.ui.theme.CalendarPalette
 import com.bharatcalendar.ui.theme.CalendarTheme
 import java.time.YearMonth
 
 /**
  * Root of the India Calendar 2027 UI.
  *
- * Owns the theme, the localized copy, the three-tab navigation (Calendar · Today ·
- * Festivals) plus the Settings route reached from the top bar, and the single day
- * detail sheet that can be opened from either the grid or the festival list.
+ * Owns the theme, the localized copy, the four-tab navigation (Calendar · Today ·
+ * Festivals · Horoscope) plus the Settings route reached from the top bar, and the
+ * single day detail sheet that can be opened from either the grid or the festival list.
+ *
+ * [HoroscopeViewModel] is created only inside the Horoscope destination so opening
+ * the offline calendar never fires network requests.
  *
  * MainActivity owns the view model and calls this composable; the UI never touches
  * Room, DataStore or assets directly.
@@ -49,8 +56,14 @@ fun IndiaCalendarApp(
     viewModel: CalendarViewModel,
     regionConfig: RegionConfig
 ) {
+    val settingsLoaded by viewModel.settingsLoaded.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
-    val month by viewModel.month.collectAsStateWithLifecycle()
+    if (!settingsLoaded) {
+        val bg = if (isSystemInDarkTheme()) CalendarPalette.Night else CalendarPalette.Paper
+        Box(modifier = Modifier.fillMaxSize().background(bg))
+        return
+    }
+
     val monthState by viewModel.monthState.collectAsStateWithLifecycle()
     val today by viewModel.today.collectAsStateWithLifecycle()
     val todayState by viewModel.todayState.collectAsStateWithLifecycle()
@@ -58,9 +71,8 @@ fun IndiaCalendarApp(
     val dayDetail by viewModel.dayDetail.collectAsStateWithLifecycle()
     val datasetInfo by viewModel.datasetInfo.collectAsStateWithLifecycle()
     val datasetInfoError by viewModel.datasetInfoError.collectAsStateWithLifecycle()
+    val sources by viewModel.sources.collectAsStateWithLifecycle()
     val globalError by viewModel.globalError.collectAsStateWithLifecycle()
-    val horoscopeViewModel: HoroscopeViewModel = viewModel(factory = HoroscopeViewModel.Factory)
-    val horoscopeState by horoscopeViewModel.uiState.collectAsStateWithLifecycle()
 
     val copy = remember(regionConfig.id, regionConfig.uiLocale) {
         appCopyFor(regionConfig.id, regionConfig.uiLocale)
@@ -136,7 +148,6 @@ fun IndiaCalendarApp(
                                 month = monthState.month,
                                 monthState = monthState,
                                 today = today,
-                                todayState = todayState,
                                 selectedDate = dayDetail?.date,
                                 datasetInfo = datasetInfo,
                                 onPreviousMonth = viewModel::previousMonth,
@@ -144,7 +155,6 @@ fun IndiaCalendarApp(
                                 onShowMonth = viewModel::showMonth,
                                 onGoToToday = viewModel::goToToday,
                                 onOpenDay = viewModel::openDay,
-                                onOpenToday = { navigateToPrimary(CalendarRoutes.TODAY) },
                                 onRetry = viewModel::retry
                             )
                         }
@@ -167,6 +177,7 @@ fun IndiaCalendarApp(
                                 state = festivalsState,
                                 onQueryChange = viewModel::setFestivalQuery,
                                 onFilterChange = viewModel::setFestivalFilter,
+                                onYearChange = viewModel::setFestivalYear,
                                 onOpenFestival = { festival ->
                                     viewModel.openDay(java.time.LocalDate.ofEpochDay(festival.epochDay))
                                 },
@@ -178,6 +189,11 @@ fun IndiaCalendarApp(
                             )
                         }
                         composable(CalendarRoutes.HOROSCOPE) {
+                            // Scoped to this destination so cold launch never calls the network.
+                            val horoscopeViewModel: HoroscopeViewModel = viewModel(
+                                factory = HoroscopeViewModel.Factory
+                            )
+                            val horoscopeState by horoscopeViewModel.uiState.collectAsStateWithLifecycle()
                             HoroscopeScreen(
                                 state = horoscopeState,
                                 regionId = regionConfig.id,
@@ -191,6 +207,7 @@ fun IndiaCalendarApp(
                                 settings = settings,
                                 datasetInfo = datasetInfo,
                                 datasetInfoError = datasetInfoError,
+                                sources = sources,
                                 onLanguageModeChange = viewModel::setLanguageMode,
                                 onThemeModeChange = viewModel::setThemeMode,
                                 onTextSizeChange = viewModel::setTextSize,
@@ -211,10 +228,10 @@ fun IndiaCalendarApp(
                         viewModel.showMonth(targetMonth)
                         viewModel.closeDay()
                         navigateToPrimary(CalendarRoutes.CALENDAR)
-                    }
+                    },
+                    onRetry = viewModel::retry
                 )
             }
         }
     }
 }
-

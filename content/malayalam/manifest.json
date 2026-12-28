@@ -1,9 +1,9 @@
 {
-  "datasetId": "malayalam-2027.3",
+  "datasetId": "malayalam-2027.4",
   "region": "malayalam",
   "schemaVersion": 1,
-  "generatorVersion": "1.2.0",
-  "generatedAt": "2026-12-25T05:28:03+05:30",
+  "generatorVersion": "1.2.1",
+  "generatedAt": "2026-12-28T15:28:47+05:30",
   "coverage": {
     "start": "2026-01-01",
     "end": "2028-12-31",
@@ -30,8 +30,8 @@
     {
       "kind": "json",
       "path": "calendar-2027.json",
-      "bytes": 1317634,
-      "sha256": "b0ccb2e5f1c9563de1905d27a56e78e4aeb1bdc4656c93113b49516b46eeac96"
+      "bytes": 1320469,
+      "sha256": "f7cf456911fa697f7ca1240aec84fc93f737b83d4e7448d85d7c073d2b059f89"
     },
     {
       "kind": "days_csv",
@@ -42,14 +42,14 @@
     {
       "kind": "festivals_csv",
       "path": "festivals.csv",
-      "bytes": 21212,
-      "sha256": "fd8477844adcfe4887f9f21e4ca48bb48939c8b8d8298755f1c5a4c884c63023"
+      "bytes": 24125,
+      "sha256": "39ae503c326c141f6849127491fc59994433cc87994113b33a5c765f98ceb52c"
     },
     {
       "kind": "sqlite",
       "path": "calendar-2027.sqlite",
-      "bytes": 614400,
-      "sha256": "a25f8ea58ba4b3b7d5357bacdc03bf8c1cbbeefdf5408605aaffce12c4d51001"
+      "bytes": 618496,
+      "sha256": "334c323a952eda34604911b6e05e88c36fd828e2b47df3ccd805906e5c7e6297"
     }
   ],
   "notes": [

@@ -7,24 +7,21 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -36,13 +33,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bharatcalendar.model.DatasetInfo
 import com.bharatcalendar.ui.MonthUiState
-import com.bharatcalendar.ui.TodayUiState
 import com.bharatcalendar.ui.components.CalendarSkeleton
 import com.bharatcalendar.ui.components.EmptyStateCard
 import com.bharatcalendar.ui.components.ErrorCard
@@ -51,7 +46,6 @@ import com.bharatcalendar.ui.components.MonthHeader
 import com.bharatcalendar.ui.components.MonthInfoSheet
 import com.bharatcalendar.ui.components.MonthLegendRow
 import com.bharatcalendar.ui.components.MonthYearPickerDialog
-import com.bharatcalendar.ui.components.TodayBar
 import com.bharatcalendar.ui.copy.AppStrings
 import com.bharatcalendar.ui.copy.Copy
 import com.bharatcalendar.ui.copy.LocalAppStrings
@@ -60,22 +54,19 @@ import java.time.LocalDate
 import java.time.YearMonth
 
 /**
- * Month page — a single, non-scrolling calendar sheet.
+ * Month page — a single, non-scrolling calendar sheet on normal phones (with a
+ * vertical scroll fallback on very short / split-screen viewports).
  *
- * Everything needed at a glance fits the viewport: today line, month masthead, era
- * and counts, key-date chips, the ruled month table and a compact legend. Only the
- * key-date chips scroll horizontally when a month has more observances than fit.
- * Full panchang, timings and provenance live on the day page; the info sheet
- * explains the marks, the era and the data.
- *
- * Swipe left/right on the table to change month; tap the month title to jump.
+ * Everything needed at a glance fits the viewport: month masthead, era and counts,
+ * key-date chips (every observance in the month), the ruled month table and a
+ * compact legend. Swipe left/right on the table to change month; tap the month
+ * title to jump.
  */
 @Composable
 fun CalendarScreen(
     month: YearMonth,
     monthState: MonthUiState,
     today: LocalDate,
-    todayState: TodayUiState,
     selectedDate: LocalDate?,
     datasetInfo: DatasetInfo?,
     onPreviousMonth: () -> Unit,
@@ -83,11 +74,9 @@ fun CalendarScreen(
     onShowMonth: (YearMonth) -> Unit,
     onGoToToday: () -> Unit,
     onOpenDay: (LocalDate) -> Unit,
-    onOpenToday: () -> Unit,
     onRetry: () -> Unit
 ) {
     val strings = LocalAppStrings.current
-    val accents = LocalCalendarAccents.current
     var showMonthPicker by rememberSaveable { mutableStateOf(false) }
     var showInfo by rememberSaveable { mutableStateOf(false) }
     val todayMonth = remember(today) { YearMonth.from(today) }
@@ -220,7 +209,7 @@ private fun SwipeableMonthTable(
 ) {
     val density = LocalDensity.current
     val threshold = with(density) { 56.dp.toPx() }
-    var dragTotal by remember { mutableFloatStateOf(0f) }
+    var dragTotal by remember(month) { mutableFloatStateOf(0f) }
     Box(
         modifier = modifier.pointerInput(month, canGoPrevious, canGoNext) {
             detectHorizontalDragGestures(
@@ -331,8 +320,8 @@ private fun MonthMetaLine(
 }
 
 /**
- * Key observances of the month as tappable chips. The strip scrolls horizontally
- * only when a month has more chips than fit; tapping a chip opens that day.
+ * Every observance of the month as horizontally scrollable tappable chips.
+ * Tapping a chip opens that day.
  */
 @Composable
 private fun KeyDateChips(
@@ -344,10 +333,7 @@ private fun KeyDateChips(
     val accents = LocalCalendarAccents.current
     val scheme = MaterialTheme.colorScheme
     val highlights = remember(monthState.festivalsByDay) {
-        monthState.festivalsByDay.toSortedMap()
-            .values
-            .flatten()
-            .take(8)
+        monthState.festivalsByDay.toSortedMap().values.flatten()
     }
     if (highlights.isEmpty()) {
         Text(

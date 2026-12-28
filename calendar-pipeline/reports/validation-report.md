@@ -1,4 +1,4 @@
-# Validation report - malayalam-2027.3
+# Validation report - malayalam-2027.4
 
 **Result: PASS** (47/47 checks passed)
 
@@ -9,7 +9,7 @@
 | `dataset.timezone` | PASS | timezone='Asia/Kolkata' |
 | `dataset.schema_version` | PASS | schemaVersion=1 |
 | `dataset.reference_location` | PASS | {'name': 'Thiruvananthapuram', 'lat': 8.5241, 'lon': 76.9366, 'elevationM': 10.0} |
-| `dataset.id_format` | PASS | datasetId='malayalam-2027.3' (expected <region>-2027.<revision>) |
+| `dataset.id_format` | PASS | datasetId='malayalam-2027.4' (expected <region>-2027.<revision>) |
 | `days.coverage_count` | PASS | 1096 days for 2026-01-01..2028-12-31 (expected 1096) |
 | `days.expected_contract_count` | PASS | coverage 2026-01-01..2028-12-31; contract requires 2026-01-01..2028-12-31 (1,096 days) |
 | `days.legacy_coverage_subset` | PASS | 2026-01-01..2028-12-31 contains legacy 2026-12-01..2028-01-31 |
@@ -50,10 +50,10 @@
 | `sqlite.tables` | PASS | tables=['day', 'festival', 'metadata', 'source'] |
 | `sqlite.row_counts` | PASS | day=1096/1096 festival=76/76 source=43/43 |
 | `sqlite.day_consistency` | PASS | 0 mismatched rows |
-| `sqlite.metadata` | PASS | dataset_id='malayalam-2027.3' |
+| `sqlite.metadata` | PASS | dataset_id='malayalam-2027.4' |
 
 
-# Validation report - gujarati-2027.3
+# Validation report - gujarati-2027.4
 
 **Result: PASS** (48/48 checks passed)
 
@@ -64,7 +64,7 @@
 | `dataset.timezone` | PASS | timezone='Asia/Kolkata' |
 | `dataset.schema_version` | PASS | schemaVersion=1 |
 | `dataset.reference_location` | PASS | {'name': 'Ahmedabad', 'lat': 23.0225, 'lon': 72.5714, 'elevationM': 53.0} |
-| `dataset.id_format` | PASS | datasetId='gujarati-2027.3' (expected <region>-2027.<revision>) |
+| `dataset.id_format` | PASS | datasetId='gujarati-2027.4' (expected <region>-2027.<revision>) |
 | `days.coverage_count` | PASS | 1096 days for 2026-01-01..2028-12-31 (expected 1096) |
 | `days.expected_contract_count` | PASS | coverage 2026-01-01..2028-12-31; contract requires 2026-01-01..2028-12-31 (1,096 days) |
 | `days.legacy_coverage_subset` | PASS | 2026-01-01..2028-12-31 contains legacy 2026-12-01..2028-01-31 |
@@ -106,4 +106,4 @@
 | `sqlite.tables` | PASS | tables=['day', 'festival', 'metadata', 'source'] |
 | `sqlite.row_counts` | PASS | day=1096/1096 festival=93/93 source=43/43 |
 | `sqlite.day_consistency` | PASS | 0 mismatched rows |
-| `sqlite.metadata` | PASS | dataset_id='gujarati-2027.3' |
+| `sqlite.metadata` | PASS | dataset_id='gujarati-2027.4' |

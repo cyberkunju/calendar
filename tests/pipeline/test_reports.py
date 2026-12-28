@@ -26,8 +26,8 @@ def test_validation_report_artifact_passes(report_payload):
     assert report_payload["passed"] is True
     datasets = report_payload["datasets"]
     assert {entry["datasetId"] for entry in datasets} == {
-        "malayalam-2027.3",
-        "gujarati-2027.3",
+        "malayalam-2027.4",
+        "gujarati-2027.4",
     }
     for entry in datasets:
         assert entry["checkCount"] >= 43, f"{entry['datasetId']} only {entry['checkCount']} checks"
@@ -57,7 +57,7 @@ def test_markdown_report_artifact_exists(report_payload):
     assert path.exists()
     text = path.read_text(encoding="utf-8")
     assert "FAIL" not in text
-    assert "malayalam-2027.3" in text and "gujarati-2027.3" in text
+    assert "malayalam-2027.4" in text and "gujarati-2027.4" in text
 
 
 @pytest.mark.parametrize("region", REGIONS)

@@ -16,10 +16,12 @@ android {
         applicationId = "com.bharatcalendar"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10
-        versionName = "2.1.2"
+        versionCode = 11
+        versionName = "2.1.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        resourceConfigurations += listOf("en", "ml", "gu")
+        androidResources {
+            localeFilters += listOf("en", "ml", "gu")
+        }
     }
 
     buildFeatures {
@@ -46,7 +48,7 @@ android {
             applicationId = "com.bharatcalendar.malayalam"
             resValue("string", "app_name", "മലയാളം കലണ്ടർ 2027")
             buildConfigField("String", "REGION_ID", "\"malayalam\"")
-            buildConfigField("String", "DATASET_ID", "\"malayalam-2027.3\"")
+            buildConfigField("String", "DATASET_ID", "\"malayalam-2027.4\"")
             buildConfigField("String", "UI_LOCALE", "\"ml\"")
             buildConfigField("String", "ACCENT_HEX", "\"#B3261E\"")
             buildConfigField("String", "ACCENT_SECONDARY_HEX", "\"#B7791F\"")
@@ -56,7 +58,7 @@ android {
             applicationId = "com.bharatcalendar.gujarati"
             resValue("string", "app_name", "ગુજરાતી કેલેન્ડર 2027")
             buildConfigField("String", "REGION_ID", "\"gujarati\"")
-            buildConfigField("String", "DATASET_ID", "\"gujarati-2027.3\"")
+            buildConfigField("String", "DATASET_ID", "\"gujarati-2027.4\"")
             buildConfigField("String", "UI_LOCALE", "\"gu\"")
             buildConfigField("String", "ACCENT_HEX", "\"#A63A1B\"")
             buildConfigField("String", "ACCENT_SECONDARY_HEX", "\"#C18A2E\"")
@@ -123,7 +125,6 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.material.icons.extended)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 

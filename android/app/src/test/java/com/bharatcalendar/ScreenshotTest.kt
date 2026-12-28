@@ -67,6 +67,7 @@ class ScreenshotTest {
     val composeRule = createAndroidComposeRule<androidx.activity.ComponentActivity>()
 
     private val context: Context = ApplicationProvider.getApplicationContext()
+    private val seedJson = Json { ignoreUnknownKeys = true }
     private val seed: CalendarSeedDto by lazy { loadSeed() }
     private val region: RegionConfig by lazy { regionConfig() }
     private val copy by lazy { appCopyFor(region.id, region.uiLocale) }
@@ -90,7 +91,6 @@ class ScreenshotTest {
                     error = null
                 ),
                 today = today,
-                todayState = todayState(),
                 selectedDate = today,
                 datasetInfo = datasetInfo,
                 onPreviousMonth = {},
@@ -98,7 +98,6 @@ class ScreenshotTest {
                 onShowMonth = {},
                 onGoToToday = {},
                 onOpenDay = {},
-                onOpenToday = {},
                 onRetry = {}
             )
         }
@@ -165,7 +164,7 @@ class ScreenshotTest {
             sign = RashiSign.ARIES,
             period = HoroscopePeriod.DAILY,
             dateLabel = if (ml) "26 ഡിസംബർ 2026" else "26 ડિસેમ્બર 2026",
-            rashiLine = if (ml) "മേശ രാശി · ചൊവ്വ ഭരിക്കുന്നത്" else "મેષ રાશિ · મંગળ શાસક",
+            rashiLine = if (ml) "മേടം രാശി · ചൊവ്വ ഭരിക്കുന്നത്" else "મેષ રાશિ · મંગળ શાસક",
             sections = listOf(
                 HoroscopeSection(
                     "positive",
@@ -221,7 +220,6 @@ class ScreenshotTest {
                     error = null
                 ),
                 today = today,
-                todayState = todayState(),
                 selectedDate = today,
                 datasetInfo = datasetInfo,
                 onPreviousMonth = {},
@@ -229,7 +227,6 @@ class ScreenshotTest {
                 onShowMonth = {},
                 onGoToToday = {},
                 onOpenDay = {},
-                onOpenToday = {},
                 onRetry = {}
             )
         }
@@ -252,7 +249,6 @@ class ScreenshotTest {
                     error = null
                 ),
                 today = today,
-                todayState = todayState(),
                 selectedDate = today,
                 datasetInfo = datasetInfo,
                 onPreviousMonth = {},
@@ -260,7 +256,6 @@ class ScreenshotTest {
                 onShowMonth = {},
                 onGoToToday = {},
                 onOpenDay = {},
-                onOpenToday = {},
                 onRetry = {}
             )
         }
@@ -367,7 +362,7 @@ class ScreenshotTest {
     private fun loadSeed(): CalendarSeedDto {
         val text = context.assets.open("calendar-2027.json").bufferedReader(Charsets.UTF_8)
             .use { it.readText() }
-        return Json { ignoreUnknownKeys = true }.decodeFromString(CalendarSeedDto.serializer(), text)
+        return seedJson.decodeFromString(CalendarSeedDto.serializer(), text)
     }
 
     private fun datasetInfo(): DatasetInfo = DatasetInfo(

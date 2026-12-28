@@ -65,6 +65,9 @@ interface CalendarDao {
     @Query("SELECT * FROM source WHERE id = :id LIMIT 1")
     suspend fun getSource(id: String): SourceEntity?
 
+    @Query("SELECT * FROM source ORDER BY publisher, title")
+    fun observeAllSources(): Flow<List<SourceEntity>>
+
     @Query("SELECT * FROM metadata")
     suspend fun getMetadata(): List<MetadataEntity>
 

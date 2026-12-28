@@ -4,7 +4,6 @@ import android.content.Context
 import com.bharatcalendar.data.CalendarRepository
 import com.bharatcalendar.data.SettingsRepository
 import com.bharatcalendar.data.horoscope.HoroscopeRepository
-import com.bharatcalendar.data.local.CalendarDatabase
 import com.bharatcalendar.model.RegionConfig
 
 /**

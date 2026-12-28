@@ -139,7 +139,9 @@ class CalendarContext:
         if not candidates:
             raise KeyError(f"{classical_name} amanta month not found in {gregorian_year}")
         regular = [month for month in candidates if not month.is_adhika]
-        return regular[0] if regular else candidates[0]
+        pool = regular if regular else candidates
+        starting_in_year = [m for m in pool if m.start_day.year == gregorian_year]
+        return starting_in_year[-1] if starting_in_year else pool[0]
 
     def classical_month_days(self, classical_name: str, gregorian_year: int) -> list[date]:
         return self.lunar.days_in_month(self.classical_month(classical_name, gregorian_year))

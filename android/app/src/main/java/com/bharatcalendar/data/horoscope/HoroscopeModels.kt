@@ -113,8 +113,10 @@ data class HoroscopeContent(
     val luckyColour: String? = null,
     val luckyNumber: Int? = null,
     val fetchedAtIst: String? = null,
-    /** True when the text is in the app language (or the app language is English). */
+    /** True when every translatable field is in the app language (or mode is English). */
     val translated: Boolean = false,
+    /** True when some fields translated and at least one stayed in English. */
+    val partialTranslation: Boolean = false,
     val fromCache: Boolean = false,
     /** True when the network failed and a previously cached reading is shown instead. */
     val offline: Boolean = false
@@ -134,7 +136,12 @@ val YEARLY_SECTION_KEYS = listOf(
     "career", "finance", "business", "property", "education", "love", "marriage", "family", "health", "remedies"
 )
 
-fun HoroscopeRaw.toContent(translated: Boolean, fromCache: Boolean, offline: Boolean = false): HoroscopeContent {
+fun HoroscopeRaw.toContent(
+    translated: Boolean,
+    fromCache: Boolean,
+    offline: Boolean = false,
+    partialTranslation: Boolean = false
+): HoroscopeContent {
     val sign = RashiSign.fromApi(sign) ?: RashiSign.ARIES
     val period = HoroscopePeriod.fromApi(period) ?: HoroscopePeriod.DAILY
     val keys = when (period) {
@@ -186,6 +193,7 @@ fun HoroscopeRaw.toContent(translated: Boolean, fromCache: Boolean, offline: Boo
         luckyNumber = glance?.luckyNumber,
         fetchedAtIst = fetchedAtIst,
         translated = translated,
+        partialTranslation = partialTranslation,
         fromCache = fromCache,
         offline = offline
     )

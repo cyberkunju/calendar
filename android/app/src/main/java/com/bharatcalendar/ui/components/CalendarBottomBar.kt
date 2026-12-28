@@ -18,8 +18,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
@@ -58,7 +59,8 @@ fun CalendarBottomBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .windowInsetsPadding(WindowInsets.navigationBars)
-                .padding(horizontal = 4.dp),
+                .padding(horizontal = 4.dp)
+                .selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(0.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -127,6 +129,7 @@ private fun CalendarNavigationItem(
                     .alpha(if (selected) 1f else 0.82f)
             )
             Spacer(Modifier.height(2.dp))
+            val allowTwoLines = LocalDensity.current.fontScale >= 1.3f
             Text(
                 text = strings.text(label),
                 style = MaterialTheme.typography.labelMedium.copy(
@@ -136,7 +139,7 @@ private fun CalendarNavigationItem(
                 ),
                 color = contentColor,
                 textAlign = TextAlign.Center,
-                maxLines = 1,
+                maxLines = if (allowTwoLines) 2 else 1,
                 overflow = TextOverflow.Ellipsis
             )
             val secondary = strings.secondary(label)

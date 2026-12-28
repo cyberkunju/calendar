@@ -6,8 +6,8 @@ applications that the blueprint asks for first:
 
 | App | Package | Region | Calendar | 2027 dataset |
 |---|---|---|---|---|
-| Malayalam Calendar 2027 | `com.bharatcalendar.malayalam` | Kerala | Kollavarsham solar, 12 sidereal months | `malayalam-2027.3` |
-| Gujarati Calendar 2027 | `com.bharatcalendar.gujarati` | Gujarat | Vikram Samvat, amanta lunar, Kartakadi | `gujarati-2027.3` |
+| Malayalam Calendar 2027 | `com.bharatcalendar.malayalam` | Kerala | Kollavarsham solar, 12 sidereal months | `malayalam-2027.4` |
+| Gujarati Calendar 2027 | `com.bharatcalendar.gujarati` | Gujarat | Vikram Samvat, amanta lunar, Kartakadi | `gujarati-2027.4` |
 
 This is intentionally **not** 32 near-identical shipping apps yet. The architecture,
 data contract, build flavour machinery and accuracy process are in place for all 32;
@@ -50,7 +50,7 @@ More screenshots: [Malayalam Today](screenshots/malayalam-today-light.png) ·
   app language** (Malayalam / Gujarati) and cached for offline reading. This is the
   only feature that uses the network; see [docs/horoscope.md](docs/horoscope.md).
 
-The release APKs are about **2.3 MB** each including the full 2026–2028 dataset and bundled regional serif fonts.
+The release APKs are about **1.9 MB** each including the full 2026–2028 dataset and bundled regional serif fonts.
 
 ---
 
@@ -178,14 +178,15 @@ Key choices:
   database identity-hash trap while keeping startup offline and instant (≈1,200 rows).
 - **User data is separate.** Preferences and favourites live in DataStore, so future
   dataset updates cannot erase them.
-- **No backend, no account; calendar data needs no network.** Today, 2027 and the adjacent
-  year transitions work without connectivity.
+- **No backend, no account; calendar data needs no network.** Today, 2027 and the
+  adjacent year transitions work without connectivity. Only the Horoscope tab (and
+  its optional translation) uses `INTERNET`.
 - **One shared UI, regional identity.** Accent colour, script, date rules, festival
   data and launcher identity are flavour inputs; the navigation and accessibility
   behaviour are shared.
 - **Print type, not anonymous UI type.** Each flavour bundles Noto Serif
   Malayalam or Noto Serif Gujarati (OFL) for display text, while body copy stays
-  sans for readability. The bottom navigation uses three custom vector page icons,
+  sans for readability. The bottom navigation uses four custom illustrated icons,
   not generic Material glyphs. Font license files ship in Android assets and in
   [`licenses/`](licenses/).
 - **Regional launcher identity.** The supplied Malayalam/Gujarati calendar-cover
@@ -222,7 +223,7 @@ Latest results:
 | Robolectric runtime seed tests | **9 per flavour**, both pass (real assets + Room + dataset-version update + coverage + search + priority + DB repair) |
 | Screenshot harness | **7 per flavour**, 14 PNGs with full app chrome (incl. horoscope) |
 | Release build | both flavours succeed, R8 + resource shrinking |
-| Release APK size | ≈2.3 MB each (debug ≈19.9 MB) |
+| Release APK size | ≈1.9 MB each (debug ≈20 MB) |
 | Lint | 0 errors after resource/API fixes |
 | Emulator run (v2.1.0) | **Android 16 (API 36), 1080×2400** — launch, grid, day page, favourite, share, month nav, search, language, dark mode, extra-large text, launcher icon, 200 % system font, 2029 clock, process-death restore; empty crash log |
 

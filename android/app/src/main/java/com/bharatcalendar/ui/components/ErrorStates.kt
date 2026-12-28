@@ -10,9 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -23,10 +20,12 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.bharatcalendar.R
 import com.bharatcalendar.ui.copy.Copy
 import com.bharatcalendar.ui.copy.CopyText
 import com.bharatcalendar.ui.copy.LocalAppStrings
@@ -57,7 +56,7 @@ fun GlobalErrorBanner(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.Outlined.ErrorOutline,
+                painter = painterResource(id = R.drawable.ic_error_outline),
                 contentDescription = null,
                 modifier = Modifier.size(20.dp)
             )
@@ -79,7 +78,7 @@ fun GlobalErrorBanner(
             }
             IconButton(onClick = onDismiss) {
                 Icon(
-                    imageVector = Icons.Outlined.Close,
+                    painter = painterResource(id = R.drawable.ic_close),
                     contentDescription = strings.text(strings.copy.dismiss),
                     modifier = Modifier.size(20.dp)
                 )
@@ -104,7 +103,9 @@ fun ErrorCard(
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .semantics { liveRegion = LiveRegionMode.Polite },
         shape = MaterialTheme.shapes.large,
         color = scheme.surfaceContainerLow,
         contentColor = scheme.onSurface,
@@ -113,7 +114,7 @@ fun ErrorCard(
         Column(modifier = Modifier.padding(20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Outlined.ErrorOutline,
+                    painter = painterResource(id = R.drawable.ic_error_outline),
                     contentDescription = null,
                     tint = scheme.error,
                     modifier = Modifier.size(22.dp)

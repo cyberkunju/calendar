@@ -17,14 +17,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Info
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -71,7 +72,7 @@ fun MonthGrid(
     val accents = LocalCalendarAccents.current
     val scheme = MaterialTheme.colorScheme
     val largeText = LocalDensity.current.fontScale >= 1.25f
-    val daysByEpoch = days.associateBy { it.epochDay }
+    val daysByEpoch = remember(days) { days.associateBy { it.epochDay } }
     // One TextMeasurer for the whole grid instead of one per cell.
     val textMeasurer = rememberTextMeasurer()
     val leadingBlanks = month.atDay(1).dayOfWeek.value % 7 // Sunday-first: Sun(7)->0
@@ -81,9 +82,11 @@ fun MonthGrid(
     // A lunar month can begin with a tithi that spans two sunrises, so two
     // consecutive days may both carry traditionalDay == 1. The month-start
     // banner must show the first day of each traditional month only.
-    val traditionalMonthStarts = days.filterIndexed { index, day ->
-        day.traditionalDay == 1 &&
-            (index == 0 || days[index - 1].traditionalMonthIndex != day.traditionalMonthIndex)
+    val traditionalMonthStarts = remember(days) {
+        days.filterIndexed { index, day ->
+            day.traditionalDay == 1 &&
+                (index == 0 || days[index - 1].traditionalMonthIndex != day.traditionalMonthIndex)
+        }
     }
 
     BoxWithConstraints(
@@ -91,18 +94,22 @@ fun MonthGrid(
             .fillMaxWidth()
             .then(if (fillHeight) Modifier.fillMaxHeight() else Modifier)
     ) {
-    // Rows share the remaining height; the row height tells the cell how dense it
-    // may be (6-row months are tighter than 5-row months).
-    val rowHeight: Dp = if (fillHeight) {
+    // Rows share the remaining height on normal phones; on very short viewports
+    // (landscape / split-screen), switch to vertical scroll instead of clipping.
+    val scrollableShort = fillHeight && maxHeight < (rowCount * 64 + 48).dp
+    val effectiveFillHeight = fillHeight && !scrollableShort
+    val rowHeight: Dp = if (effectiveFillHeight) {
         ((maxHeight - 46.dp) / rowCount).coerceAtLeast(64.dp)
+    } else if (scrollableShort) {
+        72.dp
     } else {
         105.dp
     }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .border(width = 0.8.dp, color = accents.ruleStrong)
-    ) {
+    val columnBase = Modifier
+        .then(if (effectiveFillHeight) Modifier.fillMaxSize() else Modifier.fillMaxWidth())
+        .then(if (scrollableShort) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+        .border(width = 0.8.dp, color = accents.ruleStrong)
+    Column(modifier = columnBase) {
         if (traditionalMonthStarts.isNotEmpty()) {
             Column(
                 modifier = Modifier
@@ -192,7 +199,8 @@ fun MonthGrid(
                 modifier = Modifier
                     .fillMaxWidth()
                     .then(
-                        if (fillHeight) Modifier.weight(1f)
+                        if (effectiveFillHeight) Modifier.weight(1f)
+                        else if (scrollableShort) Modifier.height(rowHeight)
                         else Modifier.height(IntrinsicSize.Min)
                     )
             ) {
@@ -289,7 +297,7 @@ fun MonthLegendRow(
         Spacer(Modifier.weight(1f))
         IconButton(
             onClick = onInfo,
-            modifier = Modifier.size(40.dp)
+            modifier = Modifier.size(48.dp)
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_info_art),

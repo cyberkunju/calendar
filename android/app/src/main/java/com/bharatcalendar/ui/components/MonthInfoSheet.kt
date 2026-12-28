@@ -2,8 +2,6 @@ package com.bharatcalendar.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,8 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -28,29 +24,32 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.WindowCompat
+import com.bharatcalendar.R
 import com.bharatcalendar.model.DatasetInfo
 import com.bharatcalendar.ui.MonthUiState
-import com.bharatcalendar.ui.copy.AppStrings
 import com.bharatcalendar.ui.copy.Copy
-import com.bharatcalendar.ui.copy.CopyText
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
 import java.time.YearMonth
 
 /**
- * "About this month" sheet: explains the marks, how to use the calendar, the era
- * line and the data behind it. Everything a curious user might want to know is one
- * tap from the month page, without cluttering the page itself.
+ * "About this month" sheet: explains the marks, how to use the calendar, any
+ * review-needed dates in this month, and the data behind it.
  */
 @Composable
 fun MonthInfoSheet(
@@ -62,6 +61,9 @@ fun MonthInfoSheet(
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
     val accents = LocalCalendarAccents.current
+    val reviewNeededCount = remember(monthState.festivalsByDay) {
+        monthState.festivalsByDay.values.flatten().count { it.verificationStatus == "review-needed" }
+    }
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -71,6 +73,14 @@ fun MonthInfoSheet(
             dismissOnClickOutside = true
         )
     ) {
+        val dialogView = LocalView.current
+        val isDarkPage = scheme.background.luminance() < 0.5f
+        SideEffect {
+            val window = (dialogView.parent as? DialogWindowProvider)?.window ?: return@SideEffect
+            val controller = WindowCompat.getInsetsController(window, dialogView)
+            controller.isAppearanceLightStatusBars = false
+            controller.isAppearanceLightNavigationBars = !isDarkPage
+        }
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -121,7 +131,7 @@ fun MonthInfoSheet(
                         }
                         IconButton(onClick = onDismiss, modifier = Modifier.size(48.dp)) {
                             Icon(
-                                imageVector = Icons.Outlined.Close,
+                                painter = painterResource(id = R.drawable.ic_close),
                                 contentDescription = strings.text(strings.copy.close),
                                 tint = scheme.onSurfaceVariant
                             )
@@ -151,6 +161,14 @@ fun MonthInfoSheet(
 
                     Spacer(Modifier.height(12.dp))
                     InfoSectionTitle(strings.text(strings.copy.monthInfoData))
+                    if (reviewNeededCount > 0) {
+                        Text(
+                            text = strings.format(strings.copy.reviewNeededMonthNote, reviewNeededCount),
+                            modifier = Modifier.padding(bottom = 6.dp),
+                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                            color = accents.red
+                        )
+                    }
                     if (datasetInfo != null) {
                         PrintValueRow(strings.copy.datasetIdLabel, datasetInfo.datasetId)
                         PrintValueRow(

@@ -13,6 +13,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -31,14 +33,14 @@ fun PrintSectionTitle(
 ) {
     val strings = LocalAppStrings.current
     val accents = LocalCalendarAccents.current
-    val scheme = MaterialTheme.colorScheme
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
             text = strings.text(title).uppercase(),
             modifier = Modifier
                 .fillMaxWidth()
                 .background(accents.masthead)
-                .padding(horizontal = 8.dp, vertical = 5.dp),
+                .padding(horizontal = 8.dp, vertical = 5.dp)
+                .semantics { heading() },
             style = MaterialTheme.typography.labelMedium.copy(
                 fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
                 fontWeight = FontWeight.Bold,
@@ -65,7 +67,10 @@ fun PrintValueRow(
     val accents = LocalCalendarAccents.current
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp)
+                .semantics(mergeDescendants = true) {},
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -92,8 +97,8 @@ fun PrintValueRow(
 @Composable
 fun PrintFestivalItem(
     festival: FestivalEntity,
-    showDivider: Boolean = true,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showDivider: Boolean = true
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme

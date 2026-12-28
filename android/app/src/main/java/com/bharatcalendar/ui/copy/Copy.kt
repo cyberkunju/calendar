@@ -76,11 +76,8 @@ data class AppCopy(
     val errorCalendarBody: Copy,
     val errorTodayTitle: Copy,
     val errorFestivalsTitle: Copy,
-    val errorDataHint: Copy,
     val noDataForMonth: Copy,
-    val coverageLabel: Copy,
     val traditionalDate: Copy,
-    val weekdayLabel: Copy,
     val dateLabel: Copy,
     val panchang: Copy,
     val tithi: Copy,
@@ -114,11 +111,12 @@ data class AppCopy(
     val noSearchResults: Copy,
     val festivalsCount: Copy,
     val festivalsCountOne: Copy,
-    val monthHighlights: Copy,
+    val allYears: Copy,
     val monthInfoTitle: Copy,
     val monthInfoMarks: Copy,
     val monthInfoHowTo: Copy,
     val monthInfoData: Copy,
+    val reviewNeededMonthNote: Copy,
     val tipTapDay: Copy,
     val tipSwipe: Copy,
     val tipMonthTitle: Copy,
@@ -133,13 +131,15 @@ data class AppCopy(
     val horoscopeTranslating: Copy,
     val horoscopeErrorTitle: Copy,
     val horoscopeErrorBody: Copy,
-    val horoscopeRetry: Copy,
+    val horoscopeErrorServer: Copy,
+    val horoscopeErrorNotReady: Copy,
+    val horoscopeErrorParse: Copy,
     val horoscopeSource: Copy,
+    val horoscopeSourceEnglish: Copy,
     val horoscopeOffline: Copy,
     val horoscopeLuckyColour: Copy,
     val horoscopeLuckyNumber: Copy,
     val horoscopeTarot: Copy,
-    val horoscopeTarotBody: Copy,
     val horoscopeTarotCareer: Copy,
     val horoscopeTarotLove: Copy,
     val horoscopeTarotHealth: Copy,
@@ -157,7 +157,7 @@ data class AppCopy(
     val horoscopeEducation: Copy,
     val horoscopeMarriage: Copy,
     val horoscopeRemedies: Copy,
-    val horoscopeTranslationNote: Copy,
+    val horoscopePartialTranslation: Copy,
     val horoscopeEnglishFallback: Copy,
     val openMonth: Copy,
     val openDayDetails: Copy,
@@ -199,6 +199,12 @@ data class AppCopy(
     val aboutCalculated: Copy,
     val aboutOffline: Copy,
     val aboutCoverage: Copy,
+    val sourcesSection: Copy,
+    val sourcesCount: Copy,
+    val sourcesCountOne: Copy,
+    val showSources: Copy,
+    val hideSources: Copy,
+    val editionLabel: Copy,
     val verificationCalculated: Copy,
     val verificationReference: Copy,
     val verificationReview: Copy,
@@ -242,14 +248,11 @@ val MalayalamCopy: AppCopy = AppCopy(
     ),
     errorTodayTitle = Copy("ഇന്നത്തെ വിവരങ്ങൾ ലഭ്യമല്ല", "Today's details are unavailable"),
     errorFestivalsTitle = Copy("ഉത്സവങ്ങൾ ലഭ്യമല്ല", "Festivals are unavailable"),
-    errorDataHint = Copy("ഡാറ്റ ലഭ്യമല്ലെങ്കിൽ ആപ്പ് വീണ്ടും തുറക്കുക.", "If data is missing, reopen the app."),
     noDataForMonth = Copy(
         "ഈ മാസം ഉൾപ്പെടുത്തിയ ഡാറ്റയുടെ പരിധിക്ക് പുറത്താണ്",
         "This month is outside the bundled data range"
     ),
-    coverageLabel = Copy("ലഭ്യമായ കാലയളവ്", "Available range"),
     traditionalDate = Copy("പരമ്പരാഗത തീയതി", "Traditional date"),
-    weekdayLabel = Copy("ആഴ്ച", "Weekday"),
     dateLabel = Copy("തീയതി", "Date"),
     panchang = Copy("പഞ്ചാംഗം", "Panchang"),
     tithi = Copy("തിഥി", "Tithi"),
@@ -289,11 +292,15 @@ val MalayalamCopy: AppCopy = AppCopy(
     noSearchResults = Copy("ഈ തിരയലിന് ഉത്സവങ്ങളില്ല", "No festivals match this search"),
     festivalsCount = Copy("%1\$d ഉത്സവങ്ങൾ", "%1\$d festivals"),
     festivalsCountOne = Copy("%1\$d ഉത്സവം", "%1\$d festival"),
-    monthHighlights = Copy("പ്രധാന ദിവസങ്ങൾ", "Key dates"),
+    allYears = Copy("എല്ലാം", "All"),
     monthInfoTitle = Copy("ഈ മാസത്തെക്കുറിച്ച്", "About this month"),
     monthInfoMarks = Copy("അടയാളങ്ങൾ", "Marks"),
     monthInfoHowTo = Copy("ഉപയോഗിക്കുന്നത് എങ്ങനെ", "How to use"),
     monthInfoData = Copy("ഡാറ്റ", "Data"),
+    reviewNeededMonthNote = Copy(
+        "ഈ മാസത്തിൽ %1\$d തീയതി(കൾ) പരിശോധന ബാക്കിയാണ്",
+        "%1\$d date(s) in this month need review"
+    ),
     tipTapDay = Copy(
         "ദിവസത്തിൽ ടാപ്പ് ചെയ്താൽ പഞ്ചാംഗവും സമയങ്ങളും കാണാം.",
         "Tap a day to see its panchang and timings."
@@ -320,13 +327,24 @@ val MalayalamCopy: AppCopy = AppCopy(
         "ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
         "Check your internet connection and try again."
     ),
-    horoscopeRetry = Copy("വീണ്ടും ശ്രമിക്കുക", "Try again"),
+    horoscopeErrorServer = Copy(
+        "ഭാവിഫല സേവനം താൽക്കാലികമായി ലഭ്യമല്ല. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.",
+        "The horoscope service is temporarily unavailable. Please try again shortly."
+    ),
+    horoscopeErrorNotReady = Copy(
+        "ഇന്നത്തെ ഭാവിഫലം തയ്യാറായിക്കൊണ്ടിരിക്കുകയാണ്. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.",
+        "Today's horoscope is still being prepared. Please try again in a little while."
+    ),
+    horoscopeErrorParse = Copy(
+        "ലഭിച്ച ഭാവിഫല വിവരം വായിക്കാനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
+        "The horoscope response could not be read. Please try again."
+    ),
     horoscopeSource = Copy("kexhost.com · യന്ത്രവിവർത്തനം", "kexhost.com · machine translated"),
+    horoscopeSourceEnglish = Copy("kexhost.com", "kexhost.com"),
     horoscopeOffline = Copy("ഓഫ്ലൈൻ പകർപ്പ്", "Offline copy"),
     horoscopeLuckyColour = Copy("ഭാഗ്യ നിറം", "Lucky colour"),
     horoscopeLuckyNumber = Copy("ഭാഗ്യ സംഖ്യ", "Lucky number"),
     horoscopeTarot = Copy("ടാരറ്റ് കാർഡ്", "Tarot card"),
-    horoscopeTarotBody = Copy("കാർഡ് വായന", "Card reading"),
     horoscopeTarotCareer = Copy("ജോലി", "Career"),
     horoscopeTarotLove = Copy("പ്രണയം", "Love"),
     horoscopeTarotHealth = Copy("ആരോഗ്യം", "Health"),
@@ -344,7 +362,10 @@ val MalayalamCopy: AppCopy = AppCopy(
     horoscopeEducation = Copy("വിദ്യാഭ്യാസം", "Education"),
     horoscopeMarriage = Copy("വിവാഹം", "Marriage"),
     horoscopeRemedies = Copy("പരിഹാരങ്ങൾ", "Remedies"),
-    horoscopeTranslationNote = Copy("യന്ത്രവിവർത്തനം", "Machine translated"),
+    horoscopePartialTranslation = Copy(
+        "ചില ഭാഗങ്ങൾ വിവർത്തനം ചെയ്യാനായില്ല — അവ ഇംഗ്ലീഷിൽ കാണിക്കുന്നു",
+        "Some sections could not be translated — shown in English"
+    ),
     horoscopeEnglishFallback = Copy(
         "വിവർത്തനം ലഭ്യമല്ല — ഇംഗ്ലീഷിൽ കാണിക്കുന്നു",
         "Translation unavailable — showing English"
@@ -391,12 +412,21 @@ val MalayalamCopy: AppCopy = AppCopy(
         "Tithi, panchang, nakshatra, sunrise and sunset values are calculated from astronomical rules. Small differences from local tradition are possible."
     ),
     aboutOffline = Copy(
-        "ഈ ആപ്പ് പൂർണ്ണമായും ഓഫ്ലൈനായി പ്രവർത്തിക്കുന്നു. ഇന്റർനെറ്റോ ലൊക്കേഷൻ അനുമതിയോ ആവശ്യമില്ല.",
-        "This app works fully offline. No internet or location permission is required."
+        "കലണ്ടർ, പഞ്ചാംഗം, ഉത്സവങ്ങൾ എന്നിവ പൂർണ്ണമായും ഓഫ്ലൈനായി പ്രവർത്തിക്കുന്നു; ലൊക്കേഷൻ അനുമതി ആവശ്യമില്ല. ഭാവിഫല വിഭാഗത്തിന് മാത്രമാണ് ഇന്റർനെറ്റ് ഉപയോഗിക്കുന്നത്.",
+        "The calendar, panchang and festivals work fully offline with no location permission. Only the Horoscope tab uses the internet."
     ),
     aboutCoverage = Copy(
         "ഡാറ്റ 2026 മുതൽ 2028 വരെയുള്ള എല്ലാ ദിവസങ്ങളെയും ഉൾക്കൊള്ളുന്നു.",
         "The dataset covers every day from 2026 through 2028."
+    ),
+    sourcesSection = Copy("അവലംബങ്ങൾ", "Sources"),
+    sourcesCount = Copy("%1\$d അവലംബങ്ങൾ", "%1\$d sources"),
+    sourcesCountOne = Copy("%1\$d അവലംബം", "%1\$d source"),
+    showSources = Copy("കാണിക്കുക", "Show"),
+    hideSources = Copy("മറയ്ക്കുക", "Hide"),
+    editionLabel = Copy(
+        "ഓഫ്ലൈൻ കലണ്ടർ · ഭാവിഫലം ഓൺലൈനിൽ",
+        "Offline calendar · Online horoscope"
     ),
     verificationCalculated = Copy("കണക്കാക്കിയതും പരിശോധിച്ചതും", "Calculated and cross-checked"),
     verificationReference = Copy("അവലംബങ്ങളുമായി പരിശോധിച്ചത്", "Reference verified"),
@@ -453,14 +483,11 @@ val GujaratiCopy: AppCopy = AppCopy(
     ),
     errorTodayTitle = Copy("આજની વિગતો ઉપલબ્ધ નથી", "Today's details are unavailable"),
     errorFestivalsTitle = Copy("તહેવારો ઉપલબ્ધ નથી", "Festivals are unavailable"),
-    errorDataHint = Copy("ડેટા ન મળે તો એપ ફરી ખોલો.", "If data is missing, reopen the app."),
     noDataForMonth = Copy(
         "આ મહિનો ઉપલબ્ધ ડેટાની શ્રેણીની બહાર છે",
         "This month is outside the bundled data range"
     ),
-    coverageLabel = Copy("ઉપલબ્ધ સમયગાળો", "Available range"),
     traditionalDate = Copy("પરંપરાગત તારીખ", "Traditional date"),
-    weekdayLabel = Copy("વાર", "Weekday"),
     dateLabel = Copy("તારીખ", "Date"),
     panchang = Copy("પંચાંગ", "Panchang"),
     tithi = Copy("તિથિ", "Tithi"),
@@ -500,11 +527,15 @@ val GujaratiCopy: AppCopy = AppCopy(
     noSearchResults = Copy("આ શોધ માટે કોઈ તહેવાર મળ્યો નથી", "No festivals match this search"),
     festivalsCount = Copy("%1\$d તહેવારો", "%1\$d festivals"),
     festivalsCountOne = Copy("%1\$d તહેવાર", "%1\$d festival"),
-    monthHighlights = Copy("મુખ્ય દિવસો", "Key dates"),
+    allYears = Copy("બધા", "All"),
     monthInfoTitle = Copy("આ મહિના વિશે", "About this month"),
     monthInfoMarks = Copy("ચિહ્નો", "Marks"),
     monthInfoHowTo = Copy("કેવી રીતે વાપરવું", "How to use"),
     monthInfoData = Copy("ડેટા", "Data"),
+    reviewNeededMonthNote = Copy(
+        "આ મહિનામાં %1\$d તારીખ(ઓ)ની સમીક્ષા બાકી છે",
+        "%1\$d date(s) in this month need review"
+    ),
     tipTapDay = Copy(
         "દિવસ પર ટૅપ કરો તો પંચાંગ અને સમય જોવા મળે.",
         "Tap a day to see its panchang and timings."
@@ -531,13 +562,24 @@ val GujaratiCopy: AppCopy = AppCopy(
         "ઇન્ટરનેટ કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
         "Check your internet connection and try again."
     ),
-    horoscopeRetry = Copy("ફરી પ્રયાસ કરો", "Try again"),
+    horoscopeErrorServer = Copy(
+        "ભવિષ્યફળ સેવા અસ્થાયી રૂપે ઉપલબ્ધ નથી. થોડા સમય પછી ફરી પ્રયાસ કરો.",
+        "The horoscope service is temporarily unavailable. Please try again shortly."
+    ),
+    horoscopeErrorNotReady = Copy(
+        "આજનું ભવિષ્યફળ હજી તૈયાર થઈ રહ્યું છે. થોડી વાર પછી ફરી પ્રયાસ કરો.",
+        "Today's horoscope is still being prepared. Please try again in a little while."
+    ),
+    horoscopeErrorParse = Copy(
+        "મળેલી ભવિષ્યફળ માહિતી વાંચી શકાઈ નથી. કૃપા કરીને ફરી પ્રયાસ કરો.",
+        "The horoscope response could not be read. Please try again."
+    ),
     horoscopeSource = Copy("kexhost.com · મશીન અનુવાદ", "kexhost.com · machine translated"),
+    horoscopeSourceEnglish = Copy("kexhost.com", "kexhost.com"),
     horoscopeOffline = Copy("ઑફલાઇન નકલ", "Offline copy"),
     horoscopeLuckyColour = Copy("ભાગ્યનો રંગ", "Lucky colour"),
     horoscopeLuckyNumber = Copy("ભાગ્યનો અંક", "Lucky number"),
     horoscopeTarot = Copy("ટેરોટ કાર્ડ", "Tarot card"),
-    horoscopeTarotBody = Copy("કાર્ડ વાંચન", "Card reading"),
     horoscopeTarotCareer = Copy("કારકિર્દી", "Career"),
     horoscopeTarotLove = Copy("પ્રેમ", "Love"),
     horoscopeTarotHealth = Copy("આરોગ્ય", "Health"),
@@ -555,7 +597,10 @@ val GujaratiCopy: AppCopy = AppCopy(
     horoscopeEducation = Copy("શિક્ષણ", "Education"),
     horoscopeMarriage = Copy("લગ્ન", "Marriage"),
     horoscopeRemedies = Copy("ઉપાય", "Remedies"),
-    horoscopeTranslationNote = Copy("મશીન અનુવાદ", "Machine translated"),
+    horoscopePartialTranslation = Copy(
+        "કેટલાક વિભાગોનો અનુવાદ થઈ શક્યો નથી — અંગ્રેજીમાં બતાવ્યા છે",
+        "Some sections could not be translated — shown in English"
+    ),
     horoscopeEnglishFallback = Copy(
         "અનુવાદ ઉપલબ્ધ નથી — અંગ્રેજીમાં બતાવે છે",
         "Translation unavailable — showing English"
@@ -602,12 +647,21 @@ val GujaratiCopy: AppCopy = AppCopy(
         "Tithi, panchang, nakshatra, sunrise and sunset values are calculated from astronomical rules. Small differences from local tradition are possible."
     ),
     aboutOffline = Copy(
-        "આ એપ સંપૂર્ણપણે ઑફલાઇન કામ કરે છે. ઇન્ટરનેટ કે લોકેશન પરવાનગીની જરૂર નથી.",
-        "This app works fully offline. No internet or location permission is required."
+        "કેલેન્ડર, પંચાંગ અને તહેવારો સંપૂર્ણપણે ઑફલાઇન કામ કરે છે અને લોકેશન પરવાનગી જરૂરી નથી. માત્ર ભવિષ્યફળ વિભાગ ઇન્ટરનેટનો ઉપયોગ કરે છે.",
+        "The calendar, panchang and festivals work fully offline with no location permission. Only the Horoscope tab uses the internet."
     ),
     aboutCoverage = Copy(
         "ડેટા 2026 થી 2028 સુધીના દરેક દિવસને આવરે છે.",
         "The dataset covers every day from 2026 through 2028."
+    ),
+    sourcesSection = Copy("સંદર્ભ સ્ત્રોતો", "Sources"),
+    sourcesCount = Copy("%1\$d સ્ત્રોતો", "%1\$d sources"),
+    sourcesCountOne = Copy("%1\$d સ્ત્રોત", "%1\$d source"),
+    showSources = Copy("બતાવો", "Show"),
+    hideSources = Copy("છુપાવો", "Hide"),
+    editionLabel = Copy(
+        "ઑફલાઇન કેલેન્ડર · ઑનલાઇન ભવિષ્યફળ",
+        "Offline calendar · Online horoscope"
     ),
     verificationCalculated = Copy("ગણતરી કરેલ અને ચકાસાયેલ", "Calculated and cross-checked"),
     verificationReference = Copy("સંદર્ભ સાથે ચકાસાયેલ", "Reference verified"),

@@ -216,4 +216,52 @@ class CalendarDataRobolectricTest {
         assertEquals(1096, dao.dayCount())
         assertNotNull(dao.getDay(LocalDate.of(2027, 3, 15).toEpochDay()))
     }
+
+    @Test
+    fun allReviewNeededFestivalsCarryNotesAndSourcesLoad() = runBlocking {
+        seed()
+        val dao = database.calendarDao()
+        val reviewNeeded = dao.getFestivalsForDay(LocalDate.of(2027, 4, 15).toEpochDay())
+            .filter { it.verificationStatus == "review-needed" }
+        reviewNeeded.forEach { festival ->
+            assertTrue("${festival.id} missing conflict note", !festival.notes.isNullOrBlank())
+        }
+        if (BuildConfig.REGION_ID == "malayalam") {
+            assertTrue(
+                dao.getFestivalsForDay(LocalDate.of(2026, 4, 14).toEpochDay())
+                    .filter { it.verificationStatus == "review-needed" }
+                    .all { !it.notes.isNullOrBlank() }
+            )
+        } else {
+            assertTrue(
+                dao.getFestivalsForDay(LocalDate.of(2026, 10, 20).toEpochDay())
+                    .filter { it.verificationStatus == "review-needed" }
+                    .all { !it.notes.isNullOrBlank() }
+            )
+        }
+        val islamic2027 = dao.getFestivalsForDay(LocalDate.of(2027, 5, 17).toEpochDay())
+            .firstOrNull { it.ruleId == "MOON-SIGHTING" }
+        assertNotNull("Expected Bakrid 2027-05-17", islamic2027)
+        assertTrue(
+            "2027 Bakrid missing sighting description",
+            islamic2027!!.descriptionEnglish?.contains("sighting", ignoreCase = true) == true
+        )
+    }
+
+    @Test
+    fun copyCataloguesAreHonestAboutOnlineHoroscope() {
+        val ml = com.bharatcalendar.ui.copy.MalayalamCopy
+        val gu = com.bharatcalendar.ui.copy.GujaratiCopy
+        listOf(ml, gu).forEach { copy ->
+            assertTrue(
+                "${copy.regionId} aboutOffline must mention Horoscope internet usage",
+                copy.aboutOffline.english.contains("horoscope", ignoreCase = true) &&
+                    copy.aboutOffline.english.contains("internet", ignoreCase = true)
+            )
+            assertTrue(
+                "${copy.regionId} horoscopeSourceEnglish must not claim machine translation",
+                !copy.horoscopeSourceEnglish.english.contains("machine translated", ignoreCase = true)
+            )
+        }
+    }
 }

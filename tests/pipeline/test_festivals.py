@@ -179,6 +179,26 @@ def test_day_status_is_the_weakest_component(datasets, region):
 
 
 @pytest.mark.parametrize("region", REGIONS)
+def test_every_review_needed_festival_has_notes(datasets, region):
+    """Every review-needed row across all years must explain the conflict."""
+    for festival in datasets[region]["festivals"]:
+        if festival["verificationStatus"] == "review-needed":
+            note = (festival.get("notes") or "").strip()
+            assert note, f"{festival['id']} is review-needed without conflict notes"
+
+
+@pytest.mark.parametrize("region", REGIONS)
+def test_every_moon_sighting_festival_has_sighting_note(datasets, region):
+    """Every moon-sighting observance (including 2027) must note sighting dependence."""
+    for festival in datasets[region]["festivals"]:
+        if festival["ruleId"] == "MOON-SIGHTING":
+            desc = (festival.get("descriptionEnglish") or "").lower()
+            assert "sighting" in desc, (
+                f"{festival['id']} (MOON-SIGHTING) lacks a moon-sighting description"
+            )
+
+
+@pytest.mark.parametrize("region", REGIONS)
 def test_primary_festival_prefers_regional_major(datasets, region):
     """Onam 2026 and Vishu must be the grid label, not the alphabetically first name."""
     by_date = {d["date"]: d for d in datasets[region]["days"]}

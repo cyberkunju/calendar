@@ -7,7 +7,7 @@
       "festivals": 76,
       "sources": 43,
       "coverage": "2026-01-01..2028-12-31",
-      "sha256": "b0ccb2e5f1c9563de1905d27a56e78e4aeb1bdc4656c93113b49516b46eeac96",
+      "sha256": "f7cf456911fa697f7ca1240aec84fc93f737b83d4e7448d85d7c073d2b059f89",
       "verification": "calculated-and-cross-checked",
       "review_needed_festivals": 9
     },
@@ -18,7 +18,7 @@
       "festivals": 93,
       "sources": 43,
       "coverage": "2026-01-01..2028-12-31",
-      "sha256": "c42dce71ae242e9db313eb0732349e72440c390f6354af14b86cd813f224cc8e",
+      "sha256": "311333aaf543466d203b470889db6eb23461baebcabe619f7f2d74d2b679f068",
       "verification": "calculated-and-cross-checked",
       "review_needed_festivals": 3
     }

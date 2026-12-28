@@ -13,8 +13,8 @@ import androidx.compose.ui.unit.sp
  * Editorial typography.
  *
  * Serif is used for month names, calendar numerals and the day hero; sans is used
- * for body and controls. Native Malayalam/Gujarati glyphs fall back to Android's
- * Noto script fonts, so no bundled font can silently miss a conjunct or matra.
+ * for body and controls. Headings and regional labels use the bundled [NativeSerif]
+ * (Noto Serif Malayalam/Gujarati) face; system fallback covers any extra symbols.
  * Latin eyebrow labels get generous tracking; native text never does.
  */
 val CalendarTypography: Typography = Typography(

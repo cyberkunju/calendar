@@ -16,11 +16,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -37,26 +32,27 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.view.WindowCompat
 import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.WindowCompat
+import com.bharatcalendar.R
 import com.bharatcalendar.data.local.FestivalEntity
 import com.bharatcalendar.model.DatasetInfo
 import com.bharatcalendar.ui.DayDetailUiState
+import com.bharatcalendar.ui.components.EmptyStateCard
+import com.bharatcalendar.ui.components.ErrorCard
 import com.bharatcalendar.ui.components.PrintFestivalItem
 import com.bharatcalendar.ui.components.PrintSectionTitle
 import com.bharatcalendar.ui.components.PrintValueRow
 import com.bharatcalendar.ui.copy.AppStrings
 import com.bharatcalendar.ui.copy.Copy
 import com.bharatcalendar.ui.copy.CopyText
-import com.bharatcalendar.R
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
 import com.bharatcalendar.ui.util.sharePlainText
@@ -76,7 +72,8 @@ fun DayDetailSheet(
     datasetInfo: DatasetInfo?,
     onDismiss: () -> Unit,
     onToggleFavourite: () -> Unit,
-    onViewMonth: (YearMonth) -> Unit
+    onViewMonth: (YearMonth) -> Unit,
+    onRetry: () -> Unit = {}
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
@@ -135,7 +132,7 @@ fun DayDetailSheet(
                         modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                            painter = painterResource(id = R.drawable.ic_arrow_back),
                             contentDescription = strings.text(strings.copy.back),
                             tint = accents.onMasthead
                         )
@@ -149,38 +146,40 @@ fun DayDetailSheet(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
-                    IconButton(
-                        onClick = {
-                            sharePlainText(
-                                context = context,
-                                text = strings.shareText(date, day, festivals),
-                                chooserTitle = strings.text(strings.copy.shareWith)
+                    if (day != null && state.error == null) {
+                        IconButton(
+                            onClick = {
+                                sharePlainText(
+                                    context = context,
+                                    text = strings.shareText(date, day, festivals),
+                                    chooserTitle = strings.text(strings.copy.shareWith)
+                                )
+                            },
+                            modifier = Modifier.size(48.dp)
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_share_art),
+                                contentDescription = strings.text(strings.copy.share),
+                                tint = Color.Unspecified
                             )
-                        },
-                        modifier = Modifier.size(48.dp)
-                    ) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.ic_share_art),
-                            contentDescription = strings.text(strings.copy.share),
-                            tint = Color.Unspecified
-                        )
-                    }
-                    IconToggleButton(
-                        checked = state.isFavorite,
-                        onCheckedChange = { onToggleFavourite() },
-                        modifier = Modifier.size(48.dp)
-                    ) {
-                        Icon(
-                            painter = painterResource(
-                                id = if (state.isFavorite) R.drawable.ic_star_filled_art else R.drawable.ic_star_outline_art
-                            ),
-                            contentDescription = favouriteDescription,
-                            tint = Color.Unspecified
-                        )
+                        }
+                        IconToggleButton(
+                            checked = state.isFavorite,
+                            onCheckedChange = { onToggleFavourite() },
+                            modifier = Modifier.size(48.dp)
+                        ) {
+                            Icon(
+                                painter = painterResource(
+                                    id = if (state.isFavorite) R.drawable.ic_star_filled_art else R.drawable.ic_star_outline_art
+                                ),
+                                contentDescription = favouriteDescription,
+                                tint = Color.Unspecified
+                            )
+                        }
                     }
                 }
                 HorizontalDivider(
-                    color = scheme.secondary,
+                    color = accents.mastheadRule,
                     thickness = 2.dp
                 )
                 Column(
@@ -194,99 +193,119 @@ fun DayDetailSheet(
                         .padding(bottom = 28.dp)
                 ) {
                     Spacer(Modifier.height(14.dp))
-                    DayMasthead(
-                        day = day,
-                        festivals = festivals,
-                        date = date,
-                        traditional = traditional,
-                        monthYear = monthYear,
-                        isHoliday = isHoliday
-                    )
-
-                    Spacer(Modifier.height(14.dp))
-                    PrintSectionTitle(strings.copy.panchang)
-                    PrintValueRow(strings.copy.tithi, panchang?.tithi?.let(strings::text))
-                    PrintValueRow(strings.copy.paksha, panchang?.paksha?.let(strings::text))
-                    PrintValueRow(strings.copy.nakshatra, panchang?.nakshatra?.let(strings::text))
-                    Text(
-                        text = strings.text(strings.copy.atSunrise),
-                        modifier = Modifier.padding(top = 5.dp),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = scheme.onSurfaceVariant
-                    )
-
-                    Spacer(Modifier.height(16.dp))
-                    PrintSectionTitle(strings.copy.sunriseSunsetSection)
-                    PrintValueRow(strings.copy.sunrise, AppStrings.sunTime(day?.sunrise))
-                    PrintValueRow(strings.copy.sunset, AppStrings.sunTime(day?.sunset))
-                    PrintValueRow(
-                        strings.copy.rahukalam,
-                        strings.timeRange(day?.rahukalamStart, day?.rahukalamEnd)
-                    )
-                    PrintValueRow(
-                        strings.copy.gulikakalam,
-                        strings.timeRange(day?.gulikakalamStart, day?.gulikakalamEnd)
-                    )
-                    PrintValueRow(
-                        strings.copy.yamagandam,
-                        strings.timeRange(day?.yamagandamStart, day?.yamagandamEnd)
-                    )
-                    if (locationName != null) {
-                        Text(
-                            text = strings.format(strings.copy.sunriseSunsetReference, locationName),
-                            modifier = Modifier.padding(top = 6.dp),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = scheme.onSurfaceVariant
-                        )
-                    }
-
-                    Spacer(Modifier.height(18.dp))
-                    PrintSectionTitle(strings.copy.specialObservances)
-                    if (festivals.isEmpty()) {
-                        Text(
-                            text = strings.text(strings.copy.noFestivalOnDay),
-                            modifier = Modifier.padding(vertical = 10.dp),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = scheme.onSurfaceVariant
-                        )
-                    } else {
-                        festivals.forEachIndexed { index, festival ->
-                            PrintFestivalItem(
-                                festival = festival,
-                                showDivider = index < festivals.lastIndex
+                    when {
+                        state.error != null -> {
+                            ErrorCard(
+                                title = strings.copy.errorCalendarTitle,
+                                body = strings.copy.errorCalendarBody,
+                                technicalDetail = state.error,
+                                onRetry = onRetry
                             )
                         }
-                    }
+                        day == null -> {
+                            EmptyStateCard(
+                                title = strings.copy.noDataForMonth,
+                                body = strings.copy.aboutCoverage,
+                                actionLabel = strings.copy.viewMonth,
+                                onAction = { onViewMonth(YearMonth.from(date)) }
+                            )
+                        }
+                        else -> {
+                            DayMasthead(
+                                day = day,
+                                festivals = festivals,
+                                date = date,
+                                traditional = traditional,
+                                monthYear = monthYear,
+                                isHoliday = isHoliday
+                            )
 
-                    Spacer(Modifier.height(18.dp))
-                    HorizontalDivider(color = accents.rule, thickness = 0.8.dp)
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        text = strings.format(
-                            strings.copy.dayDataStatus,
-                            strings.text(strings.dataStatusCopy(day?.dataStatus))
-                        ),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = scheme.onSurfaceVariant
-                    )
-                    if (locationName != null) {
-                        Text(
-                            text = strings.format(strings.copy.panchangFootnote, locationName),
-                            modifier = Modifier.padding(top = 3.dp),
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 15.sp),
-                            color = scheme.onSurfaceVariant
-                        )
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    TextButton(
-                        onClick = { onViewMonth(YearMonth.from(date)) },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(
-                            text = strings.text(strings.copy.viewMonth).uppercase(),
-                            style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.9.sp),
-                            color = accents.red
-                        )
+                            Spacer(Modifier.height(14.dp))
+                            PrintSectionTitle(strings.copy.panchang)
+                            PrintValueRow(strings.copy.tithi, panchang?.tithi?.let(strings::text))
+                            PrintValueRow(strings.copy.paksha, panchang?.paksha?.let(strings::text))
+                            PrintValueRow(strings.copy.nakshatra, panchang?.nakshatra?.let(strings::text))
+                            Text(
+                                text = strings.text(strings.copy.atSunrise),
+                                modifier = Modifier.padding(top = 5.dp),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = scheme.onSurfaceVariant
+                            )
+
+                            Spacer(Modifier.height(16.dp))
+                            PrintSectionTitle(strings.copy.sunriseSunsetSection)
+                            PrintValueRow(strings.copy.sunrise, AppStrings.sunTime(day.sunrise))
+                            PrintValueRow(strings.copy.sunset, AppStrings.sunTime(day.sunset))
+                            PrintValueRow(
+                                strings.copy.rahukalam,
+                                strings.timeRange(day.rahukalamStart, day.rahukalamEnd)
+                            )
+                            PrintValueRow(
+                                strings.copy.gulikakalam,
+                                strings.timeRange(day.gulikakalamStart, day.gulikakalamEnd)
+                            )
+                            PrintValueRow(
+                                strings.copy.yamagandam,
+                                strings.timeRange(day.yamagandamStart, day.yamagandamEnd)
+                            )
+                            if (locationName != null) {
+                                Text(
+                                    text = strings.format(strings.copy.sunriseSunsetReference, locationName),
+                                    modifier = Modifier.padding(top = 6.dp),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = scheme.onSurfaceVariant
+                                )
+                            }
+
+                            Spacer(Modifier.height(18.dp))
+                            PrintSectionTitle(strings.copy.specialObservances)
+                            if (festivals.isEmpty()) {
+                                Text(
+                                    text = strings.text(strings.copy.noFestivalOnDay),
+                                    modifier = Modifier.padding(vertical = 10.dp),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = scheme.onSurfaceVariant
+                                )
+                            } else {
+                                festivals.forEachIndexed { index, festival ->
+                                    PrintFestivalItem(
+                                        festival = festival,
+                                        showDivider = index < festivals.lastIndex
+                                    )
+                                }
+                            }
+
+                            Spacer(Modifier.height(18.dp))
+                            HorizontalDivider(color = accents.rule, thickness = 0.8.dp)
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                text = strings.format(
+                                    strings.copy.dayDataStatus,
+                                    strings.text(strings.dataStatusCopy(day.dataStatus))
+                                ),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = scheme.onSurfaceVariant
+                            )
+                            if (locationName != null) {
+                                Text(
+                                    text = strings.format(strings.copy.panchangFootnote, locationName),
+                                    modifier = Modifier.padding(top = 3.dp),
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 15.sp),
+                                    color = scheme.onSurfaceVariant
+                                )
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            TextButton(
+                                onClick = { onViewMonth(YearMonth.from(date)) },
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    text = strings.text(strings.copy.viewMonth).uppercase(),
+                                    style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.9.sp),
+                                    color = accents.red
+                                )
+                            }
+                        }
                     }
                 }
             }

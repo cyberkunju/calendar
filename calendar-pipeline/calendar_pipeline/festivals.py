@@ -71,6 +71,7 @@ class FestivalRule:
     statutory: bool = False
     description_native: str | None = None
     description_english: str | None = None
+    notes: str | None = None
 
 
 @dataclass(frozen=True)
@@ -86,6 +87,7 @@ class FestivalInstance:
     verification_status: str
     description_native: str | None = None
     description_english: str | None = None
+    notes: str | None = None
     notes: str | None = None
 
     @property
@@ -408,7 +410,7 @@ def _gen_bestu_varas(ctx: CalendarContext, year: int) -> list[date]:
 
 def _kartak_start(ctx: CalendarContext, year: int) -> date:
     for start in ctx.gujarati.month_starts:
-        if start.month_index == 1 and start.start_day.year == year:
+        if start.month_index == 1 and not start.is_adhika and start.start_day.year == year:
             return start.start_day
     raise RuntimeError(f"no Kartak month start in {year}")  # pragma: no cover
 
@@ -491,6 +493,11 @@ def malayalam_rules() -> list[FestivalRule]:
             status_other_years="review-needed",
             description_native="കൊല്ലവർഷത്തിലെ ആദ്യ ദിവസം; സിംഹ സംക്രാന്തിയോട് തുടങ്ങുന്നു.",
             description_english="First day of the Kollavarsham year, starting at Simha sankranti.",
+            notes=(
+                "CONFLICT A-01 / A-03: Month-start cutoff convention (rule C at 0.6 of "
+                "daylight vs IMD rule A sunset cutoff) can shift Chingam 1 by 1 day; "
+                "native reviewer confirmation required."
+            ),
         ),
         FestivalRule(
             key="makaravilakku",
@@ -516,6 +523,11 @@ def malayalam_rules() -> list[FestivalRule]:
             status_other_years="review-needed",
             description_native="മേടം ഒന്ന്; കേരളത്തിലെ വിഷു.",
             description_english="Medam 1, the Kerala astronomical new year.",
+            notes=(
+                "CONFLICT A-02: Transit-day observance (IMD festival list convention) "
+                "vs Medam 1 solar month-start convention can differ by 1 day; "
+                "native reviewer confirmation required."
+            ),
         ),
         FestivalRule(
             key="first-onam",
@@ -629,6 +641,10 @@ def malayalam_rules() -> list[FestivalRule]:
             status_other_years="review-needed",
             description_english="Kerala Naraka Chaturdashi (Kartika Krishna Chaturdashi).",
             description_native="കേരളത്തിൽ നരക ചതുർദശി.",
+            notes=(
+                "CONFLICT A-04: Kerala Naraka Chaturdashi vs Lakshmi Puja day can "
+                "differ by 1 day across calendars; native reviewer confirmation required."
+            ),
         ),
         FestivalRule(
             key="maha-shivaratri",
@@ -864,7 +880,7 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="GUJ-HOLI",
             source_id="imd-rp-1948se-en",
             generator=_gen_holika_dahan,
-            description_english="Phalguna Purnima evening, the Holika bonfire.",
+            description_english="Phalguna Purnima evening bonfire (rule checks sunrise Purnima).",
         ),
         FestivalRule(
             key="holi-dhuleti",
@@ -941,7 +957,7 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="GUJ-JANMASHTAMI",
             source_id="drik-janmashtami-2027",
             generator=_gen_janmashtami,
-            description_english="Shravana Krishna Ashtami at sunrise (Gujarat midnight observance).",
+            description_english="Shravana Krishna Ashtami (rule checks sunrise; Gujarat observes midnight).",
         ),
         FestivalRule(
             key="milad-un-nabi",
@@ -998,6 +1014,10 @@ def gujarati_rules() -> list[FestivalRule]:
             generator=_gen_dussehra,
             status_other_years="review-needed",
             description_english="Ashwina Shukla Dashami in the aparahna (Gujarat Vijayadashami).",
+            notes=(
+                "CONFLICT A-06: Aparahna Dashami (Gujarat convention) vs sunrise "
+                "Dashami can differ by 1 day across calendars; native reviewer confirmation required."
+            ),
         ),
         FestivalRule(
             key="vagh-baras",
@@ -1041,7 +1061,7 @@ def gujarati_rules() -> list[FestivalRule]:
             rule_id="GUJ-DIWALI",
             source_id="drik-gujarati-diwali-calendar-2027",
             generator=_gen_diwali,
-            description_english="Kartika amavasya; the day before Bestu Varas.",
+            description_english="Kartika amavasya at pradosh.",
         ),
         FestivalRule(
             key="bestu-varas-gujarati-new-year",
@@ -1163,7 +1183,11 @@ def rules_for(region: RegionConfig) -> list[FestivalRule]:
 # --------------------------------------------------------------------------- #
 
 
-def _reference_instance(row: ReferenceFestival, source_id: str) -> FestivalInstance:
+def _reference_instance(
+    row: ReferenceFestival,
+    source_id: str,
+    fallback_rule: FestivalRule | None = None,
+) -> FestivalInstance:
     return FestivalInstance(
         day=row.day,
         key=slugify(row.name_english),
@@ -1174,6 +1198,8 @@ def _reference_instance(row: ReferenceFestival, source_id: str) -> FestivalInsta
         rule_id=row.rule_id,
         source_id=source_id,
         verification_status=row.verification_status,
+        description_native=fallback_rule.description_native if fallback_rule else None,
+        description_english=fallback_rule.description_english if fallback_rule else None,
         notes=row.notes or None,
     )
 
@@ -1204,6 +1230,7 @@ def generate_year(ctx: CalendarContext, year: int) -> list[FestivalInstance]:
                     verification_status=rule.status_other_years,
                     description_native=rule.description_native,
                     description_english=rule.description_english,
+                    notes=rule.notes,
                 )
             )
     return out
@@ -1254,6 +1281,7 @@ def build_festivals(
             continue
 
         reference = reference_by_year[year]
+        rules_by_key = {rule.key: rule for rule in rules_for(ctx.region)}
         by_name = {slugify(row.name_english): row for row in reference}
         generated_by_name = {slugify(i.name_english): i for i in in_coverage}
 
@@ -1273,12 +1301,17 @@ def build_festivals(
                     )
                 )
                 source_id = fallback_source
-            instance = _reference_instance(row, source_id)
+            # Also match Ramzan Id key differences (e.g. id-ul-fitr alias).
+            row_key = slugify(row.name_english)
+            fallback_rule = rules_by_key.get(row_key)
+            if fallback_rule is None and "id-ul-fitr" in row_key:
+                fallback_rule = rules_by_key.get("ramzan-id-ramazan-idul-fitr")
+            instance = _reference_instance(row, source_id, fallback_rule=fallback_rule)
             if start <= row.day <= end:
                 instances.append(instance)
 
             # 2. Compare with the rule engine.
-            generated_match = generated_by_name.get(slugify(row.name_english))
+            generated_match = generated_by_name.get(row_key)
             if generated_match is None:
                 findings.append(
                     Finding(
@@ -1305,7 +1338,6 @@ def build_festivals(
 
         # 3. Rule-engine entries the reference CSV omits: keep only statutory ones
         #    (fixed national dates), which are definitional rather than observed.
-        rules_by_key = {rule.key: rule for rule in rules_for(ctx.region)}
         for instance in in_coverage:
             if slugify(instance.name_english) in by_name:
                 continue

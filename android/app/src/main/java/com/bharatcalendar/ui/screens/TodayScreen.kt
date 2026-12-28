@@ -173,7 +173,7 @@ fun TodayScreen(
                 Spacer(Modifier.height(14.dp))
                 TextButton(
                     onClick = onViewMonth,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp)
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                 ) {
                     Text(
                         text = strings.text(strings.copy.viewMonth).uppercase(),

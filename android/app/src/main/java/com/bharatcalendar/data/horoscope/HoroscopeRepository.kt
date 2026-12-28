@@ -2,6 +2,9 @@ package com.bharatcalendar.data.horoscope
 
 import android.content.Context
 import android.util.Log
+import com.bharatcalendar.BuildConfig
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -15,8 +18,11 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
-import org.json.JSONArray
-import org.json.JSONObject
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
@@ -39,23 +45,36 @@ private data class TranslationCache(val entries: Map<String, String> = emptyMap(
  *
  * - The API returns English only. When the app is in Malayalam or Gujarati the
  *   English text is machine-translated (Google Translate public endpoint, with
- *   MyMemory as a fallback) and cached on disk, so a reading is translated once.
- * - Raw responses are cached for 3 hours (daily: until the IST date changes).
- * - Everything here is best-effort: any failure returns a typed [HoroscopeError]
- *   and the UI shows a retry card; the calendar itself stays fully offline.
+ *   MyMemory as a fallback) and cached on disk in a batched, LRU-bounded map,
+ *   so each reading is translated once.
+ * - Raw responses are cached for 3 hours (daily: until the IST date changes) and
+ *   6 hours for monthly/yearly. Fresh cache hits are marked `offline = false`;
+ *   only stale-cache fallbacks after a fetch failure set `offline = true`.
+ * - Long strings are split into <=450-character chunks at sentence/word edges so
+ *   GET query strings never exceed server limits.
  */
-class HoroscopeRepository(
-    context: Context,
-    private val regionId: String
+class HoroscopeRepository internal constructor(
+    cacheDir: File,
+    private val targetLanguage: String,
+    private val httpGetFn: (String) -> String,
+    private val nowMs: () -> Long = { System.currentTimeMillis() },
+    private val retryDelayMs: Long = 700L,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
-    private val appContext = context.applicationContext
+    constructor(context: Context, regionId: String) : this(
+        cacheDir = context.applicationContext.filesDir,
+        targetLanguage = if (regionId == "gujarati") "gu" else "ml",
+        httpGetFn = { url -> defaultHttpGet(url, "BharatCalendar/${BuildConfig.VERSION_NAME} (Android)") }
+    )
+
     private val json = Json { ignoreUnknownKeys = true; isLenient = true; encodeDefaults = true }
-    private val cacheFile = File(appContext.filesDir, "horoscope-cache.json")
-    private val translationFile = File(appContext.filesDir, "horoscope-translations.json")
+    private val cacheFile = File(cacheDir, "horoscope-cache.json")
+    private val translationFile = File(cacheDir, "horoscope-translations.json")
     private val cacheMutex = Mutex()
     private val translationMutex = Mutex()
 
-    private val targetLanguage: String = if (regionId == "gujarati") "gu" else "ml"
+    private var memoryCache: LinkedHashMap<String, CacheEntry>? = null
+    private var memoryTranslations: LinkedHashMap<String, String>? = null
 
     // ------------------------------------------------------------------ fetch
 
@@ -63,44 +82,52 @@ class HoroscopeRepository(
         sign: RashiSign,
         period: HoroscopePeriod,
         forceRefresh: Boolean = false
-    ): Result<HoroscopeFetch> = withContext(Dispatchers.IO) {
+    ): Result<HoroscopeFetch> = withContext(ioDispatcher) {
         val key = "${period.apiKey}:${sign.apiKey}"
-        val cached = readCache()[key]
+        val cached = getCacheEntry(key)
         if (!forceRefresh && cached != null && isFresh(cached, period)) {
             val parsed = runCatching { json.decodeFromString(HoroscopeRaw.serializer(), cached.payload) }.getOrNull()
-            if (parsed != null) return@withContext Result.success(HoroscopeFetch(parsed, fromCache = true, offline = true))
+            if (parsed != null) {
+                return@withContext Result.success(HoroscopeFetch(parsed, fromCache = true, offline = false))
+            }
         }
         try {
-            val body = httpGet("$BASE_URL?period=${period.apiKey}&sign=${sign.apiKey}")
+            val body = httpGetFn("$BASE_URL?period=${period.apiKey}&sign=${sign.apiKey}")
             val raw = json.decodeFromString(HoroscopeRaw.serializer(), body)
             if (raw.sign.isBlank() || raw.period.isBlank()) {
                 return@withContext Result.failure(HoroscopeException(HoroscopeError.PARSE))
             }
-            saveCache(key, body)
-            Result.success(HoroscopeFetch(raw, fromCache = false))
+            saveCacheEntry(key, body)
+            Result.success(HoroscopeFetch(raw, fromCache = false, offline = false))
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: HoroscopeException) {
-            // Network failed: fall back to a stale cache entry if we have one.
             if (cached != null) {
                 val parsed = runCatching { json.decodeFromString(HoroscopeRaw.serializer(), cached.payload) }.getOrNull()
-                if (parsed != null) return@withContext Result.success(HoroscopeFetch(parsed, fromCache = true, offline = true))
+                if (parsed != null) {
+                    return@withContext Result.success(HoroscopeFetch(parsed, fromCache = true, offline = true))
+                }
             }
             Result.failure(e)
         } catch (e: Exception) {
-            Log.w(TAG, "Horoscope fetch failed", e)
+            runCatching { Log.w(TAG, "Horoscope fetch failed", e) }
             if (cached != null) {
                 val parsed = runCatching { json.decodeFromString(HoroscopeRaw.serializer(), cached.payload) }.getOrNull()
-                if (parsed != null) return@withContext Result.success(HoroscopeFetch(parsed, fromCache = true, offline = true))
+                if (parsed != null) {
+                    return@withContext Result.success(HoroscopeFetch(parsed, fromCache = true, offline = true))
+                }
             }
             Result.failure(HoroscopeException(HoroscopeError.NETWORK))
         }
     }
 
     private fun isFresh(entry: CacheEntry, period: HoroscopePeriod): Boolean {
-        val age = System.currentTimeMillis() - entry.savedAt
+        val now = nowMs()
+        val age = now - entry.savedAt
         if (age < 0) return false
         return when (period) {
             HoroscopePeriod.DAILY ->
-                age < TimeUnit.HOURS.toMillis(3) && sameIstDate(entry.savedAt, System.currentTimeMillis())
+                age < TimeUnit.HOURS.toMillis(3) && sameIstDate(entry.savedAt, now)
             else -> age < TimeUnit.HOURS.toMillis(6)
         }
     }
@@ -111,65 +138,45 @@ class HoroscopeRepository(
             Instant.ofEpochMilli(b).atZone(zone).toLocalDate()
     }
 
-    private fun httpGet(url: String): String {
-        val connection = (URL(url).openConnection() as HttpURLConnection).apply {
-            requestMethod = "GET"
-            connectTimeout = 12_000
-            readTimeout = 25_000
-            setRequestProperty("Accept", "application/json")
-            setRequestProperty("User-Agent", "BharatCalendar/2.1 (Android)")
-        }
-        try {
-            val code = connection.responseCode
-            val stream = if (code in 200..299) connection.inputStream else connection.errorStream
-            val body = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
-            if (code == 503) throw HoroscopeException(HoroscopeError.NOT_READY)
-            if (code !in 200..299) throw HoroscopeException(HoroscopeError.SERVER)
-            return body
-        } catch (e: HoroscopeException) {
-            throw e
-        } catch (e: IOException) {
-            throw HoroscopeException(HoroscopeError.NETWORK)
-        } finally {
-            connection.disconnect()
-        }
-    }
-
     // ------------------------------------------------------------------ cache
 
-    private suspend fun readCache(): Map<String, CacheEntry> = cacheMutex.withLock {
-        runCatching {
+    private fun loadCacheLocked(): LinkedHashMap<String, CacheEntry> {
+        memoryCache?.let { return it }
+        val loaded = runCatching {
             if (!cacheFile.exists()) return@runCatching emptyMap()
             val text = cacheFile.readText(Charsets.UTF_8)
             if (text.isBlank()) return@runCatching emptyMap()
             json.decodeFromString<Map<String, CacheEntry>>(text)
         }.getOrDefault(emptyMap())
+        return LinkedHashMap(loaded).also { memoryCache = it }
     }
 
-    private suspend fun saveCache(key: String, payload: String) = cacheMutex.withLock {
-        runCatching {
-            val current = if (cacheFile.exists()) {
-                runCatching { json.decodeFromString<Map<String, CacheEntry>>(cacheFile.readText(Charsets.UTF_8)) }
-                    .getOrDefault(emptyMap())
-            } else {
-                emptyMap()
-            }
-            val updated = current.toMutableMap()
-            updated[key] = CacheEntry(System.currentTimeMillis(), payload)
-            // Keep the cache small: at most 36 entries (12 signs × 3 periods).
-            val trimmed = updated.entries.sortedByDescending { it.value.savedAt }.take(36).associate { it.key to it.value }
-            cacheFile.writeText(json.encodeToString(trimmed), Charsets.UTF_8)
-        }.onFailure { Log.w(TAG, "Could not write horoscope cache", it) }
+    private suspend fun getCacheEntry(key: String): CacheEntry? = cacheMutex.withLock {
+        loadCacheLocked()[key]
+    }
+
+    private suspend fun saveCacheEntry(key: String, payload: String) = cacheMutex.withLock {
+        val map = loadCacheLocked()
+        map.remove(key)
+        map[key] = CacheEntry(nowMs(), payload)
+        val trimmed = map.entries
+            .sortedByDescending { it.value.savedAt }
+            .take(MAX_CACHE_ENTRIES)
+        val next = LinkedHashMap<String, CacheEntry>()
+        trimmed.forEach { next[it.key] = it.value }
+        memoryCache = next
+        writeAtomically(cacheFile, json.encodeToString<Map<String, CacheEntry>>(next))
     }
 
     // ------------------------------------------------------------ translation
 
     /**
      * Translates the reading into the app language. English mode returns the
-     * content unchanged. Sections that fail to translate stay in English.
+     * content unchanged. Sections that fail to translate stay in English; disk
+     * writes are batched once per call.
      */
     suspend fun translateContent(content: HoroscopeContent, languageIsEnglish: Boolean): HoroscopeContent {
-        if (languageIsEnglish) return content.copy(translated = true)
+        if (languageIsEnglish) return content.copy(translated = true, partialTranslation = false)
         val texts = buildList {
             add(content.dateLabel)
             add(content.rashiLine)
@@ -181,18 +188,57 @@ class HoroscopeRepository(
             content.tarotHealth?.let { add(it) }
             content.luckyColour?.let { add(it) }
         }.filter { it.isNotBlank() }.distinct()
-        if (texts.isEmpty()) return content.copy(translated = true)
+        if (texts.isEmpty()) return content.copy(translated = true, partialTranslation = false)
 
-        val semaphore = Semaphore(4)
-        val translatedMap: Map<String, String?> = coroutineScope {
-            texts.map { text ->
-                async(Dispatchers.IO) {
-                    semaphore.withPermit { text to translateText(text) }
+        val newEntries = LinkedHashMap<String, String>()
+        val cacheHits = HashMap<String, String>()
+        translationMutex.withLock {
+            val map = loadTranslationsLocked()
+            texts.forEach { text ->
+                val trimmed = text.trim()
+                val key = cacheKey(trimmed)
+                val hit = map[key]
+                if (hit != null) {
+                    // Refresh LRU order on read.
+                    map.remove(key)
+                    map[key] = hit
+                    cacheHits[text] = hit
                 }
-            }.awaitAll().toMap()
+            }
         }
-        fun tr(value: String?): String? = value?.let { translatedMap[it] ?: it }
-        val anyTranslated = translatedMap.values.any { it != null }
+
+        val pending = texts.filterNot { it in cacheHits }
+        val semaphore = Semaphore(4)
+        val fetchedMap: Map<String, String?> = if (pending.isEmpty()) {
+            emptyMap()
+        } else {
+            coroutineScope {
+                pending.map { text ->
+                    async(ioDispatcher) {
+                        semaphore.withPermit {
+                            val result = translateLongText(text.trim())
+                            text to result
+                        }
+                    }
+                }.awaitAll().toMap()
+            }
+        }
+
+        fetchedMap.forEach { (source, translated) ->
+            if (translated != null) {
+                newEntries[cacheKey(source.trim())] = translated
+            }
+        }
+        if (newEntries.isNotEmpty()) {
+            saveTranslationsBatch(newEntries)
+        }
+
+        val resolved: Map<String, String?> = texts.associateWith { cacheHits[it] ?: fetchedMap[it] }
+        fun tr(value: String?): String? = value?.let { resolved[it] ?: it }
+        val successCount = resolved.values.count { it != null }
+        val allTranslated = successCount == texts.size
+        val partial = successCount in 1 until texts.size
+
         return content.copy(
             dateLabel = tr(content.dateLabel) ?: content.dateLabel,
             rashiLine = tr(content.rashiLine) ?: content.rashiLine,
@@ -203,20 +249,20 @@ class HoroscopeRepository(
             tarotLove = tr(content.tarotLove),
             tarotHealth = tr(content.tarotHealth),
             luckyColour = tr(content.luckyColour),
-            translated = anyTranslated
+            translated = allTranslated,
+            partialTranslation = partial
         )
     }
 
-    private suspend fun translateText(text: String): String? {
-        val trimmed = text.trim()
-        if (trimmed.isEmpty()) return null
-        val key = "$targetLanguage|${sha256(trimmed)}"
-        readTranslationCache()[key]?.let { return it }
-        val translated = translateViaGoogle(trimmed) ?: translateViaMyMemory(trimmed)
-        if (translated != null) {
-            saveTranslation(key, translated)
+    private suspend fun translateLongText(text: String): String? {
+        val chunks = splitForTranslation(text, MAX_CHUNK_CHARS)
+        if (chunks.isEmpty()) return null
+        val translatedChunks = ArrayList<String>(chunks.size)
+        for (chunk in chunks) {
+            val piece = translateViaGoogle(chunk) ?: translateViaMyMemory(chunk) ?: return null
+            translatedChunks.add(piece)
         }
-        return translated
+        return translatedChunks.joinToString(" ").trim().takeIf { it.isNotEmpty() }
     }
 
     private suspend fun translateViaGoogle(text: String): String? {
@@ -224,72 +270,165 @@ class HoroscopeRepository(
         val url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=$targetLanguage&dt=t&q=$encoded"
         repeat(2) { attempt ->
             try {
-                val body = httpGet(url)
-                val array = JSONArray(body)
-                val segments = array.optJSONArray(0) ?: return null
+                val body = httpGetFn(url)
+                val segments = json.parseToJsonElement(body).jsonArray.firstOrNull() as? JsonArray ?: return null
                 val out = StringBuilder()
-                for (i in 0 until segments.length()) {
-                    val segment = segments.optJSONArray(i) ?: continue
-                    val piece = segment.optString(0, "")
+                for (element in segments) {
+                    val segment = element as? JsonArray ?: continue
+                    val piece = segment.firstOrNull()?.jsonPrimitive?.contentOrNull.orEmpty()
                     if (piece.isNotEmpty()) out.append(piece)
                 }
                 val result = out.toString().trim()
                 if (result.isNotEmpty()) return result
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                Log.w(TAG, "Google translate attempt ${attempt + 1} failed", e)
-                if (attempt == 0) delay(700)
+                runCatching { Log.w(TAG, "Google translate attempt ${attempt + 1} failed", e) }
+                if (attempt == 0 && retryDelayMs > 0) delay(retryDelayMs)
             }
         }
         return null
     }
 
-    private suspend fun translateViaMyMemory(text: String): String? {
-        if (text.length > 450) return null
+    private fun translateViaMyMemory(text: String): String? {
+        if (text.length > MAX_CHUNK_CHARS) return null
         return try {
             val encoded = URLEncoder.encode(text, "UTF-8")
             val url = "https://api.mymemory.translated.net/get?q=$encoded&langpair=en|$targetLanguage"
-            val body = httpGet(url)
-            val result = JSONObject(body).optJSONObject("responseData")?.optString("translatedText").orEmpty()
+            val body = httpGetFn(url)
+            val result = json.parseToJsonElement(body)
+                .jsonObject["responseData"]
+                ?.jsonObject?.get("translatedText")
+                ?.jsonPrimitive?.contentOrNull
+                .orEmpty()
             result.takeIf { it.isNotBlank() && !it.startsWith("MYMEMORY WARNING", ignoreCase = true) }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            Log.w(TAG, "MyMemory translate failed", e)
+            runCatching { Log.w(TAG, "MyMemory translate failed", e) }
             null
         }
     }
 
-    private suspend fun readTranslationCache(): Map<String, String> = translationMutex.withLock {
-        runCatching {
+    private fun loadTranslationsLocked(): LinkedHashMap<String, String> {
+        memoryTranslations?.let { return it }
+        val loaded = runCatching {
             if (!translationFile.exists()) return@runCatching emptyMap()
             val text = translationFile.readText(Charsets.UTF_8)
             if (text.isBlank()) return@runCatching emptyMap()
             json.decodeFromString(TranslationCache.serializer(), text).entries
         }.getOrDefault(emptyMap())
+        return LinkedHashMap(loaded).also { memoryTranslations = it }
     }
 
-    private suspend fun saveTranslation(key: String, value: String) = translationMutex.withLock {
-        runCatching {
-            val current = if (translationFile.exists()) {
-                runCatching { json.decodeFromString(TranslationCache.serializer(), translationFile.readText(Charsets.UTF_8)).entries }
-                    .getOrDefault(emptyMap())
-            } else {
-                emptyMap()
-            }
-            val updated = current.toMutableMap()
-            updated[key] = value
-            // Keep the translation cache bounded (newest 400 entries).
-            val trimmed = updated.entries.toList().takeLast(400).associate { it.key to it.value }
-            translationFile.writeText(json.encodeToString(TranslationCache(trimmed)), Charsets.UTF_8)
-        }.onFailure { Log.w(TAG, "Could not write translation cache", it) }
+    private suspend fun saveTranslationsBatch(additions: Map<String, String>) = translationMutex.withLock {
+        val map = loadTranslationsLocked()
+        additions.forEach { (key, value) ->
+            map.remove(key)
+            map[key] = value
+        }
+        while (map.size > MAX_TRANSLATION_ENTRIES) {
+            val oldest = map.entries.first().key
+            map.remove(oldest)
+        }
+        writeAtomically(translationFile, json.encodeToString(TranslationCache(map)))
     }
+
+    private fun writeAtomically(target: File, content: String) {
+        runCatching {
+            target.parentFile?.mkdirs()
+            val tmp = File(target.parentFile, "${target.name}.tmp")
+            tmp.writeText(content, Charsets.UTF_8)
+            if (!tmp.renameTo(target)) {
+                target.writeText(content, Charsets.UTF_8)
+                tmp.delete()
+            }
+        }.onFailure { runCatching { Log.w(TAG, "Could not write ${target.name}", it) } }
+    }
+
+    private fun cacheKey(text: String): String = "$targetLanguage|${sha256(text)}"
 
     private fun sha256(text: String): String {
         val digest = MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8))
         return digest.joinToString("") { "%02x".format(it) }.take(24)
     }
 
-    private companion object {
+    internal companion object {
         const val TAG = "Horoscope"
         const val BASE_URL = "https://kexhost.com/api/astro/"
+        const val MAX_CACHE_ENTRIES = 36
+        const val MAX_TRANSLATION_ENTRIES = 400
+        const val MAX_CHUNK_CHARS = 450
+
+        /**
+         * Splits long paragraphs on sentence boundaries (falling back to spaces, then
+         * hard cuts) so every chunk fits within [maxChars].
+         */
+        fun splitForTranslation(text: String, maxChars: Int = MAX_CHUNK_CHARS): List<String> {
+            val trimmed = text.trim()
+            if (trimmed.isEmpty()) return emptyList()
+            if (trimmed.length <= maxChars) return listOf(trimmed)
+            val sentences = trimmed.split(Regex("(?<=[.!?।])\\s+"))
+            val out = mutableListOf<String>()
+            val current = StringBuilder()
+            fun flush() {
+                if (current.isNotEmpty()) {
+                    out.add(current.toString().trim())
+                    current.setLength(0)
+                }
+            }
+            for (sentence in sentences) {
+                val part = sentence.trim()
+                if (part.isEmpty()) continue
+                if (part.length > maxChars) {
+                    flush()
+                    var start = 0
+                    while (start < part.length) {
+                        val end = (start + maxChars).coerceAtMost(part.length)
+                        val cut = if (end < part.length) {
+                            val space = part.lastIndexOf(' ', end)
+                            if (space > start) space else end
+                        } else {
+                            end
+                        }
+                        out.add(part.substring(start, cut).trim())
+                        start = if (cut < part.length && part[cut] == ' ') cut + 1 else cut
+                    }
+                    continue
+                }
+                if (current.isNotEmpty() && current.length + 1 + part.length > maxChars) {
+                    flush()
+                }
+                if (current.isNotEmpty()) current.append(' ')
+                current.append(part)
+            }
+            flush()
+            return out.filter { it.isNotEmpty() }
+        }
+
+        private fun defaultHttpGet(url: String, userAgent: String): String {
+            val connection = (URL(url).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = 12_000
+                readTimeout = 25_000
+                setRequestProperty("Accept", "application/json")
+                setRequestProperty("User-Agent", userAgent)
+            }
+            try {
+                val code = connection.responseCode
+                val stream = if (code in 200..299) connection.inputStream else connection.errorStream
+                val body = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
+                if (code == 503) throw HoroscopeException(HoroscopeError.NOT_READY)
+                if (code !in 200..299) throw HoroscopeException(HoroscopeError.SERVER)
+                return body
+            } catch (e: HoroscopeException) {
+                throw e
+            } catch (e: IOException) {
+                throw HoroscopeException(HoroscopeError.NETWORK)
+            } finally {
+                connection.disconnect()
+            }
+        }
     }
 }
 

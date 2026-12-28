@@ -1,9 +1,10 @@
 package com.bharatcalendar.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -18,36 +19,40 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bharatcalendar.R
 import com.bharatcalendar.data.local.FestivalEntity
+import com.bharatcalendar.ui.CalendarCoverage
 import com.bharatcalendar.ui.FestivalFilter
 import com.bharatcalendar.ui.FestivalsUiState
 import com.bharatcalendar.ui.components.EmptyStateCard
@@ -56,15 +61,14 @@ import com.bharatcalendar.ui.components.ListSkeleton
 import com.bharatcalendar.ui.copy.AppStrings
 import com.bharatcalendar.ui.copy.Copy
 import com.bharatcalendar.ui.copy.CopyText
-import com.bharatcalendar.R
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
 import java.time.LocalDate
 import java.time.YearMonth
 
 /**
- * Festival index: a printed index page with a ruled search line, text filters and
- * month sections. No chips, no card grid, no decorative pills.
+ * Festival index: a printed index page with a ruled search line, category filters,
+ * a 2026–2028 / All year switcher and month sections.
  */
 @Composable
 fun FestivalsScreen(
@@ -73,7 +77,8 @@ fun FestivalsScreen(
     onFilterChange: (FestivalFilter) -> Unit,
     onOpenFestival: (FestivalEntity) -> Unit,
     onOpenMonth: (YearMonth) -> Unit,
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
+    onYearChange: (Int?) -> Unit = {}
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
@@ -86,6 +91,13 @@ fun FestivalsScreen(
     }
     val hasQuery = state.query.isNotBlank()
     val hasFilter = state.filter != FestivalFilter.ALL
+    val yearLabel = state.selectedYear?.toString() ?: strings.text(strings.copy.allYears)
+
+    LaunchedEffect(state.query, state.filter, state.selectedYear) {
+        if (listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0) {
+            listState.scrollToItem(0)
+        }
+    }
 
     Column(modifier = Modifier.fillMaxSize()) {
         SearchLine(
@@ -98,8 +110,16 @@ fun FestivalsScreen(
             onFilterChange = onFilterChange,
             modifier = Modifier.padding(horizontal = 10.dp)
         )
+        YearSelectorRow(
+            selectedYear = state.selectedYear,
+            onYearChange = onYearChange,
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
+        )
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 7.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 4.dp)
+                .semantics { liveRegion = LiveRegionMode.Polite },
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (!state.loading && state.error == null) {
@@ -111,8 +131,8 @@ fun FestivalsScreen(
             }
             Spacer(Modifier.weight(1f))
             Text(
-                text = "2027",
-                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.4.sp),
+                text = yearLabel,
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.2.sp),
                 color = scheme.onSurfaceVariant
             )
         }
@@ -136,6 +156,7 @@ fun FestivalsScreen(
                 actionLabel = when {
                     hasQuery -> strings.copy.clearSearch
                     hasFilter -> strings.copy.filterAll
+                    state.selectedYear != null -> strings.copy.allYears
                     else -> null
                 },
                 onAction = when {
@@ -144,9 +165,12 @@ fun FestivalsScreen(
                         if (hasFilter) onFilterChange(FestivalFilter.ALL)
                     })
                     hasFilter -> ({ onFilterChange(FestivalFilter.ALL) })
+                    state.selectedYear != null -> ({ onYearChange(null) })
                     else -> null
                 },
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier
+                    .padding(16.dp)
+                    .semantics { liveRegion = LiveRegionMode.Polite }
             )
             else -> LazyColumn(
                 state = listState,
@@ -174,6 +198,56 @@ fun FestivalsScreen(
 }
 
 @Composable
+private fun YearSelectorRow(
+    selectedYear: Int?,
+    onYearChange: (Int?) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val strings = LocalAppStrings.current
+    val scheme = MaterialTheme.colorScheme
+    val accents = LocalCalendarAccents.current
+    val options: List<Int?> = remember { CalendarCoverage.years + listOf<Int?>(null) }
+    Row(
+        modifier = modifier.fillMaxWidth().selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        options.forEach { year ->
+            val selected = year == selectedYear
+            val label = year?.toString() ?: strings.text(strings.copy.allYears)
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .clip(RoundedCornerShape(4.dp))
+                    .background(if (selected) accents.masthead else scheme.surfaceContainerLow)
+                    .border(
+                        width = 1.dp,
+                        color = if (selected) accents.masthead else accents.rule,
+                        shape = RoundedCornerShape(4.dp)
+                    )
+                    .selectable(
+                        selected = selected,
+                        role = Role.Tab,
+                        onClick = { onYearChange(year) }
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                    ),
+                    color = if (selected) accents.onMasthead else scheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun SearchLine(
     query: String,
     onQueryChange: (String) -> Unit,
@@ -184,7 +258,7 @@ private fun SearchLine(
     val accents = LocalCalendarAccents.current
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
@@ -220,10 +294,10 @@ private fun SearchLine(
             if (query.isNotEmpty()) {
                 IconButton(
                     onClick = { onQueryChange("") },
-                    modifier = Modifier.size(40.dp)
+                    modifier = Modifier.size(48.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Close,
+                        painter = painterResource(id = R.drawable.ic_close),
                         contentDescription = strings.text(strings.copy.clearSearch),
                         tint = scheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp)
@@ -231,7 +305,6 @@ private fun SearchLine(
                 }
             }
         }
-        Spacer(Modifier.height(6.dp))
         HorizontalDivider(
             color = if (query.isNotEmpty()) accents.red else accents.ruleStrong,
             thickness = 1.dp
@@ -329,7 +402,7 @@ private fun MonthSectionHeader(
             )
             Spacer(Modifier.width(2.dp))
             Icon(
-                imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                painter = painterResource(id = R.drawable.ic_chevron_right_art),
                 contentDescription = null,
                 tint = accents.red,
                 modifier = Modifier.size(16.dp)
@@ -418,7 +491,7 @@ private fun FestivalIndexRow(
             }
         }
         Icon(
-            imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+            painter = painterResource(id = R.drawable.ic_chevron_right_art),
             contentDescription = null,
             tint = accents.ruleStrong,
             modifier = Modifier.size(16.dp).padding(top = 2.dp)
@@ -426,4 +499,3 @@ private fun FestivalIndexRow(
     }
     HorizontalDivider(color = accents.rule, thickness = 0.6.dp)
 }
-

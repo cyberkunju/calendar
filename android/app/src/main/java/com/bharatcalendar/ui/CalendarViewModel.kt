@@ -8,10 +8,10 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.bharatcalendar.AppContainer
 import com.bharatcalendar.BharatCalendarApplication
 import com.bharatcalendar.data.local.DayEntity
 import com.bharatcalendar.data.local.FestivalEntity
+import com.bharatcalendar.data.local.SourceEntity
 import com.bharatcalendar.model.AppLanguageMode
 import com.bharatcalendar.model.AppSettings
 import com.bharatcalendar.model.DatasetInfo
@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
@@ -54,6 +55,7 @@ enum class FestivalFilter(val labelKey: String) {
 object CalendarCoverage {
     val start: LocalDate = LocalDate.of(2026, 1, 1)
     val end: LocalDate = LocalDate.of(2028, 12, 31)
+    val years: List<Int> = (start.year..end.year).toList()
     val minMonth: YearMonth = YearMonth.from(start)
     val maxMonth: YearMonth = YearMonth.from(end)
 
@@ -85,6 +87,8 @@ data class FestivalsUiState(
     val visibleFestivals: List<FestivalEntity> = emptyList(),
     val query: String = "",
     val filter: FestivalFilter = FestivalFilter.ALL,
+    /** Gregorian year filter (2026, 2027, 2028), or null for all coverage years. */
+    val selectedYear: Int? = DEFAULT_FESTIVAL_YEAR,
     val loading: Boolean = true,
     val error: String? = null
 )
@@ -94,6 +98,11 @@ data class DayDetailUiState(
     val day: DayEntity?,
     val festivals: List<FestivalEntity>,
     val isFavorite: Boolean,
+    val error: String? = null
+)
+
+private data class DatasetInfoState(
+    val info: DatasetInfo? = null,
     val error: String? = null
 )
 
@@ -121,6 +130,9 @@ private data class DayPayload(
     val error: String? = null
 )
 
+private const val DEFAULT_FESTIVAL_YEAR = 2027
+private const val ALL_YEARS_SENTINEL = -1
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class CalendarViewModel(
     private val repository: com.bharatcalendar.data.CalendarRepository,
@@ -128,7 +140,25 @@ class CalendarViewModel(
     private val savedStateHandle: SavedStateHandle = SavedStateHandle()
 ) : ViewModel() {
 
-    val settings: StateFlow<AppSettings> = settingsRepository.settings
+    private val _rawSettings: StateFlow<AppSettings?> = settingsRepository.settings
+        .map<AppSettings, AppSettings?> { it }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = null
+        )
+
+    /** False until DataStore emits its first snapshot (prevents theme/language flash). */
+    val settingsLoaded: StateFlow<Boolean> = _rawSettings
+        .map { it != null }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = false
+        )
+
+    val settings: StateFlow<AppSettings> = _rawSettings
+        .filterNotNull()
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
@@ -156,6 +186,18 @@ class CalendarViewModel(
     )
     val festivalFilter: StateFlow<FestivalFilter> = _festivalFilter.asStateFlow()
 
+    private val _festivalYear = MutableStateFlow(
+        savedStateHandle.get<Int>(KEY_FESTIVAL_YEAR).let { saved ->
+            when {
+                saved == null -> DEFAULT_FESTIVAL_YEAR
+                saved == ALL_YEARS_SENTINEL -> null
+                saved in CalendarCoverage.years -> saved
+                else -> DEFAULT_FESTIVAL_YEAR
+            }
+        }
+    )
+    val festivalYear: StateFlow<Int?> = _festivalYear.asStateFlow()
+
     private val _detailDate = MutableStateFlow(
         savedStateHandle.get<Long>(KEY_DETAIL)
             ?.takeIf { it >= 0 }
@@ -165,7 +207,9 @@ class CalendarViewModel(
     val detailDate: StateFlow<LocalDate?> = _detailDate.asStateFlow()
 
     /** True while the user is "following today" (initial state or after Go to today). */
-    private var followingToday = true
+    private val _followingToday = MutableStateFlow(
+        savedStateHandle.get<Boolean>(KEY_FOLLOWING_TODAY) ?: true
+    )
 
     private val _globalError = MutableStateFlow<String?>(null)
     private val _reloadTick = MutableStateFlow(0)
@@ -176,7 +220,13 @@ class CalendarViewModel(
         viewModelScope.launch { _festivalQuery.collect { savedStateHandle[KEY_QUERY] = it } }
         viewModelScope.launch { _festivalFilter.collect { savedStateHandle[KEY_FILTER] = it.name } }
         viewModelScope.launch {
+            _festivalYear.collect { savedStateHandle[KEY_FESTIVAL_YEAR] = it ?: ALL_YEARS_SENTINEL }
+        }
+        viewModelScope.launch {
             _detailDate.collect { savedStateHandle[KEY_DETAIL] = it?.toEpochDay() ?: -1L }
+        }
+        viewModelScope.launch {
+            _followingToday.collect { savedStateHandle[KEY_FOLLOWING_TODAY] = it }
         }
     }
 
@@ -242,12 +292,7 @@ class CalendarViewModel(
     private val allFestivals: Flow<FestivalsPayload> =
         _reloadTick.flatMapLatest {
             repository.observeAllFestivals()
-                // This product is the 2027 edition. The Festivals destination is the
-                // curated 2027 list; 2026/2028 observances still appear in day details
-                // when the user browses those months.
-                .map { festivals ->
-                    FestivalsPayload(festivals.filter { it.date.startsWith("2027-") })
-                }
+                .map { festivals -> FestivalsPayload(festivals) }
                 .catch { throwable ->
                     emit(FestivalsPayload(error = throwable.userMessage("Festivals could not be loaded")))
                 }
@@ -256,12 +301,15 @@ class CalendarViewModel(
     val festivalsState: StateFlow<FestivalsUiState> = combine(
         allFestivals,
         _festivalQuery,
-        _festivalFilter
-    ) { payload, query, filter ->
+        _festivalFilter,
+        _festivalYear
+    ) { payload, query, filter, selectedYear ->
         val normalized = normalizeForSearch(query)
         val festivals = payload.festivals.orEmpty()
+        val yearPrefix = selectedYear?.let { "$it-" }
         val filtered = festivals
             .asSequence()
+            .filter { festival -> yearPrefix == null || festival.date.startsWith(yearPrefix) }
             .filter { festival ->
                 normalized.isEmpty() ||
                     normalizeForSearch(festival.nameNative).contains(normalized) ||
@@ -283,6 +331,7 @@ class CalendarViewModel(
             visibleFestivals = filtered,
             query = query,
             filter = filter,
+            selectedYear = selectedYear,
             loading = payload.festivals == null && payload.error == null,
             error = payload.error
         )
@@ -299,10 +348,13 @@ class CalendarViewModel(
             if (date == null) {
                 flowOf(null)
             } else {
-                repository.observeDay(date)
-                    .map { DayPayload(date, details = it) }
-                    .catch { throwable ->
-                        emit(DayPayload(date, error = throwable.userMessage("Day details could not be loaded")))
+                combine(_reloadTick, flowOf(date)) { _, d -> d }
+                    .flatMapLatest { target ->
+                        repository.observeDay(target)
+                            .map { DayPayload(target, details = it) }
+                            .catch { throwable ->
+                                emit(DayPayload(target, error = throwable.userMessage("Day details could not be loaded")))
+                            }
                     }
             }
         },
@@ -324,29 +376,43 @@ class CalendarViewModel(
 
     // ------------------------------------------------------------- dataset info
 
-    private val datasetInfoPayload: Flow<Pair<DatasetInfo?, String?>> =
+    // Single shared StateFlow so repository.datasetInfo() is invoked once per reload.
+    private val datasetInfoState: StateFlow<DatasetInfoState> =
         _reloadTick.flatMapLatest {
-            flow<DatasetInfo?> { emit(repository.datasetInfo()) }
-                .map { info -> Pair<DatasetInfo?, String?>(info, null) }
+            flow { emit(DatasetInfoState(info = repository.datasetInfo())) }
                 .catch { throwable ->
-                    emit(null to throwable.userMessage("Dataset information is unavailable"))
+                    emit(DatasetInfoState(error = throwable.userMessage("Dataset information is unavailable")))
                 }
-        }
+        }.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = DatasetInfoState()
+        )
 
-    val datasetInfo: StateFlow<DatasetInfo?> = datasetInfoPayload
-        .map { it.first }
+    val datasetInfo: StateFlow<DatasetInfo?> = datasetInfoState
+        .map { it.info }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = null
         )
 
-    val datasetInfoError: StateFlow<String?> = datasetInfoPayload
-        .map { it.second }
+    val datasetInfoError: StateFlow<String?> = datasetInfoState
+        .map { it.error }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = null
+        )
+
+    val sources: StateFlow<List<SourceEntity>> =
+        _reloadTick.flatMapLatest {
+            repository.observeAllSources()
+                .catch { emit(emptyList()) }
+        }.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList()
         )
 
     val globalError: StateFlow<String?> = _globalError.asStateFlow()
@@ -354,17 +420,17 @@ class CalendarViewModel(
     // ------------------------------------------------------------- navigation
 
     fun previousMonth() {
-        followingToday = false
+        _followingToday.value = false
         _month.update { CalendarCoverage.clampMonth(it.minusMonths(1)) }
     }
 
     fun nextMonth() {
-        followingToday = false
+        _followingToday.value = false
         _month.update { CalendarCoverage.clampMonth(it.plusMonths(1)) }
     }
 
     fun showMonth(target: YearMonth) {
-        followingToday = false
+        _followingToday.value = false
         _month.value = CalendarCoverage.clampMonth(target)
     }
 
@@ -372,20 +438,20 @@ class CalendarViewModel(
         val now = LocalDate.now()
         _today.value = now
         _month.value = CalendarCoverage.clampMonth(YearMonth.from(now))
-        followingToday = true
+        _followingToday.value = true
     }
 
     /**
-     * Called on ON_RESUME. Only advances the displayed month when the user was
-     * following today and the month they were looking at was the previous "today"
-     * month. Never hijacks deliberate browsing of an earlier month.
+     * Called on ON_RESUME and midnight ticks. Only advances the displayed month when
+     * the user was following today and looking at the previous "today" month. Never
+     * hijacks deliberate browsing of another month.
      */
     fun refreshToday() {
         val now = LocalDate.now()
         val previousToday = _today.value
         if (now == previousToday) return
         _today.value = now
-        if (followingToday && _month.value == YearMonth.from(previousToday)) {
+        if (_followingToday.value && _month.value == YearMonth.from(previousToday)) {
             _month.value = CalendarCoverage.clampMonth(YearMonth.from(now))
         }
     }
@@ -405,6 +471,10 @@ class CalendarViewModel(
 
     fun setFestivalFilter(filter: FestivalFilter) {
         _festivalFilter.value = filter
+    }
+
+    fun setFestivalYear(year: Int?) {
+        _festivalYear.value = year?.takeIf { it in CalendarCoverage.years }
     }
 
     // ---------------------------------------------------------------- actions
@@ -454,7 +524,9 @@ class CalendarViewModel(
         private const val KEY_MONTH = "calendar.month"
         private const val KEY_QUERY = "festivals.query"
         private const val KEY_FILTER = "festivals.filter"
+        private const val KEY_FESTIVAL_YEAR = "festivals.year"
         private const val KEY_DETAIL = "day.detail"
+        private const val KEY_FOLLOWING_TODAY = "calendar.following_today"
         private const val SAVE_ERROR = "Could not save your change. Please try again."
 
         /** NFC, joiner-insensitive, whitespace-collapsed, case-folded search key. */

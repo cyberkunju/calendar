@@ -1,7 +1,6 @@
 package com.bharatcalendar.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,11 +13,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -28,95 +23,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bharatcalendar.R
 import com.bharatcalendar.model.AppLanguageMode
 import com.bharatcalendar.ui.TodayUiState
 import com.bharatcalendar.ui.copy.CopyText
-import com.bharatcalendar.R
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
 import java.time.YearMonth
-
-/**
- * Compact today line at the top of the month page: one row that opens the Today
- * page. Flat tinted strip, not a floating card.
- */
-@Composable
-fun TodayBar(
-    todayState: TodayUiState,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val strings = LocalAppStrings.current
-    val scheme = MaterialTheme.colorScheme
-    val accents = LocalCalendarAccents.current
-    val day = todayState.day
-    val traditional = strings.traditionalDateCopy(day)
-
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable(
-                onClickLabel = strings.text(strings.copy.viewToday),
-                role = Role.Button,
-                onClick = onClick
-            )
-            .background(scheme.surfaceContainerLow)
-            .padding(start = 14.dp, end = 8.dp, top = 5.dp, bottom = 5.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Box(Modifier.size(7.dp).background(accents.red, CircleShape))
-        Spacer(Modifier.width(6.dp))
-        Text(
-            text = strings.text(strings.copy.navToday).uppercase(),
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.0.sp,
-                fontSize = 11.sp,
-                lineHeight = 14.sp
-            ),
-            color = accents.red,
-            maxLines = 1
-        )
-        Spacer(Modifier.width(8.dp))
-        if (todayState.loading) {
-            SkeletonLine(widthFraction = 0.5f, height = 14.dp)
-            Spacer(Modifier.weight(1f))
-        } else {
-            val dateText = buildString {
-                append(strings.text(strings.gregorianDateCopy(todayState.date)))
-                if (traditional != null) {
-                    append(" · ")
-                    append(strings.text(traditional))
-                }
-            }
-            Text(
-                text = dateText,
-                modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.bodySmall.copy(
-                    fontWeight = FontWeight.Medium,
-                    fontSize = 13.sp,
-                    lineHeight = 17.sp
-                ),
-                color = scheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-        Icon(
-            imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
-            contentDescription = null,
-            tint = accents.red,
-            modifier = Modifier.size(18.dp)
-        )
-    }
-}
 
 /**
  * Large day hero for the Today page. Vermilion numeral, month and weekday, with the
@@ -299,7 +219,7 @@ fun MonthHeader(
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .heightIn(min = 46.dp)
+                    .heightIn(min = 48.dp)
                     .clickable(
                         onClickLabel = strings.text(strings.copy.chooseMonthYear),
                         role = Role.Button,
@@ -329,8 +249,8 @@ fun MonthHeader(
                         text = strings.englishMonth(month.monthValue).uppercase(),
                         style = MaterialTheme.typography.labelSmall.copy(
                             letterSpacing = 1.6.sp,
-                            fontSize = 10.sp,
-                            lineHeight = 12.sp
+                            fontSize = 11.sp,
+                            lineHeight = 13.sp
                         ),
                         color = accents.red,
                         textAlign = TextAlign.Center,
@@ -360,7 +280,7 @@ private fun TodayPill(onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .padding(end = 2.dp)
-            .heightIn(min = 44.dp)
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(50))
             .background(accents.holidayWash)
             .clickable(role = Role.Button, onClick = onClick)

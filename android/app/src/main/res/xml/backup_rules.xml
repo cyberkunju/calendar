@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
-    <include domain="database" path="calendar.db" />
+    <!-- Only user-owned DataStore preferences/favourites are backed up.
+         calendar.db is derived from the bundled asset and rebuilt automatically. -->
     <include domain="file" path="datastore/" />
 </full-backup-content>

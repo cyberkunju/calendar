@@ -19,22 +19,28 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bharatcalendar.BuildConfig
 import com.bharatcalendar.R
+import com.bharatcalendar.data.local.SourceEntity
 import com.bharatcalendar.model.AppLanguageMode
 import com.bharatcalendar.model.AppSettings
 import com.bharatcalendar.model.DatasetInfo
@@ -49,11 +55,10 @@ import com.bharatcalendar.ui.copy.Copy
 import com.bharatcalendar.ui.copy.CopyText
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
-import java.util.Locale
 
 /**
- * Colophon/settings page: printed form controls, ruled dataset facts, no cards.
- * Only controls that actually work are shown.
+ * Colophon/settings page: printed form controls, ruled dataset facts and optional
+ * expandable source registry. Only controls that actually work are shown.
  */
 @Composable
 fun SettingsScreen(
@@ -63,11 +68,14 @@ fun SettingsScreen(
     onThemeModeChange: (ThemeMode) -> Unit,
     onTextSizeChange: (TextSizeOption) -> Unit,
     datasetInfoError: String? = null,
+    sources: List<SourceEntity> = emptyList(),
     onRetry: () -> Unit = {}
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
     val accents = LocalCalendarAccents.current
+    var sourcesExpanded by rememberSaveable { mutableStateOf(false) }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -175,6 +183,72 @@ fun SettingsScreen(
             )
         }
 
+        if (sources.isNotEmpty()) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                PrintSectionTitle(strings.copy.sourcesSection)
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = strings.sourceCountLabel(sources.size),
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = scheme.onSurfaceVariant
+                    )
+                    TextButton(
+                        onClick = { sourcesExpanded = !sourcesExpanded },
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    ) {
+                        Text(
+                            text = strings.text(
+                                if (sourcesExpanded) strings.copy.hideSources else strings.copy.showSources
+                            ),
+                            color = accents.red
+                        )
+                    }
+                }
+                if (sourcesExpanded) {
+                    sources.forEachIndexed { index, source ->
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 6.dp)
+                        ) {
+                            Text(
+                                text = source.title,
+                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                                color = scheme.onSurface
+                            )
+                            Text(
+                                text = "${source.publisher} · ${source.accessedOn}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = accents.red
+                            )
+                            if (source.url.isNotBlank()) {
+                                Text(
+                                    text = source.url,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = scheme.onSurfaceVariant
+                                )
+                            }
+                            source.notes?.takeIf { it.isNotBlank() }?.let { note ->
+                                Text(
+                                    text = note,
+                                    modifier = Modifier.padding(top = 2.dp),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = scheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                        if (index < sources.lastIndex) {
+                            HorizontalDivider(color = accents.rule, thickness = 0.6.dp)
+                        }
+                    }
+                }
+            }
+        }
+
         PrintSectionTitle(strings.copy.aboutSection)
         Column(
             modifier = Modifier.padding(vertical = 8.dp),
@@ -218,8 +292,8 @@ fun SettingsScreen(
                 color = accents.red
             )
             Text(
-                text = "MILESTONE 1 · OFFLINE EDITION",
-                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.2.sp),
+                text = "v${BuildConfig.VERSION_NAME} · ${strings.text(strings.copy.editionLabel)}",
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.4.sp),
                 color = scheme.onSurfaceVariant
             )
         }
@@ -231,8 +305,6 @@ private fun SettingsSection(
     title: Copy,
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
-    val strings = LocalAppStrings.current
-    val scheme = MaterialTheme.colorScheme
     Column(modifier = Modifier.fillMaxWidth()) {
         PrintSectionTitle(title)
         Column(
@@ -251,7 +323,6 @@ private fun ChoiceRow(
     onClick: () -> Unit,
     showDivider: Boolean = true
 ) {
-    val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
     val accents = LocalCalendarAccents.current
     Column(modifier = Modifier.fillMaxWidth()) {
@@ -286,7 +357,7 @@ private fun ChoiceRow(
             ) {
                 if (selected) {
                     Icon(
-                        imageVector = Icons.Filled.Check,
+                        painter = painterResource(id = R.drawable.ic_check),
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.size(14.dp)

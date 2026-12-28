@@ -11,9 +11,9 @@ import com.bharatcalendar.model.RegionConfig
 /**
  * Print-almanac palette.
  *
- * The product is a paper calendar, not a dashboard: warm stock, black ink, one
- * vermilion accent and a restrained ochre secondary. All colour is flat; there are
- * no gradients, glass surfaces or decorative tints. Text roles are contrast-checked
+ * The product is a crisp white calendar sheet with black ink, one regional red
+ * accent and a restrained ochre secondary. All colour is flat; there are no
+ * gradients, glass surfaces or decorative tints. Text roles are contrast-checked
  * by [readableOn], so regional accent changes cannot create unreadable text.
  */
 object CalendarPalette {

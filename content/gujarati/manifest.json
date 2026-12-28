@@ -1,9 +1,9 @@
 {
-  "datasetId": "gujarati-2027.3",
+  "datasetId": "gujarati-2027.4",
   "region": "gujarati",
   "schemaVersion": 1,
-  "generatorVersion": "1.2.0",
-  "generatedAt": "2026-12-25T05:28:14+05:30",
+  "generatorVersion": "1.2.1",
+  "generatedAt": "2026-12-28T15:28:56+05:30",
   "coverage": {
     "start": "2026-01-01",
     "end": "2028-12-31",
@@ -30,8 +30,8 @@
     {
       "kind": "json",
       "path": "calendar-2027.json",
-      "bytes": 1328166,
-      "sha256": "c42dce71ae242e9db313eb0732349e72440c390f6354af14b86cd813f224cc8e"
+      "bytes": 1329828,
+      "sha256": "311333aaf543466d203b470889db6eb23461baebcabe619f7f2d74d2b679f068"
     },
     {
       "kind": "days_csv",
@@ -42,14 +42,14 @@
     {
       "kind": "festivals_csv",
       "path": "festivals.csv",
-      "bytes": 23356,
-      "sha256": "07c7bee55ad7bd155b0164b2764d8cd2468440c2044af6b4124210749c34ec03"
+      "bytes": 25072,
+      "sha256": "fe3f0de1c9e15917b7de6dd38cf22aec246047ce3cbbc1fbfa35627a869ef060"
     },
     {
       "kind": "sqlite",
       "path": "calendar-2027.sqlite",
-      "bytes": 626688,
-      "sha256": "36daf2b85393b148512c71bfcfed40c445cdca63b5dafaa623f57bf49b2898d0"
+      "bytes": 630784,
+      "sha256": "866655b25f208d1e29fe5f8f6482d008050d3de75473603c9bb01145079c704b"
     }
   ],
   "notes": [

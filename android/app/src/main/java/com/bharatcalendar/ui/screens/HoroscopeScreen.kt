@@ -2,10 +2,11 @@ package com.bharatcalendar.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,14 +33,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bharatcalendar.data.horoscope.HoroscopeContent
+import com.bharatcalendar.data.horoscope.HoroscopeError
 import com.bharatcalendar.data.horoscope.HoroscopePeriod
 import com.bharatcalendar.data.horoscope.RashiSign
 import com.bharatcalendar.model.AppLanguageMode
@@ -82,7 +86,7 @@ fun HoroscopeScreen(
             color = accents.red
         )
         LazyRow(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().selectableGroup(),
             contentPadding = PaddingValues(horizontal = 14.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
@@ -148,7 +152,7 @@ fun HoroscopeScreen(
             state.loading -> HoroscopeSkeleton()
             state.error != null -> ErrorCard(
                 title = strings.copy.horoscopeErrorTitle,
-                body = strings.copy.horoscopeErrorBody,
+                body = errorBody(state.error, strings.copy),
                 technicalDetail = null,
                 onRetry = onRetry,
                 modifier = Modifier.padding(14.dp)
@@ -161,6 +165,13 @@ fun HoroscopeScreen(
             )
         }
     }
+}
+
+private fun errorBody(error: HoroscopeError, copy: AppCopy): Copy = when (error) {
+    HoroscopeError.NETWORK -> copy.horoscopeErrorBody
+    HoroscopeError.SERVER -> copy.horoscopeErrorServer
+    HoroscopeError.NOT_READY -> copy.horoscopeErrorNotReady
+    HoroscopeError.PARSE -> copy.horoscopeErrorParse
 }
 
 @Composable
@@ -176,7 +187,7 @@ private fun RashiChip(
     val label = if (strings.mode == AppLanguageMode.ENGLISH) sign.englishName else sign.nativeName(regionId)
     Box(
         modifier = Modifier
-            .heightIn(min = 44.dp)
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(50))
             .background(if (selected) accents.masthead else scheme.surfaceContainerLow)
             .border(
@@ -213,6 +224,7 @@ private fun RashiChip(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun HoroscopeContentColumn(
     content: HoroscopeContent,
@@ -237,8 +249,8 @@ private fun HoroscopeContentColumn(
             .padding(horizontal = 16.dp)
             .padding(top = 10.dp, bottom = 28.dp)
     ) {
-        // Heading: the rashi's own zodiac glyph (large, in the old emblem's spot)
-        // + native rashi name + date label.
+        // Heading: the rashi's own zodiac glyph (large, optically centred) +
+        // native rashi name + date label (wraps cleanly on narrow screens).
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = Modifier.size(54.dp),
@@ -246,9 +258,6 @@ private fun HoroscopeContentColumn(
             ) {
                 Text(
                     text = content.sign.glyph,
-                    // Optical centring: measured on-device, the glyph ink sits ~3 dp
-                    // below the centre of the two-line heading, so lift it to sit
-                    // visually centred between the name line and the rashi line.
                     modifier = Modifier.offset(y = (-1.5).dp),
                     style = MaterialTheme.typography.headlineLarge.copy(
                         fontSize = 46.sp,
@@ -260,7 +269,10 @@ private fun HoroscopeContentColumn(
             }
             Spacer(Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.Bottom) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    itemVerticalAlignment = Alignment.Bottom
+                ) {
                     Text(
                         text = rashiName,
                         style = MaterialTheme.typography.headlineMedium.copy(
@@ -268,16 +280,18 @@ private fun HoroscopeContentColumn(
                             fontWeight = FontWeight.Bold
                         ),
                         color = scheme.onSurface,
-                        maxLines = 1
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = content.dateLabel,
-                        modifier = Modifier.padding(bottom = 4.dp),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = accents.red,
-                        maxLines = 2
-                    )
+                    if (content.dateLabel.isNotBlank()) {
+                        Text(
+                            text = content.dateLabel,
+                            modifier = Modifier.padding(bottom = 4.dp),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = accents.red,
+                            maxLines = 2
+                        )
+                    }
                 }
                 if (content.rashiLine.isNotBlank()) {
                     Text(
@@ -304,6 +318,13 @@ private fun HoroscopeContentColumn(
                     color = accents.red
                 )
             }
+        } else if (!isEnglish && content.partialTranslation) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = strings.text(strings.copy.horoscopePartialTranslation),
+                style = MaterialTheme.typography.labelSmall,
+                color = accents.red
+            )
         } else if (!isEnglish && !content.translated) {
             Spacer(Modifier.height(8.dp))
             Text(
@@ -384,9 +405,14 @@ private fun HoroscopeContentColumn(
         Spacer(Modifier.height(16.dp))
         HorizontalDivider(color = accents.rule, thickness = 0.7.dp)
         Spacer(Modifier.height(6.dp))
+        val sourceCopy = if (!isEnglish && (content.translated || content.partialTranslation)) {
+            strings.copy.horoscopeSource
+        } else {
+            strings.copy.horoscopeSourceEnglish
+        }
         Text(
             text = buildString {
-                append(strings.text(strings.copy.horoscopeSource))
+                append(strings.text(sourceCopy))
                 if (content.offline) {
                     append(" · ")
                     append(strings.text(strings.copy.horoscopeOffline))
@@ -438,7 +464,7 @@ private fun GlanceChip(label: String, value: String, modifier: Modifier = Modifi
             style = MaterialTheme.typography.labelSmall.copy(
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.8.sp,
-                fontSize = 10.sp
+                fontSize = 11.sp
             ),
             color = accents.red
         )
@@ -452,11 +478,15 @@ private fun GlanceChip(label: String, value: String, modifier: Modifier = Modifi
 
 @Composable
 private fun HoroscopeSkeleton() {
-    val scheme = MaterialTheme.colorScheme
+    val strings = LocalAppStrings.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(horizontal = 16.dp, vertical = 14.dp)
+            .semantics {
+                contentDescription = strings.text(strings.copy.horoscopeLoading)
+                liveRegion = LiveRegionMode.Polite
+            },
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         SkeletonLine(widthFraction = 0.45f, height = 26.dp)
@@ -470,8 +500,6 @@ private fun HoroscopeSkeleton() {
             Spacer(Modifier.height(4.dp))
         }
     }
-    @Suppress("UNUSED_VARIABLE")
-    val unused = scheme
 }
 
 private fun sectionTitle(key: String, copy: AppCopy): Copy = when (key) {
