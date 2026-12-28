@@ -1,4 +1,4 @@
-# Verification record — v2.1.3 (2026-12-28)
+# Verification record — v2.1.3 (2026-12-29)
 
 Environment: Windows 11, AMD Ryzen 7 7840HS, JDK 21.0.13, Android SDK 36
 (platform `android-36`, build-tools `36.0.0`), AGP 8.13.2, Gradle 8.13,
@@ -11,16 +11,16 @@ $env:PYTHONPATH="$PWD\.pylibs;$PWD\calendar-pipeline"
 python -m pytest tests/pipeline -q
 ```
 
-Result: **162 passed, 0 failed, 7 warnings in 40 s**. Warnings are a Skyfield
+Result: **178 passed, 0 failed, 9 warnings in 40 s**. Warnings are a Skyfield
 NumPy 2.5 deprecation inside the astronomy library, not our code (plus one dash
 pytest plugin warning in the host environment).
 
-Datasets (revision `.4`, generator 1.2.1):
+Datasets (revision `.5`, generator 1.2.2):
 
 | Region | Days | Festivals | Sources | Coverage | Verification |
 |---|---:|---:|---:|---|---|
-| Malayalam | 1,096 | 76 | 43 | 2026-01-01..2028-12-31 | calculated-and-cross-checked |
-| Gujarati | 1,096 | 93 | 43 | 2026-01-01..2028-12-31 | calculated-and-cross-checked |
+| Malayalam | 1,096 | 76 | 47 | 2026-01-01..2028-12-31 | calculated-and-cross-checked |
+| Gujarati | 1,096 | 93 | 47 | 2026-01-01..2028-12-31 | calculated-and-cross-checked |
 
 Independent contract validation (`tools/validate_seed.py --full`): both PASS,
 including contiguous days, native-script presence, festival→source integrity,
@@ -48,10 +48,12 @@ Robolectric imports the **real APK assets** into an in-memory Room database:
 | Flavour | Test class | Tests | Result |
 |---|---|---:|---|
 | Malayalam | CalendarDataRobolectricTest | 11 | PASS |
+| Malayalam | HoroscopeBehaviourTest | 5 | PASS |
 | Malayalam | HoroscopeRepositoryTest | 6 | PASS |
 | Malayalam | HoroscopeViewModelTest | 2 | PASS |
 | Malayalam | ScreenshotTest | 7 | PASS |
 | Gujarati | CalendarDataRobolectricTest | 11 | PASS |
+| Gujarati | HoroscopeBehaviourTest | 5 | PASS |
 | Gujarati | HoroscopeRepositoryTest | 6 | PASS |
 | Gujarati | HoroscopeViewModelTest | 2 | PASS |
 | Gujarati | ScreenshotTest | 7 | PASS |
@@ -89,8 +91,8 @@ is part of the review gate.
 
 - Lint: **0 errors, 21 warnings** in both flavours (20 dependency-version advisories + 1 `ObsoleteSdkInt` on `mipmap-anydpi-v26`, required by AGP for adaptive icons).
 - Both release builds succeed with R8 and resource shrinking.
-- Unsigned v2.1.3 release APK size: **1,912,257 bytes** (Malayalam) /
-  **1,933,277 bytes** (Gujarati), including the updated `.4` dataset, Noto Serif
+- Unsigned v2.1.3 release APK size: **1,966,065 bytes** (Malayalam) /
+  **1,971,173 bytes** (Gujarati), including the `.5` dataset, Noto Serif
   regional font, custom illustrated icons and replacement core vectors (no
   `material-icons-extended`). Screenshots do not ship. Not yet signed or tagged.
 - Debug APK: ≈20 MB.
@@ -130,6 +132,22 @@ is part of the review gate.
 - **Tests:** fixed `മേശ രാശി` → `മേടം രാശി` in `ScreenshotTest.kt`; added
   `HoroscopeRepositoryTest` (6), `HoroscopeViewModelTest` (2), and 2 new checks in
   `CalendarDataRobolectricTest` (11). Total: 26 tests per flavour (52), all passing.
+
+## 5h. v2.1.3 — data and UI pass (2026-12-29)
+
+- **Data (`.5`, generator 1.2.2):** festival rules and holiday flags corrected
+  against the Gujarat and Kerala government holiday lists; native descriptions
+  added; review-needed rows carry the other date in `altDate`.
+- **Month grid:** names shrink or wrap between words, whole lines drop when a cell
+  is full, and landscape, short screens and large text scroll the page.
+- **Text size:** dialogs and sheets keep the in-app text size.
+- **Language:** review-needed days explain the alternate date in the reader's
+  language; research notes are no longer shown.
+- **Schema v4:** adds `festival.altDate`. Room reseeds from the bundled data on
+  upgrade. Favourites live in DataStore and survived an upgrade from the published
+  v2.1.2.
+- **Tests:** 31 per flavour (62), all passing. Lint: 0 errors, 21 warnings.
+- **Emulator:** see [device-testing.md](device-testing.md).
 
 ## 5. What was verified for the redesign
 
@@ -293,9 +311,10 @@ restored). A 200 % system font-scale run was also captured: grid numerals fit on
    written/reviewed by the team, not a native editor.
 3. **Future official data.** Saka 1949 Rashtriya Panchang was unpublished at build
    time; post-20-April-2027 data is calculated + cross-checked.
-4. **Unresolved date conflicts** remain `review-needed`: Chingam 1 (18 vs 17 Aug),
-   Vishu (15 vs 14 Apr), Kerala Deepavali (28 vs 29 Oct), Gujarat Dussehra
-   (9 vs 10 Oct).
+4. **Unresolved date conflicts** remain `review-needed`. In 2027: Chingam 1
+   (18 vs 17 Aug), Vishu (15 vs 14 Apr), Kerala Deepavali (28 vs 29 Oct),
+   Uttarayan (14 vs 15 Jan), Gujarat Dussehra (9 vs 10 Oct) and Dev Diwali
+   (13 vs 14 Nov).
 5. **No widget or reminders yet.** Milestone 1 explicitly omits them rather than
    shipping placeholder controls.
 

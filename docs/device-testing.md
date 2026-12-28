@@ -1,4 +1,24 @@
-# Device testing report — Android 16 emulator (2026-12-25)
+# Device testing report — Android 16 emulator
+
+## v2.1.3 (2026-12-29)
+
+Release builds of both flavours, signed with the local demo key, on the
+`IndiaCalendar_API36` AVD (1080×2400 @ 420 dpi).
+
+| Flow | Result |
+|---|---|
+| Upgrade from the published v2.1.2 | OK; calendar reseeds, favourite kept |
+| Calendar, Today, Festivals, Horoscope tabs | OK in Malayalam, Gujarati and English |
+| Day page, month info sheet, month picker, settings, sources list | OK |
+| Review-needed day (Vishu, 15 April 2027) | OK; the note names 14 April |
+| Font scale 130 % and 200 %, Extra large, landscape, short screen | OK; the month page scrolls |
+| Dark mode | OK |
+| Festival search, empty result, scroll restore | OK |
+| Rapid rashi taps | OK |
+| Offline with a cached horoscope | OK |
+| Crash log | Empty |
+
+## v1.1.3 (2026-12-25)
 
 First real-device run of the India Calendar 2027 apps. Earlier milestones could
 not boot the emulator under the sandbox; this session it booted with WHPX.

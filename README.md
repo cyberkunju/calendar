@@ -246,6 +246,11 @@ v1.2.0 followed a five-track deep audit (data, UI/UX, accessibility/i18n, state,
 performance) — 120 findings, with the critical and high items fixed. See
 [docs/audit/README.md](docs/audit/README.md) for the index and disposition.
 
+**v2.1.3 — data and UI pass.** Festival dates and holiday flags were corrected
+against government holiday lists (dataset `.5`). Month cells, dialogs and sheets
+now fit large text, short screens and long festival names. Both flavours were
+exercised on the emulator; see [docs/device-testing.md](docs/device-testing.md).
+
 **v2.1.2 — glyph centring.** The rashi glyph in the horoscope heading is lifted 1.5 dp so its ink sits optically centred on the two-line heading (measured within 0.6 dp for Aries and Cancer).
 
 **v2.1.1 — horoscope polish.** The round zodiac emblem on the horoscope heading is gone; the selected rashi's own glyph (♈ … ♓) now takes that 54 dp slot, large and optically centred. The masthead calendar mark and gear are now quiet flat cream icons instead of the gradient versions.
