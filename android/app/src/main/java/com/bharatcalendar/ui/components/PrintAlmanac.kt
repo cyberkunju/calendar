@@ -1,11 +1,8 @@
 package com.bharatcalendar.ui.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -20,13 +17,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.bharatcalendar.data.local.FestivalEntity
-import com.bharatcalendar.model.AppLanguageMode
 import com.bharatcalendar.ui.copy.Copy
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
 
-/** A solid vermilion section band, like a printed almanac subhead. */
+/** Section heading: large ink text over a red rule, the same on every screen. */
 @Composable
 fun PrintSectionTitle(
     title: Copy,
@@ -36,23 +31,20 @@ fun PrintSectionTitle(
     val accents = LocalCalendarAccents.current
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = strings.text(title).uppercase(),
+            text = strings.text(title),
             modifier = Modifier
                 .fillMaxWidth()
-                .background(accents.masthead)
-                .padding(horizontal = 8.dp, vertical = 5.dp)
+                .padding(top = 6.dp, bottom = 6.dp)
                 .semantics { heading() },
-            style = MaterialTheme.typography.labelMedium.copy(
-                fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontFamily = strings.headingFont,
                 fontWeight = FontWeight.Bold,
-                // Letter spacing pulls Indic clusters apart; English only.
-                letterSpacing = if (strings.mode == AppLanguageMode.ENGLISH) 1.0.sp else 0.sp
+                fontSize = 19.sp,
+                letterSpacing = 0.sp
             ),
-            color = accents.onMasthead,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
+            color = MaterialTheme.colorScheme.onSurface
         )
-        HorizontalDivider(color = accents.ruleStrong, thickness = 1.dp)
+        HorizontalDivider(color = accents.red, thickness = 2.dp)
     }
 }
 
@@ -92,72 +84,5 @@ fun PrintValueRow(
             )
         }
         HorizontalDivider(color = accents.rule, thickness = 0.6.dp)
-    }
-}
-
-/** Festival entry in the day index: red name, description, verification status. */
-@Composable
-fun PrintFestivalItem(
-    festival: FestivalEntity,
-    modifier: Modifier = Modifier,
-    showDivider: Boolean = true
-) {
-    val strings = LocalAppStrings.current
-    val scheme = MaterialTheme.colorScheme
-    val accents = LocalCalendarAccents.current
-    val description = strings.festivalDescription(festival)
-    Column(modifier = modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-            verticalAlignment = Alignment.Top
-        ) {
-            Text(
-                text = strings.text(strings.festivalName(festival)),
-                modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.titleSmall.copy(
-                    fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
-                    fontWeight = FontWeight.Bold
-                ),
-                color = accents.red
-            )
-            if (festival.isPublicHoliday) {
-                Text(
-                    text = strings.text(strings.copy.publicHoliday).uppercase(),
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 11.sp,
-                        letterSpacing = 0.sp
-                    ),
-                    color = accents.onMasthead,
-                    modifier = Modifier
-                        .background(accents.masthead)
-                        .padding(horizontal = 5.dp, vertical = 2.dp)
-                )
-            }
-        }
-        if (description != null) {
-            Text(
-                text = strings.text(description),
-                style = MaterialTheme.typography.bodySmall,
-                color = scheme.onSurfaceVariant
-            )
-            Spacer(Modifier.height(6.dp))
-        }
-        if (festival.verificationStatus == "review-needed") {
-            Text(
-                text = strings.text(strings.verificationCopy(festival.verificationStatus)),
-                style = MaterialTheme.typography.labelSmall,
-                color = accents.festivalText
-            )
-            Spacer(Modifier.height(3.dp))
-            Text(
-                text = strings.text(strings.reviewNote(festival)),
-                style = MaterialTheme.typography.bodySmall,
-                color = scheme.onSurfaceVariant
-            )
-            Spacer(Modifier.height(4.dp))
-        }
-        if (showDivider) {
-            HorizontalDivider(color = accents.rule, thickness = 0.6.dp)
-        }
     }
 }

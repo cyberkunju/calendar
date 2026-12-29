@@ -4,6 +4,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import com.bharatcalendar.ui.CalendarCoverage
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -84,6 +86,25 @@ fun SettingsScreen(
             .padding(top = 8.dp, bottom = 30.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
+        SettingsSection(title = strings.copy.textSizeSection) {
+            ChoiceRow(
+                value = strings.copy.textNormal,
+                selected = settings.textSize == TextSizeOption.NORMAL,
+                onClick = { onTextSizeChange(TextSizeOption.NORMAL) }
+            )
+            ChoiceRow(
+                value = strings.copy.textLarge,
+                selected = settings.textSize == TextSizeOption.LARGE,
+                onClick = { onTextSizeChange(TextSizeOption.LARGE) }
+            )
+            ChoiceRow(
+                value = strings.copy.textExtraLarge,
+                selected = settings.textSize == TextSizeOption.EXTRA_LARGE,
+                onClick = { onTextSizeChange(TextSizeOption.EXTRA_LARGE) },
+                showDivider = false
+            )
+        }
+
         SettingsSection(title = strings.copy.languageSection) {
             ChoiceRow(
                 value = strings.copy.languageNativeOption,
@@ -122,25 +143,6 @@ fun SettingsScreen(
             )
         }
 
-        SettingsSection(title = strings.copy.textSizeSection) {
-            ChoiceRow(
-                value = strings.copy.textNormal,
-                selected = settings.textSize == TextSizeOption.NORMAL,
-                onClick = { onTextSizeChange(TextSizeOption.NORMAL) }
-            )
-            ChoiceRow(
-                value = strings.copy.textLarge,
-                selected = settings.textSize == TextSizeOption.LARGE,
-                onClick = { onTextSizeChange(TextSizeOption.LARGE) }
-            )
-            ChoiceRow(
-                value = strings.copy.textExtraLarge,
-                selected = settings.textSize == TextSizeOption.EXTRA_LARGE,
-                onClick = { onTextSizeChange(TextSizeOption.EXTRA_LARGE) },
-                showDivider = false
-            )
-        }
-
         PrintSectionTitle(strings.copy.datasetSection)
         if (datasetInfo == null && datasetInfoError != null) {
             ErrorCard(
@@ -165,17 +167,12 @@ fun SettingsScreen(
                 SkeletonLine(widthFraction = 0.45f)
             }
         } else {
-            val coverage = strings.coverageCopy(datasetInfo)
-            val generated = strings.generatedCopy(datasetInfo)
-            val contents = remember(strings, datasetInfo) { contentsCopy(datasetInfo, strings) }
-            PrintValueRow(strings.copy.datasetIdLabel, datasetInfo.datasetId)
             PrintValueRow(
                 strings.copy.verificationLabel,
                 strings.text(strings.verificationCopy(datasetInfo.verification))
             )
-            PrintValueRow(strings.copy.coverageDatesLabel, coverage?.let(strings::text))
-            PrintValueRow(strings.copy.generatedLabel, generated?.let(strings::text))
-            PrintValueRow(strings.copy.datasetContents, strings.text(contents))
+            PrintValueRow(strings.copy.coverageDatesLabel, CalendarCoverage.YEAR.toString())
+            PrintValueRow(strings.copy.datasetIdLabel, datasetInfo.datasetId)
             PrintValueRow(
                 strings.copy.referenceLocation,
                 strings.text(strings.locationCopy(datasetInfo.referenceLocationName))
@@ -341,18 +338,12 @@ private fun ChoiceRow(
             )
             Box(
                 modifier = Modifier
-                    .size(19.dp)
-                    .border(1.dp, if (selected) accents.masthead else accents.ruleStrong)
-                    .background(if (selected) accents.masthead else MaterialTheme.colorScheme.surface),
+                    .size(24.dp)
+                    .border(2.dp, if (selected) accents.red else accents.ruleStrong, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 if (selected) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_check),
-                        contentDescription = null,
-                        tint = accents.onMasthead,
-                        modifier = Modifier.size(14.dp)
-                    )
+                    Box(Modifier.size(12.dp).background(accents.red, CircleShape))
                 }
             }
         }
@@ -362,10 +353,3 @@ private fun ChoiceRow(
     }
 }
 
-private fun contentsCopy(info: DatasetInfo, strings: AppStrings): Copy = Copy(
-    // Regional copy, not hardcoded Malayalam: the Gujarati app must read
-    // "તહેવારો · દિવસો" in native mode.
-    native = "${strings.festivalCountLabel(info.festivalCount)} · ${strings.dayCountLabel(info.dayCount)}",
-    english = "${strings.festivalCountLabel(info.festivalCount, english = true)} · " +
-        strings.dayCountLabel(info.dayCount, english = true)
-)

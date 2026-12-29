@@ -165,10 +165,9 @@ class CalendarDataRobolectricTest {
     @Test
     fun coverageConstantsMatchSeededDataset() = runBlocking {
         val info = seed()
-        assertEquals(CalendarCoverage.start.toString(), info.coverageStart)
-        assertEquals(CalendarCoverage.end.toString(), info.coverageEnd)
-        assertEquals(CalendarCoverage.minMonth, YearMonth.from(LocalDate.parse(info.coverageStart)))
-        assertEquals(CalendarCoverage.maxMonth, YearMonth.from(LocalDate.parse(info.coverageEnd)))
+        // The edition year must lie inside the bundled data.
+        assertTrue(!LocalDate.parse(info.coverageStart).isAfter(CalendarCoverage.start))
+        assertTrue(!LocalDate.parse(info.coverageEnd).isBefore(CalendarCoverage.end))
     }
 
     @Test

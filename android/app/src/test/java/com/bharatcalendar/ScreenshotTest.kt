@@ -31,6 +31,7 @@ import com.bharatcalendar.ui.MonthUiState
 import com.bharatcalendar.ui.TodayUiState
 import com.bharatcalendar.ui.components.CalendarBottomBar
 import com.bharatcalendar.ui.components.CalendarTopBar
+import com.bharatcalendar.ui.components.MonthMasthead
 import com.bharatcalendar.ui.copy.AppStrings
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.copy.appCopyFor
@@ -54,7 +55,7 @@ import java.time.LocalDate
 import java.time.YearMonth
 
 /**
- * Renders each primary screen with real 2026-11 data from the bundled seed and
+ * Renders each primary screen with real 2027-04 data from the bundled seed and
  * writes PNGs to /screenshots. Runs headlessly through Robolectric's native graphics
  * pipeline, so it also verifies that the Compose tree can actually draw.
  */
@@ -73,8 +74,8 @@ class ScreenshotTest {
     private val copy by lazy { appCopyFor(region.id, region.uiLocale) }
     private val strings by lazy { AppStrings(copy, AppLanguageMode.NATIVE) }
     private val datasetInfo: DatasetInfo by lazy { datasetInfo() }
-    private val month: YearMonth = YearMonth.of(2026, 11)
-    private val today: LocalDate = LocalDate.of(2026, 11, 1)
+    private val month: YearMonth = YearMonth.of(2027, 4)
+    private val today: LocalDate = LocalDate.of(2027, 4, 15)
 
     @Test
     fun calendarScreen() {
@@ -278,7 +279,18 @@ class ScreenshotTest {
                     Scaffold(
                         containerColor = MaterialTheme.colorScheme.background,
                         topBar = {
-                            CalendarTopBar(
+                            if (route == CalendarRoutes.CALENDAR) {
+                                MonthMasthead(
+                                    month = month,
+                                    days = monthDays(),
+                                    today = today,
+                                    onPrevious = {},
+                                    onNext = {},
+                                    onShowMonth = {},
+                                    onGoToToday = {},
+                                    onOpenSettings = {}
+                                )
+                            } else CalendarTopBar(
                                 currentRoute = route,
                                 onOpenSettings = {},
                                 onBack = {}

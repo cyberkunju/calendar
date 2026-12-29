@@ -39,7 +39,7 @@ object CalendarPalette {
     val OchreSoft = Color(0xFFF3E7C8)
 
     // Editorial fills
-    val HolidayWash = Color(0xFFFDECEA)
+    val HolidayWash = Color(0xFFFADBD7)
     val TodayWash = Color(0xFFFFF3E0)
 
     // Night edition: near-black, warm ink, red accent.
@@ -55,7 +55,7 @@ object CalendarPalette {
     val NightVermilion = Color(0xFFFF6B5E)
     val NightVermilionDeep = Color(0xFF4A1512)
     val NightOchre = Color(0xFFE0B45F)
-    val NightHolidayWash = Color(0xFF2A1614)
+    val NightHolidayWash = Color(0xFF45201C)
     val NightTodayWash = Color(0xFF2A2018)
 
     val ErrorLight = Color(0xFFB3261E)

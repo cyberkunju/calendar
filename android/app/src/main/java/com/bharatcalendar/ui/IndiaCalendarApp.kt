@@ -24,6 +24,7 @@ import com.bharatcalendar.model.RegionConfig
 import com.bharatcalendar.ui.components.CalendarBottomBar
 import com.bharatcalendar.ui.components.CalendarTopBar
 import com.bharatcalendar.ui.components.GlobalErrorBanner
+import com.bharatcalendar.ui.components.MonthMasthead
 import com.bharatcalendar.ui.copy.AppStrings
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.copy.appCopyFor
@@ -105,7 +106,20 @@ fun IndiaCalendarApp(
             Scaffold(
                 containerColor = MaterialTheme.colorScheme.background,
                 topBar = {
-                    CalendarTopBar(
+                    if (currentRoute == CalendarRoutes.CALENDAR) {
+                        MonthMasthead(
+                            month = monthState.month,
+                            days = monthState.days,
+                            today = today,
+                            onPrevious = viewModel::previousMonth,
+                            onNext = viewModel::nextMonth,
+                            onShowMonth = viewModel::showMonth,
+                            onGoToToday = viewModel::goToToday,
+                            onOpenSettings = {
+                                navController.navigate(CalendarRoutes.SETTINGS) { launchSingleTop = true }
+                            }
+                        )
+                    } else CalendarTopBar(
                         currentRoute = currentRoute,
                         onOpenSettings = {
                             if (!isSettingsRoute) {
@@ -179,7 +193,6 @@ fun IndiaCalendarApp(
                                 state = festivalsState,
                                 onQueryChange = viewModel::setFestivalQuery,
                                 onFilterChange = viewModel::setFestivalFilter,
-                                onYearChange = viewModel::setFestivalYear,
                                 onOpenFestival = { festival ->
                                     viewModel.openDay(java.time.LocalDate.ofEpochDay(festival.epochDay))
                                 },

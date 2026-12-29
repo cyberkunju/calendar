@@ -2,30 +2,32 @@ package com.bharatcalendar.ui.screens
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -34,22 +36,22 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bharatcalendar.data.local.DayEntity
+import com.bharatcalendar.data.local.FestivalEntity
 import com.bharatcalendar.model.DatasetInfo
+import com.bharatcalendar.ui.CalendarCoverage
 import com.bharatcalendar.ui.MonthUiState
 import com.bharatcalendar.ui.components.CalendarSkeleton
 import com.bharatcalendar.ui.components.EmptyStateCard
 import com.bharatcalendar.ui.components.ErrorCard
+import com.bharatcalendar.ui.components.HolidayBadge
 import com.bharatcalendar.ui.components.MonthGrid
-import com.bharatcalendar.ui.components.MonthHeader
-import com.bharatcalendar.ui.components.MonthInfoSheet
-import com.bharatcalendar.ui.components.MonthLegendRow
-import com.bharatcalendar.ui.components.MonthYearPickerDialog
 import com.bharatcalendar.ui.copy.AppStrings
 import com.bharatcalendar.ui.copy.Copy
 import com.bharatcalendar.ui.copy.LocalAppStrings
@@ -58,13 +60,9 @@ import java.time.LocalDate
 import java.time.YearMonth
 
 /**
- * Month page — a single, non-scrolling calendar sheet on normal phones (with a
- * vertical scroll fallback on very short / split-screen viewports).
- *
- * Everything needed at a glance fits the viewport: month masthead, era and counts,
- * key-date chips (every observance in the month), the ruled month table and a
- * compact legend. Swipe left/right on the table to change month; tap the month
- * title to jump.
+ * Month page, laid out like the calendar on a kitchen wall: the table, the chosen
+ * day read out underneath, then the month's special days. The month name and
+ * arrows live in the masthead above.
  */
 @Composable
 fun CalendarScreen(
@@ -82,336 +80,347 @@ fun CalendarScreen(
     favoriteDays: Set<Long> = emptySet()
 ) {
     val strings = LocalAppStrings.current
-    var showMonthPicker by rememberSaveable { mutableStateOf(false) }
-    var showInfo by rememberSaveable { mutableStateOf(false) }
-    val todayMonth = remember(today) { YearMonth.from(today) }
-    val coverageStart = remember(datasetInfo) {
-        datasetInfo?.coverageStart?.let(AppStrings::parseIsoDate)
-    }
-    val coverageEnd = remember(datasetInfo) {
-        datasetInfo?.coverageEnd?.let(AppStrings::parseIsoDate)
-    }
-    val minMonth = coverageStart?.let { YearMonth.from(it) }
-    val maxMonth = coverageEnd?.let { YearMonth.from(it) }
-    val canGoPrevious = minMonth == null || month > minMonth
-    val canGoNext = maxMonth == null || month < maxMonth
-    val yearRange = if (coverageStart != null && coverageEnd != null) {
-        coverageStart.year..coverageEnd.year
-    } else {
-        (month.year - 2)..(month.year + 2)
-    }
+    val scheme = MaterialTheme.colorScheme
 
-    val showSkeleton = monthState.loading && monthState.days.isEmpty() && monthState.error == null
-    val showEmpty = !monthState.loading && monthState.error == null && monthState.days.isEmpty()
+    // Today is picked on its own month; every other month starts on the 1st.
+    var picked by rememberSaveable(month.toString()) { mutableStateOf<Long?>(null) }
+    val chosen = picked?.let(LocalDate::ofEpochDay)
+        ?: selectedDate?.takeIf { YearMonth.from(it) == month }
+        ?: today.takeIf { YearMonth.from(it) == month }
+        ?: month.atDay(1)
 
-    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-    // Landscape, split screen, small phones and very large text: the whole page
-    // scrolls with full-height rows instead of squeezing the month into slivers.
-    val fontScale = LocalDensity.current.fontScale
-    val scrolls = maxHeight < 500.dp * (fontScale * 0.85f).coerceAtLeast(1f)
+    val days = monthState.days
     val pageScroll = remember(month) { ScrollState(0) }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .then(if (scrolls) Modifier.verticalScroll(pageScroll) else Modifier)
-    ) {
-        if (showSkeleton) {
-            CalendarSkeleton(modifier = Modifier.padding(top = 4.dp))
-        } else {
-            MonthHeader(
-                month = month,
-                canGoPrevious = canGoPrevious,
-                canGoNext = canGoNext,
-                showToday = month != todayMonth,
-                onPrevious = onPreviousMonth,
-                onNext = onNextMonth,
-                onOpenPicker = { showMonthPicker = true },
-                onGoToToday = onGoToToday,
-                modifier = Modifier.padding(horizontal = 4.dp)
+
+    Column(modifier = Modifier.fillMaxSize().verticalScroll(pageScroll)) {
+        when {
+            monthState.loading && days.isEmpty() && monthState.error == null ->
+                CalendarSkeleton(modifier = Modifier.padding(top = 4.dp))
+
+            monthState.error != null -> ErrorCard(
+                title = strings.copy.errorCalendarTitle,
+                body = strings.copy.errorCalendarBody,
+                onRetry = onRetry,
+                modifier = Modifier.padding(14.dp)
             )
 
-            if (monthState.days.isNotEmpty()) {
-                MonthMetaLine(
-                    monthState = monthState,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 3.dp)
-                )
-                KeyDateChips(
-                    month = monthState.month,
-                    monthState = monthState,
-                    onOpenDay = onOpenDay,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 2.dp)
-                )
-            }
+            days.isEmpty() -> EmptyStateCard(
+                title = strings.copy.noDataForMonth,
+                body = null,
+                actionLabel = strings.copy.goToToday,
+                onAction = onGoToToday,
+                modifier = Modifier.padding(14.dp)
+            )
 
-            when {
-                monthState.error != null -> ErrorCard(
-                    title = strings.copy.errorCalendarTitle,
-                    body = strings.copy.errorCalendarBody,
-                    onRetry = onRetry,
-                    modifier = Modifier.padding(14.dp)
-                )
-                showEmpty -> EmptyStateCard(
-                    title = strings.copy.noDataForMonth,
-                    body = null,
-                    actionLabel = strings.copy.goToToday,
-                    onAction = onGoToToday,
-                    modifier = Modifier.padding(14.dp)
-                )
-                else -> {
-                    SwipeableMonthTable(
+            else -> {
+                SwipeArea(month, onPreviousMonth, onNextMonth) {
+                    MonthGrid(
                         month = month,
-                        monthState = monthState,
+                        days = days,
+                        festivalsByDay = monthState.festivalsByDay,
                         today = today,
-                        selectedDate = selectedDate,
-                        canGoPrevious = canGoPrevious,
-                        canGoNext = canGoNext,
-                        onPreviousMonth = onPreviousMonth,
-                        onNextMonth = onNextMonth,
-                        onOpenDay = onOpenDay,
+                        selectedDate = chosen,
+                        onSelectDay = { date ->
+                            // A second tap on the chosen day opens its full page.
+                            if (date == chosen) onOpenDay(date) else picked = date.toEpochDay()
+                        },
                         favoriteDays = favoriteDays,
-                        fillHeight = !scrolls,
-                        modifier = Modifier
-                            .then(if (scrolls) Modifier else Modifier.weight(1f))
-                            .padding(horizontal = 6.dp)
+                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp)
                     )
                 }
+                MoonLegend(Modifier.padding(horizontal = 12.dp))
+
+                val day = days.firstOrNull { it.epochDay == chosen.toEpochDay() }
+                ChosenDayCard(
+                    date = chosen,
+                    day = day,
+                    festivals = monthState.festivalsByDay[chosen.toEpochDay()].orEmpty(),
+                    isToday = chosen == today,
+                    onOpen = { onOpenDay(chosen) },
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
+                )
+
+                MonthHighlights(
+                    festivals = monthState.festivalsByDay.toSortedMap().values.flatten(),
+                    onOpenDay = onOpenDay,
+                    modifier = Modifier.padding(horizontal = 14.dp)
+                )
+                Spacer(Modifier.height(20.dp))
             }
-
-            MonthLegendRow(
-                onInfo = { showInfo = true },
-                modifier = Modifier.padding(horizontal = 10.dp),
-                showFavourite = monthState.days.any { it.epochDay in favoriteDays }
-            )
         }
-    }
-    }
-
-    if (showMonthPicker) {
-        MonthYearPickerDialog(
-            initialMonth = month,
-            yearRange = yearRange,
-            onSelect = { target ->
-                showMonthPicker = false
-                onShowMonth(target)
-            },
-            onDismiss = { showMonthPicker = false }
-        )
-    }
-
-    if (showInfo) {
-        MonthInfoSheet(
-            month = month,
-            monthState = monthState,
-            datasetInfo = datasetInfo,
-            onDismiss = { showInfo = false }
-        )
     }
 }
 
-/**
- * The month table fills the remaining height and accepts horizontal swipes.
- * A swipe is only a month change when it passes a small threshold; taps on a day
- * cell are untouched.
- */
 @Composable
-private fun SwipeableMonthTable(
+private fun SwipeArea(
     month: YearMonth,
-    monthState: MonthUiState,
-    today: LocalDate,
-    selectedDate: LocalDate?,
-    canGoPrevious: Boolean,
-    canGoNext: Boolean,
-    onPreviousMonth: () -> Unit,
-    onNextMonth: () -> Unit,
-    onOpenDay: (LocalDate) -> Unit,
-    favoriteDays: Set<Long>,
-    fillHeight: Boolean,
-    modifier: Modifier = Modifier
+    onPrevious: () -> Unit,
+    onNext: () -> Unit,
+    content: @Composable () -> Unit
 ) {
-    val density = LocalDensity.current
-    val threshold = with(density) { 56.dp.toPx() }
+    val threshold = with(LocalDensity.current) { 56.dp.toPx() }
     var dragTotal by remember(month) { mutableFloatStateOf(0f) }
     Box(
-        modifier = modifier.pointerInput(month, canGoPrevious, canGoNext) {
+        modifier = Modifier.pointerInput(month) {
             detectHorizontalDragGestures(
                 onDragStart = { dragTotal = 0f },
-                onHorizontalDrag = { change, dragAmount ->
-                    dragTotal += dragAmount
+                onHorizontalDrag = { change, amount ->
+                    dragTotal += amount
                     change.consume()
                 },
                 onDragEnd = {
-                    if (dragTotal <= -threshold && canGoNext) onNextMonth()
-                    else if (dragTotal >= threshold && canGoPrevious) onPreviousMonth()
+                    if (dragTotal <= -threshold && month < CalendarCoverage.maxMonth) onNext()
+                    else if (dragTotal >= threshold && month > CalendarCoverage.minMonth) onPrevious()
                     dragTotal = 0f
                 },
                 onDragCancel = { dragTotal = 0f }
             )
         }
-    ) {
-        MonthGrid(
-            month = month,
-            days = monthState.days,
-            festivalsByDay = monthState.festivalsByDay,
-            today = today,
-            selectedDate = selectedDate,
-            onOpenDay = onOpenDay,
-            fillHeight = fillHeight,
-            favoriteDays = favoriteDays,
-            modifier = if (fillHeight) Modifier.fillMaxSize() else Modifier.fillMaxWidth()
-        )
+    ) { content() }
+}
+
+/** What the two corner marks in the table mean. */
+@Composable
+private fun MoonLegend(modifier: Modifier = Modifier) {
+    val strings = LocalAppStrings.current
+    val scheme = MaterialTheme.colorScheme
+    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
+        val style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, letterSpacing = 0.sp)
+        Box(Modifier.size(9.dp).border(1.4.dp, scheme.onSurface, CircleShape))
+        Spacer(Modifier.width(5.dp))
+        Text(strings.text(strings.copy.purnima), style = style, color = scheme.onSurfaceVariant)
+        Spacer(Modifier.width(16.dp))
+        Box(Modifier.size(9.dp).background(scheme.onSurface, CircleShape))
+        Spacer(Modifier.width(5.dp))
+        Text(strings.text(strings.copy.amavasya), style = style, color = scheme.onSurfaceVariant)
     }
 }
 
-/**
- * One compact line: era on the left, festival/holiday counts on the right.
- */
-@OptIn(ExperimentalLayoutApi::class)
+/** The chosen day in large type, with the few facts people look up most. */
 @Composable
-private fun MonthMetaLine(
-    monthState: MonthUiState,
+private fun ChosenDayCard(
+    date: LocalDate,
+    day: DayEntity?,
+    festivals: List<FestivalEntity>,
+    isToday: Boolean,
+    onOpen: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val strings = LocalAppStrings.current
-    val accents = LocalCalendarAccents.current
     val scheme = MaterialTheme.colorScheme
-    val days = monthState.days
-    if (days.isEmpty()) return
-    val yearsNative = days.map { it.traditionalYearLabelNative }.distinct()
-    val monthsNative = days.map { it.traditionalMonthNative }.distinct()
-    val yearsEnglish = days.map { it.traditionalYear }.distinct()
-    val monthsEnglish = days.map { it.traditionalMonthEnglish }.distinct()
-    val nativeYearLabel = when {
-        yearsNative.isEmpty() -> ""
-        yearsNative.size == 1 -> yearsNative.first()
-        else -> {
-            val first = yearsNative.first()
-            val last = yearsNative.last()
-            "$first – ${last.substringAfterLast(' ')}"
+    val accents = LocalCalendarAccents.current
+    val shape = RoundedCornerShape(14.dp)
+    // Beside the date there is no room for the button at large text sizes.
+    val stacked = LocalDensity.current.fontScale >= 1.15f
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .border(1.5.dp, accents.ruleStrong, shape)
+            .clickable(
+                onClickLabel = strings.text(strings.copy.openDayDetails),
+                role = Role.Button,
+                onClick = onOpen
+            )
+            .padding(horizontal = 14.dp, vertical = 10.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = date.dayOfMonth.toString(),
+                style = MaterialTheme.typography.displayMedium.copy(
+                    fontFamily = FontFamily.Serif,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 46.sp,
+                    lineHeight = 50.sp
+                ),
+                color = accents.red
+            )
+            Spacer(Modifier.width(14.dp))
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                val weekday = strings.text(strings.weekdayCopy(date))
+                Text(
+                    text = if (isToday) "${strings.text(strings.copy.navToday)} · $weekday" else weekday,
+                    style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp),
+                    color = if (isToday) accents.red else scheme.onSurfaceVariant
+                )
+                strings.traditionalDateCopy(day)?.let {
+                    Text(
+                        text = strings.text(it),
+                        style = MaterialTheme.typography.titleLarge.copy(
+                            fontFamily = strings.headingFont,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 21.sp
+                        ),
+                        color = scheme.onSurface
+                    )
+                }
+            }
+            if (!stacked) DetailsButton()
+        }
+        festivals.forEach { festival ->
+            Row(
+                modifier = Modifier.padding(top = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = strings.text(strings.festivalName(festival)),
+                    modifier = Modifier.weight(1f, fill = false),
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp
+                    ),
+                    color = accents.red
+                )
+                if (festival.isPublicHoliday) {
+                    Spacer(Modifier.width(8.dp))
+                    HolidayBadge()
+                }
+            }
+        }
+        if (day != null) {
+            Spacer(Modifier.height(8.dp))
+            HorizontalDivider(color = accents.rule, thickness = 1.dp)
+            Row(modifier = Modifier.padding(top = 8.dp)) {
+                Fact(strings.copy.nakshatra, strings.nakshatraCopy(day)?.let(strings::text), Modifier.weight(1f))
+                Fact(strings.copy.tithi, strings.panchangCopy(day)?.tithi?.let(strings::text), Modifier.weight(1f))
+            }
+            Row(modifier = Modifier.padding(top = 8.dp)) {
+                Fact(strings.copy.sunrise, AppStrings.sunTime(day.sunrise), Modifier.weight(1f))
+                Fact(strings.copy.sunset, AppStrings.sunTime(day.sunset), Modifier.weight(1f))
+            }
+        }
+        if (stacked) {
+            Spacer(Modifier.height(10.dp))
+            DetailsButton(Modifier.fillMaxWidth())
         }
     }
-    // Keep the English era readable: a bare "2083" does not say which calendar.
-    val eraMark = if (strings.copy.regionId == "gujarati") "VS" else "ME"
-    val era = Copy(
-        native = buildString {
-            append(nativeYearLabel)
-            append(" · ")
-            append(monthsNative.joinToString(" – "))
-        },
-        english = buildString {
-            append(eraMark)
-            append(' ')
-            append(yearsEnglish.joinToString("–"))
-            append(" · ")
-            append(monthsEnglish.joinToString(" – "))
-        }
-    )
-    val festivals = monthState.festivalsByDay.values.sumOf { it.size }
-    val holidays = days.count { it.isHoliday }
-    val counts = Copy(
-        native = listOf(
-            strings.festivalCountLabel(festivals),
-            strings.holidayCountLabel(holidays)
-        ).joinToString("  ·  "),
-        english = listOf(
-            strings.festivalCountLabel(festivals, english = true),
-            strings.holidayCountLabel(holidays, english = true)
-        ).joinToString("  ·  ")
-    )
-    FlowRow(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        itemVerticalAlignment = Alignment.CenterVertically
+}
+
+/** Looks like a button so readers know the card opens; the whole card is tappable. */
+@Composable
+private fun DetailsButton(modifier: Modifier = Modifier) {
+    val strings = LocalAppStrings.current
+    val accents = LocalCalendarAccents.current
+    Box(
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(50))
+            .background(accents.masthead)
+            .padding(horizontal = 14.dp),
+        contentAlignment = Alignment.Center
     ) {
         Text(
-            text = strings.text(era),
-            modifier = Modifier.padding(end = 8.dp),
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontWeight = FontWeight.Medium,
-                fontSize = 11.sp,
-                lineHeight = 14.sp,
-                letterSpacing = 0.sp
+            text = "${strings.text(strings.copy.fullDetails)}  \u203A",
+            style = MaterialTheme.typography.titleSmall.copy(
+                fontWeight = FontWeight.Bold,
+                fontSize = 15.sp
             ),
-            color = scheme.onSurfaceVariant
-        )
-        Text(
-            text = strings.text(counts),
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontSize = 11.sp,
-                lineHeight = 14.sp,
-                letterSpacing = 0.sp
-            ),
-            color = accents.red
+            color = accents.onMasthead,
+            maxLines = 1
         )
     }
 }
 
-/**
- * Every observance of the month as horizontally scrollable tappable chips.
- * Tapping a chip opens that day.
- */
 @Composable
-private fun KeyDateChips(
-    month: YearMonth,
-    monthState: MonthUiState,
+private fun Fact(label: Copy, value: String?, modifier: Modifier = Modifier) {
+    val strings = LocalAppStrings.current
+    val scheme = MaterialTheme.colorScheme
+    Column(modifier = modifier) {
+        Text(
+            text = strings.text(label),
+            style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, letterSpacing = 0.sp),
+            color = scheme.onSurfaceVariant
+        )
+        Text(
+            text = value ?: "—",
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 17.sp
+            ),
+            color = scheme.onSurface
+        )
+    }
+}
+
+/** The list printed under a wall calendar: every special day of the month. */
+@Composable
+private fun MonthHighlights(
+    festivals: List<FestivalEntity>,
     onOpenDay: (LocalDate) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val strings = LocalAppStrings.current
-    val accents = LocalCalendarAccents.current
     val scheme = MaterialTheme.colorScheme
-    val highlights = remember(monthState.festivalsByDay) {
-        monthState.festivalsByDay.toSortedMap().values.flatten()
-    }
-    if (highlights.isEmpty()) {
+    val accents = LocalCalendarAccents.current
+    Column(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = strings.text(strings.copy.noSpecialDays),
-            modifier = modifier.fillMaxWidth().padding(vertical = 3.dp),
-            style = MaterialTheme.typography.labelSmall,
-            color = scheme.onSurfaceVariant,
-            maxLines = 1
+            text = strings.text(strings.copy.thisMonth),
+            modifier = Modifier.padding(top = 6.dp, bottom = 6.dp).semantics { heading() },
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontFamily = strings.headingFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 19.sp
+            ),
+            color = scheme.onSurface
         )
-        return
-    }
-    val chipScroll = remember(month) { ScrollState(0) }
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .horizontalScroll(chipScroll),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        highlights.forEach { festival ->
+        HorizontalDivider(color = accents.red, thickness = 2.dp)
+        if (festivals.isEmpty()) {
+            Text(
+                text = strings.text(strings.copy.noSpecialDays),
+                modifier = Modifier.padding(vertical = 12.dp),
+                style = MaterialTheme.typography.bodyLarge,
+                color = scheme.onSurfaceVariant
+            )
+        }
+        festivals.forEach { festival ->
             val date = LocalDate.ofEpochDay(festival.epochDay)
-            val name = strings.text(strings.festivalName(festival))
             Row(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(accents.holidayWash)
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp)
                     .clickable(
                         onClickLabel = strings.text(strings.copy.openDayDetails),
                         role = Role.Button,
                         onClick = { onOpenDay(date) }
                     )
-                    .padding(horizontal = 8.dp, vertical = 4.dp)
-                    .semantics(mergeDescendants = true) {
-                        contentDescription = "${date.dayOfMonth} $name"
-                    },
+                    .padding(vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                Column(
+                    modifier = Modifier.width(52.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = date.dayOfMonth.toString(),
+                        style = MaterialTheme.typography.headlineSmall.copy(
+                            fontFamily = FontFamily.Serif,
+                            fontWeight = FontWeight.Bold
+                        ),
+                        color = accents.red
+                    )
+                    Text(
+                        text = strings.weekdayShort(date.dayOfWeek.value),
+                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp, letterSpacing = 0.sp),
+                        color = scheme.onSurfaceVariant,
+                        maxLines = 1
+                    )
+                }
+                Spacer(Modifier.width(12.dp))
                 Text(
-                    text = date.dayOfMonth.toString(),
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = accents.red,
-                    maxLines = 1
+                    text = strings.text(strings.festivalName(festival)),
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 17.sp
+                    ),
+                    color = scheme.onSurface
                 )
-                Spacer(Modifier.width(4.dp))
-                Text(
-                    text = name,
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = accents.red,
-                    maxLines = 1
-                )
+                if (festival.isPublicHoliday) {
+                    Spacer(Modifier.width(8.dp))
+                    HolidayBadge()
+                }
             }
+            HorizontalDivider(color = accents.rule, thickness = 1.dp)
         }
     }
 }

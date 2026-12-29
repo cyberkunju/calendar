@@ -219,6 +219,9 @@ class AppStrings(
         return Copy(native = day.traditionalDateNative, english = day.traditionalDateEnglish)
     }
 
+    fun traditionalMonthCopy(day: DayEntity): Copy =
+        Copy(native = day.traditionalMonthNative, english = day.traditionalMonthEnglish)
+
     fun panchangCopy(day: DayEntity?): PanchangCopy? {
         if (day == null) return null
         return PanchangCopy(

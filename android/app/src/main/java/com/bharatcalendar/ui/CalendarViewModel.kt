@@ -47,15 +47,13 @@ enum class FestivalFilter(val labelKey: String) {
 }
 
 /**
- * Coverage of the bundled edition. Mirrors the dataset contract
- * (2026-01-01..2028-12-31, 1,096 days) so navigation can be clamped before the
- * asynchronous dataset metadata has loaded. `CalendarDataRobolectricTest` asserts
- * that the seeded metadata matches these bounds.
+ * The year this edition shows. The bundled data may cover more; the app is the
+ * 2027 calendar and never navigates outside it.
  */
 object CalendarCoverage {
-    val start: LocalDate = LocalDate.of(2026, 1, 1)
-    val end: LocalDate = LocalDate.of(2028, 12, 31)
-    val years: List<Int> = (start.year..end.year).toList()
+    const val YEAR = 2027
+    val start: LocalDate = LocalDate.of(YEAR, 1, 1)
+    val end: LocalDate = LocalDate.of(YEAR, 12, 31)
     val minMonth: YearMonth = YearMonth.from(start)
     val maxMonth: YearMonth = YearMonth.from(end)
 
@@ -78,7 +76,7 @@ data class TodayUiState(
     val festivals: List<FestivalEntity> = emptyList(),
     val loading: Boolean = true,
     val error: String? = null,
-    /** True when the device date is outside the bundled 2026–2028 coverage. */
+    /** True when the device date is outside the edition year. */
     val outOfRange: Boolean = false
 )
 
@@ -87,8 +85,6 @@ data class FestivalsUiState(
     val visibleFestivals: List<FestivalEntity> = emptyList(),
     val query: String = "",
     val filter: FestivalFilter = FestivalFilter.ALL,
-    /** Gregorian year filter (2026, 2027, 2028), or null for all coverage years. */
-    val selectedYear: Int? = DEFAULT_FESTIVAL_YEAR,
     val loading: Boolean = true,
     val error: String? = null
 )
@@ -129,10 +125,6 @@ private data class DayPayload(
     val details: DayDetails? = null,
     val error: String? = null
 )
-
-private const val DEFAULT_FESTIVAL_YEAR = 2027
-private const val ALL_YEARS_SENTINEL = -1
-private const val AUTO_YEAR_SENTINEL = -2
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class CalendarViewModel(
@@ -195,13 +187,6 @@ class CalendarViewModel(
     )
     val festivalFilter: StateFlow<FestivalFilter> = _festivalFilter.asStateFlow()
 
-    /** A year the user picked, [ALL_YEARS_SENTINEL], or [AUTO_YEAR_SENTINEL] until they pick. */
-    private val _festivalYearChoice = MutableStateFlow(
-        savedStateHandle.get<Int>(KEY_FESTIVAL_YEAR)
-            ?.takeIf { it == ALL_YEARS_SENTINEL || it in CalendarCoverage.years }
-            ?: AUTO_YEAR_SENTINEL
-    )
-
     private val _detailDate = MutableStateFlow(
         savedStateHandle.get<Long>(KEY_DETAIL)
             ?.takeIf { it >= 0 }
@@ -218,9 +203,6 @@ class CalendarViewModel(
         viewModelScope.launch { _month.collect { savedStateHandle[KEY_MONTH] = it.toString() } }
         viewModelScope.launch { _festivalQuery.collect { savedStateHandle[KEY_QUERY] = it } }
         viewModelScope.launch { _festivalFilter.collect { savedStateHandle[KEY_FILTER] = it.name } }
-        viewModelScope.launch {
-            _festivalYearChoice.collect { savedStateHandle[KEY_FESTIVAL_YEAR] = it }
-        }
         viewModelScope.launch {
             _detailDate.collect { savedStateHandle[KEY_DETAIL] = it?.toEpochDay() ?: -1L }
         }
@@ -300,20 +282,14 @@ class CalendarViewModel(
     val festivalsState: StateFlow<FestivalsUiState> = combine(
         allFestivals,
         _festivalQuery,
-        _festivalFilter,
-        combine(_festivalYearChoice, _today) { choice, date -> choice to date }
-    ) { payload, query, filter, (yearChoice, date) ->
+        _festivalFilter
+    ) { payload, query, filter ->
         val normalized = normalizeForSearch(query)
         val festivals = payload.festivals.orEmpty()
-        val selectedYear = when (yearChoice) {
-            ALL_YEARS_SENTINEL -> null
-            AUTO_YEAR_SENTINEL -> upcomingFestivalYear(festivals, date)
-            else -> yearChoice
-        }
-        val yearPrefix = selectedYear?.let { "$it-" }
+        val yearPrefix = "${CalendarCoverage.YEAR}-"
         val filtered = festivals
             .asSequence()
-            .filter { festival -> yearPrefix == null || festival.date.startsWith(yearPrefix) }
+            .filter { festival -> festival.date.startsWith(yearPrefix) }
             .filter { festival ->
                 normalized.isEmpty() ||
                     normalizeForSearch(festival.nameNative).contains(normalized) ||
@@ -335,7 +311,6 @@ class CalendarViewModel(
             visibleFestivals = filtered,
             query = query,
             filter = filter,
-            selectedYear = selectedYear,
             loading = payload.festivals == null && payload.error == null,
             error = payload.error
         )
@@ -478,18 +453,6 @@ class CalendarViewModel(
         _festivalFilter.value = filter
     }
 
-    fun setFestivalYear(year: Int?) {
-        _festivalYearChoice.value = year?.takeIf { it in CalendarCoverage.years } ?: ALL_YEARS_SENTINEL
-    }
-
-    /** Year of the next festival on or after [today], so the list opens on what is coming. */
-    private fun upcomingFestivalYear(festivals: List<FestivalEntity>, today: LocalDate): Int {
-        val epochDay = today.toEpochDay()
-        return festivals.filter { it.epochDay >= epochDay }.minByOrNull { it.epochDay }
-            ?.date?.take(4)?.toIntOrNull()
-            ?: CalendarCoverage.clampDate(today).year
-    }
-
     // ---------------------------------------------------------------- actions
 
     fun toggleFavorite() {
@@ -537,7 +500,6 @@ class CalendarViewModel(
         private const val KEY_MONTH = "calendar.month"
         private const val KEY_QUERY = "festivals.query"
         private const val KEY_FILTER = "festivals.filter"
-        private const val KEY_FESTIVAL_YEAR = "festivals.year"
         private const val KEY_DETAIL = "day.detail"
         private const val KEY_FOLLOWING_TODAY = "calendar.following_today"
         private const val SAVE_ERROR = "Could not save your change. Please try again."

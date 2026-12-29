@@ -87,17 +87,7 @@ fun CalendarTopBar(
                     )
                 }
             } else {
-                Box(
-                    modifier = Modifier.size(48.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_topbar_logo),
-                        contentDescription = null,
-                        tint = Color.Unspecified,
-                        modifier = Modifier.size(25.dp)
-                    )
-                }
+                Spacer(Modifier.size(12.dp))
             }
             Column(
                 modifier = Modifier

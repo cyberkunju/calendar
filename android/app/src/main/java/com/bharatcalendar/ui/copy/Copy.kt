@@ -216,6 +216,15 @@ data class AppCopy(
     val saveError: Copy,
     val alternateDateNote: Copy,
     val confirmLocallyNote: Copy,
+    val thisMonth: Copy,
+    val fullDetails: Copy,
+    val saveDay: Copy,
+    val savedDay: Copy,
+    val beginsInDays: Copy,
+    val beginsTomorrow: Copy,
+    val editionEnded: Copy,
+    val openJanuary: Copy,
+    val changeSign: Copy,
     val names: CalendarNames
 )
 
@@ -389,7 +398,7 @@ val MalayalamCopy: AppCopy = AppCopy(
     textNormal = Copy("സാധാരണ", "Normal"),
     textLarge = Copy("വലുത്", "Large"),
     textExtraLarge = Copy("വളരെ വലുത്", "Extra large"),
-    datasetSection = Copy("ഡാറ്റാസെറ്റ്", "Dataset"),
+    datasetSection = Copy("കലണ്ടർ വിവരങ്ങൾ", "Calendar details"),
     datasetIdLabel = Copy("ഡാറ്റാസെറ്റ് ഐഡി", "Dataset ID"),
     verificationLabel = Copy("പരിശോധന", "Verification"),
     coverageDatesLabel = Copy("ലഭ്യമായ തീയതികൾ", "Available dates"),
@@ -444,6 +453,15 @@ val MalayalamCopy: AppCopy = AppCopy(
         "പ്രാദേശികമായി തീയതി ഉറപ്പാക്കുക.",
         "Please confirm the date locally."
     ),
+    thisMonth = Copy("ഈ മാസത്തെ വിശേഷങ്ങൾ", "This month"),
+    fullDetails = Copy("വിവരങ്ങൾ", "Details"),
+    saveDay = Copy("സേവ് ചെയ്യുക", "Save day"),
+    savedDay = Copy("സേവ് ചെയ്തു", "Saved"),
+    beginsInDays = Copy("2027 കലണ്ടർ തുടങ്ങാൻ %d ദിവസം", "The 2027 calendar begins in %d days"),
+    beginsTomorrow = Copy("2027 കലണ്ടർ നാളെ തുടങ്ങും", "The 2027 calendar begins tomorrow"),
+    editionEnded = Copy("2027 കലണ്ടർ അവസാനിച്ചു", "The 2027 calendar has ended"),
+    openJanuary = Copy("ജനുവരി 2027 കാണുക", "See January 2027"),
+    changeSign = Copy("രാശി മാറ്റുക", "Change sign"),
     names = CalendarNames(
         monthsNative = listOf(
             "ജനുവരി", "ഫെബ്രുവരി", "മാർച്ച്", "ഏപ്രിൽ", "മേയ്", "ജൂൺ",
@@ -626,7 +644,7 @@ val GujaratiCopy: AppCopy = AppCopy(
     textNormal = Copy("સામાન્ય", "Normal"),
     textLarge = Copy("મોટું", "Large"),
     textExtraLarge = Copy("ખૂબ મોટું", "Extra large"),
-    datasetSection = Copy("ડેટાસેટ", "Dataset"),
+    datasetSection = Copy("કેલેન્ડરની વિગતો", "Calendar details"),
     datasetIdLabel = Copy("ડેટાસેટ ID", "Dataset ID"),
     verificationLabel = Copy("ચકાસણી", "Verification"),
     coverageDatesLabel = Copy("ઉપલબ્ધ તારીખો", "Available dates"),
@@ -681,6 +699,15 @@ val GujaratiCopy: AppCopy = AppCopy(
         "સ્થાનિક રીતે તારીખની ખાતરી કરો.",
         "Please confirm the date locally."
     ),
+    thisMonth = Copy("આ મહિનાના ખાસ દિવસો", "This month"),
+    fullDetails = Copy("વિગતો", "Details"),
+    saveDay = Copy("સાચવો", "Save day"),
+    savedDay = Copy("સાચવ્યું", "Saved"),
+    beginsInDays = Copy("2027 કેલેન્ડર શરૂ થવામાં %d દિવસ બાકી", "The 2027 calendar begins in %d days"),
+    beginsTomorrow = Copy("2027 કેલેન્ડર આવતીકાલે શરૂ થશે", "The 2027 calendar begins tomorrow"),
+    editionEnded = Copy("2027 કેલેન્ડર પૂરું થયું", "The 2027 calendar has ended"),
+    openJanuary = Copy("જાન્યુઆરી 2027 જુઓ", "See January 2027"),
+    changeSign = Copy("રાશિ બદલો", "Change sign"),
     names = CalendarNames(
         monthsNative = listOf(
             "જાન્યુઆરી", "ફેબ્રુઆરી", "માર્ચ", "એપ્રિલ", "મે", "જૂન",
