@@ -218,8 +218,26 @@ data class AppCopy(
     val notAtSunrise: Copy,
     val customNote: Copy,
     val next: Copy,
-    val names: CalendarNames
+    val names: CalendarNames,
+    /** Show the star (or cycle day) in each day box. */
+    val cellsShowNakshatra: Boolean = false,
+    /** Show the traditional day number under the date. */
+    val cellsShowDay: Boolean = true,
+    /** [bright, dark] half marks for calendars that number days by tithi; empty otherwise. */
+    val pakshaMarks: List<Copy> = emptyList(),
+    /** Zero of the digits used for the day number in the native modes. */
+    val digitZero: Char = '0',
+    /** Narrow weekday marks, Sunday first. */
+    val weekdayTiny: List<String> = englishWeekdayTiny,
+    val birthday: BirthdayMode = BirthdayMode.TITHI,
+    val horoscope: Boolean = false,
+    val rightToLeft: Boolean = false
 )
+
+/** How a birthday is kept in the traditional calendar. */
+enum class BirthdayMode { STAR, TITHI, NONE }
+
+private val englishWeekdayTiny = listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa")
 
 /** Malayalam-first copy for the Malayalam flavour. */
 val MalayalamCopy: AppCopy = AppCopy(
@@ -439,7 +457,11 @@ val MalayalamCopy: AppCopy = AppCopy(
             "തിങ്കളാഴ്ച", "ചൊവ്വാഴ്ച", "ബുധനാഴ്ച", "വ്യാഴാഴ്ച", "വെള്ളിയാഴ്ച", "ശനിയാഴ്ച", "ഞായറാഴ്ച"
         ),
         weekdaysNativeShort = listOf("തിങ്കൾ", "ചൊവ്വ", "ബുധൻ", "വ്യാഴം", "വെള്ളി", "ശനി", "ഞായർ")
-    )
+    ),
+    cellsShowNakshatra = true,
+    weekdayTiny = listOf("ഞാ", "തി", "ചൊ", "ബു", "വ്യ", "വെ", "ശ"),
+    birthday = BirthdayMode.STAR,
+    horoscope = true
 )
 
 /** Gujarati-first copy for the Gujarati flavour. */
@@ -660,13 +682,16 @@ val GujaratiCopy: AppCopy = AppCopy(
             "સોમવાર", "મંગળવાર", "બુધવાર", "ગુરુવાર", "શુક્રવાર", "શનિવાર", "રવિવાર"
         ),
         weekdaysNativeShort = listOf("સોમ", "મંગળ", "બુધ", "ગુરુ", "શુક્ર", "શનિ", "રવિ")
-    )
+    ),
+    pakshaMarks = listOf(Copy("સુદ", "Sud"), Copy("વદ", "Vad")),
+    digitZero = '૦',
+    weekdayTiny = listOf("ર", "સો", "મં", "બુ", "ગુ", "શુ", "શ"),
+    horoscope = true
 )
 
 /** Picks the copy catalogue for a region id, falling back to the UI locale. */
 fun appCopyFor(regionId: String, uiLocale: String = ""): AppCopy = when {
     regionId.equals("gujarati", ignoreCase = true) -> GujaratiCopy
     regionId.equals("malayalam", ignoreCase = true) -> MalayalamCopy
-    uiLocale.equals("gu", ignoreCase = true) -> GujaratiCopy
-    else -> MalayalamCopy
+    else -> flavourCopy
 }

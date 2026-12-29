@@ -1,0 +1,398 @@
+[
+ {
+  "date": "2027-01-12",
+  "native": "স্বামী বিবেকানন্দের জন্মজয়ন্তী",
+  "english": "Swami Vivekananda Jayanti",
+  "category": "cultural",
+  "holiday": true
+ },
+ {
+  "date": "2027-01-15",
+  "native": "পৌষ সংক্রান্তি (মকর সংক্রান্তি)",
+  "english": "Poush Sankranti (Makar Sankranti)",
+  "category": "religious",
+  "major": true,
+  "altDate": "2027-01-14",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-01-23",
+  "native": "নেতাজি সুভাষ জয়ন্তী",
+  "english": "Netaji Subhas Jayanti",
+  "category": "national",
+  "holiday": true
+ },
+ {
+  "date": "2027-01-26",
+  "native": "প্রজাতন্ত্র দিবস",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-02-11",
+  "native": "সরস্বতী পূজা",
+  "english": "Saraswati Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-02-21",
+  "native": "আন্তর্জাতিক মাতৃভাষা দিবস",
+  "english": "International Mother Language Day",
+  "category": "cultural"
+ },
+ {
+  "date": "2027-03-06",
+  "native": "মহাশিবরাত্রি",
+  "english": "Maha Shivaratri",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-10",
+  "native": "ঈদুল ফিতর",
+  "english": "Eid-ul-Fitr",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-03-22",
+  "native": "দোলযাত্রা",
+  "english": "Dol Yatra",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-03-23",
+  "native": "হোলি",
+  "english": "Holi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-26",
+  "native": "গুড ফ্রাইডে",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-04-14",
+  "native": "চড়ক পূজা (চৈত্র সংক্রান্তি)",
+  "english": "Charak Puja (Chaitra Sankranti)",
+  "category": "cultural"
+ },
+ {
+  "date": "2027-04-14",
+  "native": "আম্বেদকর জয়ন্তী",
+  "english": "Ambedkar Jayanti",
+  "category": "national",
+  "holiday": true
+ },
+ {
+  "date": "2027-04-15",
+  "native": "পয়লা বৈশাখ (নববর্ষ)",
+  "english": "Pohela Boishakh (Bengali New Year)",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-04-14",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-04-15",
+  "native": "রাম নবমী",
+  "english": "Ram Navami",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-04-19",
+  "native": "মহাবীর জয়ন্তী",
+  "english": "Mahavir Jayanti",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-05-09",
+  "native": "রবীন্দ্র জয়ন্তী",
+  "english": "Rabindra Jayanti",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-05-08",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-05-17",
+  "native": "ঈদুজ্জোহা (বকরি ঈদ)",
+  "english": "Eid-ul-Adha (Bakrid)",
+  "category": "religious",
+  "holiday": true,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-05-20",
+  "native": "বুদ্ধ পূর্ণিমা",
+  "english": "Buddha Purnima",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-06-10",
+  "native": "জামাই ষষ্ঠী",
+  "english": "Jamai Shashthi",
+  "category": "cultural"
+ },
+ {
+  "date": "2027-06-16",
+  "native": "মহরম",
+  "english": "Muharram",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-07-05",
+  "native": "রথযাত্রা",
+  "english": "Rath Yatra",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-07-06",
+  "native": "শ্যামাপ্রসাদ মুখোপাধ্যায় জয়ন্তী",
+  "english": "Syama Prasad Mookerjee Jayanti",
+  "category": "cultural",
+  "holiday": true
+ },
+ {
+  "date": "2027-07-13",
+  "native": "উল্টো রথ",
+  "english": "Ulto Rath",
+  "category": "religious"
+ },
+ {
+  "date": "2027-07-18",
+  "native": "গুরু পূর্ণিমা",
+  "english": "Guru Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-08-15",
+  "native": "স্বাধীনতা দিবস",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-15",
+  "native": "ফতেহা-দোয়াজ-দহম",
+  "english": "Milad-un-Nabi",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-08-17",
+  "native": "রাখি পূর্ণিমা",
+  "english": "Raksha Bandhan",
+  "category": "religious"
+ },
+ {
+  "date": "2027-08-25",
+  "native": "জন্মাষ্টমী",
+  "english": "Janmashtami",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-09-04",
+  "native": "গণেশ চতুর্থী",
+  "english": "Ganesh Chaturthi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-09-17",
+  "native": "বিশ্বকর্মা পূজা",
+  "english": "Vishwakarma Puja",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-09-29",
+  "native": "মহালয়া",
+  "english": "Mahalaya",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-02",
+  "native": "গান্ধী জয়ন্তী",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true
+ },
+ {
+  "date": "2027-10-05",
+  "native": "মহাষষ্ঠী",
+  "english": "Maha Shashthi",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-06",
+  "native": "মহাসপ্তমী",
+  "english": "Maha Saptami",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-07",
+  "native": "মহাষ্টমী",
+  "english": "Maha Ashtami",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-08",
+  "native": "সন্ধিপূজা",
+  "english": "Sandhi Puja",
+  "category": "religious",
+  "holiday": true,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-09",
+  "native": "মহানবমী",
+  "english": "Maha Navami",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-10-08",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-10",
+  "native": "বিজয়া দশমী",
+  "english": "Bijoya Dashami",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-11",
+  "native": "দুর্গাপূজার ছুটি",
+  "english": "Durga Puja Holiday",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-10-15",
+  "native": "কোজাগরী লক্ষ্মী পূজা",
+  "english": "Kojagari Lakshmi Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-28",
+  "native": "কালী পূজা (শ্যামা পূজা)",
+  "english": "Kali Puja (Shyama Puja)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-28",
+  "native": "ভূত চতুর্দশী",
+  "english": "Bhoot Chaturdashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-10-29",
+  "native": "দীপাবলি (দীপান্বিতা লক্ষ্মী পূজা)",
+  "english": "Deepavali (Dipanwita Lakshmi Puja)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-31",
+  "native": "ভাইফোঁটা",
+  "english": "Bhai Phonta",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-11-04",
+  "native": "ছট পূজা",
+  "english": "Chhath Puja",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-11-05",
+  "native": "ছট পূজার ছুটি",
+  "english": "Chhath Puja Holiday",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-11-07",
+  "native": "জগদ্ধাত্রী পূজা",
+  "english": "Jagaddhatri Puja",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-11-08",
+  "native": "জগদ্ধাত্রী বিসর্জন",
+  "english": "Jagaddhatri Visarjan",
+  "category": "religious"
+ },
+ {
+  "date": "2027-11-14",
+  "native": "রাসযাত্রা",
+  "english": "Ras Yatra",
+  "category": "religious"
+ },
+ {
+  "date": "2027-11-14",
+  "native": "গুরু নানক জয়ন্তী",
+  "english": "Guru Nanak Jayanti",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-11-15",
+  "native": "বিরসা মুন্ডা জয়ন্তী",
+  "english": "Birsa Munda Jayanti",
+  "category": "cultural",
+  "holiday": true
+ },
+ {
+  "date": "2027-12-23",
+  "native": "পৌষ মেলা (শান্তিনিকেতন)",
+  "english": "Poush Mela (Santiniketan)",
+  "category": "cultural",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-12-25",
+  "native": "বড়দিন",
+  "english": "Christmas",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ }
+]

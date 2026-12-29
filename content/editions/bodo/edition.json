@@ -1,0 +1,116 @@
+{
+ "id": "bodo",
+ "ui": "en",
+ "appName": "Bodo Calendar 2027",
+ "appNameEnglish": "Bodo Calendar 2027",
+ "languageName": [
+  "बर'",
+  "Bodo"
+ ],
+ "calendarNameNative": "Bodo Calendar",
+ "calendarNameEnglish": "Bodo Calendar",
+ "locale": "en-IN",
+ "city": {
+  "native": "Kokrajhar",
+  "english": "Kokrajhar",
+  "lat": 26.4014,
+  "lon": 90.272
+ },
+ "months": {
+  "mode": "list",
+  "starts": [
+   {
+    "date": "2026-12-17",
+    "native": "फुष",
+    "english": "Push",
+    "index": 9
+   },
+   {
+    "date": "2027-01-15",
+    "native": "माघ",
+    "english": "Magh",
+    "index": 10
+   },
+   {
+    "date": "2027-02-14",
+    "native": "फागुन",
+    "english": "Fagun",
+    "index": 11
+   },
+   {
+    "date": "2027-03-16",
+    "native": "चैत्र",
+    "english": "Chaitra",
+    "index": 12
+   },
+   {
+    "date": "2027-04-15",
+    "native": "बैसाग",
+    "english": "Bwisag",
+    "index": 1
+   },
+   {
+    "date": "2027-05-16",
+    "native": "जेथो",
+    "english": "Jethw",
+    "index": 2
+   },
+   {
+    "date": "2027-06-16",
+    "native": "आसार",
+    "english": "Aasar",
+    "index": 3
+   },
+   {
+    "date": "2027-07-18",
+    "native": "सावन",
+    "english": "Sawan",
+    "index": 4
+   },
+   {
+    "date": "2027-08-18",
+    "native": "भाद्र",
+    "english": "Bhadra",
+    "index": 5
+   },
+   {
+    "date": "2027-09-18",
+    "native": "आसिन",
+    "english": "Aasin",
+    "index": 6
+   },
+   {
+    "date": "2027-10-19",
+    "native": "खाथि",
+    "english": "Kati",
+    "index": 7
+   },
+   {
+    "date": "2027-11-18",
+    "native": "आघन",
+    "english": "Aghon",
+    "index": 8
+   },
+   {
+    "date": "2027-12-17",
+    "native": "फुष",
+    "english": "Push",
+    "index": 9
+   }
+  ]
+ },
+ "years": [
+  {
+   "from": "2026-01-01",
+   "number": 2027,
+   "native": "2027"
+  }
+ ],
+ "dayNumber": "sequential",
+ "panchang": false,
+ "cellNakshatra": false,
+ "cycleLine": null,
+ "weekdayTiny": null,
+ "digits": null,
+ "birthday": "none"
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">தமிழ் காலண்டர் 2027</string>
+    <string name="widget_today_name">இன்று</string>
+    <string name="widget_today_description">இன்றைய தேதியும் சிறப்பு நாட்களும்</string>
+    <string name="widget_month_name">மாதக் காலண்டர்</string>
+    <string name="widget_month_description">இந்த மாதத்தின் காலண்டர்</string>
+</resources>

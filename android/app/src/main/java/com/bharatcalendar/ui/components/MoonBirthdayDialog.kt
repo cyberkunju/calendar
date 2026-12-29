@@ -1,5 +1,6 @@
 package com.bharatcalendar.ui.components
 
+import com.bharatcalendar.ui.copy.BirthdayMode
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -72,7 +73,7 @@ fun MoonBirthdayDialog(
     val strings = LocalAppStrings.current
     val appDensity = LocalDensity.current
     // Malayalam keeps birthdays by star, Gujarati by tithi.
-    val byStar = strings.cellsShowNakshatra
+    val byStar = strings.copy.birthday == BirthdayMode.STAR
     val days by produceState(emptyList<DayEntity>()) { value = loadDays() }
     var month by rememberSaveable { mutableIntStateOf(0) }
     var wanted by rememberSaveable { mutableIntStateOf(0) }

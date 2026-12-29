@@ -43,3 +43,6 @@ __pycache__/
 
 # Local release exports (APKs are attached to GitHub Releases, not committed)
 releases/
+keystore.properties
+*.jks
+store/**/*.png

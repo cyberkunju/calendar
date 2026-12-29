@@ -1,0 +1,110 @@
+{
+ "id": "lepcha",
+ "ui": "en",
+ "appName": "Lepcha Calendar 2027",
+ "appNameEnglish": "Lepcha Calendar 2027",
+ "languageName": [
+  "Róng",
+  "Lepcha"
+ ],
+ "calendarNameNative": "Lepcha Calendar",
+ "calendarNameEnglish": "Lepcha Calendar",
+ "locale": "en-IN",
+ "city": {
+  "native": "Gangtok",
+  "english": "Gangtok",
+  "lat": 27.3389,
+  "lon": 88.6065
+ },
+ "months": {
+  "mode": "list",
+  "starts": [
+   {
+    "date": "2027-01-01",
+    "native": "Kurnit",
+    "english": "Kurnit",
+    "index": 1
+   },
+   {
+    "date": "2027-02-01",
+    "native": "Kursaong",
+    "english": "Kursaong",
+    "index": 2
+   },
+   {
+    "date": "2027-03-01",
+    "native": "Thaon",
+    "english": "Thaon",
+    "index": 3
+   },
+   {
+    "date": "2027-04-01",
+    "native": "Sam",
+    "english": "Sam",
+    "index": 4
+   },
+   {
+    "date": "2027-05-01",
+    "native": "Tafaa",
+    "english": "Tafaa",
+    "index": 5
+   },
+   {
+    "date": "2027-06-01",
+    "native": "Bloong",
+    "english": "Bloong",
+    "index": 6
+   },
+   {
+    "date": "2027-07-01",
+    "native": "Naamkum",
+    "english": "Naamkum",
+    "index": 7
+   },
+   {
+    "date": "2027-08-01",
+    "native": "Purvim",
+    "english": "Purvim",
+    "index": 8
+   },
+   {
+    "date": "2027-09-01",
+    "native": "Gloo",
+    "english": "Gloo",
+    "index": 9
+   },
+   {
+    "date": "2027-10-01",
+    "native": "It",
+    "english": "It",
+    "index": 10
+   },
+   {
+    "date": "2027-11-01",
+    "native": "Raa",
+    "english": "Raa",
+    "index": 11
+   },
+   {
+    "date": "2027-12-01",
+    "native": "Maar",
+    "english": "Maar",
+    "index": 12
+   }
+  ]
+ },
+ "years": [
+  {
+   "from": "2026-01-01",
+   "number": 2027,
+   "native": "2027"
+  }
+ ],
+ "dayNumber": "none",
+ "panchang": false,
+ "cellNakshatra": false,
+ "cycleLine": null,
+ "weekdayTiny": null,
+ "digits": null,
+ "birthday": "none"
+}

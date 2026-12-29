@@ -1,0 +1,276 @@
+[
+ {
+  "date": "2027-01-05",
+  "native": "Torgya Festival, Tawang (Day 1)",
+  "english": "Torgya Festival, Tawang (Day 1)",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-06",
+  "native": "Torgya Festival, Tawang (Day 2)",
+  "english": "Torgya Festival, Tawang (Day 2)",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-07",
+  "native": "Torgya Festival, Tawang (Day 3)",
+  "english": "Torgya Festival, Tawang (Day 3)",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-26",
+  "native": "Republic Day",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-02-05",
+  "native": "Dosmochey Festival",
+  "english": "Dosmochey Festival",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-02-07",
+  "native": "Losar 2154 (Tibetan New Year)",
+  "english": "Losar 2154 (Tibetan New Year)",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "descEnglish": "Year of the Female Fire Sheep."
+ },
+ {
+  "date": "2027-02-08",
+  "native": "Losar (Day 2)",
+  "english": "Losar (Day 2)",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-02-09",
+  "native": "Losar (Day 3)",
+  "english": "Losar (Day 3)",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-02-20",
+  "native": "Chotrul Duchen",
+  "english": "Chotrul Duchen",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descEnglish": "Great Day of Miracles."
+ },
+ {
+  "date": "2027-03-09",
+  "native": "Gyalpo Lhosar (Nepal)",
+  "english": "Gyalpo Lhosar (Nepal)",
+  "category": "cultural",
+  "holiday": false,
+  "major": false,
+  "note": "Nepal keeps this one month after Phugpa Losar."
+ },
+ {
+  "date": "2027-03-10",
+  "native": "Eid-ul-Fitr",
+  "english": "Eid-ul-Fitr",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-21",
+  "native": "Nauroz",
+  "english": "Nauroz",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-23",
+  "native": "Holi",
+  "english": "Holi",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-26",
+  "native": "Good Friday",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-17",
+  "native": "Bakrid (Eid-ul-Zuha)",
+  "english": "Bakrid (Eid-ul-Zuha)",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-25",
+  "native": "Eid-e-Ghadeer (Kargil)",
+  "english": "Eid-e-Ghadeer (Kargil)",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-06-16",
+  "native": "Muharram",
+  "english": "Muharram",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-06-18",
+  "native": "Saga Dawa Duchen",
+  "english": "Saga Dawa Duchen",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descEnglish": "Buddha's birth, enlightenment and parinirvana."
+ },
+ {
+  "date": "2027-07-06",
+  "native": "H.H. the Dalai Lama's Birthday",
+  "english": "H.H. the Dalai Lama's Birthday",
+  "category": "cultural",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-07-13",
+  "native": "Hemis Festival (Day 1)",
+  "english": "Hemis Festival (Day 1)",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-07-14",
+  "native": "Hemis Tsechu",
+  "english": "Hemis Tsechu",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-07-13",
+  "status": "review-needed",
+  "note": "Holiday copy of the Ladakh order gives 14 July; another source gives 13 July."
+ },
+ {
+  "date": "2027-08-06",
+  "native": "Chokhor Duchen",
+  "english": "Chokhor Duchen",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descEnglish": "First Turning of the Wheel of Dharma."
+ },
+ {
+  "date": "2027-08-15",
+  "native": "Independence Day",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-09-15",
+  "native": "Pang Lhabsol (Sikkim)",
+  "english": "Pang Lhabsol (Sikkim)",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-10-02",
+  "native": "Gandhi Jayanti",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-09",
+  "native": "Dussehra",
+  "english": "Dussehra",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-29",
+  "native": "Diwali",
+  "english": "Diwali",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-11-14",
+  "native": "Guru Nanak Jayanti",
+  "english": "Guru Nanak Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-11-20",
+  "native": "Lhabab Duchen",
+  "english": "Lhabab Duchen",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descEnglish": "Buddha's descent from the heaven of Trayastrimsha."
+ },
+ {
+  "date": "2027-12-22",
+  "native": "Galdan Namchot (Ganden Ngamchoe)",
+  "english": "Galdan Namchot (Ganden Ngamchoe)",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descEnglish": "Je Tsongkhapa Day, the butter lamp festival."
+ },
+ {
+  "date": "2027-12-25",
+  "native": "Christmas Day",
+  "english": "Christmas Day",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-12-26",
+  "native": "Kagyed Dance (Sikkim)",
+  "english": "Kagyed Dance (Sikkim)",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-12-28",
+  "native": "Ladakhi Losar / Losoong",
+  "english": "Ladakhi Losar / Losoong",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ }
+]

@@ -1,17 +1,19 @@
-# India Calendar 2027 — shared foundation + two reference apps
+# India Calendar 2027: 32 regional calendar apps
 
-A Kotlin + Jetpack Compose, offline-first calendar platform for India's regional
-calendars. **Milestone 1** delivers the shared foundation and the two reference
-applications that the blueprint asks for first:
+Offline-first Android calendar apps for 2027, one per language or community, from one Kotlin and
+Jetpack Compose code base.
 
-| App | Package | Region | Calendar | 2027 dataset |
-|---|---|---|---|---|
-| Malayalam Calendar 2027 | `com.bharatcalendar.malayalam` | Kerala | Kollavarsham solar, 12 sidereal months | `malayalam-2027.5` |
-| Gujarati Calendar 2027 | `com.bharatcalendar.gujarati` | Gujarat | Vikram Samvat, amanta lunar, Kartakadi | `gujarati-2027.5` |
+| Apps | Data | Built from |
+|---|---|---|
+| Malayalam, Gujarati | `content/malayalam`, `content/gujarati` | `calendar_pipeline` |
+| The other 30 | `content/<app>` | `content/editions/<app>` (from `docs/research-2027/`) with `calendar_pipeline.editions` |
 
-This is intentionally **not** 32 near-identical shipping apps yet. The architecture,
-data contract, build flavour machinery and accuracy process are in place for all 32;
-the first two apps exercise a solar and a lunisolar tradition end-to-end.
+To change a name, festival or translation, edit `content/editions/`, then run
+`python -m calendar_pipeline.editions` and `python tools/make_editions.py`. Publishing steps are in
+[`docs/PUBLISH.md`](docs/PUBLISH.md).
+
+The 30 newer apps take festival and month dates from the research pack as they are. Their
+translations have not been reviewed by native speakers.
 
 ![Malayalam calendar, light](screenshots/malayalam-calendar-light.png)
 
@@ -296,9 +298,8 @@ next release gates.
 3. Add a
    multi-city sunrise/sunset selector (the data contract already supports adding a
    location profile).
-4. Turn the remaining 30 regional profiles into flavours only after each has a
-   genuine regional dataset and reviewer; follow the Play "minimum functionality"
-   policy, as the blueprint warns.
+4. Native-speaker review of the 30 newer editions, then release them in small groups;
+   follow the Play "minimum functionality" policy, as the blueprint warns.
 5. Add screenshot + accessibility instrumentation tests on real devices/emulators
    and a low-end benchmark profile.
 

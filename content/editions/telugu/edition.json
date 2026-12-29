@@ -1,0 +1,291 @@
+{
+ "id": "telugu",
+ "ui": "te",
+ "appName": "తెలుగు క్యాలెండర్ 2027",
+ "appNameEnglish": "Telugu Calendar 2027",
+ "languageName": [
+  "తెలుగు",
+  "Telugu"
+ ],
+ "calendarNameNative": "తెలుగు క్యాలెండర్",
+ "calendarNameEnglish": "Telugu Calendar",
+ "locale": "te-IN",
+ "city": {
+  "native": "హైదరాబాద్",
+  "english": "Hyderabad",
+  "lat": 17.3617,
+  "lon": 78.4747
+ },
+ "months": {
+  "mode": "amanta",
+  "names": [
+   [
+    "చైత్రము",
+    "Chaitra"
+   ],
+   [
+    "వైశాఖము",
+    "Vaishakha"
+   ],
+   [
+    "జ్యేష్ఠము",
+    "Jyeshtha"
+   ],
+   [
+    "ఆషాఢము",
+    "Ashadha"
+   ],
+   [
+    "శ్రావణము",
+    "Shravana"
+   ],
+   [
+    "భాద్రపదము",
+    "Bhadrapada"
+   ],
+   [
+    "ఆశ్వయుజము",
+    "Ashwin"
+   ],
+   [
+    "కార్తీకము",
+    "Kartika"
+   ],
+   [
+    "మార్గశిరము",
+    "Margashirsha"
+   ],
+   [
+    "పుష్యము",
+    "Pausha"
+   ],
+   [
+    "మాఘము",
+    "Magha"
+   ],
+   [
+    "ఫాల్గుణము",
+    "Phalguna"
+   ]
+  ],
+  "adhikaPrefix": [
+   "అధిక",
+   "Adhika"
+  ]
+ },
+ "years": [
+  {
+   "from": "2026-01-01",
+   "number": 1948,
+   "native": "పరాభవ నామ సంవత్సరం"
+  },
+  {
+   "from": "2027-04-07",
+   "number": 1949,
+   "native": "ప్లవంగ నామ సంవత్సరం"
+  }
+ ],
+ "dayNumber": "tithi",
+ "panchang": true,
+ "cellNakshatra": true,
+ "cycleLine": null,
+ "tithiNames": [
+  [
+   "పాడ్యమి",
+   "Pratipada"
+  ],
+  [
+   "విదియ",
+   "Dwitiya"
+  ],
+  [
+   "తదియ",
+   "Tritiya"
+  ],
+  [
+   "చవితి",
+   "Chaturthi"
+  ],
+  [
+   "పంచమి",
+   "Panchami"
+  ],
+  [
+   "షష్ఠి",
+   "Shashthi"
+  ],
+  [
+   "సప్తమి",
+   "Saptami"
+  ],
+  [
+   "అష్టమి",
+   "Ashtami"
+  ],
+  [
+   "నవమి",
+   "Navami"
+  ],
+  [
+   "దశమి",
+   "Dashami"
+  ],
+  [
+   "ఏకాదశి",
+   "Ekadashi"
+  ],
+  [
+   "ద్వాదశి",
+   "Dwadashi"
+  ],
+  [
+   "త్రయోదశి",
+   "Trayodashi"
+  ],
+  [
+   "చతుర్దశి",
+   "Chaturdashi"
+  ],
+  [
+   "పౌర్ణమి",
+   "Purnima"
+  ],
+  [
+   "అమావాస్య",
+   "Amavasya"
+  ]
+ ],
+ "pakshaNames": [
+  [
+   "శుక్ల",
+   "Shukla"
+  ],
+  [
+   "బహుళ",
+   "Krishna"
+  ]
+ ],
+ "pakshaMarks": [
+  [
+   "శు",
+   "Shu"
+  ],
+  [
+   "బ",
+   "Ba"
+  ]
+ ],
+ "nakshatraNames": [
+  [
+   "అశ్విని",
+   "Ashwini"
+  ],
+  [
+   "భరణి",
+   "Bharani"
+  ],
+  [
+   "కృత్తిక",
+   "Krittika"
+  ],
+  [
+   "రోహిణి",
+   "Rohini"
+  ],
+  [
+   "మృగశిర",
+   "Mrigashira"
+  ],
+  [
+   "ఆరుద్ర",
+   "Ardra"
+  ],
+  [
+   "పునర్వసు",
+   "Punarvasu"
+  ],
+  [
+   "పుష్యమి",
+   "Pushya"
+  ],
+  [
+   "ఆశ్లేష",
+   "Ashlesha"
+  ],
+  [
+   "మఖ",
+   "Magha"
+  ],
+  [
+   "పుబ్బ",
+   "Purva Phalguni"
+  ],
+  [
+   "ఉత్తర",
+   "Uttara Phalguni"
+  ],
+  [
+   "హస్త",
+   "Hasta"
+  ],
+  [
+   "చిత్త",
+   "Chitra"
+  ],
+  [
+   "స్వాతి",
+   "Swati"
+  ],
+  [
+   "విశాఖ",
+   "Vishakha"
+  ],
+  [
+   "అనూరాధ",
+   "Anuradha"
+  ],
+  [
+   "జ్యేష్ఠ",
+   "Jyeshtha"
+  ],
+  [
+   "మూల",
+   "Mula"
+  ],
+  [
+   "పూర్వాషాఢ",
+   "Purva Ashadha"
+  ],
+  [
+   "ఉత్తరాషాఢ",
+   "Uttara Ashadha"
+  ],
+  [
+   "శ్రవణం",
+   "Shravana"
+  ],
+  [
+   "ధనిష్ఠ",
+   "Dhanishta"
+  ],
+  [
+   "శతభిషం",
+   "Shatabhisha"
+  ],
+  [
+   "పూర్వాభాద్ర",
+   "Purva Bhadrapada"
+  ],
+  [
+   "ఉత్తరాభాద్ర",
+   "Uttara Bhadrapada"
+  ],
+  [
+   "రేవతి",
+   "Revati"
+  ]
+ ],
+ "weekdayTiny": null,
+ "digits": null,
+ "birthday": "tithi"
+}

@@ -1,0 +1,322 @@
+{
+ "id": "tamil",
+ "ui": "ta",
+ "appName": "தமிழ் காலண்டர் 2027",
+ "appNameEnglish": "Tamil Calendar 2027",
+ "languageName": [
+  "தமிழ்",
+  "Tamil"
+ ],
+ "calendarNameNative": "தமிழ் காலண்டர்",
+ "calendarNameEnglish": "Tamil Calendar",
+ "locale": "ta-IN",
+ "city": {
+  "native": "சென்னை",
+  "english": "Chennai",
+  "lat": 13.0827,
+  "lon": 80.2707
+ },
+ "months": {
+  "mode": "list",
+  "starts": [
+   {
+    "date": "2026-12-16",
+    "native": "மார்கழி",
+    "english": "Margazhi",
+    "index": 9
+   },
+   {
+    "date": "2027-01-15",
+    "native": "தை",
+    "english": "Thai",
+    "index": 10
+   },
+   {
+    "date": "2027-02-13",
+    "native": "மாசி",
+    "english": "Maasi",
+    "index": 11
+   },
+   {
+    "date": "2027-03-15",
+    "native": "பங்குனி",
+    "english": "Panguni",
+    "index": 12
+   },
+   {
+    "date": "2027-04-14",
+    "native": "சித்திரை",
+    "english": "Chithirai",
+    "index": 1
+   },
+   {
+    "date": "2027-05-15",
+    "native": "வைகாசி",
+    "english": "Vaikasi",
+    "index": 2
+   },
+   {
+    "date": "2027-06-16",
+    "native": "ஆனி",
+    "english": "Aani",
+    "index": 3
+   },
+   {
+    "date": "2027-07-17",
+    "native": "ஆடி",
+    "english": "Aadi",
+    "index": 4
+   },
+   {
+    "date": "2027-08-17",
+    "native": "ஆவணி",
+    "english": "Aavani",
+    "index": 5
+   },
+   {
+    "date": "2027-09-17",
+    "native": "புரட்டாசி",
+    "english": "Purattasi",
+    "index": 6
+   },
+   {
+    "date": "2027-10-18",
+    "native": "ஐப்பசி",
+    "english": "Aippasi",
+    "index": 7
+   },
+   {
+    "date": "2027-11-17",
+    "native": "கார்த்திகை",
+    "english": "Karthigai",
+    "index": 8
+   },
+   {
+    "date": "2027-12-16",
+    "native": "மார்கழி",
+    "english": "Margazhi",
+    "index": 9
+   }
+  ]
+ },
+ "years": [
+  {
+   "from": "2026-01-01",
+   "number": 2057,
+   "native": "பராபவ ஆண்டு 2057"
+  },
+  {
+   "from": "2027-01-15",
+   "number": 2058,
+   "native": "பராபவ ஆண்டு 2058"
+  },
+  {
+   "from": "2027-04-14",
+   "number": 2058,
+   "native": "பிலவங்க ஆண்டு 2058"
+  }
+ ],
+ "dayNumber": "sequential",
+ "panchang": true,
+ "cellNakshatra": true,
+ "cycleLine": null,
+ "tithiNames": [
+  [
+   "பிரதமை",
+   "Prathama"
+  ],
+  [
+   "துவிதியை",
+   "Dwitiya"
+  ],
+  [
+   "திருதியை",
+   "Tritiya"
+  ],
+  [
+   "சதுர்த்தி",
+   "Chaturthi"
+  ],
+  [
+   "பஞ்சமி",
+   "Panchami"
+  ],
+  [
+   "சஷ்டி",
+   "Shashthi"
+  ],
+  [
+   "சப்தமி",
+   "Saptami"
+  ],
+  [
+   "அஷ்டமி",
+   "Ashtami"
+  ],
+  [
+   "நவமி",
+   "Navami"
+  ],
+  [
+   "தசமி",
+   "Dashami"
+  ],
+  [
+   "ஏகாதசி",
+   "Ekadashi"
+  ],
+  [
+   "துவாதசி",
+   "Dwadashi"
+  ],
+  [
+   "திரயோதசி",
+   "Trayodashi"
+  ],
+  [
+   "சதுர்த்தசி",
+   "Chaturdashi"
+  ],
+  [
+   "பௌர்ணமி",
+   "Purnima"
+  ],
+  [
+   "அமாவாசை",
+   "Amavasya"
+  ]
+ ],
+ "pakshaNames": [
+  [
+   "வளர்பிறை",
+   "Shukla"
+  ],
+  [
+   "தேய்பிறை",
+   "Krishna"
+  ]
+ ],
+ "pakshaMarks": [
+  [
+   "வளர்",
+   "Sud"
+  ],
+  [
+   "தேய்",
+   "Vad"
+  ]
+ ],
+ "nakshatraNames": [
+  [
+   "அஸ்வினி",
+   "Ashwini"
+  ],
+  [
+   "பரணி",
+   "Bharani"
+  ],
+  [
+   "கார்த்திகை",
+   "Karthigai"
+  ],
+  [
+   "ரோகிணி",
+   "Rohini"
+  ],
+  [
+   "மிருகசீரிடம்",
+   "Mrigaseerisham"
+  ],
+  [
+   "திருவாதிரை",
+   "Thiruvathirai"
+  ],
+  [
+   "புனர்பூசம்",
+   "Punarpoosam"
+  ],
+  [
+   "பூசம்",
+   "Poosam"
+  ],
+  [
+   "ஆயில்யம்",
+   "Ayilyam"
+  ],
+  [
+   "மகம்",
+   "Magam"
+  ],
+  [
+   "பூரம்",
+   "Pooram"
+  ],
+  [
+   "உத்திரம்",
+   "Uthiram"
+  ],
+  [
+   "அஸ்தம்",
+   "Hastham"
+  ],
+  [
+   "சித்திரை",
+   "Chithirai"
+  ],
+  [
+   "சுவாதி",
+   "Swathi"
+  ],
+  [
+   "விசாகம்",
+   "Visakam"
+  ],
+  [
+   "அனுஷம்",
+   "Anusham"
+  ],
+  [
+   "கேட்டை",
+   "Kettai"
+  ],
+  [
+   "மூலம்",
+   "Moolam"
+  ],
+  [
+   "பூராடம்",
+   "Pooradam"
+  ],
+  [
+   "உத்திராடம்",
+   "Uthiradam"
+  ],
+  [
+   "திருவோணம்",
+   "Thiruvonam"
+  ],
+  [
+   "அவிட்டம்",
+   "Avittam"
+  ],
+  [
+   "சதயம்",
+   "Sathayam"
+  ],
+  [
+   "பூரட்டாதி",
+   "Poorattathi"
+  ],
+  [
+   "உத்திரட்டாதி",
+   "Uthirattathi"
+  ],
+  [
+   "ரேவதி",
+   "Revathi"
+  ]
+ ],
+ "weekdayTiny": null,
+ "digits": null,
+ "birthday": "star"
+}

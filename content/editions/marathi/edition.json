@@ -1,0 +1,291 @@
+{
+ "id": "marathi",
+ "ui": "mr",
+ "appName": "मराठी कॅलेंडर 2027",
+ "appNameEnglish": "Marathi Calendar 2027",
+ "languageName": [
+  "मराठी",
+  "Marathi"
+ ],
+ "calendarNameNative": "मराठी दिनदर्शिका",
+ "calendarNameEnglish": "Marathi Calendar",
+ "locale": "mr-IN",
+ "city": {
+  "native": "मुंबई",
+  "english": "Mumbai",
+  "lat": 19.0761,
+  "lon": 72.8775
+ },
+ "months": {
+  "mode": "amanta",
+  "names": [
+   [
+    "चैत्र",
+    "Chaitra"
+   ],
+   [
+    "वैशाख",
+    "Vaishakha"
+   ],
+   [
+    "ज्येष्ठ",
+    "Jyeshtha"
+   ],
+   [
+    "आषाढ",
+    "Ashadha"
+   ],
+   [
+    "श्रावण",
+    "Shravana"
+   ],
+   [
+    "भाद्रपद",
+    "Bhadrapada"
+   ],
+   [
+    "आश्विन",
+    "Ashwin"
+   ],
+   [
+    "कार्तिक",
+    "Kartika"
+   ],
+   [
+    "मार्गशीर्ष",
+    "Margashirsha"
+   ],
+   [
+    "पौष",
+    "Pausha"
+   ],
+   [
+    "माघ",
+    "Magha"
+   ],
+   [
+    "फाल्गुन",
+    "Phalguna"
+   ]
+  ],
+  "adhikaPrefix": [
+   "अधिक",
+   "Adhika"
+  ]
+ },
+ "years": [
+  {
+   "from": "2026-01-01",
+   "number": 1948,
+   "native": "पराभव संवत्सर"
+  },
+  {
+   "from": "2027-04-07",
+   "number": 1949,
+   "native": "प्लवंग संवत्सर"
+  }
+ ],
+ "dayNumber": "tithi",
+ "panchang": true,
+ "cellNakshatra": false,
+ "cycleLine": null,
+ "tithiNames": [
+  [
+   "प्रतिपदा",
+   "Pratipada"
+  ],
+  [
+   "द्वितीया",
+   "Dwitiya"
+  ],
+  [
+   "तृतीया",
+   "Tritiya"
+  ],
+  [
+   "चतुर्थी",
+   "Chaturthi"
+  ],
+  [
+   "पंचमी",
+   "Panchami"
+  ],
+  [
+   "षष्ठी",
+   "Shashthi"
+  ],
+  [
+   "सप्तमी",
+   "Saptami"
+  ],
+  [
+   "अष्टमी",
+   "Ashtami"
+  ],
+  [
+   "नवमी",
+   "Navami"
+  ],
+  [
+   "दशमी",
+   "Dashami"
+  ],
+  [
+   "एकादशी",
+   "Ekadashi"
+  ],
+  [
+   "द्वादशी",
+   "Dwadashi"
+  ],
+  [
+   "त्रयोदशी",
+   "Trayodashi"
+  ],
+  [
+   "चतुर्दशी",
+   "Chaturdashi"
+  ],
+  [
+   "पौर्णिमा",
+   "Purnima"
+  ],
+  [
+   "अमावस्या",
+   "Amavasya"
+  ]
+ ],
+ "pakshaNames": [
+  [
+   "शुक्ल",
+   "Shukla"
+  ],
+  [
+   "कृष्ण",
+   "Krishna"
+  ]
+ ],
+ "pakshaMarks": [
+  [
+   "शु",
+   "Shu"
+  ],
+  [
+   "कृ",
+   "Kri"
+  ]
+ ],
+ "nakshatraNames": [
+  [
+   "अश्विनी",
+   "Ashwini"
+  ],
+  [
+   "भरणी",
+   "Bharani"
+  ],
+  [
+   "कृत्तिका",
+   "Krittika"
+  ],
+  [
+   "रोहिणी",
+   "Rohini"
+  ],
+  [
+   "मृग",
+   "Mrigashira"
+  ],
+  [
+   "आर्द्रा",
+   "Ardra"
+  ],
+  [
+   "पुनर्वसू",
+   "Punarvasu"
+  ],
+  [
+   "पुष्य",
+   "Pushya"
+  ],
+  [
+   "आश्लेषा",
+   "Ashlesha"
+  ],
+  [
+   "मघा",
+   "Magha"
+  ],
+  [
+   "पूर्वा फाल्गुनी",
+   "Purva Phalguni"
+  ],
+  [
+   "उत्तरा फाल्गुनी",
+   "Uttara Phalguni"
+  ],
+  [
+   "हस्त",
+   "Hasta"
+  ],
+  [
+   "चित्रा",
+   "Chitra"
+  ],
+  [
+   "स्वाती",
+   "Swati"
+  ],
+  [
+   "विशाखा",
+   "Vishakha"
+  ],
+  [
+   "अनुराधा",
+   "Anuradha"
+  ],
+  [
+   "ज्येष्ठा",
+   "Jyeshtha"
+  ],
+  [
+   "मूळ",
+   "Mula"
+  ],
+  [
+   "पूर्वाषाढा",
+   "Purva Ashadha"
+  ],
+  [
+   "उत्तराषाढा",
+   "Uttara Ashadha"
+  ],
+  [
+   "श्रवण",
+   "Shravana"
+  ],
+  [
+   "धनिष्ठा",
+   "Dhanishta"
+  ],
+  [
+   "शततारका",
+   "Shatabhisha"
+  ],
+  [
+   "पूर्वाभाद्रपदा",
+   "Purva Bhadrapada"
+  ],
+  [
+   "उत्तराभाद्रपदा",
+   "Uttara Bhadrapada"
+  ],
+  [
+   "रेवती",
+   "Revati"
+  ]
+ ],
+ "weekdayTiny": null,
+ "digits": "०",
+ "birthday": "tithi"
+}

@@ -1,0 +1,984 @@
+[
+ {
+  "date": "2027-01-03",
+  "native": "সফলা একাদশী",
+  "english": "Saphala Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-01-04",
+  "native": "পারণ (সফলা একাদশী)",
+  "english": "Parana (Saphala Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সময়: সকাল ০৭:১৫–০৯:১৯ (দিল্লির সময়)। মায়াপুরে সময় আলাদা; মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Break the fast 07:15–09:19 AM (Delhi time). Mayapur time differs; check your temple calendar."
+ },
+ {
+  "date": "2027-01-12",
+  "native": "স্বামী বিবেকানন্দ জয়ন্তী",
+  "english": "Swami Vivekananda Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-01-19",
+  "native": "পৌষ পুত্রদা একাদশী",
+  "english": "Pausha Putrada Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-01-18",
+  "status": "review-needed",
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-01-20",
+  "native": "পারণ (পৌষ পুত্রদা একাদশী)",
+  "english": "Parana (Pausha Putrada Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সঠিক সময় মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Check your temple calendar for the exact parana time."
+ },
+ {
+  "date": "2027-01-23",
+  "native": "নেতাজি জয়ন্তী",
+  "english": "Netaji Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-01-26",
+  "native": "প্রজাতন্ত্র দিবস",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-02-02",
+  "native": "ষটতিলা একাদশী",
+  "english": "Shattila Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-02-03",
+  "native": "পারণ (ষটতিলা একাদশী)",
+  "english": "Parana (Shattila Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সময়: সকাল ০৭:০৮–০৯:১৯ (দিল্লির সময়)। মায়াপুরে সময় আলাদা; মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Break the fast 07:08–09:19 AM (Delhi time). Mayapur time differs; check your temple calendar."
+ },
+ {
+  "date": "2027-02-11",
+  "native": "সরস্বতী পূজা",
+  "english": "Saraswati Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-02-13",
+  "native": "শ্রী অদ্বৈত আচার্য আবির্ভাব",
+  "english": "Sri Advaita Acharya Appearance",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descNative": "দুপুর পর্যন্ত উপবাস।",
+  "descEnglish": "Fast until noon."
+ },
+ {
+  "date": "2027-02-14",
+  "native": "ভীষ্মাষ্টমী",
+  "english": "Bhishma Ashtami",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-02-17",
+  "native": "জয়া একাদশী",
+  "english": "Jaya Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-02-18",
+  "native": "পারণ (জয়া একাদশী)",
+  "english": "Parana (Jaya Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সময়: সকাল ০৬:৫৭–০৯:১২ (দিল্লির সময়)। মায়াপুরে সময় আলাদা; মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Break the fast 06:57–09:12 AM (Delhi time). Mayapur time differs; check your temple calendar."
+ },
+ {
+  "date": "2027-02-19",
+  "native": "শ্রী নিত্যানন্দ ত্রয়োদশী",
+  "english": "Sri Nityananda Trayodashi",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descNative": "দুপুর পর্যন্ত উপবাস।",
+  "descEnglish": "Fast until noon."
+ },
+ {
+  "date": "2027-03-04",
+  "native": "বিজয়া একাদশী",
+  "english": "Vijaya Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-03-05",
+  "native": "পারণ (বিজয়া একাদশী)",
+  "english": "Parana (Vijaya Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সময়: সকাল ০৬:৪৩–০৯:০৩ (দিল্লির সময়)। মায়াপুরে সময় আলাদা; মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Break the fast 06:43–09:03 AM (Delhi time). Mayapur time differs; check your temple calendar."
+ },
+ {
+  "date": "2027-03-10",
+  "native": "ঈদুল ফিতর",
+  "english": "Eid-ul-Fitr",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-18",
+  "native": "আমলকী একাদশী",
+  "english": "Amalaki Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-03-19",
+  "native": "পারণ (আমলকী একাদশী)",
+  "english": "Parana (Amalaki Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সময়: সকাল ০৭:১৩–০৮:৫২ (দিল্লির সময়)। মায়াপুরে সময় আলাদা; মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Break the fast 07:13–08:52 AM (Delhi time). Mayapur time differs; check your temple calendar."
+ },
+ {
+  "date": "2027-03-22",
+  "native": "শ্রী গৌর পূর্ণিমা (দোলযাত্রা)",
+  "english": "Sri Gaura Purnima (Doljatra)",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "descNative": "চন্দ্রোদয় পর্যন্ত উপবাস।",
+  "descEnglish": "Fast until moonrise."
+ },
+ {
+  "date": "2027-03-23",
+  "native": "গৌরাব্দ ৫৪১ শুরু, জগন্নাথ মিশ্রের আনন্দ উৎসব",
+  "english": "Gaurabda 541 begins, Jagannatha Mishra Festival",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-04-02",
+  "native": "পাপমোচনী একাদশী",
+  "english": "Papamochani Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-04-03",
+  "native": "পারণ (পাপমোচনী একাদশী)",
+  "english": "Parana (Papamochani Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সময়: দুপুর ০১:৪০ থেকে বিকেল ০৪:১০ (দিল্লির সময়)। মায়াপুরে সময় আলাদা; মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Break the fast 01:40–04:10 PM (Delhi time). Mayapur time differs; check your temple calendar."
+ },
+ {
+  "date": "2027-04-15",
+  "native": "শ্রী রাম নবমী",
+  "english": "Sri Rama Navami",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "descNative": "সূর্যাস্ত পর্যন্ত উপবাস।",
+  "descEnglish": "Fast until sunset."
+ },
+ {
+  "date": "2027-04-15",
+  "native": "পয়লা বৈশাখ",
+  "english": "Bengali New Year",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-17",
+  "native": "কামদা একাদশী",
+  "english": "Kamada Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-04-18",
+  "native": "পারণ (কামদা একাদশী)",
+  "english": "Parana (Kamada Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সময়: সকাল ০৫:৫৩–০৭:৪৩ (দিল্লির সময়)। মায়াপুরে সময় আলাদা; মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Break the fast 05:53–07:43 AM (Delhi time). Mayapur time differs; check your temple calendar."
+ },
+ {
+  "date": "2027-04-19",
+  "native": "মহাবীর জয়ন্তী",
+  "english": "Mahavir Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-02",
+  "native": "বরূথিনী একাদশী",
+  "english": "Varuthini Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-05-03",
+  "native": "পারণ (বরূথিনী একাদশী)",
+  "english": "Parana (Varuthini Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সময়: সকাল ০৫:৩৯–০৮:১৯ (দিল্লির সময়)। মায়াপুরে সময় আলাদা; মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Break the fast 05:39–08:19 AM (Delhi time). Mayapur time differs; check your temple calendar."
+ },
+ {
+  "date": "2027-05-14",
+  "native": "শ্রী সীতা নবমী",
+  "english": "Sri Sita Navami",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-16",
+  "native": "মোহিনী একাদশী",
+  "english": "Mohini Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-05-17",
+  "native": "পারণ (মোহিনী একাদশী)",
+  "english": "Parana (Mohini Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সময়: সকাল ০৫:৩০–০৮:১৩ (দিল্লির সময়)। মায়াপুরে সময় আলাদা; মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Break the fast 05:30–08:13 AM (Delhi time). Mayapur time differs; check your temple calendar."
+ },
+ {
+  "date": "2027-05-17",
+  "native": "ঈদুজ্জোহা",
+  "english": "Eid-ul-Zuha",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-19",
+  "native": "শ্রী নৃসিংহ চতুর্দশী",
+  "english": "Sri Nrsimha Chaturdashi",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descNative": "গোধূলি পর্যন্ত উপবাস।",
+  "descEnglish": "Fast until dusk."
+ },
+ {
+  "date": "2027-06-01",
+  "native": "অপরা একাদশী",
+  "english": "Apara Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-06-02",
+  "native": "পারণ (অপরা একাদশী)",
+  "english": "Parana (Apara Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সময়: সকাল ০৫:২৪–০৮:১০ (দিল্লির সময়)। মায়াপুরে সময় আলাদা; মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Break the fast 05:24–08:10 AM (Delhi time). Mayapur time differs; check your temple calendar."
+ },
+ {
+  "date": "2027-06-15",
+  "native": "পাণ্ডবা নির্জলা একাদশী",
+  "english": "Pandava Nirjala Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-06-14",
+  "status": "review-needed",
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-06-16",
+  "native": "পারণ (পাণ্ডবা নির্জলা একাদশী)",
+  "english": "Parana (Pandava Nirjala Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সঠিক সময় মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Check your temple calendar for the exact parana time."
+ },
+ {
+  "date": "2027-06-16",
+  "native": "মহরম",
+  "english": "Muharram",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-06-30",
+  "native": "যোগিনী একাদশী",
+  "english": "Yogini Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-07-01",
+  "native": "পারণ (যোগিনী একাদশী)",
+  "english": "Parana (Yogini Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সঠিক সময় মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Check your temple calendar for the exact parana time."
+ },
+ {
+  "date": "2027-07-05",
+  "native": "শ্রী জগন্নাথ রথযাত্রা",
+  "english": "Jagannatha Ratha Yatra",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-07-06",
+  "native": "শ্যামাপ্রসাদ মুখোপাধ্যায় জয়ন্তী",
+  "english": "Syama Prasad Mookerjee Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-07-14",
+  "native": "শয়ন একাদশী",
+  "english": "Sayana Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-07-15",
+  "native": "পারণ (শয়ন একাদশী)",
+  "english": "Parana (Sayana Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সময়: সকাল ০৫:৩৩–০৮:১৯ (দিল্লির সময়)। মায়াপুরে সময় আলাদা; মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Break the fast 05:33–08:19 AM (Delhi time). Mayapur time differs; check your temple calendar."
+ },
+ {
+  "date": "2027-07-18",
+  "native": "গুরু পূর্ণিমা (ব্যাস পূর্ণিমা)",
+  "english": "Guru Purnima (Vyasa Purnima)",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descNative": "চাতুর্মাস্যের প্রথম মাস শুরু; শাক বর্জন।",
+  "descEnglish": "Chaturmasya month 1 begins; no leafy greens."
+ },
+ {
+  "date": "2027-07-30",
+  "native": "কামিকা একাদশী",
+  "english": "Kamika Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-07-29",
+  "status": "review-needed",
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-07-31",
+  "native": "পারণ (কামিকা একাদশী)",
+  "english": "Parana (Kamika Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সঠিক সময় মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Check your temple calendar for the exact parana time."
+ },
+ {
+  "date": "2027-08-12",
+  "native": "পবিত্রারোপণী একাদশী",
+  "english": "Pavitropana Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-08-12",
+  "native": "ঝুলন যাত্রা শুরু",
+  "english": "Jhulan Yatra begins",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-13",
+  "native": "পারণ (পবিত্রারোপণী একাদশী)",
+  "english": "Parana (Pavitropana Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সঠিক সময় মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Check your temple calendar for the exact parana time."
+ },
+ {
+  "date": "2027-08-15",
+  "native": "স্বাধীনতা দিবস",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-15",
+  "native": "নবী দিবস",
+  "english": "Nabi Dibas (Milad-un-Nabi)",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "altDate": "2027-08-14",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-17",
+  "native": "শ্রী বলরাম পূর্ণিমা",
+  "english": "Sri Balarama Purnima",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descNative": "দুপুর পর্যন্ত উপবাস। চাতুর্মাস্যের দ্বিতীয় মাস শুরু; দই বর্জন।",
+  "descEnglish": "Fast until noon. Chaturmasya month 2 begins; no yogurt."
+ },
+ {
+  "date": "2027-08-25",
+  "native": "শ্রী কৃষ্ণ জন্মাষ্টমী",
+  "english": "Sri Krishna Janmashtami",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "descNative": "মধ্যরাত পর্যন্ত উপবাস।",
+  "descEnglish": "Fast until midnight."
+ },
+ {
+  "date": "2027-08-26",
+  "native": "নন্দোৎসব ও শ্রীল প্রভুপাদ ব্যাস পূজা",
+  "english": "Nandotsava and Srila Prabhupada Vyasa Puja",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descNative": "দুপুর পর্যন্ত উপবাস।",
+  "descEnglish": "Fast until noon."
+ },
+ {
+  "date": "2027-08-28",
+  "native": "অন্নদা একাদশী",
+  "english": "Annada (Aja) Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-08-29",
+  "native": "পারণ (অন্নদা একাদশী)",
+  "english": "Parana (Annada (Aja) Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সঠিক সময় মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Check your temple calendar for the exact parana time."
+ },
+ {
+  "date": "2027-09-08",
+  "native": "শ্রী রাধাষ্টমী",
+  "english": "Sri Radhashtami",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descNative": "দুপুর পর্যন্ত উপবাস।",
+  "descEnglish": "Fast until noon."
+ },
+ {
+  "date": "2027-09-11",
+  "native": "পার্শ্ব একাদশী",
+  "english": "Parsva Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-09-12",
+  "status": "review-needed",
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-09-12",
+  "native": "পারণ (পার্শ্ব একাদশী)",
+  "english": "Parana (Parsva Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-09-13",
+  "status": "review-needed",
+  "descNative": "পারণের সঠিক সময় মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Check your temple calendar for the exact parana time."
+ },
+ {
+  "date": "2027-09-12",
+  "native": "শ্রী বামন দ্বাদশী",
+  "english": "Sri Vamana Dwadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-15",
+  "native": "ভাদ্র পূর্ণিমা",
+  "english": "Bhadrapada Purnima",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "চাতুর্মাস্যের তৃতীয় মাস শুরু; দুধ বর্জন।",
+  "descEnglish": "Chaturmasya month 3 begins; no milk."
+ },
+ {
+  "date": "2027-09-17",
+  "native": "বিশ্বকর্মা পূজা",
+  "english": "Vishwakarma Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-09-26",
+  "native": "ইন্দিরা একাদশী",
+  "english": "Indira Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-09-27",
+  "native": "পারণ (ইন্দিরা একাদশী)",
+  "english": "Parana (Indira Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সঠিক সময় মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Check your temple calendar for the exact parana time."
+ },
+ {
+  "date": "2027-09-29",
+  "native": "মহালয়া",
+  "english": "Mahalaya",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-02",
+  "native": "গান্ধী জয়ন্তী",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-05",
+  "native": "দুর্গা ষষ্ঠী",
+  "english": "Durga Shashthi",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-06",
+  "native": "মহাসপ্তমী",
+  "english": "Maha Saptami",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-07",
+  "native": "মহাষ্টমী",
+  "english": "Maha Ashtami",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-08",
+  "native": "মহানবমী",
+  "english": "Maha Navami",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-09",
+  "native": "দুর্গাপূজার ছুটি",
+  "english": "Durga Puja Holiday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-10",
+  "native": "বিজয়া দশমী",
+  "english": "Vijaya Dashami",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "altDate": "2027-10-09",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-11",
+  "native": "পাশাঙ্কুশা একাদশী",
+  "english": "Pashankusha Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-10-10",
+  "status": "review-needed",
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-10-11",
+  "native": "দুর্গাপূজার অতিরিক্ত ছুটি",
+  "english": "Durga Puja Extra Holiday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-12",
+  "native": "পারণ (পাশাঙ্কুশা একাদশী)",
+  "english": "Parana (Pashankusha Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সময়: সকাল ০৬:৩১–০৮:৫২ (দিল্লির সময়)। মায়াপুরে সময় আলাদা; মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Break the fast 06:31–08:52 AM (Delhi time). Mayapur time differs; check your temple calendar."
+ },
+ {
+  "date": "2027-10-14",
+  "native": "শারদ পূর্ণিমা",
+  "english": "Sharad Purnima",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-10-15",
+  "status": "review-needed",
+  "descNative": "কার্তিক ব্রত শুরু। ১৫ অক্টোবর থেকে চাতুর্মাস্যের চতুর্থ মাস; মাষকলাই বর্জন।",
+  "descEnglish": "Kartik Vrata begins. Chaturmasya month 4 from 15 October; no urad dal."
+ },
+ {
+  "date": "2027-10-15",
+  "native": "লক্ষ্মী পূজা",
+  "english": "Lakshmi Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-16",
+  "native": "দামোদর (কার্তিক) মাস শুরু",
+  "english": "Damodara (Kartik) month begins",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descNative": "প্রতিদিন দীপদান ও দামোদরাষ্টকম্।",
+  "descEnglish": "Daily lamp offering and Damodarashtakam."
+ },
+ {
+  "date": "2027-10-26",
+  "native": "রমা একাদশী",
+  "english": "Rama Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-10-25",
+  "status": "review-needed",
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-10-27",
+  "native": "পারণ (রমা একাদশী)",
+  "english": "Parana (Rama Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সঠিক সময় মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Check your temple calendar for the exact parana time."
+ },
+ {
+  "date": "2027-10-28",
+  "native": "কালী পূজা",
+  "english": "Kali Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-29",
+  "native": "দীপাবলি",
+  "english": "Diwali",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-30",
+  "native": "গোবর্ধন পূজা (অন্নকূট)",
+  "english": "Govardhan Puja (Annakut)",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-11-02",
+  "native": "শ্রীল প্রভুপাদ তিরোভাব",
+  "english": "Srila Prabhupada Disappearance",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descNative": "দুপুর পর্যন্ত উপবাস।",
+  "descEnglish": "Fast until noon."
+ },
+ {
+  "date": "2027-11-04",
+  "native": "ছট পূজা",
+  "english": "Chhath Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-11-06",
+  "native": "গোপাষ্টমী",
+  "english": "Gopashtami",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-11-10",
+  "native": "উত্থান একাদশী",
+  "english": "Utthana Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-11-10",
+  "native": "ভীষ্ম পঞ্চক শুরু",
+  "english": "Bhishma Panchaka begins",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-11-11",
+  "native": "পারণ (উত্থান একাদশী)",
+  "english": "Parana (Utthana Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সময়: সকাল ০৬:৪০–০৮:৫০ (দিল্লির সময়)। মায়াপুরে সময় আলাদা; মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Break the fast 06:40–08:50 AM (Delhi time). Mayapur time differs; check your temple calendar."
+ },
+ {
+  "date": "2027-11-14",
+  "native": "কার্তিক পূর্ণিমা (রাস পূর্ণিমা)",
+  "english": "Kartik Purnima (Rasa Purnima)",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descNative": "চাতুর্মাস্য সমাপ্ত।",
+  "descEnglish": "Chaturmasya ends."
+ },
+ {
+  "date": "2027-11-14",
+  "native": "গুরু নানক জয়ন্তী",
+  "english": "Guru Nanak Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-11-15",
+  "native": "বিরসা মুন্ডা জয়ন্তী",
+  "english": "Birsa Munda Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-11-24",
+  "native": "উৎপন্না একাদশী",
+  "english": "Utpanna Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-11-25",
+  "native": "পারণ (উৎপন্না একাদশী)",
+  "english": "Parana (Utpanna Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সময়: সকাল ০৬:৫১–০৯:০৪ (দিল্লির সময়)। মায়াপুরে সময় আলাদা; মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Break the fast 06:51–09:04 AM (Delhi time). Mayapur time differs; check your temple calendar."
+ },
+ {
+  "date": "2027-12-09",
+  "native": "মোক্ষদা একাদশী",
+  "english": "Mokshada Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-12-09",
+  "native": "গীতা জয়ন্তী",
+  "english": "Gita Jayanti",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-12-10",
+  "native": "পারণ (মোক্ষদা একাদশী)",
+  "english": "Parana (Mokshada Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সময়: দুপুর ০১:৩৭ থেকে বিকেল ০৩:৪৯ (দিল্লির সময়)। মায়াপুরে সময় আলাদা; মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Break the fast 01:37–03:49 PM (Delhi time). Mayapur time differs; check your temple calendar."
+ },
+ {
+  "date": "2027-12-23",
+  "native": "সফলা একাদশী",
+  "english": "Saphala Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "উপবাস। শস্য ও ডাল খাওয়া নিষেধ।",
+  "descEnglish": "Fasting day. No grains or beans."
+ },
+ {
+  "date": "2027-12-24",
+  "native": "পারণ (সফলা একাদশী)",
+  "english": "Parana (Saphala Ekadashi)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "পারণের সময়: সকাল ০৭:০৮–০৯:২০ (দিল্লির সময়)। মায়াপুরে সময় আলাদা; মন্দিরের পঞ্জিকা দেখে নিন।",
+  "descEnglish": "Break the fast 07:08–09:20 AM (Delhi time). Mayapur time differs; check your temple calendar."
+ },
+ {
+  "date": "2027-12-25",
+  "native": "বড়দিন",
+  "english": "Christmas",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ }
+]

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">গৌড়ীয় ক্যালেন্ডার 2027</string>
+    <string name="widget_today_name">আজ</string>
+    <string name="widget_today_description">আজকের তারিখ ও বিশেষ দিন</string>
+    <string name="widget_month_name">মাসের ক্যালেন্ডার</string>
+    <string name="widget_month_description">এই মাসের ক্যালেন্ডার</string>
+</resources>

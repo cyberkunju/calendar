@@ -1,0 +1,551 @@
+[
+ {
+  "date": "2027-01-01",
+  "native": "ಹೊಸ ವರ್ಷ",
+  "english": "New Year's Day",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-03",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Saphala Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-07",
+  "native": "ಎಳ್ಳು ಅಮಾವಾಸ್ಯೆ",
+  "english": "Ellu Amavasye",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-15",
+  "native": "ಮಕರ ಸಂಕ್ರಾಂತಿ",
+  "english": "Makara Sankranti",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-01-18",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Pausha Putrada Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-01-19",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-01-26",
+  "native": "ಗಣರಾಜ್ಯೋತ್ಸವ",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-02-02",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Shattila Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-02-10",
+  "native": "ಕೊಡಿ ಕೆಡ್ಡಸ",
+  "english": "Keddasa (first day)",
+  "category": "cultural",
+  "holiday": false,
+  "major": true,
+  "altDate": "2027-02-13",
+  "status": "review-needed",
+  "descNative": "ಭೂಮಿ ತಾಯಿಯನ್ನು ಗೌರವಿಸುವ ಮೂರು ದಿನಗಳ ಹಬ್ಬ.",
+  "descEnglish": "Three days honouring Mother Earth."
+ },
+ {
+  "date": "2027-02-11",
+  "native": "ನಡು ಕೆಡ್ಡಸ",
+  "english": "Keddasa (middle day)",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-02-12",
+  "native": "ಕಡೆ ಕೆಡ್ಡಸ",
+  "english": "Keddasa (last day)",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-02-17",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Jaya Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-04",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Vijaya Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-03-03",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-03-06",
+  "native": "ಮಹಾ ಶಿವರಾತ್ರಿ",
+  "english": "Maha Shivaratri",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-03-10",
+  "native": "ರಂಜಾನ್",
+  "english": "Ramzan (Id-ul-Fitr)",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-03-18",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Amalaki Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-26",
+  "native": "ಗುಡ್ ಫ್ರೈಡೇ",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-02",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Papamochani Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-04-07",
+  "native": "ಯುಗಾದಿ",
+  "english": "Ugadi",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-04-14",
+  "native": "ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿ",
+  "english": "Ambedkar Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-14",
+  "native": "ಬಿಸು ಪರ್ಬ",
+  "english": "Bisu Parba (Tulu New Year)",
+  "category": "cultural",
+  "holiday": false,
+  "major": true,
+  "altDate": "2027-04-15",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-04-17",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Kamada Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-04-18",
+  "native": "ಮಹಾವೀರ ಜಯಂತಿ",
+  "english": "Mahavir Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-01",
+  "native": "ಕಾರ್ಮಿಕರ ದಿನ",
+  "english": "May Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-02",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Varuthini Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-09",
+  "native": "ಬಸವ ಜಯಂತಿ",
+  "english": "Basava Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-16",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Mohini Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-17",
+  "native": "ಬಕ್ರೀದ್",
+  "english": "Bakrid",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-05-24",
+  "native": "ಪತ್ತನಾಜೆ",
+  "english": "Pattanaje",
+  "category": "cultural",
+  "holiday": false,
+  "major": true,
+  "altDate": "2027-05-25",
+  "status": "review-needed",
+  "descNative": "ಕೋಲ, ನೇಮ, ಕಂಬಳ ಋತುವಿನ ಕೊನೆಯ ದಿನ.",
+  "descEnglish": "Closes the Kola, Nema and Kambala season."
+ },
+ {
+  "date": "2027-06-01",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Apara Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-06-14",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Nirjala Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-06-15",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-06-16",
+  "native": "ಮೊಹರಂ",
+  "english": "Muharram",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-06-30",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Yogini Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-07-14",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Devshayani Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-07-29",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Kamika Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-07-30",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-02",
+  "native": "ಆಟಿ ಅಮಾವಾಸ್ಯೆ",
+  "english": "Aati Amavasye",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descNative": "ಈ ದಿನ ಪಾಲೆ ಮರದ ತೊಗಟೆಯ ಕಷಾಯ ಕುಡಿಯುತ್ತಾರೆ.",
+  "descEnglish": "A decoction of Alstonia bark is taken today."
+ },
+ {
+  "date": "2027-08-06",
+  "native": "ನಾಗರ ಪಂಚಮಿ",
+  "english": "Nagara Panchami",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-08-12",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Shravana Putrada Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-15",
+  "native": "ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-15",
+  "native": "ಈದ್ ಮಿಲಾದ್",
+  "english": "Eid Milad",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-17",
+  "native": "ಸೋಣ ಸಂಕ್ರಮಣ",
+  "english": "Sona Sankramana",
+  "category": "cultural",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-08-18",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-25",
+  "native": "ಕೃಷ್ಣ ಅಷ್ಟಮಿ",
+  "english": "Krishna Ashtami",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "altDate": "2027-08-24",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-26",
+  "native": "ಮೊಸರು ಕುಡಿಕೆ",
+  "english": "Mosaru Kudike (Vittla Pindi)",
+  "category": "cultural",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-08-25",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-28",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Aja Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-04",
+  "native": "ಚೌತಿ",
+  "english": "Ganesh Chaturthi (Chouthi)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-09-11",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Parsva Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-26",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Indira Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-29",
+  "native": "ಮಹಾಲಯ ಅಮಾವಾಸ್ಯೆ",
+  "english": "Mahalaya Amavasya",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "altDate": "2027-09-30",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-01",
+  "native": "ಮಂಗಳೂರು ದಸರಾ ಆರಂಭ",
+  "english": "Mangaluru Dasara / Pili Yesa begins",
+  "category": "cultural",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-02",
+  "native": "ಗಾಂಧಿ ಜಯಂತಿ",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-09",
+  "native": "ಮಹಾನವಮಿ / ಆಯುಧ ಪೂಜೆ",
+  "english": "Mahanavami / Ayudha Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-10",
+  "native": "ವಿಜಯದಶಮಿ",
+  "english": "Vijayadashami",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-10-09",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-11",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Papankusha Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-10-15",
+  "native": "ವಾಲ್ಮೀಕಿ ಜಯಂತಿ",
+  "english": "Valmiki Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-25",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Rama Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-10-26",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-28",
+  "native": "ನರಕ ಚತುರ್ದಶಿ",
+  "english": "Naraka Chaturdashi",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-29",
+  "native": "ದೀಪಾವಳಿ",
+  "english": "Deepavali",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-10-30",
+  "native": "ಬಲಿಯೇಂದ್ರ ಪೂಜೆ",
+  "english": "Baliyendra Puja (Bali Padyami)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-11-01",
+  "native": "ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ",
+  "english": "Kannada Rajyotsava",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-11-10",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Prabodhini Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-11-16",
+  "native": "ಕನಕದಾಸ ಜಯಂತಿ",
+  "english": "Kanakadasa Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-11-24",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Utpanna Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-12-09",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Mokshada Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-12-23",
+  "native": "ಏಕಾದಶಿ",
+  "english": "Saphala Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-12-25",
+  "native": "ಕ್ರಿಸ್‌ಮಸ್",
+  "english": "Christmas",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ }
+]

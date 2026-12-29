@@ -1,0 +1,379 @@
+[
+ {
+  "date": "2027-01-01",
+  "native": "अंग्रेज़ी नव वर्ष",
+  "english": "New Year's Day",
+  "category": "cultural"
+ },
+ {
+  "date": "2027-01-19",
+  "native": "रोहिणी व्रत",
+  "english": "Rohini Vrat",
+  "category": "religious"
+ },
+ {
+  "date": "2027-01-26",
+  "native": "गणतंत्र दिवस",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-02-15",
+  "native": "रोहिणी व्रत",
+  "english": "Rohini Vrat",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-10",
+  "native": "ईद-उल-फ़ित्र",
+  "english": "Id-ul-Fitr",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-03-15",
+  "native": "फाल्गुन अष्टाह्निका आरम्भ",
+  "english": "Phalguna Ashtahnika begins",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-15",
+  "native": "रोहिणी व्रत",
+  "english": "Rohini Vrat",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-21",
+  "native": "फाल्गुन चौमासी चौदस",
+  "english": "Phalguna Chaumasi Chaudas (Shwetambara)",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-22",
+  "native": "फाल्गुन अष्टाह्निका पूर्ण",
+  "english": "Phalguna Ashtahnika ends",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-23",
+  "native": "होली",
+  "english": "Holi",
+  "category": "cultural",
+  "holiday": true,
+  "altDate": "2027-03-22",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-03-26",
+  "native": "गुड फ्राइडे",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-03-30",
+  "native": "वर्षीतप आरम्भ",
+  "english": "Varshitap begins (Shwetambara)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-04-11",
+  "native": "रोहिणी व्रत",
+  "english": "Rohini Vrat",
+  "category": "religious"
+ },
+ {
+  "date": "2027-04-13",
+  "native": "चैत्र आयंबिल ओली आरम्भ",
+  "english": "Chaitra Ayambil Oli begins",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-04-15",
+  "native": "राम नवमी",
+  "english": "Ram Navami",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-04-19",
+  "native": "महावीर जन्म कल्याणक (महावीर जयंती)",
+  "english": "Mahavir Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-04-20",
+  "native": "चैत्र आयंबिल ओली पूर्ण",
+  "english": "Chaitra Ayambil Oli ends",
+  "category": "religious"
+ },
+ {
+  "date": "2027-05-08",
+  "native": "रोहिणी व्रत",
+  "english": "Rohini Vrat",
+  "category": "religious"
+ },
+ {
+  "date": "2027-05-09",
+  "native": "अक्षय तृतीया / वर्षीतप पारणा",
+  "english": "Akshaya Tritiya / Varshitap Parna",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-05-17",
+  "native": "ईद-उल-ज़ुहा (बकरीद)",
+  "english": "Id-ul-Zuha (Bakrid)",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-05-20",
+  "native": "बुद्ध पूर्णिमा",
+  "english": "Buddha Purnima",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-06-05",
+  "native": "रोहिणी व्रत",
+  "english": "Rohini Vrat",
+  "category": "religious"
+ },
+ {
+  "date": "2027-06-16",
+  "native": "मुहर्रम",
+  "english": "Muharram",
+  "category": "religious",
+  "holiday": true,
+  "altDate": "2027-06-15",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-07-02",
+  "native": "रोहिणी व्रत",
+  "english": "Rohini Vrat",
+  "category": "religious"
+ },
+ {
+  "date": "2027-07-10",
+  "native": "आषाढ़ अष्टाह्निका आरम्भ",
+  "english": "Ashadha Ashtahnika begins",
+  "category": "religious"
+ },
+ {
+  "date": "2027-07-17",
+  "native": "चौमासी चौदस / चातुर्मास आरम्भ",
+  "english": "Chaumasi Chaudas / Chaturmas begins",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-07-18",
+  "native": "आषाढ़ अष्टाह्निका पूर्ण",
+  "english": "Ashadha Ashtahnika ends",
+  "category": "religious"
+ },
+ {
+  "date": "2027-07-29",
+  "native": "रोहिणी व्रत",
+  "english": "Rohini Vrat",
+  "category": "religious"
+ },
+ {
+  "date": "2027-08-15",
+  "native": "स्वतंत्रता दिवस",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-15",
+  "native": "ईद-ए-मिलाद",
+  "english": "Milad-un-Nabi",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-08-25",
+  "native": "कृष्ण जन्माष्टमी",
+  "english": "Krishna Janmashtami",
+  "category": "religious",
+  "holiday": true,
+  "altDate": "2027-08-24",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-26",
+  "native": "रोहिणी व्रत",
+  "english": "Rohini Vrat",
+  "category": "religious"
+ },
+ {
+  "date": "2027-08-28",
+  "native": "पर्युषण पर्व आरम्भ (श्वेताम्बर)",
+  "english": "Paryushan Parva begins (Shwetambara)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-09-04",
+  "native": "संवत्सरी (मिच्छामि दुक्कड़म्)",
+  "english": "Samvatsari (Michhami Dukkadam)",
+  "category": "religious",
+  "major": true,
+  "altDate": "2027-09-05",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-09-05",
+  "native": "दस लक्षण पर्व आरम्भ (दिगम्बर)",
+  "english": "Das Lakshan Parva begins (Digambara)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-09-14",
+  "native": "अनन्त चतुर्दशी",
+  "english": "Anant Chaturdashi (Das Lakshan ends)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-09-15",
+  "native": "क्षमावाणी",
+  "english": "Kshamavani (Digambara)",
+  "category": "religious",
+  "major": true,
+  "altDate": "2027-09-16",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-09-22",
+  "native": "रोहिणी व्रत",
+  "english": "Rohini Vrat",
+  "category": "religious"
+ },
+ {
+  "date": "2027-10-02",
+  "native": "गांधी जयंती",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true
+ },
+ {
+  "date": "2027-10-06",
+  "native": "आश्विन आयंबिल ओली आरम्भ",
+  "english": "Ashwin Ayambil Oli begins",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-10-09",
+  "native": "दशहरा",
+  "english": "Dussehra",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-10-15",
+  "native": "आश्विन आयंबिल ओली पूर्ण",
+  "english": "Ashwin Ayambil Oli ends",
+  "category": "religious"
+ },
+ {
+  "date": "2027-10-19",
+  "native": "रोहिणी व्रत",
+  "english": "Rohini Vrat",
+  "category": "religious"
+ },
+ {
+  "date": "2027-10-29",
+  "native": "महावीर निर्वाण दिवस / दीपावली",
+  "english": "Mahavir Nirvana Day / Diwali",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-30",
+  "native": "जैन नववर्ष (वीर निर्वाण संवत 2554)",
+  "english": "Jain New Year (Vir Nirvana Samvat 2554)",
+  "category": "cultural",
+  "major": true
+ },
+ {
+  "date": "2027-11-03",
+  "native": "ज्ञान पंचमी / लाभ पंचम",
+  "english": "Gyan Panchami",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-11-06",
+  "native": "कार्तिक अष्टाह्निका आरम्भ",
+  "english": "Kartika Ashtahnika begins",
+  "category": "religious",
+  "altDate": "2027-11-05",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-11-13",
+  "native": "कार्तिक चौमासी चौदस",
+  "english": "Kartika Chaumasi Chaudas (Shwetambara)",
+  "category": "religious"
+ },
+ {
+  "date": "2027-11-14",
+  "native": "कार्तिक पूर्णिमा / शत्रुंजय यात्रा आरम्भ",
+  "english": "Kartika Purnima / Shatrunjaya Yatra begins",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-11-14",
+  "native": "चातुर्मास पूर्ण",
+  "english": "Chaturmas ends",
+  "category": "religious"
+ },
+ {
+  "date": "2027-11-14",
+  "native": "गुरु नानक जयंती",
+  "english": "Guru Nanak Jayanti",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-11-15",
+  "native": "रोहिणी व्रत",
+  "english": "Rohini Vrat",
+  "category": "religious"
+ },
+ {
+  "date": "2027-12-09",
+  "native": "मौन एकादशी (मौन अगियारस)",
+  "english": "Maun Ekadashi (Maun Agiyaras)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-12-13",
+  "native": "रोहिणी व्रत",
+  "english": "Rohini Vrat",
+  "category": "religious"
+ },
+ {
+  "date": "2027-12-25",
+  "native": "क्रिसमस",
+  "english": "Christmas",
+  "category": "religious",
+  "holiday": true
+ }
+]

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ಕನ್ನಡ ಕ್ಯಾಲೆಂಡರ್ 2027</string>
+    <string name="widget_today_name">ಇಂದು</string>
+    <string name="widget_today_description">ಇಂದಿನ ದಿನಾಂಕ ಮತ್ತು ವಿಶೇಷ ದಿನಗಳು</string>
+    <string name="widget_month_name">ತಿಂಗಳ ಕ್ಯಾಲೆಂಡರ್</string>
+    <string name="widget_month_description">ಈ ತಿಂಗಳ ಕ್ಯಾಲೆಂಡರ್</string>
+</resources>

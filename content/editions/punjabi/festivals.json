@@ -1,0 +1,373 @@
+[
+ {
+  "date": "2027-01-13",
+  "native": "ਲੋਹੜੀ",
+  "english": "Lohri",
+  "category": "cultural",
+  "major": true
+ },
+ {
+  "date": "2027-01-13",
+  "native": "ਸੰਗਰਾਂਦ (ਮਾਘ)",
+  "english": "Sangrand (Magh)",
+  "category": "religious",
+  "altDate": "2027-01-14",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-01-14",
+  "native": "ਮਾਘੀ",
+  "english": "Maghi (Mela Maghi)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-01-15",
+  "native": "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ",
+  "english": "Guru Gobind Singh Ji Prakash Purab",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-01-05",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-01-26",
+  "native": "ਗਣਤੰਤਰ ਦਿਵਸ",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-02-11",
+  "native": "ਬਸੰਤ ਪੰਚਮੀ",
+  "english": "Basant Panchami",
+  "category": "cultural"
+ },
+ {
+  "date": "2027-02-12",
+  "native": "ਸੰਗਰਾਂਦ (ਫੱਗਣ)",
+  "english": "Sangrand (Phagun)",
+  "category": "religious",
+  "altDate": "2027-02-13",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-02-20",
+  "native": "ਗੁਰੂ ਰਵਿਦਾਸ ਜਯੰਤੀ",
+  "english": "Guru Ravidas Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-03-06",
+  "native": "ਮਹਾਸ਼ਿਵਰਾਤਰੀ",
+  "english": "Maha Shivaratri",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-10",
+  "native": "ਈਦ-ਉਲ-ਫ਼ਿਤਰ",
+  "english": "Eid-ul-Fitr",
+  "category": "religious",
+  "holiday": true,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-03-14",
+  "native": "ਨਾਨਕਸ਼ਾਹੀ ਨਵਾਂ ਸਾਲ (1 ਚੇਤ)",
+  "english": "Nanakshahi New Year (1 Chet)",
+  "category": "religious",
+  "major": true,
+  "altDate": "2027-03-15",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-03-22",
+  "native": "ਹੋਲਿਕਾ ਦਹਿਨ",
+  "english": "Holika Dahan",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-23",
+  "native": "ਹੋਲੀ",
+  "english": "Holi",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-03-23",
+  "native": "ਸ਼ਹੀਦੀ ਦਿਵਸ ਸ਼ਹੀਦ ਭਗਤ ਸਿੰਘ",
+  "english": "Shaheed Bhagat Singh Martyrdom Day",
+  "category": "national",
+  "holiday": true
+ },
+ {
+  "date": "2027-03-23",
+  "native": "ਹੋਲਾ ਮਹੱਲਾ",
+  "english": "Hola Mohalla",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-03-26",
+  "native": "ਗੁੱਡ ਫ਼ਰਾਈਡੇ",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-04-07",
+  "native": "ਬਿਕ੍ਰਮੀ ਸੰਮਤ ੨੦੮੪ ਦਾ ਆਰੰਭ",
+  "english": "Bikrami Samvat 2084 begins",
+  "category": "cultural"
+ },
+ {
+  "date": "2027-04-14",
+  "native": "ਵੈਸਾਖੀ (ਖ਼ਾਲਸਾ ਸਾਜਨਾ ਦਿਵਸ)",
+  "english": "Vaisakhi (Khalsa Sajna Divas)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-04-14",
+  "native": "ਡਾ. ਅੰਬੇਡਕਰ ਜਯੰਤੀ",
+  "english": "Ambedkar Jayanti",
+  "category": "national",
+  "holiday": true
+ },
+ {
+  "date": "2027-04-19",
+  "native": "ਮਹਾਵੀਰ ਜਯੰਤੀ",
+  "english": "Mahavir Jayanti",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-05-15",
+  "native": "ਸੰਗਰਾਂਦ (ਜੇਠ)",
+  "english": "Sangrand (Jeth)",
+  "category": "religious"
+ },
+ {
+  "date": "2027-05-17",
+  "native": "ਈਦ-ਉਲ-ਜ਼ੁਹਾ (ਬਕਰੀਦ)",
+  "english": "Eid-ul-Adha (Bakrid)",
+  "category": "religious",
+  "holiday": true,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-06-08",
+  "native": "ਸ਼ਹੀਦੀ ਪੁਰਬ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ",
+  "english": "Guru Arjan Dev Ji Shaheedi Purab",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-06-16",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-06-15",
+  "native": "ਸੰਗਰਾਂਦ (ਹਾੜ੍ਹ)",
+  "english": "Sangrand (Harh)",
+  "category": "religious"
+ },
+ {
+  "date": "2027-07-16",
+  "native": "ਸੰਗਰਾਂਦ (ਸਾਵਣ)",
+  "english": "Sangrand (Sawan)",
+  "category": "religious",
+  "altDate": "2027-07-17",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-07-31",
+  "native": "ਸ਼ਹੀਦੀ ਦਿਵਸ ਸ਼ਹੀਦ ਊਧਮ ਸਿੰਘ",
+  "english": "Shaheed Udham Singh Martyrdom Day",
+  "category": "national",
+  "holiday": true
+ },
+ {
+  "date": "2027-08-15",
+  "native": "ਆਜ਼ਾਦੀ ਦਿਵਸ",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-16",
+  "native": "ਸੰਗਰਾਂਦ (ਭਾਦੋਂ)",
+  "english": "Sangrand (Bhadon)",
+  "category": "religious",
+  "altDate": "2027-08-17",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-17",
+  "native": "ਰੱਖੜੀ",
+  "english": "Raksha Bandhan",
+  "category": "cultural"
+ },
+ {
+  "date": "2027-08-25",
+  "native": "ਜਨਮ ਅਸ਼ਟਮੀ",
+  "english": "Janmashtami",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-09-01",
+  "native": "ਪਹਿਲਾ ਪ੍ਰਕਾਸ਼ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ",
+  "english": "Pehla Prakash Sri Guru Granth Sahib Ji",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-09-15",
+  "native": "ਸੰਗਰਾਂਦ (ਅੱਸੂ)",
+  "english": "Sangrand (Assu)",
+  "category": "religious",
+  "altDate": "2027-09-17",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-09-30",
+  "native": "ਮਹਾਰਾਜਾ ਅਗਰਸੈਨ ਜਯੰਤੀ",
+  "english": "Maharaja Agrasen Jayanti",
+  "category": "cultural",
+  "holiday": true
+ },
+ {
+  "date": "2027-10-02",
+  "native": "ਗਾਂਧੀ ਜਯੰਤੀ",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true
+ },
+ {
+  "date": "2027-10-09",
+  "native": "ਦੁਸਹਿਰਾ",
+  "english": "Dussehra",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-15",
+  "native": "ਮਹਾਰਿਸ਼ੀ ਵਾਲਮੀਕਿ ਜਯੰਤੀ",
+  "english": "Maharishi Valmiki Jayanti",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-10-15",
+  "native": "ਸੰਗਰਾਂਦ (ਕੱਤਕ)",
+  "english": "Sangrand (Katak)",
+  "category": "religious",
+  "altDate": "2027-10-18",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-29",
+  "native": "ਬੰਦੀ ਛੋੜ ਦਿਵਸ (ਦੀਵਾਲੀ)",
+  "english": "Bandi Chhor Divas (Diwali)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-30",
+  "native": "ਵਿਸ਼ਵਕਰਮਾ ਦਿਵਸ",
+  "english": "Vishwakarma Day",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-11-14",
+  "native": "ਗੁਰਪੁਰਬ ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ",
+  "english": "Guru Nanak Dev Ji Gurpurab",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-11-14",
+  "native": "ਸੰਗਰਾਂਦ (ਮੱਘਰ)",
+  "english": "Sangrand (Maghar)",
+  "category": "religious",
+  "altDate": "2027-11-17",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-11-16",
+  "native": "ਸ਼ਹੀਦੀ ਦਿਵਸ ਕਰਤਾਰ ਸਿੰਘ ਸਰਾਭਾ",
+  "english": "Kartar Singh Sarabha Martyrdom Day",
+  "category": "national",
+  "holiday": true
+ },
+ {
+  "date": "2027-12-03",
+  "native": "ਸ਼ਹੀਦੀ ਪੁਰਬ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ",
+  "english": "Guru Tegh Bahadur Ji Shaheedi Purab",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-11-24",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-12-14",
+  "native": "ਸੰਗਰਾਂਦ (ਪੋਹ)",
+  "english": "Sangrand (Poh)",
+  "category": "religious",
+  "altDate": "2027-12-16",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-12-21",
+  "native": "ਸ਼ਹੀਦੀ ਜੋੜ ਮੇਲਾ (ਅਨੰਦਪੁਰ ਸਾਹਿਬ)",
+  "english": "Shaheedi Jor Mela (Anandpur Sahib)",
+  "category": "religious",
+  "altDate": "2027-12-19",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-12-23",
+  "native": "ਸ਼ਹੀਦੀ ਜੋੜ ਮੇਲਾ (ਚਮਕੌਰ ਸਾਹਿਬ)",
+  "english": "Shaheedi Jor Mela (Chamkaur Sahib)",
+  "category": "religious",
+  "major": true,
+  "altDate": "2027-12-21",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-12-25",
+  "native": "ਕ੍ਰਿਸਮਸ",
+  "english": "Christmas",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-12-26",
+  "native": "ਵੀਰ ਬਾਲ ਦਿਵਸ",
+  "english": "Veer Bal Diwas",
+  "category": "national"
+ },
+ {
+  "date": "2027-12-28",
+  "native": "ਸ਼ਹੀਦੀ ਸਭਾ (ਫ਼ਤਿਹਗੜ੍ਹ ਸਾਹਿਬ)",
+  "english": "Shaheedi Sabha (Fatehgarh Sahib)",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-12-26",
+  "status": "review-needed"
+ }
+]

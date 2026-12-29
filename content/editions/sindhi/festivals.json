@@ -1,0 +1,628 @@
+[
+ {
+  "date": "2027-01-01",
+  "native": "عيسوي نئون سال",
+  "english": "New Year's Day",
+  "category": "cultural"
+ },
+ {
+  "date": "2027-01-03",
+  "native": "ايڪادشي",
+  "english": "Saphala Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-01-07",
+  "native": "ناهري اماس",
+  "english": "Nahri Amavasya",
+  "category": "religious"
+ },
+ {
+  "date": "2027-01-13",
+  "native": "لال لوئي",
+  "english": "Lal Loi (Lohri)",
+  "category": "cultural",
+  "major": true
+ },
+ {
+  "date": "2027-01-15",
+  "native": "تڙ موري",
+  "english": "Tirmoori (Makar Sankranti)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-01-18",
+  "native": "ايڪادشي",
+  "english": "Pausha Putrada Ekadashi",
+  "category": "religious",
+  "altDate": "2027-01-19",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-01-22",
+  "native": "پوهه پورنماسي",
+  "english": "Poh Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-01-26",
+  "native": "جمهوريه ڏينهن",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-02-02",
+  "native": "ايڪادشي",
+  "english": "Shattila Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-02-06",
+  "native": "پوهه اماس",
+  "english": "Poh Amavasya",
+  "category": "religious"
+ },
+ {
+  "date": "2027-02-11",
+  "native": "بسنت پنچمي",
+  "english": "Vasant Panchami",
+  "category": "religious"
+ },
+ {
+  "date": "2027-02-17",
+  "native": "ايڪادشي",
+  "english": "Jaya Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-02-19",
+  "native": "شيواجي جينتي",
+  "english": "Shivaji Jayanti",
+  "category": "cultural",
+  "holiday": true
+ },
+ {
+  "date": "2027-02-20",
+  "native": "ماگهه پورنماسي",
+  "english": "Magh Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-04",
+  "native": "ايڪادشي",
+  "english": "Vijaya Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-06",
+  "native": "مهاشوراتري",
+  "english": "Maha Shivaratri",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-03-08",
+  "native": "ماگهه اماس",
+  "english": "Magh Amavasya",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-10",
+  "native": "عيد الفطر",
+  "english": "Id-ul-Fitr",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-03-18",
+  "native": "ايڪادشي",
+  "english": "Amalaki Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-22",
+  "native": "هولي",
+  "english": "Holi",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-03-23",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-03-22",
+  "native": "ڦڳڻ پورنماسي",
+  "english": "Phagun Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-26",
+  "native": "گڊ فرائيڊي",
+  "english": "Good Friday",
+  "category": "religious"
+ },
+ {
+  "date": "2027-04-02",
+  "native": "ايڪادشي",
+  "english": "Papamochani Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-04-06",
+  "native": "ڦڳڻ اماس",
+  "english": "Phagun Amavasya",
+  "category": "religious"
+ },
+ {
+  "date": "2027-04-07",
+  "native": "گڙي پاڙوا",
+  "english": "Gudi Padwa",
+  "category": "cultural",
+  "holiday": true
+ },
+ {
+  "date": "2027-04-08",
+  "native": "چيٽي چنڊ",
+  "english": "Cheti Chand (Sindhi New Year)",
+  "category": "cultural",
+  "major": true,
+  "altDate": "2027-04-07",
+  "status": "review-needed",
+  "descNative": "سنڌي نئون سال ۽ جهولي لال جي جينتي.",
+  "descEnglish": "Sindhi New Year and Jhulelal Jayanti."
+ },
+ {
+  "date": "2027-04-14",
+  "native": "امبيڊڪر جينتي",
+  "english": "Ambedkar Jayanti",
+  "category": "national"
+ },
+ {
+  "date": "2027-04-15",
+  "native": "رام نومي",
+  "english": "Ram Navami",
+  "category": "religious"
+ },
+ {
+  "date": "2027-04-17",
+  "native": "ايڪادشي",
+  "english": "Kamada Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-04-19",
+  "native": "مهاوير جينتي",
+  "english": "Mahavir Jayanti",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-04-20",
+  "native": "چيٽ پورنماسي",
+  "english": "Chet Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-05-01",
+  "native": "مهاراشٽر ڏينهن",
+  "english": "Maharashtra Day",
+  "category": "cultural",
+  "holiday": true
+ },
+ {
+  "date": "2027-05-02",
+  "native": "ايڪادشي",
+  "english": "Varuthini Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-05-06",
+  "native": "چيٽ اماس",
+  "english": "Chet Amavasya",
+  "category": "religious",
+  "altDate": "2027-05-05",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-05-09",
+  "native": "آکاڻي (اکا ٽيج)",
+  "english": "Akhani (Akshaya Tritiya)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-05-16",
+  "native": "ايڪادشي",
+  "english": "Mohini Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-05-17",
+  "native": "عيد الاضحيٰ",
+  "english": "Id-ul-Zuha (Bakrid)",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-05-20",
+  "native": "ٻڌ پورنماسي",
+  "english": "Buddha Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-05-20",
+  "native": "ويساک پورنماسي",
+  "english": "Vesakh Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-06-01",
+  "native": "ايڪادشي",
+  "english": "Apara Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-06-04",
+  "native": "ويساک اماس",
+  "english": "Vesakh Amavasya",
+  "category": "religious"
+ },
+ {
+  "date": "2027-06-14",
+  "native": "ايڪادشي",
+  "english": "Nirjala Ekadashi",
+  "category": "religious",
+  "altDate": "2027-06-15",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-06-16",
+  "native": "محرم",
+  "english": "Muharram",
+  "category": "religious",
+  "holiday": true,
+  "altDate": "2027-06-15",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-06-18",
+  "native": "ڄيٺ پورنماسي",
+  "english": "Jeth Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-06-30",
+  "native": "ايڪادشي",
+  "english": "Yogini Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-07-03",
+  "native": "ڄيٺ اماس",
+  "english": "Jeth Amavasya",
+  "category": "religious",
+  "altDate": "2027-07-04",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-07-14",
+  "native": "ايڪادشي",
+  "english": "Devshayani Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-07-16",
+  "native": "چاليهو صاحب شروع",
+  "english": "Chaliho Sahib begins",
+  "category": "religious",
+  "major": true,
+  "altDate": "2027-07-29",
+  "status": "review-needed",
+  "descNative": "جهولي لال جو چاليهن ڏينهن جو ورت. تاريخ پنهنجي مندر مان پڪ ڪريو.",
+  "descEnglish": "The 40-day Jhulelal fast. Please confirm the dates with your temple."
+ },
+ {
+  "date": "2027-07-18",
+  "native": "گرو پورنماسي",
+  "english": "Guru Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-07-18",
+  "native": "آکاڙ پورنماسي",
+  "english": "Akhar Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-07-29",
+  "native": "ايڪادشي",
+  "english": "Kamika Ekadashi",
+  "category": "religious",
+  "altDate": "2027-07-30",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-02",
+  "native": "آکاڙ اماس",
+  "english": "Akhar Amavasya",
+  "category": "religious"
+ },
+ {
+  "date": "2027-08-06",
+  "native": "گوگرو",
+  "english": "Gogro (Nag Panchami)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-08-08",
+  "native": "ننڍي ٿڌڙي",
+  "english": "Nandhi Thadri (Small Thadri)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-08-12",
+  "native": "ايڪادشي",
+  "english": "Shravana Putrada Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-08-15",
+  "native": "آزادي ڏينهن",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-15",
+  "native": "عيد ميلاد النبي",
+  "english": "Milad-un-Nabi",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-08-17",
+  "native": "رکڙي",
+  "english": "Raksha Bandhan",
+  "category": "religious",
+  "major": true,
+  "altDate": "2027-08-16",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-17",
+  "native": "سانوڻ پورنماسي",
+  "english": "Savan Purnima",
+  "category": "religious",
+  "altDate": "2027-08-16",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-20",
+  "native": "تيجڙي",
+  "english": "Teejri (Sindhi Teej)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-08-24",
+  "native": "وڏي ٿڌڙي",
+  "english": "Vaddi Thadri (Sheetala Saptami)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-08-24",
+  "native": "چاليهو صاحب پورو",
+  "english": "Chaliho Sahib ends",
+  "category": "religious",
+  "altDate": "2027-09-08",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-25",
+  "native": "جنم اشٽمي",
+  "english": "Krishna Janmashtami",
+  "category": "religious",
+  "major": true,
+  "altDate": "2027-08-24",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-28",
+  "native": "ايڪادشي",
+  "english": "Aja Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-08-31",
+  "native": "سانوڻ اماس",
+  "english": "Savan Amavasya",
+  "category": "religious",
+  "altDate": "2027-09-01",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-09-04",
+  "native": "گڻيش چوٿ",
+  "english": "Ganesh Chaturthi",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-09-11",
+  "native": "ايڪادشي",
+  "english": "Parivartini Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-09-15",
+  "native": "بڊو پورنماسي",
+  "english": "Bado Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-09-26",
+  "native": "ايڪادشي",
+  "english": "Indira Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-09-29",
+  "native": "بڊو اماس",
+  "english": "Bado Amavasya",
+  "category": "religious",
+  "altDate": "2027-09-30",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-09-30",
+  "native": "نوراترا شروع",
+  "english": "Navratri begins",
+  "category": "religious",
+  "major": true,
+  "altDate": "2027-10-01",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-02",
+  "native": "گانڌي جينتي",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true
+ },
+ {
+  "date": "2027-10-09",
+  "native": "دسهرو",
+  "english": "Dussehra",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-11",
+  "native": "ايڪادشي",
+  "english": "Papankusha Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-10-15",
+  "native": "اسو پورنماسي",
+  "english": "Asu Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-10-25",
+  "native": "ايڪادشي",
+  "english": "Rama Ekadashi",
+  "category": "religious",
+  "altDate": "2027-10-26",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-27",
+  "native": "ڌنتيرس",
+  "english": "Dhanteras",
+  "category": "religious"
+ },
+ {
+  "date": "2027-10-29",
+  "native": "ڏياري",
+  "english": "Diyari (Diwali, Lakshmi Puja)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-29",
+  "native": "اسو اماس",
+  "english": "Asu Amavasya",
+  "category": "religious"
+ },
+ {
+  "date": "2027-10-30",
+  "native": "ٻلي پرتيپدا",
+  "english": "Balipratipada",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-10-31",
+  "native": "ڀائي ٻيج",
+  "english": "Bhai Dooj",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-11-10",
+  "native": "ايڪادشي",
+  "english": "Devutthana Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-11-14",
+  "native": "گرو نانڪ جينتي",
+  "english": "Guru Nanak Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-11-14",
+  "native": "ڪتي پورنماسي",
+  "english": "Kati Purnima",
+  "category": "religious",
+  "altDate": "2027-11-13",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-11-24",
+  "native": "ايڪادشي",
+  "english": "Utpanna Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-11-28",
+  "native": "ڪتي اماس",
+  "english": "Kati Amavasya",
+  "category": "religious",
+  "altDate": "2027-11-27",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-12-09",
+  "native": "ايڪادشي",
+  "english": "Mokshada Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-12-13",
+  "native": "ناهري پورنماسي",
+  "english": "Nahri Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-12-23",
+  "native": "ايڪادشي",
+  "english": "Saphala Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-12-25",
+  "native": "ڪرسمس",
+  "english": "Christmas",
+  "category": "religious"
+ },
+ {
+  "date": "2027-12-27",
+  "native": "ناهري اماس",
+  "english": "Nahri Amavasya",
+  "category": "religious"
+ }
+]

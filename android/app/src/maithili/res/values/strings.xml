@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">मैथिली कैलेंडर 2027</string>
+    <string name="widget_today_name">आइ</string>
+    <string name="widget_today_description">आइक तारीख आ विशेष दिन</string>
+    <string name="widget_month_name">मासिक कैलेंडर</string>
+    <string name="widget_month_description">एहि मासक कैलेंडर</string>
+</resources>

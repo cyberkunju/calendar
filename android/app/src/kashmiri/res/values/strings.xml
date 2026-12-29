@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">कॉशुर कैलेंडर 2027</string>
+    <string name="widget_today_name">आज</string>
+    <string name="widget_today_description">आज की तारीख और खास दिन</string>
+    <string name="widget_month_name">महीने का कैलेंडर</string>
+    <string name="widget_month_description">इस महीने का कैलेंडर</string>
+</resources>

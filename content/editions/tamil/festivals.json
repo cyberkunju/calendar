@@ -1,0 +1,1148 @@
+[
+ {
+  "date": "2027-01-01",
+  "native": "ஆங்கிலப் புத்தாண்டு",
+  "english": "New Year's Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-01-03",
+  "native": "ஏகாதசி",
+  "english": "Saphala Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-05",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-07",
+  "native": "அமாவாசை",
+  "english": "Amavasai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-14",
+  "native": "போகிப் பண்டிகை",
+  "english": "Bhogi Pongal",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-15",
+  "native": "தைப் பொங்கல்",
+  "english": "Thai Pongal",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-01-16",
+  "native": "மாட்டுப் பொங்கல்",
+  "english": "Mattu Pongal",
+  "category": "cultural",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-01-16",
+  "native": "திருவள்ளுவர் தினம்",
+  "english": "Thiruvalluvar Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-01-17",
+  "native": "காணும் பொங்கல்",
+  "english": "Kaanum Pongal",
+  "category": "cultural",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-01-17",
+  "native": "உழவர் திருநாள்",
+  "english": "Uzhavar Thirunal",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-01-18",
+  "native": "கிருத்திகை",
+  "english": "Krithigai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-18",
+  "native": "ஏகாதசி",
+  "english": "Pausha Putrada Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-01-19",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-01-20",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-22",
+  "native": "தைப்பூசம்",
+  "english": "Thaipusam",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-01-22",
+  "native": "பௌர்ணமி",
+  "english": "Pournami",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-26",
+  "native": "குடியரசு தினம்",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-02-02",
+  "native": "ஏகாதசி",
+  "english": "Shattila Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-02-03",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-02-06",
+  "native": "தை அமாவாசை",
+  "english": "Thai Amavasai",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-02-14",
+  "native": "கிருத்திகை",
+  "english": "Krithigai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-02-17",
+  "native": "ஏகாதசி",
+  "english": "Jaya Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-02-18",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-02-20",
+  "native": "பௌர்ணமி",
+  "english": "Pournami",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-04",
+  "native": "ஏகாதசி",
+  "english": "Vijaya Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-03-03",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-03-05",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-06",
+  "native": "மகா சிவராத்திரி",
+  "english": "Maha Shivaratri",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-03-08",
+  "native": "அமாவாசை",
+  "english": "Amavasai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-10",
+  "native": "ரம்ஜான்",
+  "english": "Ramzan (Id-ul-Fitr)",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-03-13",
+  "native": "கிருத்திகை",
+  "english": "Krithigai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-15",
+  "native": "காரடையான் நோன்பு",
+  "english": "Karadayan Nombu",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-18",
+  "native": "ஏகாதசி",
+  "english": "Amalaki Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-20",
+  "native": "சனிப் பிரதோஷம்",
+  "english": "Sani Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-22",
+  "native": "பங்குனி உத்திரம்",
+  "english": "Panguni Uthiram",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-03-22",
+  "native": "பௌர்ணமி",
+  "english": "Pournami",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-26",
+  "native": "புனித வெள்ளி",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-02",
+  "native": "ஏகாதசி",
+  "english": "Papamochani Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-04-04",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-04-06",
+  "native": "அமாவாசை",
+  "english": "Amavasai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-04-07",
+  "native": "தெலுங்கு வருடப் பிறப்பு",
+  "english": "Telugu New Year",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-09",
+  "native": "கிருத்திகை",
+  "english": "Krithigai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-04-14",
+  "native": "தமிழ்ப் புத்தாண்டு",
+  "english": "Tamil New Year",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "descNative": "பிலவங்க ஆண்டு தொடங்குகிறது.",
+  "descEnglish": "The Plavanga year begins."
+ },
+ {
+  "date": "2027-04-14",
+  "native": "அம்பேத்கர் ஜெயந்தி",
+  "english": "Ambedkar Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-17",
+  "native": "ஏகாதசி",
+  "english": "Kamada Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-04-18",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-04-19",
+  "native": "மகாவீர் ஜெயந்தி",
+  "english": "Mahavir Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-20",
+  "native": "சித்ரா பௌர்ணமி",
+  "english": "Chitra Pournami",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-05-01",
+  "native": "மே தினம்",
+  "english": "May Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-02",
+  "native": "ஏகாதசி",
+  "english": "Varuthini Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-04",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-06",
+  "native": "அமாவாசை",
+  "english": "Amavasai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-07",
+  "native": "கிருத்திகை",
+  "english": "Krithigai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-16",
+  "native": "ஏகாதசி",
+  "english": "Mohini Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-17",
+  "native": "பக்ரீத்",
+  "english": "Bakrid",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-05-17",
+  "native": "சோம பிரதோஷம்",
+  "english": "Soma Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-20",
+  "native": "வைகாசி விசாகம்",
+  "english": "Vaikasi Visakam",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-05-20",
+  "native": "பௌர்ணமி",
+  "english": "Pournami",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-06-01",
+  "native": "ஏகாதசி",
+  "english": "Apara Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-06-02",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-06-03",
+  "native": "கிருத்திகை",
+  "english": "Krithigai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-06-04",
+  "native": "அமாவாசை",
+  "english": "Amavasai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-06-09",
+  "native": "சஷ்டி விரதம்",
+  "english": "Sashti Vratham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-06-14",
+  "native": "ஏகாதசி",
+  "english": "Nirjala Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-06-15",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-06-15",
+  "native": "முஹர்ரம்",
+  "english": "Muharram",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-06-16",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-06-18",
+  "native": "பௌர்ணமி",
+  "english": "Pournami",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-06-30",
+  "native": "ஏகாதசி",
+  "english": "Yogini Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-07-01",
+  "native": "கிருத்திகை",
+  "english": "Krithigai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-07-01",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-07-04",
+  "native": "அமாவாசை",
+  "english": "Amavasai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-07-09",
+  "native": "ஆனி திருமஞ்சனம்",
+  "english": "Aani Thirumanjanam",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-07-10",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-07-14",
+  "native": "ஏகாதசி",
+  "english": "Devshayani Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-07-15",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-07-18",
+  "native": "பௌர்ணமி",
+  "english": "Pournami",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-07-23",
+  "native": "ஆடி வெள்ளி",
+  "english": "Aadi Velli",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-07-28",
+  "native": "ஆடி கிருத்திகை",
+  "english": "Aadi Krithigai",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-07-29",
+  "native": "ஏகாதசி",
+  "english": "Kamika Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-07-30",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-07-30",
+  "native": "ஆடி வெள்ளி",
+  "english": "Aadi Velli",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-07-31",
+  "native": "சனிப் பிரதோஷம்",
+  "english": "Sani Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-02",
+  "native": "ஆடி அமாவாசை",
+  "english": "Aadi Amavasai",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-08-02",
+  "native": "சூரிய கிரகணம்",
+  "english": "Partial Solar Eclipse",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descNative": "சென்னையில் மாலை சுமார் 4:03 முதல் 5:42 வரை பகுதி சூரிய கிரகணம் தெரியும்.",
+  "descEnglish": "Partial eclipse visible in Chennai from about 4:03 PM to 5:42 PM."
+ },
+ {
+  "date": "2027-08-03",
+  "native": "ஆடிப் பெருக்கு",
+  "english": "Aadi Perukku",
+  "category": "cultural",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-08-05",
+  "native": "ஆடிப் பூரம்",
+  "english": "Aadi Pooram",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-06",
+  "native": "ஆடி வெள்ளி",
+  "english": "Aadi Velli",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-12",
+  "native": "ஏகாதசி",
+  "english": "Shravana Putrada Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-13",
+  "native": "ஆடி வெள்ளி",
+  "english": "Aadi Velli",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-14",
+  "native": "சனிப் பிரதோஷம்",
+  "english": "Sani Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-15",
+  "native": "சுதந்திர தினம்",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-15",
+  "native": "மிலாடி நபி",
+  "english": "Milad-un-Nabi",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-16",
+  "native": "ரிக் ஆவணி அவிட்டம்",
+  "english": "Rig Veda Avani Avittam",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-17",
+  "native": "யஜுர் ஆவணி அவிட்டம்",
+  "english": "Yajur Veda Avani Avittam",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-17",
+  "native": "பௌர்ணமி",
+  "english": "Pournami",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-18",
+  "native": "காயத்ரி ஜபம்",
+  "english": "Gayatri Japam",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-24",
+  "native": "கிருத்திகை",
+  "english": "Krithigai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-25",
+  "native": "கிருஷ்ண ஜெயந்தி",
+  "english": "Krishna Jayanthi",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-28",
+  "native": "ஏகாதசி",
+  "english": "Aja Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-29",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-31",
+  "native": "அமாவாசை",
+  "english": "Amavasai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-03",
+  "native": "சாம ஆவணி அவிட்டம்",
+  "english": "Sama Veda Avani Avittam",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-04",
+  "native": "விநாயகர் சதுர்த்தி",
+  "english": "Vinayagar Chaturthi",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-09-11",
+  "native": "ஏகாதசி",
+  "english": "Parsva Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-13",
+  "native": "சோம பிரதோஷம்",
+  "english": "Soma Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-15",
+  "native": "பௌர்ணமி",
+  "english": "Pournami",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-18",
+  "native": "புரட்டாசி சனி",
+  "english": "Purattasi Saturday",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-21",
+  "native": "கிருத்திகை",
+  "english": "Krithigai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-25",
+  "native": "புரட்டாசி சனி",
+  "english": "Purattasi Saturday",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-26",
+  "native": "ஏகாதசி",
+  "english": "Indira Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-27",
+  "native": "சோம பிரதோஷம்",
+  "english": "Soma Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-30",
+  "native": "மஹாளய அமாவாசை",
+  "english": "Mahalaya Amavasai",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-09-29",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-02",
+  "native": "காந்தி ஜெயந்தி",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-02",
+  "native": "புரட்டாசி சனி",
+  "english": "Purattasi Saturday",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-10-08",
+  "native": "ஆயுத பூஜை / சரஸ்வதி பூஜை",
+  "english": "Ayudha Pooja / Saraswati Pooja",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-09",
+  "native": "விஜயதசமி",
+  "english": "Vijayadasami",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-09",
+  "native": "புரட்டாசி சனி",
+  "english": "Purattasi Saturday",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-10-11",
+  "native": "ஏகாதசி",
+  "english": "Papankusha Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-10-12",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-10-15",
+  "native": "பௌர்ணமி",
+  "english": "Pournami",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-10-16",
+  "native": "புரட்டாசி சனி",
+  "english": "Purattasi Saturday",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-10-18",
+  "native": "கிருத்திகை",
+  "english": "Krithigai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-10-25",
+  "native": "ஏகாதசி",
+  "english": "Rama Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-10-26",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-27",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-10-28",
+  "native": "தீபாவளி",
+  "english": "Deepavali",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-29",
+  "native": "அமாவாசை",
+  "english": "Amavasai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-10-30",
+  "native": "கந்த சஷ்டி விரதம் ஆரம்பம்",
+  "english": "Skanda Sashti Vratham begins",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-11-04",
+  "native": "சூரசம்ஹாரம்",
+  "english": "Soorasamharam (Skanda Sashti)",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-11-05",
+  "native": "திருக்கல்யாணம்",
+  "english": "Thirukalyanam",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-11-10",
+  "native": "ஏகாதசி",
+  "english": "Prabodhini Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-11-11",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-11-13",
+  "native": "பௌர்ணமி",
+  "english": "Pournami",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-11-14",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-11-14",
+  "native": "கிருத்திகை",
+  "english": "Krithigai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-11-24",
+  "native": "ஏகாதசி",
+  "english": "Utpanna Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-11-26",
+  "native": "பிரதோஷம்",
+  "english": "Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-11-28",
+  "native": "அமாவாசை",
+  "english": "Amavasai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-12-09",
+  "native": "ஏகாதசி",
+  "english": "Mokshada Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-12-11",
+  "native": "கார்த்திகை தீபம்",
+  "english": "Karthigai Deepam",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "altDate": "2027-12-12",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-12-11",
+  "native": "சனிப் பிரதோஷம்",
+  "english": "Sani Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-12-13",
+  "native": "பௌர்ணமி",
+  "english": "Pournami",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-12-23",
+  "native": "ஏகாதசி",
+  "english": "Saphala Ekadashi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-12-25",
+  "native": "கிறிஸ்துமஸ்",
+  "english": "Christmas",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-25",
+  "native": "சனிப் பிரதோஷம்",
+  "english": "Sani Pradosham",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-12-27",
+  "native": "அமாவாசை",
+  "english": "Amavasai",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ }
+]

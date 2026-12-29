@@ -1,0 +1,243 @@
+[
+ {
+  "date": "2027-01-13",
+  "native": "Tirthamukh Mela",
+  "english": "Tirthamukh Mela",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-14",
+  "native": "Poush Sankranti (Tirthamukh holy dip)",
+  "english": "Poush Sankranti (Tirthamukh holy dip)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-01-19",
+  "native": "Kokborok Day",
+  "english": "Kokborok Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "descEnglish": "Marks the official recognition of Kokborok in 1979."
+ },
+ {
+  "date": "2027-01-26",
+  "native": "Republic Day",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-10",
+  "native": "Eid-ul-Fitr",
+  "english": "Eid-ul-Fitr",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-23",
+  "native": "Holi",
+  "english": "Holi",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-26",
+  "native": "Good Friday",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-04-13",
+  "native": "Hari Buisu",
+  "english": "Hari Buisu",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-04-14",
+  "native": "Buisu (Tripuri New Year)",
+  "english": "Buisu (Tripuri New Year)",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-04-15",
+  "status": "review-needed",
+  "note": "Some panjikas start 1 Baisakh on 15 April.",
+  "descEnglish": "Tripurabda 1437 begins."
+ },
+ {
+  "date": "2027-04-14",
+  "native": "Ashokastami (Unakoti Mela)",
+  "english": "Ashokastami (Unakoti Mela)",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-04-20",
+  "native": "Garia Puja Holiday",
+  "english": "Garia Puja Holiday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-21",
+  "native": "Garia Puja",
+  "english": "Garia Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-04-20",
+  "status": "review-needed",
+  "note": "The state list gives 20 and 21 April."
+ },
+ {
+  "date": "2027-05-17",
+  "native": "Bakrid (Eid-ul-Zuha)",
+  "english": "Bakrid (Eid-ul-Zuha)",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-07-11",
+  "native": "Kharchi Puja",
+  "english": "Kharchi Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-07-10",
+  "status": "review-needed",
+  "note": "The state holiday list gives 10 July.",
+  "descEnglish": "Week-long worship of the Fourteen Gods."
+ },
+ {
+  "date": "2027-07-27",
+  "native": "Ker Puja",
+  "english": "Ker Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-07-24",
+  "status": "review-needed",
+  "note": "The state holiday list gives 24 July."
+ },
+ {
+  "date": "2027-08-15",
+  "native": "Independence Day",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-08-19",
+  "native": "Maharaja Bir Bikram Jayanti",
+  "english": "Maharaja Bir Bikram Jayanti",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-08-25",
+  "native": "Krishna Janmashtami",
+  "english": "Krishna Janmashtami",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-02",
+  "native": "Gandhi Jayanti",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-06",
+  "native": "Maha Saptami",
+  "english": "Maha Saptami",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-07",
+  "native": "Maha Ashtami",
+  "english": "Maha Ashtami",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-08",
+  "native": "Maha Navami",
+  "english": "Maha Navami",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-15",
+  "native": "Lakshmi Puja",
+  "english": "Lakshmi Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-16",
+  "native": "Hojagiri Festival",
+  "english": "Hojagiri Festival",
+  "category": "cultural",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-29",
+  "native": "Diwali / Kali Puja",
+  "english": "Diwali / Kali Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-12-03",
+  "native": "World Disability Day",
+  "english": "World Disability Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-22",
+  "native": "Tring Festival",
+  "english": "Tring Festival",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "descEnglish": "Tring New Year; T.E. 1438 by the December reckoning."
+ },
+ {
+  "date": "2027-12-25",
+  "native": "Christmas Day",
+  "english": "Christmas Day",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ }
+]

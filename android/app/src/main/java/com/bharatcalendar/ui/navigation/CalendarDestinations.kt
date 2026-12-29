@@ -1,5 +1,6 @@
 package com.bharatcalendar.ui.navigation
 
+import com.bharatcalendar.ui.copy.flavourCopy
 import androidx.annotation.DrawableRes
 import com.bharatcalendar.R
 import com.bharatcalendar.ui.copy.AppStrings
@@ -13,7 +14,7 @@ object CalendarRoutes {
     const val HOROSCOPE = "horoscope"
     const val SETTINGS = "settings"
 
-    val primaryRoutes = listOf(CALENDAR, TODAY, FESTIVALS, HOROSCOPE)
+    val primaryRoutes = listOfNotNull(CALENDAR, TODAY, FESTIVALS, HOROSCOPE.takeIf { flavourCopy.horoscope })
 }
 
 data class CalendarDestination(
@@ -27,6 +28,7 @@ val PrimaryDestinations: List<CalendarDestination> = listOf(
     CalendarDestination(CalendarRoutes.FESTIVALS, R.drawable.ic_nav_festivals),
     CalendarDestination(CalendarRoutes.HOROSCOPE, R.drawable.ic_nav_horoscope)
 )
+    .filter { it.route in CalendarRoutes.primaryRoutes }
 
 /** Label for a bottom destination in the active language mode. */
 fun destinationLabel(route: String, strings: AppStrings): Copy = when (route) {

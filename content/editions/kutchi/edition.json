@@ -1,0 +1,291 @@
+{
+ "id": "kutchi",
+ "ui": "gu",
+ "appName": "કચ્છી કેલેન્ડર 2027",
+ "appNameEnglish": "Kutchi Calendar 2027",
+ "languageName": [
+  "કચ્છી",
+  "Kutchi"
+ ],
+ "calendarNameNative": "કચ્છી પંચાંગ",
+ "calendarNameEnglish": "Kutchi Panchang",
+ "locale": "gu-IN",
+ "city": {
+  "native": "ભુજ",
+  "english": "Bhuj",
+  "lat": 23.2539,
+  "lon": 69.6693
+ },
+ "months": {
+  "mode": "amanta",
+  "names": [
+   [
+    "ચૈત્ર",
+    "Chaitra"
+   ],
+   [
+    "વૈશાખ",
+    "Vaishakh"
+   ],
+   [
+    "જેઠ",
+    "Jeth"
+   ],
+   [
+    "અષાઢ",
+    "Ashadh"
+   ],
+   [
+    "શ્રાવણ",
+    "Shravan"
+   ],
+   [
+    "ભાદરવો",
+    "Bhadarvo"
+   ],
+   [
+    "આસો",
+    "Aso"
+   ],
+   [
+    "કારતક",
+    "Kartak"
+   ],
+   [
+    "માગશર",
+    "Magshar"
+   ],
+   [
+    "પોષ",
+    "Posh"
+   ],
+   [
+    "મહા",
+    "Maha"
+   ],
+   [
+    "ફાગણ",
+    "Fagan"
+   ]
+  ],
+  "adhikaPrefix": [
+   "અધિક",
+   "Adhik"
+  ]
+ },
+ "years": [
+  {
+   "from": "2026-01-01",
+   "number": 2083,
+   "native": "વિક્રમ સંવત ૨૦૮૩"
+  },
+  {
+   "from": "2027-07-05",
+   "number": 2084,
+   "native": "વિક્રમ સંવત ૨૦૮૪"
+  }
+ ],
+ "dayNumber": "tithi",
+ "panchang": true,
+ "cellNakshatra": false,
+ "cycleLine": null,
+ "tithiNames": [
+  [
+   "પડવો",
+   "Padvo"
+  ],
+  [
+   "બીજ",
+   "Bij"
+  ],
+  [
+   "ત્રીજ",
+   "Trij"
+  ],
+  [
+   "ચોથ",
+   "Choth"
+  ],
+  [
+   "પાંચમ",
+   "Pancham"
+  ],
+  [
+   "છઠ",
+   "Chhath"
+  ],
+  [
+   "સાતમ",
+   "Satam"
+  ],
+  [
+   "આઠમ",
+   "Aatham"
+  ],
+  [
+   "નોમ",
+   "Nom"
+  ],
+  [
+   "દશમ",
+   "Dasham"
+  ],
+  [
+   "અગિયારસ",
+   "Agiyaras"
+  ],
+  [
+   "બારસ",
+   "Baras"
+  ],
+  [
+   "તેરસ",
+   "Teras"
+  ],
+  [
+   "ચૌદસ",
+   "Chaudas"
+  ],
+  [
+   "પૂનમ",
+   "Punam"
+  ],
+  [
+   "અમાસ",
+   "Amas"
+  ]
+ ],
+ "pakshaNames": [
+  [
+   "સુદ",
+   "Shukla"
+  ],
+  [
+   "વદ",
+   "Krishna"
+  ]
+ ],
+ "pakshaMarks": [
+  [
+   "સુદ",
+   "Sud"
+  ],
+  [
+   "વદ",
+   "Vad"
+  ]
+ ],
+ "nakshatraNames": [
+  [
+   "અશ્વિની",
+   "Ashwini"
+  ],
+  [
+   "ભરણી",
+   "Bharani"
+  ],
+  [
+   "કૃત્તિકા",
+   "Krittika"
+  ],
+  [
+   "રોહિણી",
+   "Rohini"
+  ],
+  [
+   "મૃગશીર્ષ",
+   "Mrigashira"
+  ],
+  [
+   "આર્દ્રા",
+   "Ardra"
+  ],
+  [
+   "પુનર્વસુ",
+   "Punarvasu"
+  ],
+  [
+   "પુષ્ય",
+   "Pushya"
+  ],
+  [
+   "આશ્લેષા",
+   "Ashlesha"
+  ],
+  [
+   "મઘા",
+   "Magha"
+  ],
+  [
+   "પૂર્વા ફાલ્ગુની",
+   "Purva Phalguni"
+  ],
+  [
+   "ઉત્તરા ફાલ્ગુની",
+   "Uttara Phalguni"
+  ],
+  [
+   "હસ્ત",
+   "Hasta"
+  ],
+  [
+   "ચિત્રા",
+   "Chitra"
+  ],
+  [
+   "સ્વાતિ",
+   "Swati"
+  ],
+  [
+   "વિશાખા",
+   "Vishakha"
+  ],
+  [
+   "અનુરાધા",
+   "Anuradha"
+  ],
+  [
+   "જ્યેષ્ઠા",
+   "Jyeshtha"
+  ],
+  [
+   "મૂળ",
+   "Mula"
+  ],
+  [
+   "પૂર્વાષાઢા",
+   "Purva Ashadha"
+  ],
+  [
+   "ઉત્તરાષાઢા",
+   "Uttara Ashadha"
+  ],
+  [
+   "શ્રવણ",
+   "Shravana"
+  ],
+  [
+   "ધનિષ્ઠા",
+   "Dhanishta"
+  ],
+  [
+   "શતભિષા",
+   "Shatabhisha"
+  ],
+  [
+   "પૂર્વા ભાદ્રપદા",
+   "Purva Bhadrapada"
+  ],
+  [
+   "ઉત્તરા ભાદ્રપદા",
+   "Uttara Bhadrapada"
+  ],
+  [
+   "રેવતી",
+   "Revati"
+  ]
+ ],
+ "weekdayTiny": null,
+ "digits": "૦",
+ "birthday": "tithi"
+}

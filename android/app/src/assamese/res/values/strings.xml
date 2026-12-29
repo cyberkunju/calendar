@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">অসমীয়া কেলেণ্ডাৰ 2027</string>
+    <string name="widget_today_name">আজি</string>
+    <string name="widget_today_description">আজিৰ তাৰিখ আৰু বিশেষ দিন</string>
+    <string name="widget_month_name">মাহেকীয়া কেলেণ্ডাৰ</string>
+    <string name="widget_month_description">এই মাহৰ কেলেণ্ডাৰ</string>
+</resources>

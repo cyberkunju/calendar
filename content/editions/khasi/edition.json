@@ -1,0 +1,155 @@
+{
+ "id": "khasi",
+ "ui": "en",
+ "appName": "Khasi Calendar 2027",
+ "appNameEnglish": "Khasi Calendar 2027",
+ "languageName": [
+  "Khasi",
+  "Khasi"
+ ],
+ "calendarNameNative": "Khasi Calendar",
+ "calendarNameEnglish": "Khasi Calendar",
+ "locale": "kha-IN",
+ "city": {
+  "native": "Shillong",
+  "english": "Shillong",
+  "lat": 25.5788,
+  "lon": 91.8933
+ },
+ "months": {
+  "mode": "list",
+  "starts": [
+   {
+    "date": "2027-01-01",
+    "native": "Kyllalyngkot",
+    "english": "Kyllalyngkot",
+    "index": 1
+   },
+   {
+    "date": "2027-02-01",
+    "native": "Rymphang",
+    "english": "Rymphang",
+    "index": 2
+   },
+   {
+    "date": "2027-03-01",
+    "native": "Lber",
+    "english": "Lber",
+    "index": 3
+   },
+   {
+    "date": "2027-04-01",
+    "native": "Ïaïong",
+    "english": "Ïaïong",
+    "index": 4
+   },
+   {
+    "date": "2027-05-01",
+    "native": "Jymmang",
+    "english": "Jymmang",
+    "index": 5
+   },
+   {
+    "date": "2027-06-01",
+    "native": "Jylliew",
+    "english": "Jylliew",
+    "index": 6
+   },
+   {
+    "date": "2027-07-01",
+    "native": "Naitung",
+    "english": "Naitung",
+    "index": 7
+   },
+   {
+    "date": "2027-08-01",
+    "native": "Nailar",
+    "english": "Nailar",
+    "index": 8
+   },
+   {
+    "date": "2027-09-01",
+    "native": "Nailur",
+    "english": "Nailur",
+    "index": 9
+   },
+   {
+    "date": "2027-10-01",
+    "native": "Risaw",
+    "english": "Risaw",
+    "index": 10
+   },
+   {
+    "date": "2027-11-01",
+    "native": "Naiwieng",
+    "english": "Naiwieng",
+    "index": 11
+   },
+   {
+    "date": "2027-12-01",
+    "native": "Nohprah",
+    "english": "Nohprah",
+    "index": 12
+   }
+  ]
+ },
+ "years": [
+  {
+   "from": "2027-01-01",
+   "number": 2027,
+   "native": "2027"
+  }
+ ],
+ "dayNumber": "none",
+ "panchang": false,
+ "cellNakshatra": true,
+ "cycleLine": {
+  "names": [
+   [
+    "Ïewduh",
+    "Ïewduh"
+   ],
+   [
+    "Lyngka",
+    "Lyngka"
+   ],
+   [
+    "Nongkrem",
+    "Nongkrem"
+   ],
+   [
+    "Mawlong",
+    "Mawlong"
+   ],
+   [
+    "Rynghep",
+    "Rynghep"
+   ],
+   [
+    "Shyllong",
+    "Shyllong"
+   ],
+   [
+    "Pomtiah",
+    "Pomtiah"
+   ],
+   [
+    "Umni",
+    "Umni"
+   ]
+  ],
+  "anchorDate": "2027-07-12",
+  "anchorIndex": 5,
+  "label": [
+   "Sngi Ïew",
+   "Market day"
+  ]
+ },
+ "tithiNames": [],
+ "pakshaNames": [],
+ "pakshaMarks": [],
+ "nakshatraNames": [],
+ "weekdayTiny": null,
+ "digits": null,
+ "birthday": "none"
+}

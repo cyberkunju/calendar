@@ -1,5 +1,6 @@
 package com.bharatcalendar.ui.screens
 
+import com.bharatcalendar.ui.copy.BirthdayMode
 import com.bharatcalendar.ui.components.QuietButton
 import com.bharatcalendar.ui.components.EventRow
 import com.bharatcalendar.model.EventOrder
@@ -287,11 +288,13 @@ private fun MyEvents(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp)
     ) {
         item(key = "birthday") {
-            QuietButton(
-                text = strings.text(strings.copy.moonBirthday),
-                onClick = onAddBirthday,
-                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
-            )
+            if (strings.copy.birthday != BirthdayMode.NONE) {
+                QuietButton(
+                    text = strings.text(strings.copy.moonBirthday),
+                    onClick = onAddBirthday,
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
+                )
+            }
         }
         if (shown.isEmpty()) {
             item(key = "none") {

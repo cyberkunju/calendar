@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ଓଡ଼ିଆ କ୍ୟାଲେଣ୍ଡର 2027</string>
+    <string name="widget_today_name">ଆଜି</string>
+    <string name="widget_today_description">ଆଜିର ତାରିଖ ଓ ବିଶେଷ ଦିନ</string>
+    <string name="widget_month_name">ମାସିକ କ୍ୟାଲେଣ୍ଡର</string>
+    <string name="widget_month_description">ଏହି ମାସର କ୍ୟାଲେଣ୍ଡର</string>
+</resources>

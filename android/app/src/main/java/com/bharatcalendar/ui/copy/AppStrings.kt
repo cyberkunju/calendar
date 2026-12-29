@@ -75,27 +75,30 @@ class AppStrings(
     // -------------------------------------------------------------------- names
 
     /**
-     * Traditional day under the numeral. Malayalam cells show the solar day of the
-     * month; Gujarati panchang cells show paksha + tithi, in Gujarati digits to
-     * match the dates everywhere else, or "Sud/Vad 8" in English mode.
+     * The second number in a day box: the day of the traditional month, or the half of
+     * the lunar month with the tithi ("Sud 5"). Empty when the calendar has none.
      */
     fun cellDayLabel(day: DayEntity?): String {
-        if (day == null) return ""
-        val tithi = day.tithiIndex
-        if (copy.regionId != "gujarati" || tithi == null) return day.traditionalDay.toString()
-        // The calendar's own day number, not the sunrise tithi: when Sud 1 has no
-        // sunrise, the day opening the month is still written "Sud 1".
+        if (day == null || !copy.cellsShowDay) return ""
         val number = day.traditionalDay
-        val pakshaDay = if (number <= 15) number else number - 15
+        val marks = copy.pakshaMarks
+        if (marks.isEmpty() || day.tithiIndex == null) return cellNumber(number)
+        val half = if (number <= 15) 0 else 1
+        val inHalf = number - half * 15
         return if (mode == AppLanguageMode.ENGLISH) {
-            "${if (number <= 15) "Sud" else "Vad"} $pakshaDay"
+            "${marks[half].english} $inHalf"
         } else {
-            val digits = pakshaDay.toString().map { '\u0AE6' + (it - '0') }.joinToString("")
-            "${if (number <= 15) "સુદ" else "વદ"} $digits"
+            "${marks[half].native} ${cellNumber(inHalf)}"
         }
     }
 
-    /** Native city name for the dataset's reference location. */
+    private fun cellNumber(number: Int): String =
+        if (mode == AppLanguageMode.ENGLISH || copy.digitZero == '0') {
+            number.toString()
+        } else {
+            number.toString().map { copy.digitZero + (it - '0') }.joinToString("")
+        }
+
     fun locationCopy(name: String): Copy =
         if (name == copy.referenceCity.english) copy.referenceCity else Copy(name, name)
 
@@ -128,12 +131,7 @@ class AppStrings(
         if (mode == AppLanguageMode.ENGLISH) {
             return listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa")[index]
         }
-        val marks = when (copy.regionId) {
-            "malayalam" -> listOf("ഞാ", "തി", "ചൊ", "ബു", "വ്യ", "വെ", "ശ")
-            "gujarati" -> listOf("ર", "સો", "મં", "બુ", "ગુ", "શુ", "શ")
-            else -> listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa")
-        }
-        return marks[index]
+        return copy.weekdayTiny[index]
     }
 
     // ------------------------------------------------------------------- dates
@@ -210,12 +208,16 @@ class AppStrings(
      * Whether month cells carry a nakshatra line. Malayalam readers look it up
      * daily (birthdays follow it). The Gujarati date in the cell is already the tithi.
      */
-    val cellsShowNakshatra: Boolean get() = copy.regionId == "malayalam"
+    val cellsShowNakshatra: Boolean get() = copy.cellsShowNakshatra
+
+    /** Keeps "2:11 PM - 3:46 PM" in order inside right-to-left text. */
+    fun inOrder(time: String?): String? =
+        if (time != null && copy.rightToLeft) "\u2066$time\u2069" else time
 
     fun timeRange(start: String?, end: String?): String? {
         val first = sunTime(start) ?: return null
         val second = sunTime(end) ?: return null
-        return "$first – $second"
+        return inOrder("$first – $second")
     }
 
     /** "മീനം – മേടം 1202": the traditional months and year a set of days spans. */
@@ -227,6 +229,8 @@ class AppStrings(
                 day.traditionalYear.toString()
             } else {
                 day.traditionalYearLabelNative.substringAfterLast(' ')
+                    .takeIf { label -> label.any(Char::isDigit) }
+                    ?: day.traditionalYear.toString()
             }
         }.distinct()
         return "${months.joinToString(" – ")} ${years.joinToString("–")}"

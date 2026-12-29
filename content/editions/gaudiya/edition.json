@@ -1,0 +1,291 @@
+{
+ "id": "gaudiya",
+ "ui": "bn",
+ "appName": "গৌড়ীয় ক্যালেন্ডার 2027",
+ "appNameEnglish": "Gaudiya Calendar 2027",
+ "languageName": [
+  "বাংলা",
+  "Bengali"
+ ],
+ "calendarNameNative": "গৌড়ীয় বৈষ্ণব পঞ্জিকা",
+ "calendarNameEnglish": "Gaudiya Vaishnava Calendar",
+ "locale": "bn-IN",
+ "city": {
+  "native": "মায়াপুর",
+  "english": "Mayapur",
+  "lat": 23.4232,
+  "lon": 88.3884
+ },
+ "months": {
+  "mode": "purnimanta",
+  "names": [
+   [
+    "বিষ্ণু",
+    "Vishnu"
+   ],
+   [
+    "মধুসূদন",
+    "Madhusudana"
+   ],
+   [
+    "ত্রিবিক্রম",
+    "Trivikrama"
+   ],
+   [
+    "বামন",
+    "Vamana"
+   ],
+   [
+    "শ্রীধর",
+    "Sridhara"
+   ],
+   [
+    "হৃষীকেশ",
+    "Hrishikesha"
+   ],
+   [
+    "পদ্মনাভ",
+    "Padmanabha"
+   ],
+   [
+    "দামোদর",
+    "Damodara"
+   ],
+   [
+    "কেশব",
+    "Kesava"
+   ],
+   [
+    "নারায়ণ",
+    "Narayana"
+   ],
+   [
+    "মাধব",
+    "Madhava"
+   ],
+   [
+    "গোবিন্দ",
+    "Govinda"
+   ]
+  ]
+ },
+ "years": [
+  {
+   "from": "2026-03-04",
+   "number": 540,
+   "native": "গৌরাব্দ ৫৪০"
+  },
+  {
+   "from": "2027-03-23",
+   "number": 541,
+   "native": "গৌরাব্দ ৫৪১"
+  }
+ ],
+ "dayNumber": "tithi",
+ "panchang": true,
+ "cellNakshatra": false,
+ "cycleLine": null,
+ "tithiNames": [
+  [
+   "প্রতিপদ",
+   "Pratipada"
+  ],
+  [
+   "দ্বিতীয়া",
+   "Dwitiya"
+  ],
+  [
+   "তৃতীয়া",
+   "Tritiya"
+  ],
+  [
+   "চতুর্থী",
+   "Chaturthi"
+  ],
+  [
+   "পঞ্চমী",
+   "Panchami"
+  ],
+  [
+   "ষষ্ঠী",
+   "Shashthi"
+  ],
+  [
+   "সপ্তমী",
+   "Saptami"
+  ],
+  [
+   "অষ্টমী",
+   "Ashtami"
+  ],
+  [
+   "নবমী",
+   "Navami"
+  ],
+  [
+   "দশমী",
+   "Dashami"
+  ],
+  [
+   "একাদশী",
+   "Ekadashi"
+  ],
+  [
+   "দ্বাদশী",
+   "Dwadashi"
+  ],
+  [
+   "ত্রয়োদশী",
+   "Trayodashi"
+  ],
+  [
+   "চতুর্দশী",
+   "Chaturdashi"
+  ],
+  [
+   "পূর্ণিমা",
+   "Purnima"
+  ],
+  [
+   "অমাবস্যা",
+   "Amavasya"
+  ]
+ ],
+ "pakshaNames": [
+  [
+   "গৌরপক্ষ",
+   "Shukla"
+  ],
+  [
+   "কৃষ্ণপক্ষ",
+   "Krishna"
+  ]
+ ],
+ "pakshaMarks": [
+  [
+   "গৌর",
+   "Sud"
+  ],
+  [
+   "কৃষ্ণ",
+   "Vad"
+  ]
+ ],
+ "nakshatraNames": [
+  [
+   "অশ্বিনী",
+   "Ashwini"
+  ],
+  [
+   "ভরণী",
+   "Bharani"
+  ],
+  [
+   "কৃত্তিকা",
+   "Krittika"
+  ],
+  [
+   "রোহিণী",
+   "Rohini"
+  ],
+  [
+   "মৃগশিরা",
+   "Mrigashira"
+  ],
+  [
+   "আর্দ্রা",
+   "Ardra"
+  ],
+  [
+   "পুনর্বসু",
+   "Punarvasu"
+  ],
+  [
+   "পুষ্যা",
+   "Pushya"
+  ],
+  [
+   "অশ্লেষা",
+   "Ashlesha"
+  ],
+  [
+   "মঘা",
+   "Magha"
+  ],
+  [
+   "পূর্বফল্গুনী",
+   "Purva Phalguni"
+  ],
+  [
+   "উত্তরফল্গুনী",
+   "Uttara Phalguni"
+  ],
+  [
+   "হস্তা",
+   "Hasta"
+  ],
+  [
+   "চিত্রা",
+   "Chitra"
+  ],
+  [
+   "স্বাতী",
+   "Swati"
+  ],
+  [
+   "বিশাখা",
+   "Vishakha"
+  ],
+  [
+   "অনুরাধা",
+   "Anuradha"
+  ],
+  [
+   "জ্যেষ্ঠা",
+   "Jyeshtha"
+  ],
+  [
+   "মূলা",
+   "Mula"
+  ],
+  [
+   "পূর্বাষাঢ়া",
+   "Purva Ashadha"
+  ],
+  [
+   "উত্তরাষাঢ়া",
+   "Uttara Ashadha"
+  ],
+  [
+   "শ্রবণা",
+   "Shravana"
+  ],
+  [
+   "ধনিষ্ঠা",
+   "Dhanishta"
+  ],
+  [
+   "শতভিষা",
+   "Shatabhisha"
+  ],
+  [
+   "পূর্বভাদ্রপদ",
+   "Purva Bhadrapada"
+  ],
+  [
+   "উত্তরভাদ্রপদ",
+   "Uttara Bhadrapada"
+  ],
+  [
+   "রেবতী",
+   "Revati"
+  ]
+ ],
+ "weekdayTiny": null,
+ "digits": "০",
+ "birthday": "tithi",
+ "adhikaPrefix": [
+  "পুরুষোত্তম",
+  "Adhika"
+ ]
+}

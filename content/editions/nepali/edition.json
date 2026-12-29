@@ -1,0 +1,317 @@
+{
+ "id": "nepali",
+ "ui": "ne",
+ "appName": "नेपाली पात्रो 2027",
+ "appNameEnglish": "Nepali Calendar 2027",
+ "languageName": [
+  "नेपाली",
+  "Nepali"
+ ],
+ "calendarNameNative": "नेपाली पात्रो",
+ "calendarNameEnglish": "Nepali Calendar",
+ "locale": "ne-IN",
+ "city": {
+  "native": "गान्तोक",
+  "english": "Gangtok",
+  "lat": 27.3389,
+  "lon": 88.6065
+ },
+ "months": {
+  "mode": "list",
+  "starts": [
+   {
+    "date": "2026-12-16",
+    "native": "पुस",
+    "english": "Poush",
+    "index": 9
+   },
+   {
+    "date": "2027-01-15",
+    "native": "माघ",
+    "english": "Magh",
+    "index": 10
+   },
+   {
+    "date": "2027-02-13",
+    "native": "फागुन",
+    "english": "Falgun",
+    "index": 11
+   },
+   {
+    "date": "2027-03-15",
+    "native": "चैत",
+    "english": "Chaitra",
+    "index": 12
+   },
+   {
+    "date": "2027-04-14",
+    "native": "बैशाख",
+    "english": "Baisakh",
+    "index": 1
+   },
+   {
+    "date": "2027-05-15",
+    "native": "जेठ",
+    "english": "Jestha",
+    "index": 2
+   },
+   {
+    "date": "2027-06-16",
+    "native": "असार",
+    "english": "Asar",
+    "index": 3
+   },
+   {
+    "date": "2027-07-17",
+    "native": "साउन",
+    "english": "Shrawan",
+    "index": 4
+   },
+   {
+    "date": "2027-08-18",
+    "native": "भदौ",
+    "english": "Bhadra",
+    "index": 5
+   },
+   {
+    "date": "2027-09-18",
+    "native": "असोज",
+    "english": "Asoj",
+    "index": 6
+   },
+   {
+    "date": "2027-10-18",
+    "native": "कार्तिक",
+    "english": "Kartik",
+    "index": 7
+   },
+   {
+    "date": "2027-11-17",
+    "native": "मंसिर",
+    "english": "Mangsir",
+    "index": 8
+   },
+   {
+    "date": "2027-12-17",
+    "native": "पुस",
+    "english": "Poush",
+    "index": 9
+   }
+  ]
+ },
+ "years": [
+  {
+   "from": "2026-04-14",
+   "number": 2083,
+   "native": "वि.सं. २०८३"
+  },
+  {
+   "from": "2027-04-14",
+   "number": 2084,
+   "native": "वि.सं. २०८४"
+  }
+ ],
+ "dayNumber": "sequential",
+ "panchang": true,
+ "cellNakshatra": false,
+ "cycleLine": null,
+ "weekdayTiny": null,
+ "digits": "०",
+ "birthday": "none",
+ "tithiNames": [
+  [
+   "प्रतिपदा",
+   "Pratipada"
+  ],
+  [
+   "द्वितीया",
+   "Dwitiya"
+  ],
+  [
+   "तृतीया",
+   "Tritiya"
+  ],
+  [
+   "चतुर्थी",
+   "Chaturthi"
+  ],
+  [
+   "पञ्चमी",
+   "Panchami"
+  ],
+  [
+   "षष्ठी",
+   "Shashthi"
+  ],
+  [
+   "सप्तमी",
+   "Saptami"
+  ],
+  [
+   "अष्टमी",
+   "Ashtami"
+  ],
+  [
+   "नवमी",
+   "Navami"
+  ],
+  [
+   "दशमी",
+   "Dashami"
+  ],
+  [
+   "एकादशी",
+   "Ekadashi"
+  ],
+  [
+   "द्वादशी",
+   "Dwadashi"
+  ],
+  [
+   "त्रयोदशी",
+   "Trayodashi"
+  ],
+  [
+   "चतुर्दशी",
+   "Chaturdashi"
+  ],
+  [
+   "पूर्णिमा",
+   "Purnima"
+  ],
+  [
+   "औंसी",
+   "Amavasya"
+  ]
+ ],
+ "pakshaNames": [
+  [
+   "शुक्ल पक्ष",
+   "Shukla"
+  ],
+  [
+   "कृष्ण पक्ष",
+   "Krishna"
+  ]
+ ],
+ "pakshaMarks": [
+  [
+   "शु",
+   "Sud"
+  ],
+  [
+   "कृ",
+   "Vad"
+  ]
+ ],
+ "nakshatraNames": [
+  [
+   "अश्विनी",
+   "Ashwini"
+  ],
+  [
+   "भरणी",
+   "Bharani"
+  ],
+  [
+   "कृत्तिका",
+   "Krittika"
+  ],
+  [
+   "रोहिणी",
+   "Rohini"
+  ],
+  [
+   "मृगशिरा",
+   "Mrigashira"
+  ],
+  [
+   "आर्द्रा",
+   "Ardra"
+  ],
+  [
+   "पुनर्वसु",
+   "Punarvasu"
+  ],
+  [
+   "पुष्य",
+   "Pushya"
+  ],
+  [
+   "अश्लेषा",
+   "Ashlesha"
+  ],
+  [
+   "मघा",
+   "Magha"
+  ],
+  [
+   "पूर्वा फाल्गुनी",
+   "Purva Phalguni"
+  ],
+  [
+   "उत्तरा फाल्गुनी",
+   "Uttara Phalguni"
+  ],
+  [
+   "हस्त",
+   "Hasta"
+  ],
+  [
+   "चित्रा",
+   "Chitra"
+  ],
+  [
+   "स्वाती",
+   "Swati"
+  ],
+  [
+   "विशाखा",
+   "Vishakha"
+  ],
+  [
+   "अनुराधा",
+   "Anuradha"
+  ],
+  [
+   "ज्येष्ठा",
+   "Jyeshtha"
+  ],
+  [
+   "मूल",
+   "Mula"
+  ],
+  [
+   "पूर्वाषाढा",
+   "Purva Ashadha"
+  ],
+  [
+   "उत्तराषाढा",
+   "Uttara Ashadha"
+  ],
+  [
+   "श्रवण",
+   "Shravana"
+  ],
+  [
+   "धनिष्ठा",
+   "Dhanishta"
+  ],
+  [
+   "शतभिषा",
+   "Shatabhisha"
+  ],
+  [
+   "पूर्वभाद्रपदा",
+   "Purva Bhadrapada"
+  ],
+  [
+   "उत्तरभाद्रपदा",
+   "Uttara Bhadrapada"
+  ],
+  [
+   "रेवती",
+   "Revati"
+  ]
+ ]
+}

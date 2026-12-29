@@ -1,0 +1,152 @@
+{
+ "id": "tibetan",
+ "ui": "en",
+ "appName": "བོད་ཀྱི་ལོ་ཐོ 2027",
+ "appNameEnglish": "Tibetan Calendar 2027",
+ "languageName": [
+  "བོད་སྐད།",
+  "Tibetan"
+ ],
+ "calendarNameNative": "བོད་ཀྱི་ལོ་ཐོ",
+ "calendarNameEnglish": "Tibetan Calendar",
+ "locale": "en-IN",
+ "city": {
+  "native": "Leh",
+  "english": "Leh",
+  "lat": 34.1526,
+  "lon": 77.5771
+ },
+ "months": {
+  "mode": "list",
+  "starts": [
+   {
+    "date": "2026-12-09",
+    "native": "ཟླ་བ་བཅུ་གཅིག་པ།",
+    "english": "11th Month",
+    "index": 11
+   },
+   {
+    "date": "2027-01-08",
+    "native": "ཟླ་བ་བཅུ་གཉིས་པ།",
+    "english": "12th Month",
+    "index": 12
+   },
+   {
+    "date": "2027-02-07",
+    "native": "ཟླ་བ་དང་པོ།",
+    "english": "1st Month",
+    "index": 1
+   },
+   {
+    "date": "2027-03-09",
+    "native": "ཟླ་བ་གཉིས་པ། (ཟླ་ལྷག)",
+    "english": "Leap 2nd Month",
+    "index": 2
+   },
+   {
+    "date": "2027-04-07",
+    "native": "ཟླ་བ་གཉིས་པ།",
+    "english": "2nd Month",
+    "index": 2
+   },
+   {
+    "date": "2027-05-07",
+    "native": "ཟླ་བ་གསུམ་པ།",
+    "english": "3rd Month",
+    "index": 3
+   },
+   {
+    "date": "2027-06-05",
+    "native": "ཟླ་བ་བཞི་པ།",
+    "english": "4th Month",
+    "index": 4
+   },
+   {
+    "date": "2027-07-05",
+    "native": "ཟླ་བ་ལྔ་པ།",
+    "english": "5th Month",
+    "index": 5
+   },
+   {
+    "date": "2027-08-03",
+    "native": "ཟླ་བ་དྲུག་པ།",
+    "english": "6th Month",
+    "index": 6
+   },
+   {
+    "date": "2027-09-01",
+    "native": "ཟླ་བ་བདུན་པ།",
+    "english": "7th Month",
+    "index": 7
+   },
+   {
+    "date": "2027-10-01",
+    "native": "ཟླ་བ་བརྒྱད་པ།",
+    "english": "8th Month",
+    "index": 8
+   },
+   {
+    "date": "2027-10-30",
+    "native": "ཟླ་བ་དགུ་པ།",
+    "english": "9th Month",
+    "index": 9
+   },
+   {
+    "date": "2027-11-28",
+    "native": "ཟླ་བ་བཅུ་པ།",
+    "english": "10th Month",
+    "index": 10
+   },
+   {
+    "date": "2027-12-28",
+    "native": "ཟླ་བ་བཅུ་གཅིག་པ།",
+    "english": "11th Month",
+    "index": 11
+   }
+  ]
+ },
+ "years": [
+  {
+   "from": "2026-01-01",
+   "number": 2153,
+   "native": "Fire Horse 2153"
+  },
+  {
+   "from": "2027-02-07",
+   "number": 2154,
+   "native": "མེ་མོ་ལུག 2154"
+  }
+ ],
+ "dayNumber": "sequential",
+ "panchang": false,
+ "cellNakshatra": false,
+ "cycleLine": null,
+ "weekdayTiny": null,
+ "digits": null,
+ "birthday": "none",
+ "dayNumbers": {
+  "2027-02-20": 15,
+  "2027-06-18": 15,
+  "2027-07-13": 10,
+  "2027-07-14": 11,
+  "2027-07-15": 12,
+  "2027-07-16": 13,
+  "2027-07-17": 14,
+  "2027-07-18": 15,
+  "2027-07-19": 16,
+  "2027-07-20": 17,
+  "2027-07-21": 18,
+  "2027-07-22": 19,
+  "2027-07-23": 20,
+  "2027-07-24": 21,
+  "2027-07-25": 22,
+  "2027-07-26": 23,
+  "2027-07-27": 24,
+  "2027-07-28": 25,
+  "2027-07-29": 26,
+  "2027-07-30": 27,
+  "2027-07-31": 28,
+  "2027-08-01": 29,
+  "2027-08-02": 30
+ }
+}

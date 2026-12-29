@@ -56,7 +56,7 @@ fun EventRow(event: UserEvent, onClick: () -> Unit, modifier: Modifier = Modifie
                     style = MaterialTheme.typography.titleMedium,
                     color = scheme.onSurface
                 )
-                val time = event.minuteOfDay?.let(AppStrings::clockTime)
+                val time = strings.inOrder(event.minuteOfDay?.let(AppStrings::clockTime))
                 val note = if (event.remind) strings.text(strings.copy.reminderOn) else null
                 listOfNotNull(time, note).joinToString(", ").takeIf { it.isNotEmpty() }?.let {
                     Text(

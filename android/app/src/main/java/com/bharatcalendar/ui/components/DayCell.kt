@@ -194,13 +194,15 @@ fun DayCell(
                     maxLines = 1
                 )
             }
-            FitText(
-                text = label,
-                style = labelStyle,
-                color = scheme.onSurfaceVariant,
-                modifier = Modifier.fillMaxWidth().fitPriority(1),
-                minFontSize = 10.sp
-            )
+            if (label.isNotEmpty()) {
+                FitText(
+                    text = label,
+                    style = labelStyle,
+                    color = scheme.onSurfaceVariant,
+                    modifier = Modifier.fillMaxWidth().fitPriority(1),
+                    minFontSize = 10.sp
+                )
+            }
             // Declared above the festival, but the festival claims space first.
             if (nakshatraFit != null) {
                 Text(

@@ -1,0 +1,317 @@
+{
+ "id": "odia",
+ "ui": "or",
+ "appName": "ଓଡ଼ିଆ କ୍ୟାଲେଣ୍ଡର 2027",
+ "appNameEnglish": "Odia Calendar 2027",
+ "languageName": [
+  "ଓଡ଼ିଆ",
+  "Odia"
+ ],
+ "calendarNameNative": "ଓଡ଼ିଆ କ୍ୟାଲେଣ୍ଡର",
+ "calendarNameEnglish": "Odia Calendar",
+ "locale": "or-IN",
+ "city": {
+  "native": "ଭୁବନେଶ୍ୱର",
+  "english": "Bhubaneswar",
+  "lat": 20.2961,
+  "lon": 85.8245
+ },
+ "months": {
+  "mode": "list",
+  "starts": [
+   {
+    "date": "2026-12-16",
+    "native": "ପୌଷ",
+    "english": "Pausha",
+    "index": 9
+   },
+   {
+    "date": "2027-01-15",
+    "native": "ମାଘ",
+    "english": "Magha",
+    "index": 10
+   },
+   {
+    "date": "2027-02-13",
+    "native": "ଫାଲ୍ଗୁନ",
+    "english": "Phalguna",
+    "index": 11
+   },
+   {
+    "date": "2027-03-15",
+    "native": "ଚୈତ୍ର",
+    "english": "Chaitra",
+    "index": 12
+   },
+   {
+    "date": "2027-04-14",
+    "native": "ବୈଶାଖ",
+    "english": "Baisakha",
+    "index": 1
+   },
+   {
+    "date": "2027-05-15",
+    "native": "ଜ୍ୟେଷ୍ଠ",
+    "english": "Jyeshtha",
+    "index": 2
+   },
+   {
+    "date": "2027-06-15",
+    "native": "ଆଷାଢ଼",
+    "english": "Ashadha",
+    "index": 3
+   },
+   {
+    "date": "2027-07-17",
+    "native": "ଶ୍ରାବଣ",
+    "english": "Shravana",
+    "index": 4
+   },
+   {
+    "date": "2027-08-17",
+    "native": "ଭାଦ୍ରବ",
+    "english": "Bhadraba",
+    "index": 5
+   },
+   {
+    "date": "2027-09-17",
+    "native": "ଆଶ୍ୱିନ",
+    "english": "Ashwina",
+    "index": 6
+   },
+   {
+    "date": "2027-10-18",
+    "native": "କାର୍ତ୍ତିକ",
+    "english": "Kartika",
+    "index": 7
+   },
+   {
+    "date": "2027-11-17",
+    "native": "ମାର୍ଗଶିର",
+    "english": "Margasira",
+    "index": 8
+   },
+   {
+    "date": "2027-12-16",
+    "native": "ପୌଷ",
+    "english": "Pausha",
+    "index": 9
+   }
+  ]
+ },
+ "years": [
+  {
+   "from": "2026-09-01",
+   "number": 1434,
+   "native": "ସନ୍ ୧୪୩୪"
+  },
+  {
+   "from": "2027-09-12",
+   "number": 1435,
+   "native": "ସନ୍ ୧୪୩୫"
+  }
+ ],
+ "dayNumber": "sequential",
+ "panchang": true,
+ "cellNakshatra": false,
+ "cycleLine": null,
+ "tithiNames": [
+  [
+   "ପ୍ରତିପଦା",
+   "Pratipada"
+  ],
+  [
+   "ଦ୍ୱିତୀୟା",
+   "Dwitiya"
+  ],
+  [
+   "ତୃତୀୟା",
+   "Tritiya"
+  ],
+  [
+   "ଚତୁର୍ଥୀ",
+   "Chaturthi"
+  ],
+  [
+   "ପଞ୍ଚମୀ",
+   "Panchami"
+  ],
+  [
+   "ଷଷ୍ଠୀ",
+   "Shashthi"
+  ],
+  [
+   "ସପ୍ତମୀ",
+   "Saptami"
+  ],
+  [
+   "ଅଷ୍ଟମୀ",
+   "Ashtami"
+  ],
+  [
+   "ନବମୀ",
+   "Navami"
+  ],
+  [
+   "ଦଶମୀ",
+   "Dashami"
+  ],
+  [
+   "ଏକାଦଶୀ",
+   "Ekadashi"
+  ],
+  [
+   "ଦ୍ୱାଦଶୀ",
+   "Dwadashi"
+  ],
+  [
+   "ତ୍ରୟୋଦଶୀ",
+   "Trayodashi"
+  ],
+  [
+   "ଚତୁର୍ଦ୍ଦଶୀ",
+   "Chaturdashi"
+  ],
+  [
+   "ପୂର୍ଣ୍ଣିମା",
+   "Purnima"
+  ],
+  [
+   "ଅମାବାସ୍ୟା",
+   "Amavasya"
+  ]
+ ],
+ "pakshaNames": [
+  [
+   "ଶୁକ୍ଳ ପକ୍ଷ",
+   "Shukla"
+  ],
+  [
+   "କୃଷ୍ଣ ପକ୍ଷ",
+   "Krishna"
+  ]
+ ],
+ "pakshaMarks": [
+  [
+   "ଶୁକ୍ଳ",
+   "Sud"
+  ],
+  [
+   "କୃଷ୍ଣ",
+   "Vad"
+  ]
+ ],
+ "nakshatraNames": [
+  [
+   "ଅଶ୍ୱିନୀ",
+   "Ashwini"
+  ],
+  [
+   "ଭରଣୀ",
+   "Bharani"
+  ],
+  [
+   "କୃତ୍ତିକା",
+   "Krittika"
+  ],
+  [
+   "ରୋହିଣୀ",
+   "Rohini"
+  ],
+  [
+   "ମୃଗଶିରା",
+   "Mrigashira"
+  ],
+  [
+   "ଆର୍ଦ୍ରା",
+   "Ardra"
+  ],
+  [
+   "ପୁନର୍ବସୁ",
+   "Punarvasu"
+  ],
+  [
+   "ପୁଷ୍ୟା",
+   "Pushya"
+  ],
+  [
+   "ଅଶ୍ଳେଷା",
+   "Ashlesha"
+  ],
+  [
+   "ମଘା",
+   "Magha"
+  ],
+  [
+   "ପୂର୍ବ ଫାଲ୍ଗୁନୀ",
+   "Purva Phalguni"
+  ],
+  [
+   "ଉତ୍ତର ଫାଲ୍ଗୁନୀ",
+   "Uttara Phalguni"
+  ],
+  [
+   "ହସ୍ତା",
+   "Hasta"
+  ],
+  [
+   "ଚିତ୍ରା",
+   "Chitra"
+  ],
+  [
+   "ସ୍ୱାତୀ",
+   "Swati"
+  ],
+  [
+   "ବିଶାଖା",
+   "Vishakha"
+  ],
+  [
+   "ଅନୁରାଧା",
+   "Anuradha"
+  ],
+  [
+   "ଜ୍ୟେଷ୍ଠା",
+   "Jyeshtha"
+  ],
+  [
+   "ମୂଳା",
+   "Mula"
+  ],
+  [
+   "ପୂର୍ବାଷାଢ଼ା",
+   "Purva Ashadha"
+  ],
+  [
+   "ଉତ୍ତରାଷାଢ଼ା",
+   "Uttara Ashadha"
+  ],
+  [
+   "ଶ୍ରବଣା",
+   "Shravana"
+  ],
+  [
+   "ଧନିଷ୍ଠା",
+   "Dhanishta"
+  ],
+  [
+   "ଶତଭିଷା",
+   "Shatabhisha"
+  ],
+  [
+   "ପୂର୍ବ ଭାଦ୍ରପଦ",
+   "Purva Bhadrapada"
+  ],
+  [
+   "ଉତ୍ତର ଭାଦ୍ରପଦ",
+   "Uttara Bhadrapada"
+  ],
+  [
+   "ରେବତୀ",
+   "Revati"
+  ]
+ ],
+ "weekdayTiny": null,
+ "digits": "୦",
+ "birthday": "tithi"
+}

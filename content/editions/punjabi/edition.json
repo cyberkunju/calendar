@@ -1,0 +1,317 @@
+{
+ "id": "punjabi",
+ "ui": "pa",
+ "appName": "ਪੰਜਾਬੀ ਕੈਲੰਡਰ 2027",
+ "appNameEnglish": "Punjabi Calendar 2027",
+ "languageName": [
+  "ਪੰਜਾਬੀ",
+  "Punjabi"
+ ],
+ "calendarNameNative": "ਪੰਜਾਬੀ ਕੈਲੰਡਰ",
+ "calendarNameEnglish": "Punjabi Calendar",
+ "locale": "pa-IN",
+ "city": {
+  "native": "ਅੰਮ੍ਰਿਤਸਰ",
+  "english": "Amritsar",
+  "lat": 31.634,
+  "lon": 74.8723
+ },
+ "months": {
+  "mode": "list",
+  "starts": [
+   {
+    "date": "2026-12-14",
+    "native": "ਪੋਹ",
+    "english": "Poh",
+    "index": 10
+   },
+   {
+    "date": "2027-01-13",
+    "native": "ਮਾਘ",
+    "english": "Magh",
+    "index": 11
+   },
+   {
+    "date": "2027-02-12",
+    "native": "ਫੱਗਣ",
+    "english": "Phagun",
+    "index": 12
+   },
+   {
+    "date": "2027-03-14",
+    "native": "ਚੇਤ",
+    "english": "Chet",
+    "index": 1
+   },
+   {
+    "date": "2027-04-14",
+    "native": "ਵੈਸਾਖ",
+    "english": "Vaisakh",
+    "index": 2
+   },
+   {
+    "date": "2027-05-15",
+    "native": "ਜੇਠ",
+    "english": "Jeth",
+    "index": 3
+   },
+   {
+    "date": "2027-06-15",
+    "native": "ਹਾੜ੍ਹ",
+    "english": "Harh",
+    "index": 4
+   },
+   {
+    "date": "2027-07-16",
+    "native": "ਸਾਵਣ",
+    "english": "Sawan",
+    "index": 5
+   },
+   {
+    "date": "2027-08-16",
+    "native": "ਭਾਦੋਂ",
+    "english": "Bhadon",
+    "index": 6
+   },
+   {
+    "date": "2027-09-15",
+    "native": "ਅੱਸੂ",
+    "english": "Assu",
+    "index": 7
+   },
+   {
+    "date": "2027-10-15",
+    "native": "ਕੱਤਕ",
+    "english": "Katak",
+    "index": 8
+   },
+   {
+    "date": "2027-11-14",
+    "native": "ਮੱਘਰ",
+    "english": "Maghar",
+    "index": 9
+   },
+   {
+    "date": "2027-12-14",
+    "native": "ਪੋਹ",
+    "english": "Poh",
+    "index": 10
+   }
+  ]
+ },
+ "years": [
+  {
+   "from": "2026-03-14",
+   "number": 558,
+   "native": "ਨਾਨਕਸ਼ਾਹੀ ੫੫੮"
+  },
+  {
+   "from": "2027-03-14",
+   "number": 559,
+   "native": "ਨਾਨਕਸ਼ਾਹੀ ੫੫੯"
+  }
+ ],
+ "dayNumber": "sequential",
+ "panchang": true,
+ "cellNakshatra": false,
+ "cycleLine": null,
+ "tithiNames": [
+  [
+   "ਏਕਮ",
+   "Pratipada"
+  ],
+  [
+   "ਦੂਜ",
+   "Dwitiya"
+  ],
+  [
+   "ਤੀਜ",
+   "Tritiya"
+  ],
+  [
+   "ਚੌਥ",
+   "Chaturthi"
+  ],
+  [
+   "ਪੰਚਮੀ",
+   "Panchami"
+  ],
+  [
+   "ਛੱਠ",
+   "Shashthi"
+  ],
+  [
+   "ਸੱਤਮੀ",
+   "Saptami"
+  ],
+  [
+   "ਅਸ਼ਟਮੀ",
+   "Ashtami"
+  ],
+  [
+   "ਨੌਮੀ",
+   "Navami"
+  ],
+  [
+   "ਦਸਮੀ",
+   "Dashami"
+  ],
+  [
+   "ਇਕਾਦਸ਼ੀ",
+   "Ekadashi"
+  ],
+  [
+   "ਦੁਆਦਸ਼ੀ",
+   "Dwadashi"
+  ],
+  [
+   "ਤੇਰਸ",
+   "Trayodashi"
+  ],
+  [
+   "ਚੌਦਸ",
+   "Chaturdashi"
+  ],
+  [
+   "ਪੂਰਨਮਾਸ਼ੀ",
+   "Purnima"
+  ],
+  [
+   "ਮੱਸਿਆ",
+   "Amavasya"
+  ]
+ ],
+ "pakshaNames": [
+  [
+   "ਸੁਦੀ",
+   "Shukla"
+  ],
+  [
+   "ਵਦੀ",
+   "Krishna"
+  ]
+ ],
+ "pakshaMarks": [
+  [
+   "ਸੁਦੀ",
+   "Sud"
+  ],
+  [
+   "ਵਦੀ",
+   "Vad"
+  ]
+ ],
+ "nakshatraNames": [
+  [
+   "ਅਸ਼ਵਿਨੀ",
+   "Ashwini"
+  ],
+  [
+   "ਭਰਣੀ",
+   "Bharani"
+  ],
+  [
+   "ਕ੍ਰਿਤਿਕਾ",
+   "Krittika"
+  ],
+  [
+   "ਰੋਹਿਣੀ",
+   "Rohini"
+  ],
+  [
+   "ਮ੍ਰਿਗਸ਼ਿਰਾ",
+   "Mrigashira"
+  ],
+  [
+   "ਆਰਦਰਾ",
+   "Ardra"
+  ],
+  [
+   "ਪੁਨਰਵਸੂ",
+   "Punarvasu"
+  ],
+  [
+   "ਪੁਸ਼ਯ",
+   "Pushya"
+  ],
+  [
+   "ਅਸ਼ਲੇਸ਼ਾ",
+   "Ashlesha"
+  ],
+  [
+   "ਮਘਾ",
+   "Magha"
+  ],
+  [
+   "ਪੂਰਵਾ ਫਲਗੁਨੀ",
+   "Purva Phalguni"
+  ],
+  [
+   "ਉੱਤਰਾ ਫਲਗੁਨੀ",
+   "Uttara Phalguni"
+  ],
+  [
+   "ਹਸਤ",
+   "Hasta"
+  ],
+  [
+   "ਚਿੱਤਰਾ",
+   "Chitra"
+  ],
+  [
+   "ਸਵਾਤੀ",
+   "Swati"
+  ],
+  [
+   "ਵਿਸ਼ਾਖਾ",
+   "Vishakha"
+  ],
+  [
+   "ਅਨੁਰਾਧਾ",
+   "Anuradha"
+  ],
+  [
+   "ਜੇਸ਼ਠਾ",
+   "Jyeshtha"
+  ],
+  [
+   "ਮੂਲ",
+   "Mula"
+  ],
+  [
+   "ਪੂਰਵਾ ਸ਼ਾੜ੍ਹਾ",
+   "Purva Ashadha"
+  ],
+  [
+   "ਉੱਤਰਾ ਸ਼ਾੜ੍ਹਾ",
+   "Uttara Ashadha"
+  ],
+  [
+   "ਸ਼੍ਰਵਣ",
+   "Shravana"
+  ],
+  [
+   "ਧਨਿਸ਼ਠਾ",
+   "Dhanishta"
+  ],
+  [
+   "ਸ਼ਤਭਿਸ਼ਾ",
+   "Shatabhisha"
+  ],
+  [
+   "ਪੂਰਵਾ ਭਾਦਰਪਦ",
+   "Purva Bhadrapada"
+  ],
+  [
+   "ਉੱਤਰਾ ਭਾਦਰਪਦ",
+   "Uttara Bhadrapada"
+  ],
+  [
+   "ਰੇਵਤੀ",
+   "Revati"
+  ]
+ ],
+ "weekdayTiny": null,
+ "digits": "੦",
+ "birthday": "none"
+}

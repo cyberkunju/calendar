@@ -1,0 +1,299 @@
+[
+ {
+  "date": "2027-01-15",
+  "native": "Maghe Sankranti",
+  "english": "Maghe Sankranti",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-01-26",
+  "native": "Republic Day",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-02-07",
+  "native": "Sonam Lhosar",
+  "english": "Sonam Lhosar",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-02-20",
+  "native": "Bhumchu",
+  "english": "Bhumchu",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-10",
+  "native": "Eid-ul-Fitr",
+  "english": "Eid-ul-Fitr",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-22",
+  "native": "Holi",
+  "english": "Holi",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-26",
+  "native": "Good Friday",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-16",
+  "native": "Sikkim State Day",
+  "english": "Sikkim State Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-17",
+  "native": "Bakrid (Eid-ul-Zuha)",
+  "english": "Bakrid (Eid-ul-Zuha)",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-20",
+  "native": "Shyadar Pidar",
+  "english": "Shyadar Pidar",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-06-18",
+  "native": "Saga Dawa",
+  "english": "Saga Dawa",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-07-13",
+  "native": "Bhanu Jayanti",
+  "english": "Bhanu Jayanti",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-06",
+  "native": "Drukpa Tshe-zi",
+  "english": "Drukpa Tshe-zi",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-08-08",
+  "native": "Tendong Lho Rum Faat",
+  "english": "Tendong Lho Rum Faat",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-11",
+  "native": "Guru Rimpoche Jayanti",
+  "english": "Guru Rimpoche Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-08-15",
+  "native": "Independence Day",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-08-20",
+  "native": "Nepali Language Recognition Day",
+  "english": "Nepali Language Recognition Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-08-25",
+  "native": "Krishna Janmashtami",
+  "english": "Krishna Janmashtami",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-09-03",
+  "native": "Haritalika Teej",
+  "english": "Haritalika Teej",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-09-14",
+  "native": "Indra Jatra",
+  "english": "Indra Jatra",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-09-15",
+  "native": "Pang Lhabsol",
+  "english": "Pang Lhabsol",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-02",
+  "native": "Gandhi Jayanti",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-05",
+  "native": "Nar Bahadur Bhandari Jayanti",
+  "english": "Nar Bahadur Bhandari Jayanti",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-08",
+  "native": "Dasain Holiday",
+  "english": "Dasain Holiday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-09",
+  "native": "Dasain (Vijaya Dashami)",
+  "english": "Dasain (Vijaya Dashami)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-10",
+  "native": "Dasain Holiday",
+  "english": "Dasain Holiday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-11",
+  "native": "Dasain Holiday",
+  "english": "Dasain Holiday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-12",
+  "native": "Dasain Holiday",
+  "english": "Dasain Holiday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-29",
+  "native": "Diwali",
+  "english": "Diwali",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-30",
+  "native": "Diwali Holiday",
+  "english": "Diwali Holiday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-31",
+  "native": "Diwali Holiday",
+  "english": "Diwali Holiday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-11-20",
+  "native": "Lhabab Duchen",
+  "english": "Lhabab Duchen",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-25",
+  "native": "Christmas Day",
+  "english": "Christmas Day",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-12-28",
+  "native": "Namsoong / Nambun (Losoong)",
+  "english": "Namsoong / Nambun (Losoong)",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "descEnglish": "Lepcha New Year."
+ },
+ {
+  "date": "2027-12-29",
+  "native": "Namsoong Holiday",
+  "english": "Namsoong Holiday",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-30",
+  "native": "Namsoong Holiday and Tamu Lochar",
+  "english": "Namsoong Holiday and Tamu Lochar",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-31",
+  "native": "Namsoong Holiday",
+  "english": "Namsoong Holiday",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ }
+]

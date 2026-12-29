@@ -1,0 +1,155 @@
+{
+ "id": "jaintia",
+ "ui": "en",
+ "appName": "Jaintia Calendar 2027",
+ "appNameEnglish": "Jaintia Calendar 2027",
+ "languageName": [
+  "Pnar",
+  "Jaintia"
+ ],
+ "calendarNameNative": "Jaintia Calendar",
+ "calendarNameEnglish": "Jaintia Calendar",
+ "locale": "pbv-IN",
+ "city": {
+  "native": "Jowai",
+  "english": "Jowai",
+  "lat": 25.4509,
+  "lon": 92.209
+ },
+ "months": {
+  "mode": "list",
+  "starts": [
+   {
+    "date": "2027-01-01",
+    "native": "Duiatra",
+    "english": "Duiatra",
+    "index": 1
+   },
+   {
+    "date": "2027-02-01",
+    "native": "Thohlakhmi",
+    "english": "Thohlakhmi",
+    "index": 2
+   },
+   {
+    "date": "2027-03-01",
+    "native": "Wisu",
+    "english": "Wisu",
+    "index": 3
+   },
+   {
+    "date": "2027-04-01",
+    "native": "Naitung",
+    "english": "Naitung",
+    "index": 4
+   },
+   {
+    "date": "2027-05-01",
+    "native": "Naisan",
+    "english": "Naisan",
+    "index": 5
+   },
+   {
+    "date": "2027-06-01",
+    "native": "Naiynru",
+    "english": "Naiynru",
+    "index": 6
+   },
+   {
+    "date": "2027-07-01",
+    "native": "Naiyññiaw",
+    "english": "Naiyññiaw",
+    "index": 7
+   },
+   {
+    "date": "2027-08-01",
+    "native": "Naisaphra",
+    "english": "Naisaphra",
+    "index": 8
+   },
+   {
+    "date": "2027-09-01",
+    "native": "Naikhynde",
+    "english": "Naikhynde",
+    "index": 9
+   },
+   {
+    "date": "2027-10-01",
+    "native": "Naichiphaw",
+    "english": "Naichiphaw",
+    "index": 10
+   },
+   {
+    "date": "2027-11-01",
+    "native": "Khonchonglad",
+    "english": "Khonchonglad",
+    "index": 11
+   },
+   {
+    "date": "2027-12-01",
+    "native": "Kmaichonglad",
+    "english": "Kmaichonglad",
+    "index": 12
+   }
+  ]
+ },
+ "years": [
+  {
+   "from": "2027-01-01",
+   "number": 2027,
+   "native": "2027"
+  }
+ ],
+ "dayNumber": "none",
+ "panchang": false,
+ "cellNakshatra": true,
+ "cycleLine": {
+  "names": [
+   [
+    "Hat",
+    "Hat"
+   ],
+   [
+    "Khyllaw",
+    "Khyllaw"
+   ],
+   [
+    "Pynsiñ",
+    "Pynsiñ"
+   ],
+   [
+    "Mulong",
+    "Mulong"
+   ],
+   [
+    "Musiang",
+    "Musiang"
+   ],
+   [
+    "Muchai",
+    "Muchai"
+   ],
+   [
+    "Pyngkat",
+    "Pyngkat"
+   ],
+   [
+    "Thymbleiñ",
+    "Thymbleiñ"
+   ]
+  ],
+  "anchorDate": "2027-07-12",
+  "anchorIndex": 5,
+  "label": [
+   "Sngi Iaw",
+   "Market day"
+  ]
+ },
+ "tithiNames": [],
+ "pakshaNames": [],
+ "pakshaMarks": [],
+ "nakshatraNames": [],
+ "weekdayTiny": null,
+ "digits": null,
+ "birthday": "none"
+}

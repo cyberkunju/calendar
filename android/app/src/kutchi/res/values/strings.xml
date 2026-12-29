@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">કચ્છી કેલેન્ડર 2027</string>
+    <string name="widget_today_name">આજે</string>
+    <string name="widget_today_description">આજની તારીખ અને વિશેષ દિવસો</string>
+    <string name="widget_month_name">માસિક કેલેન્ડર</string>
+    <string name="widget_month_description">આ મહિનાનું કેલેન્ડર</string>
+</resources>

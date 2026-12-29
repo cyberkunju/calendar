@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">བོད་ཀྱི་ལོ་ཐོ 2027</string>
+    <string name="widget_today_name">Today</string>
+    <string name="widget_today_description">Today\'s date and special days</string>
+    <string name="widget_month_name">Month calendar</string>
+    <string name="widget_month_description">This month\'s calendar</string>
+</resources>

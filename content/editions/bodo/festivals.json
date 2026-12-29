@@ -1,0 +1,284 @@
+[
+ {
+  "date": "2027-01-15",
+  "native": "Magw Domashi (Magh Bihu)",
+  "english": "Magw Domashi (Magh Bihu)",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-01-16",
+  "native": "Domashi Holiday",
+  "english": "Domashi Holiday",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-01-26",
+  "native": "Republic Day",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-01-26",
+  "native": "Gwthar Bathou San",
+  "english": "Gwthar Bathou San",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "descEnglish": "Second Tuesday of Magh."
+ },
+ {
+  "date": "2027-01-27",
+  "native": "Bodo Accord Day (BTR Day)",
+  "english": "Bodo Accord Day (BTR Day)",
+  "category": "cultural",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-02-17",
+  "native": "Ali Aye Ligang",
+  "english": "Ali Aye Ligang",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-02-20",
+  "native": "Bir Chilaray Divas",
+  "english": "Bir Chilaray Divas",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-10",
+  "native": "Eid-ul-Fitr",
+  "english": "Eid-ul-Fitr",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-22",
+  "native": "Dol Jatra",
+  "english": "Dol Jatra",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-26",
+  "native": "Good Friday",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-31",
+  "native": "Bodofa Upendra Nath Brahma Birth Anniversary (Students' Day)",
+  "english": "Bodofa Upendra Nath Brahma Birth Anniversary (Students' Day)",
+  "category": "cultural",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-04-14",
+  "native": "Bwisagu (Bodo New Year)",
+  "english": "Bwisagu (Bodo New Year)",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-04-15",
+  "native": "Bwisagu (Day 2)",
+  "english": "Bwisagu (Day 2)",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-16",
+  "native": "Bwisagu (Day 3)",
+  "english": "Bwisagu (Day 3)",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-21",
+  "native": "Sati Sadhani Divas",
+  "english": "Sati Sadhani Divas",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-01",
+  "native": "Bodofa Upendra Nath Brahma Death Anniversary",
+  "english": "Bodofa Upendra Nath Brahma Death Anniversary",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-17",
+  "native": "Bakrid (Eid-ul-Zuha)",
+  "english": "Bakrid (Eid-ul-Zuha)",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-20",
+  "native": "Buddha Purnima",
+  "english": "Buddha Purnima",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-08-15",
+  "native": "Independence Day",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-08-25",
+  "native": "Janmashtami",
+  "english": "Janmashtami",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-09-02",
+  "native": "Srimanta Sankardeva Tirubhav Tithi",
+  "english": "Srimanta Sankardeva Tirubhav Tithi",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-09-11",
+  "native": "Karam Puja",
+  "english": "Karam Puja",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-02",
+  "native": "Gandhi Jayanti",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-07",
+  "native": "Durga Puja",
+  "english": "Durga Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-08",
+  "native": "Durga Puja (Navami)",
+  "english": "Durga Puja (Navami)",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-09",
+  "native": "Durga Puja",
+  "english": "Durga Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-10",
+  "native": "Bijoya Dashami",
+  "english": "Bijoya Dashami",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-10",
+  "native": "Srimanta Sankardeva Janmotsava",
+  "english": "Srimanta Sankardeva Janmotsava",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-15",
+  "native": "Lakshmi Puja (half-day holiday)",
+  "english": "Lakshmi Puja (half-day holiday)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-10-18",
+  "native": "Kati Gasa (Kati Bihu)",
+  "english": "Kati Gasa (Kati Bihu)",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "descEnglish": "Lamps are lit in the paddy fields."
+ },
+ {
+  "date": "2027-10-28",
+  "native": "Kali Puja / Diwali",
+  "english": "Kali Puja / Diwali",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-11-14",
+  "native": "Guru Nanak Jayanti",
+  "english": "Guru Nanak Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-11-24",
+  "native": "Lachit Divas",
+  "english": "Lachit Divas",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-02",
+  "native": "Asom Divas",
+  "english": "Asom Divas",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-25",
+  "native": "Christmas Day",
+  "english": "Christmas Day",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ }
+]

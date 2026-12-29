@@ -1,0 +1,744 @@
+[
+ {
+  "date": "2027-01-03",
+  "native": "सफला एकादशी",
+  "english": "Saphala Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-01-07",
+  "native": "पूस अमावस्या",
+  "english": "Pus Amavasya",
+  "category": "religious"
+ },
+ {
+  "date": "2027-01-15",
+  "native": "तिल संक्रान्ति",
+  "english": "Til Sankranti",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-01-15",
+  "native": "गुरु गोविन्द सिंह जयन्ती",
+  "english": "Guru Gobind Singh Jayanti",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-01-18",
+  "native": "पौष पुत्रदा एकादशी",
+  "english": "Pausha Putrada Ekadashi",
+  "category": "religious",
+  "altDate": "2027-01-19",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-01-22",
+  "native": "पूस पूर्णिमा",
+  "english": "Pus Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-01-26",
+  "native": "गणतन्त्र दिवस",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-02-02",
+  "native": "षटतिला एकादशी",
+  "english": "Shattila Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-02-06",
+  "native": "माघ अमावस्या",
+  "english": "Magh Amavasya",
+  "category": "religious"
+ },
+ {
+  "date": "2027-02-11",
+  "native": "सरस्वती पूजा / बसन्त पञ्चमी",
+  "english": "Saraswati Puja / Basant Panchami",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-02-17",
+  "native": "जया एकादशी",
+  "english": "Jaya Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-02-20",
+  "native": "माघ पूर्णिमा",
+  "english": "Magh Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-04",
+  "native": "विजया एकादशी",
+  "english": "Vijaya Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-06",
+  "native": "महाशिवरात्रि",
+  "english": "Maha Shivaratri",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-03-08",
+  "native": "फागुन अमावस्या",
+  "english": "Phagun Amavasya",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-10",
+  "native": "ईद-उल-फित्र",
+  "english": "Id-ul-Fitr",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-03-18",
+  "native": "आमलकी एकादशी",
+  "english": "Amalaki Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-22",
+  "native": "फगुआ (होली)",
+  "english": "Phagua (Holi)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-03-22",
+  "native": "बिहार दिवस",
+  "english": "Bihar Diwas",
+  "category": "cultural",
+  "holiday": true
+ },
+ {
+  "date": "2027-03-22",
+  "native": "फागुन पूर्णिमा",
+  "english": "Phagun Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-03-23",
+  "native": "होली (सरकारी छुट्टी)",
+  "english": "Holi (government holiday)",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-03-24",
+  "native": "होली (सरकारी छुट्टी)",
+  "english": "Holi holiday (second day)",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-04-02",
+  "native": "पापमोचनी एकादशी",
+  "english": "Papamochani Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-04-06",
+  "native": "चैत अमावस्या",
+  "english": "Chait Amavasya",
+  "category": "religious"
+ },
+ {
+  "date": "2027-04-07",
+  "native": "चैत्र नवरात्रि आरम्भ",
+  "english": "Chaitra Navratri begins",
+  "category": "religious"
+ },
+ {
+  "date": "2027-04-10",
+  "native": "चैती छठ आरम्भ",
+  "english": "Chaiti Chhath begins",
+  "category": "religious"
+ },
+ {
+  "date": "2027-04-12",
+  "native": "चैती छठ (संध्या अर्घ्य)",
+  "english": "Chaiti Chhath (evening arghya)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-04-13",
+  "native": "चैती छठ (भोरका अर्घ्य)",
+  "english": "Chaiti Chhath (morning arghya)",
+  "category": "religious"
+ },
+ {
+  "date": "2027-04-14",
+  "native": "सतुआनी",
+  "english": "Satuani",
+  "category": "cultural",
+  "major": true
+ },
+ {
+  "date": "2027-04-14",
+  "native": "सम्राट अशोक अष्टमी",
+  "english": "Samrat Ashok Ashtami",
+  "category": "cultural",
+  "holiday": true
+ },
+ {
+  "date": "2027-04-14",
+  "native": "अम्बेडकर जयन्ती",
+  "english": "Ambedkar Jayanti",
+  "category": "national"
+ },
+ {
+  "date": "2027-04-15",
+  "native": "जूड़ शीतल (मैथिल नववर्ष)",
+  "english": "Jur Sital (Maithili New Year)",
+  "category": "cultural",
+  "major": true
+ },
+ {
+  "date": "2027-04-15",
+  "native": "राम नवमी",
+  "english": "Ram Navami",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-04-17",
+  "native": "कामदा एकादशी",
+  "english": "Kamada Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-04-19",
+  "native": "महावीर जयन्ती",
+  "english": "Mahavir Jayanti",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-04-20",
+  "native": "चैत पूर्णिमा",
+  "english": "Chait Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-04-23",
+  "native": "वीर कुँवर सिंह जयन्ती",
+  "english": "Veer Kunwar Singh Jayanti",
+  "category": "cultural",
+  "holiday": true
+ },
+ {
+  "date": "2027-05-02",
+  "native": "वरूथिनी एकादशी",
+  "english": "Varuthini Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-05-06",
+  "native": "बैसाख अमावस्या",
+  "english": "Baisakh Amavasya",
+  "category": "religious",
+  "altDate": "2027-05-05",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-05-14",
+  "native": "जानकी नवमी / सीता नवमी",
+  "english": "Janaki Navami / Sita Navami",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-05-16",
+  "native": "मोहिनी एकादशी",
+  "english": "Mohini Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-05-17",
+  "native": "बकरीद",
+  "english": "Id-ul-Zuha (Bakrid)",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-05-20",
+  "native": "बुद्ध पूर्णिमा",
+  "english": "Buddha Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-05-20",
+  "native": "बैसाख पूर्णिमा",
+  "english": "Baisakh Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-06-01",
+  "native": "अपरा एकादशी",
+  "english": "Apara Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-06-04",
+  "native": "वट सावित्री व्रत",
+  "english": "Vat Savitri Vrat",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-06-04",
+  "native": "जेठ अमावस्या",
+  "english": "Jeth Amavasya",
+  "category": "religious"
+ },
+ {
+  "date": "2027-06-14",
+  "native": "निर्जला एकादशी",
+  "english": "Nirjala Ekadashi",
+  "category": "religious",
+  "altDate": "2027-06-15",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-06-16",
+  "native": "मुहर्रम",
+  "english": "Muharram",
+  "category": "religious",
+  "holiday": true,
+  "altDate": "2027-06-15",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-06-18",
+  "native": "कबीर जयन्ती",
+  "english": "Kabir Jayanti",
+  "category": "cultural",
+  "holiday": true
+ },
+ {
+  "date": "2027-06-18",
+  "native": "जेठ पूर्णिमा",
+  "english": "Jeth Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-06-30",
+  "native": "योगिनी एकादशी",
+  "english": "Yogini Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-07-03",
+  "native": "अखार अमावस्या",
+  "english": "Asarh Amavasya",
+  "category": "religious",
+  "altDate": "2027-07-04",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-07-14",
+  "native": "देवशयनी एकादशी",
+  "english": "Devshayani Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-07-18",
+  "native": "गुरु पूर्णिमा",
+  "english": "Guru Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-07-18",
+  "native": "अखार पूर्णिमा",
+  "english": "Asarh Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-07-23",
+  "native": "मधुश्रावणी आरम्भ",
+  "english": "Madhushravani begins",
+  "category": "religious",
+  "major": true,
+  "altDate": "2027-07-24",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-07-29",
+  "native": "कामिका एकादशी",
+  "english": "Kamika Ekadashi",
+  "category": "religious",
+  "altDate": "2027-07-30",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-02",
+  "native": "साओन अमावस्या",
+  "english": "Saon Amavasya",
+  "category": "religious"
+ },
+ {
+  "date": "2027-08-04",
+  "native": "मधुश्रावणी (टेमी)",
+  "english": "Madhushravani ends (Temi)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-08-06",
+  "native": "नाग पञ्चमी",
+  "english": "Nag Panchami",
+  "category": "religious"
+ },
+ {
+  "date": "2027-08-12",
+  "native": "श्रावण पुत्रदा एकादशी",
+  "english": "Shravana Putrada Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-08-15",
+  "native": "स्वतन्त्रता दिवस",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-17",
+  "native": "रक्षा बन्धन",
+  "english": "Raksha Bandhan",
+  "category": "religious",
+  "altDate": "2027-08-16",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-17",
+  "native": "साओन पूर्णिमा",
+  "english": "Saon Purnima",
+  "category": "religious",
+  "altDate": "2027-08-16",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-25",
+  "native": "कृष्ण जन्माष्टमी",
+  "english": "Krishna Janmashtami",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-08-24",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-28",
+  "native": "अजा एकादशी",
+  "english": "Aja Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-08-31",
+  "native": "भादो अमावस्या",
+  "english": "Bhado Amavasya",
+  "category": "religious",
+  "altDate": "2027-09-01",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-09-03",
+  "native": "चौरचन (चौठचन्द्र)",
+  "english": "Chaurchan (Chauth Chandra)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-09-04",
+  "native": "गणेश चतुर्थी",
+  "english": "Ganesh Chaturthi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-09-11",
+  "native": "परिवर्तिनी एकादशी",
+  "english": "Parivartini Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-09-14",
+  "native": "अनन्त चतुर्दशी",
+  "english": "Anant Chaturdashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-09-15",
+  "native": "भादो पूर्णिमा",
+  "english": "Bhado Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-09-17",
+  "native": "विश्वकर्मा पूजा",
+  "english": "Vishwakarma Puja",
+  "category": "religious"
+ },
+ {
+  "date": "2027-09-22",
+  "native": "जितिया नहाय-खाय",
+  "english": "Jitiya Nahay Khay",
+  "category": "religious"
+ },
+ {
+  "date": "2027-09-23",
+  "native": "जितिया (जीवित्पुत्रिका)",
+  "english": "Jitiya (Jivitputrika)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-09-24",
+  "native": "जितिया पारण",
+  "english": "Jitiya Parana",
+  "category": "religious"
+ },
+ {
+  "date": "2027-09-26",
+  "native": "इन्दिरा एकादशी",
+  "english": "Indira Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-09-29",
+  "native": "आसिन अमावस्या",
+  "english": "Asin Amavasya",
+  "category": "religious",
+  "altDate": "2027-09-30",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-09-30",
+  "native": "कलश स्थापना (नवरात्रि)",
+  "english": "Kalash Sthapana (Navratri)",
+  "category": "religious",
+  "major": true,
+  "altDate": "2027-10-01",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-02",
+  "native": "गाँधी जयन्ती",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true
+ },
+ {
+  "date": "2027-10-06",
+  "native": "महासप्तमी (दुर्गा पूजा)",
+  "english": "Maha Saptami (Durga Puja)",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-10-07",
+  "native": "महाअष्टमी (दुर्गा पूजा)",
+  "english": "Maha Ashtami (Durga Puja)",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-10-08",
+  "native": "महानवमी (दुर्गा पूजा)",
+  "english": "Maha Navami (Durga Puja)",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-10-09",
+  "native": "विजयादशमी",
+  "english": "Vijayadashami",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-11",
+  "native": "पापांकुशा एकादशी",
+  "english": "Papankusha Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-10-14",
+  "native": "कोजगरा",
+  "english": "Kojagara",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-10-15",
+  "native": "आसिन पूर्णिमा",
+  "english": "Asin Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-10-25",
+  "native": "रमा एकादशी",
+  "english": "Rama Ekadashi",
+  "category": "religious",
+  "altDate": "2027-10-26",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-29",
+  "native": "दीपावली",
+  "english": "Diwali",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-29",
+  "native": "कातिक अमावस्या",
+  "english": "Katik Amavasya",
+  "category": "religious"
+ },
+ {
+  "date": "2027-10-31",
+  "native": "भरदुतिया",
+  "english": "Bhardutiya (Bhai Dooj)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-11-02",
+  "native": "कार्तिक छठ नहाय-खाय",
+  "english": "Kartik Chhath Nahay Khay",
+  "category": "religious"
+ },
+ {
+  "date": "2027-11-03",
+  "native": "खरना",
+  "english": "Kharna",
+  "category": "religious"
+ },
+ {
+  "date": "2027-11-04",
+  "native": "छठ (संध्या अर्घ्य)",
+  "english": "Chhath (evening arghya)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-11-05",
+  "native": "छठ (भोरका अर्घ्य)",
+  "english": "Chhath (morning arghya)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-11-05",
+  "native": "सामा चकेवा आरम्भ",
+  "english": "Sama Chakeva begins",
+  "category": "cultural"
+ },
+ {
+  "date": "2027-11-10",
+  "native": "देवउठनी एकादशी",
+  "english": "Devutthana Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-11-14",
+  "native": "सामा चकेवा विसर्जन",
+  "english": "Sama Chakeva ends",
+  "category": "cultural",
+  "altDate": "2027-11-13",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-11-14",
+  "native": "गुरु नानक जयन्ती",
+  "english": "Guru Nanak Jayanti",
+  "category": "religious"
+ },
+ {
+  "date": "2027-11-14",
+  "native": "कातिक पूर्णिमा",
+  "english": "Katik Purnima",
+  "category": "religious",
+  "altDate": "2027-11-13",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-11-24",
+  "native": "उत्पन्ना एकादशी",
+  "english": "Utpanna Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-11-28",
+  "native": "अगहन अमावस्या",
+  "english": "Agahan Amavasya",
+  "category": "religious",
+  "altDate": "2027-11-27",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-12-03",
+  "native": "विवाह पञ्चमी",
+  "english": "Vivah Panchami",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-12-09",
+  "native": "गीता जयन्ती",
+  "english": "Gita Jayanti",
+  "category": "religious"
+ },
+ {
+  "date": "2027-12-09",
+  "native": "मोक्षदा एकादशी",
+  "english": "Mokshada Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-12-13",
+  "native": "अगहन पूर्णिमा",
+  "english": "Agahan Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-12-23",
+  "native": "सफला एकादशी",
+  "english": "Saphala Ekadashi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-12-25",
+  "native": "क्रिसमस",
+  "english": "Christmas",
+  "category": "religious"
+ },
+ {
+  "date": "2027-12-27",
+  "native": "पूस अमावस्या",
+  "english": "Pus Amavasya",
+  "category": "religious"
+ }
+]

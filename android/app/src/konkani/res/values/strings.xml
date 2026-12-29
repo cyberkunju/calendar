@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">कोंकणी कॅलेंडर 2027</string>
+    <string name="widget_today_name">आयज</string>
+    <string name="widget_today_description">आयची तारीख आनी खास दीस</string>
+    <string name="widget_month_name">म्हयन्याचें कॅलेंडर</string>
+    <string name="widget_month_description">ह्या म्हयन्याचें कॅलेंडर</string>
+</resources>

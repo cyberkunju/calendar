@@ -1,0 +1,182 @@
+[
+ {
+  "id": "assamese",
+  "applicationId": "com.bharatcalendar.assamese",
+  "datasetId": "assamese-2027.1",
+  "uiLocale": "as"
+ },
+ {
+  "id": "bengali",
+  "applicationId": "com.bharatcalendar.bengali",
+  "datasetId": "bengali-2027.1",
+  "uiLocale": "bn"
+ },
+ {
+  "id": "bodo",
+  "applicationId": "com.bharatcalendar.bodo",
+  "datasetId": "bodo-2027.1",
+  "uiLocale": "en"
+ },
+ {
+  "id": "garo",
+  "applicationId": "com.bharatcalendar.garo",
+  "datasetId": "garo-2027.1",
+  "uiLocale": "en"
+ },
+ {
+  "id": "gaudiya",
+  "applicationId": "com.bharatcalendar.gaudiya",
+  "datasetId": "gaudiya-2027.1",
+  "uiLocale": "bn"
+ },
+ {
+  "id": "hindi",
+  "applicationId": "com.bharatcalendar.hindi",
+  "datasetId": "hindi-2027.1",
+  "uiLocale": "hi"
+ },
+ {
+  "id": "jain",
+  "applicationId": "com.bharatcalendar.jain",
+  "datasetId": "jain-2027.1",
+  "uiLocale": "hi"
+ },
+ {
+  "id": "jaintia",
+  "applicationId": "com.bharatcalendar.jaintia",
+  "datasetId": "jaintia-2027.1",
+  "uiLocale": "en"
+ },
+ {
+  "id": "kannada",
+  "applicationId": "com.bharatcalendar.kannada",
+  "datasetId": "kannada-2027.1",
+  "uiLocale": "kn"
+ },
+ {
+  "id": "kashmiri",
+  "applicationId": "com.bharatcalendar.kashmiri",
+  "datasetId": "kashmiri-2027.1",
+  "uiLocale": "hi"
+ },
+ {
+  "id": "khasi",
+  "applicationId": "com.bharatcalendar.khasi",
+  "datasetId": "khasi-2027.1",
+  "uiLocale": "en"
+ },
+ {
+  "id": "kodava",
+  "applicationId": "com.bharatcalendar.kodava",
+  "datasetId": "kodava-2027.1",
+  "uiLocale": "kn"
+ },
+ {
+  "id": "konkani",
+  "applicationId": "com.bharatcalendar.konkani",
+  "datasetId": "konkani-2027.1",
+  "uiLocale": "gom"
+ },
+ {
+  "id": "kutchi",
+  "applicationId": "com.bharatcalendar.kutchi",
+  "datasetId": "kutchi-2027.1",
+  "uiLocale": "gu"
+ },
+ {
+  "id": "lepcha",
+  "applicationId": "com.bharatcalendar.lepcha",
+  "datasetId": "lepcha-2027.1",
+  "uiLocale": "en"
+ },
+ {
+  "id": "maithili",
+  "applicationId": "com.bharatcalendar.maithili",
+  "datasetId": "maithili-2027.1",
+  "uiLocale": "mai"
+ },
+ {
+  "id": "manipuri",
+  "applicationId": "com.bharatcalendar.manipuri",
+  "datasetId": "manipuri-2027.1",
+  "uiLocale": "en"
+ },
+ {
+  "id": "marathi",
+  "applicationId": "com.bharatcalendar.marathi",
+  "datasetId": "marathi-2027.1",
+  "uiLocale": "mr"
+ },
+ {
+  "id": "nepali",
+  "applicationId": "com.bharatcalendar.nepali",
+  "datasetId": "nepali-2027.1",
+  "uiLocale": "ne"
+ },
+ {
+  "id": "odia",
+  "applicationId": "com.bharatcalendar.odia",
+  "datasetId": "odia-2027.1",
+  "uiLocale": "or"
+ },
+ {
+  "id": "parsi",
+  "applicationId": "com.bharatcalendar.parsi",
+  "datasetId": "parsi-2027.1",
+  "uiLocale": "gu"
+ },
+ {
+  "id": "punjabi",
+  "applicationId": "com.bharatcalendar.punjabi",
+  "datasetId": "punjabi-2027.1",
+  "uiLocale": "pa"
+ },
+ {
+  "id": "santali",
+  "applicationId": "com.bharatcalendar.santali",
+  "datasetId": "santali-2027.1",
+  "uiLocale": "en"
+ },
+ {
+  "id": "sindhi",
+  "applicationId": "com.bharatcalendar.sindhi",
+  "datasetId": "sindhi-2027.1",
+  "uiLocale": "sd"
+ },
+ {
+  "id": "tamil",
+  "applicationId": "com.bharatcalendar.tamil",
+  "datasetId": "tamil-2027.1",
+  "uiLocale": "ta"
+ },
+ {
+  "id": "telugu",
+  "applicationId": "com.bharatcalendar.telugu",
+  "datasetId": "telugu-2027.1",
+  "uiLocale": "te"
+ },
+ {
+  "id": "tibetan",
+  "applicationId": "com.bharatcalendar.tibetan",
+  "datasetId": "tibetan-2027.1",
+  "uiLocale": "en"
+ },
+ {
+  "id": "tripuri",
+  "applicationId": "com.bharatcalendar.tripuri",
+  "datasetId": "tripuri-2027.1",
+  "uiLocale": "en"
+ },
+ {
+  "id": "tulu",
+  "applicationId": "com.bharatcalendar.tulu",
+  "datasetId": "tulu-2027.1",
+  "uiLocale": "kn"
+ },
+ {
+  "id": "urdu",
+  "applicationId": "com.bharatcalendar.urdu",
+  "datasetId": "urdu-2027.1",
+  "uiLocale": "ur"
+ }
+]

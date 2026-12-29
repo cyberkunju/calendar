@@ -60,8 +60,12 @@ fun MonthGrid(
     // first of those days announces the month.
     val monthStarts = remember(days) {
         days.filterIndexed { index, day ->
-            day.traditionalDay == 1 &&
-                (index == 0 || days[index - 1].traditionalMonthIndex != day.traditionalMonthIndex)
+            // Purnimanta months begin in the dark half, so their first number is not 1.
+            if (index == 0) {
+                day.traditionalDay == 1
+            } else {
+                days[index - 1].traditionalMonthIndex != day.traditionalMonthIndex
+            }
         }.mapTo(HashSet()) { it.epochDay }
     }
 

@@ -118,7 +118,7 @@ fun CalendarScreen(
                         modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp)
                     )
                 }
-                MarkLegend(showEvents = monthEvents.isNotEmpty(), modifier = Modifier.padding(horizontal = 16.dp))
+                MarkLegend(showMoons = days.any { it.tithiIndex != null }, showEvents = monthEvents.isNotEmpty(), modifier = Modifier.padding(horizontal = 16.dp))
 
                 MonthHighlights(
                     festivals = monthState.festivalsByDay.toSortedMap().values.flatten(),
@@ -163,7 +163,7 @@ private fun SwipeArea(
 /** What the marks in the table mean. Wraps when the words are long. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun MarkLegend(showEvents: Boolean, modifier: Modifier = Modifier) {
+private fun MarkLegend(showMoons: Boolean, showEvents: Boolean, modifier: Modifier = Modifier) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
     FlowRow(
@@ -171,11 +171,13 @@ private fun MarkLegend(showEvents: Boolean, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         itemVerticalAlignment = Alignment.CenterVertically
     ) {
-        LegendItem(strings.text(strings.copy.purnima)) {
-            Box(Modifier.size(9.dp).border(1.4.dp, scheme.onSurface, CircleShape))
-        }
-        LegendItem(strings.text(strings.copy.amavasya)) {
-            Box(Modifier.size(9.dp).background(scheme.onSurface, CircleShape))
+        if (showMoons) {
+            LegendItem(strings.text(strings.copy.purnima)) {
+                Box(Modifier.size(9.dp).border(1.4.dp, scheme.onSurface, CircleShape))
+            }
+            LegendItem(strings.text(strings.copy.amavasya)) {
+                Box(Modifier.size(9.dp).background(scheme.onSurface, CircleShape))
+            }
         }
         if (showEvents) LegendItem(strings.text(strings.copy.myEvent)) { EventMark() }
     }
@@ -265,7 +267,7 @@ private fun MonthHighlights(
                             EventMark()
                             Spacer(Modifier.width(6.dp))
                             Text(
-                                text = event.minuteOfDay?.let(AppStrings::clockTime)
+                                text = strings.inOrder(event.minuteOfDay?.let(AppStrings::clockTime))
                                     ?: strings.text(strings.copy.myEvent),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = scheme.onSurfaceVariant

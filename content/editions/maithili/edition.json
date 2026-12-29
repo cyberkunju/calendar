@@ -1,0 +1,317 @@
+{
+ "id": "maithili",
+ "ui": "mai",
+ "appName": "मैथिली कैलेंडर 2027",
+ "appNameEnglish": "Maithili Calendar 2027",
+ "languageName": [
+  "मैथिली",
+  "Maithili"
+ ],
+ "calendarNameNative": "मिथिला पञ्चाङ्ग",
+ "calendarNameEnglish": "Maithili Calendar",
+ "locale": "mai-IN",
+ "city": {
+  "native": "दरभंगा",
+  "english": "Darbhanga",
+  "lat": 26.1542,
+  "lon": 85.8918
+ },
+ "months": {
+  "mode": "list",
+  "starts": [
+   {
+    "date": "2026-12-16",
+    "native": "पूस",
+    "english": "Pus",
+    "index": 9
+   },
+   {
+    "date": "2027-01-15",
+    "native": "माघ",
+    "english": "Magh",
+    "index": 10
+   },
+   {
+    "date": "2027-02-13",
+    "native": "फागुन",
+    "english": "Phagun",
+    "index": 11
+   },
+   {
+    "date": "2027-03-15",
+    "native": "चैत",
+    "english": "Chait",
+    "index": 12
+   },
+   {
+    "date": "2027-04-15",
+    "native": "बैसाख",
+    "english": "Baisakh",
+    "index": 1
+   },
+   {
+    "date": "2027-05-15",
+    "native": "जेठ",
+    "english": "Jeth",
+    "index": 2
+   },
+   {
+    "date": "2027-06-15",
+    "native": "अखार",
+    "english": "Asarh",
+    "index": 3
+   },
+   {
+    "date": "2027-07-17",
+    "native": "साओन",
+    "english": "Saon",
+    "index": 4
+   },
+   {
+    "date": "2027-08-17",
+    "native": "भादो",
+    "english": "Bhado",
+    "index": 5
+   },
+   {
+    "date": "2027-09-17",
+    "native": "आसिन",
+    "english": "Asin",
+    "index": 6
+   },
+   {
+    "date": "2027-10-18",
+    "native": "कातिक",
+    "english": "Katik",
+    "index": 7
+   },
+   {
+    "date": "2027-11-17",
+    "native": "अगहन",
+    "english": "Agahan",
+    "index": 8
+   },
+   {
+    "date": "2027-12-16",
+    "native": "पूस",
+    "english": "Pus",
+    "index": 9
+   }
+  ]
+ },
+ "years": [
+  {
+   "from": "2026-01-01",
+   "number": 1948,
+   "native": "शक 1948"
+  },
+  {
+   "from": "2027-04-15",
+   "number": 1949,
+   "native": "शक 1949"
+  }
+ ],
+ "dayNumber": "sequential",
+ "panchang": true,
+ "cellNakshatra": false,
+ "cycleLine": null,
+ "tithiNames": [
+  [
+   "प्रतिपदा",
+   "Pratipada"
+  ],
+  [
+   "द्वितीया",
+   "Dwitiya"
+  ],
+  [
+   "तृतीया",
+   "Tritiya"
+  ],
+  [
+   "चतुर्थी",
+   "Chaturthi"
+  ],
+  [
+   "पंचमी",
+   "Panchami"
+  ],
+  [
+   "षष्ठी",
+   "Shashthi"
+  ],
+  [
+   "सप्तमी",
+   "Saptami"
+  ],
+  [
+   "अष्टमी",
+   "Ashtami"
+  ],
+  [
+   "नवमी",
+   "Navami"
+  ],
+  [
+   "दशमी",
+   "Dashami"
+  ],
+  [
+   "एकादशी",
+   "Ekadashi"
+  ],
+  [
+   "द्वादशी",
+   "Dwadashi"
+  ],
+  [
+   "त्रयोदशी",
+   "Trayodashi"
+  ],
+  [
+   "चतुर्दशी",
+   "Chaturdashi"
+  ],
+  [
+   "पूर्णिमा",
+   "Purnima"
+  ],
+  [
+   "अमावस्या",
+   "Amavasya"
+  ]
+ ],
+ "pakshaNames": [
+  [
+   "शुक्ल पक्ष",
+   "Shukla"
+  ],
+  [
+   "कृष्ण पक्ष",
+   "Krishna"
+  ]
+ ],
+ "pakshaMarks": [
+  [
+   "शु",
+   "Shukla"
+  ],
+  [
+   "कृ",
+   "Krishna"
+  ]
+ ],
+ "nakshatraNames": [
+  [
+   "अश्विनी",
+   "Ashwini"
+  ],
+  [
+   "भरणी",
+   "Bharani"
+  ],
+  [
+   "कृत्तिका",
+   "Krittika"
+  ],
+  [
+   "रोहिणी",
+   "Rohini"
+  ],
+  [
+   "मृगशिरा",
+   "Mrigashira"
+  ],
+  [
+   "आर्द्रा",
+   "Ardra"
+  ],
+  [
+   "पुनर्वसु",
+   "Punarvasu"
+  ],
+  [
+   "पुष्य",
+   "Pushya"
+  ],
+  [
+   "आश्लेषा",
+   "Ashlesha"
+  ],
+  [
+   "मघा",
+   "Magha"
+  ],
+  [
+   "पूर्वा फाल्गुनी",
+   "Purva Phalguni"
+  ],
+  [
+   "उत्तरा फाल्गुनी",
+   "Uttara Phalguni"
+  ],
+  [
+   "हस्त",
+   "Hasta"
+  ],
+  [
+   "चित्रा",
+   "Chitra"
+  ],
+  [
+   "स्वाति",
+   "Swati"
+  ],
+  [
+   "विशाखा",
+   "Vishakha"
+  ],
+  [
+   "अनुराधा",
+   "Anuradha"
+  ],
+  [
+   "ज्येष्ठा",
+   "Jyeshtha"
+  ],
+  [
+   "मूल",
+   "Mula"
+  ],
+  [
+   "पूर्वाषाढ़ा",
+   "Purva Ashadha"
+  ],
+  [
+   "उत्तराषाढ़ा",
+   "Uttara Ashadha"
+  ],
+  [
+   "श्रवण",
+   "Shravana"
+  ],
+  [
+   "धनिष्ठा",
+   "Dhanishta"
+  ],
+  [
+   "शतभिषा",
+   "Shatabhisha"
+  ],
+  [
+   "पूर्वा भाद्रपद",
+   "Purva Bhadrapada"
+  ],
+  [
+   "उत्तरा भाद्रपद",
+   "Uttara Bhadrapada"
+  ],
+  [
+   "रेवती",
+   "Revati"
+  ]
+ ],
+ "weekdayTiny": null,
+ "digits": null,
+ "birthday": "none"
+}

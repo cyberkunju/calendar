@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">मराठी कॅलेंडर 2027</string>
+    <string name="widget_today_name">आज</string>
+    <string name="widget_today_description">आजची तारीख आणि विशेष दिवस</string>
+    <string name="widget_month_name">महिन्याचे कॅलेंडर</string>
+    <string name="widget_month_description">या महिन्याचे कॅलेंडर</string>
+</resources>

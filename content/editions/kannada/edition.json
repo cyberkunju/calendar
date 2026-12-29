@@ -1,0 +1,291 @@
+{
+ "id": "kannada",
+ "ui": "kn",
+ "appName": "ಕನ್ನಡ ಕ್ಯಾಲೆಂಡರ್ 2027",
+ "appNameEnglish": "Kannada Calendar 2027",
+ "languageName": [
+  "ಕನ್ನಡ",
+  "Kannada"
+ ],
+ "calendarNameNative": "ಕನ್ನಡ ಪಂಚಾಂಗ",
+ "calendarNameEnglish": "Kannada Panchanga",
+ "locale": "kn-IN",
+ "city": {
+  "native": "ಬೆಂಗಳೂರು",
+  "english": "Bengaluru",
+  "lat": 12.97,
+  "lon": 77.59
+ },
+ "months": {
+  "mode": "amanta",
+  "names": [
+   [
+    "ಚೈತ್ರ",
+    "Chaitra"
+   ],
+   [
+    "ವೈಶಾಖ",
+    "Vaishakha"
+   ],
+   [
+    "ಜ್ಯೇಷ್ಠ",
+    "Jyeshtha"
+   ],
+   [
+    "ಆಷಾಢ",
+    "Ashadha"
+   ],
+   [
+    "ಶ್ರಾವಣ",
+    "Shravana"
+   ],
+   [
+    "ಭಾದ್ರಪದ",
+    "Bhadrapada"
+   ],
+   [
+    "ಆಶ್ವಯುಜ",
+    "Ashwin"
+   ],
+   [
+    "ಕಾರ್ತಿಕ",
+    "Kartika"
+   ],
+   [
+    "ಮಾರ್ಗಶಿರ",
+    "Margashirsha"
+   ],
+   [
+    "ಪುಷ್ಯ",
+    "Pausha"
+   ],
+   [
+    "ಮಾಘ",
+    "Magha"
+   ],
+   [
+    "ಫಾಲ್ಗುಣ",
+    "Phalguna"
+   ]
+  ],
+  "adhikaPrefix": [
+   "ಅಧಿಕ",
+   "Adhika"
+  ]
+ },
+ "years": [
+  {
+   "from": "2026-01-01",
+   "number": 1948,
+   "native": "ಪರಾಭವ ಸಂವತ್ಸರ"
+  },
+  {
+   "from": "2027-04-07",
+   "number": 1949,
+   "native": "ಪ್ಲವಂಗ ಸಂವತ್ಸರ"
+  }
+ ],
+ "dayNumber": "tithi",
+ "panchang": true,
+ "cellNakshatra": true,
+ "cycleLine": null,
+ "tithiNames": [
+  [
+   "ಪಾಡ್ಯ",
+   "Pratipada"
+  ],
+  [
+   "ಬಿದಿಗೆ",
+   "Dwitiya"
+  ],
+  [
+   "ತದಿಗೆ",
+   "Tritiya"
+  ],
+  [
+   "ಚೌತಿ",
+   "Chaturthi"
+  ],
+  [
+   "ಪಂಚಮಿ",
+   "Panchami"
+  ],
+  [
+   "ಷಷ್ಠಿ",
+   "Shashthi"
+  ],
+  [
+   "ಸಪ್ತಮಿ",
+   "Saptami"
+  ],
+  [
+   "ಅಷ್ಟಮಿ",
+   "Ashtami"
+  ],
+  [
+   "ನವಮಿ",
+   "Navami"
+  ],
+  [
+   "ದಶಮಿ",
+   "Dashami"
+  ],
+  [
+   "ಏಕಾದಶಿ",
+   "Ekadashi"
+  ],
+  [
+   "ದ್ವಾದಶಿ",
+   "Dwadashi"
+  ],
+  [
+   "ತ್ರಯೋದಶಿ",
+   "Trayodashi"
+  ],
+  [
+   "ಚತುರ್ದಶಿ",
+   "Chaturdashi"
+  ],
+  [
+   "ಹುಣ್ಣಿಮೆ",
+   "Purnima"
+  ],
+  [
+   "ಅಮಾವಾಸ್ಯೆ",
+   "Amavasya"
+  ]
+ ],
+ "pakshaNames": [
+  [
+   "ಶುಕ್ಲ",
+   "Shukla"
+  ],
+  [
+   "ಕೃಷ್ಣ",
+   "Krishna"
+  ]
+ ],
+ "pakshaMarks": [
+  [
+   "ಶು",
+   "Shu"
+  ],
+  [
+   "ಕೃ",
+   "Kri"
+  ]
+ ],
+ "nakshatraNames": [
+  [
+   "ಅಶ್ವಿನಿ",
+   "Ashwini"
+  ],
+  [
+   "ಭರಣಿ",
+   "Bharani"
+  ],
+  [
+   "ಕೃತ್ತಿಕಾ",
+   "Krittika"
+  ],
+  [
+   "ರೋಹಿಣಿ",
+   "Rohini"
+  ],
+  [
+   "ಮೃಗಶಿರ",
+   "Mrigashira"
+  ],
+  [
+   "ಆರಿದ್ರಾ",
+   "Ardra"
+  ],
+  [
+   "ಪುನರ್ವಸು",
+   "Punarvasu"
+  ],
+  [
+   "ಪುಷ್ಯ",
+   "Pushya"
+  ],
+  [
+   "ಆಶ್ಲೇಷ",
+   "Ashlesha"
+  ],
+  [
+   "ಮಖ",
+   "Magha"
+  ],
+  [
+   "ಹುಬ್ಬ",
+   "Purva Phalguni"
+  ],
+  [
+   "ಉತ್ತರ",
+   "Uttara Phalguni"
+  ],
+  [
+   "ಹಸ್ತ",
+   "Hasta"
+  ],
+  [
+   "ಚಿತ್ತಾ",
+   "Chitra"
+  ],
+  [
+   "ಸ್ವಾತಿ",
+   "Swati"
+  ],
+  [
+   "ವಿಶಾಖ",
+   "Vishakha"
+  ],
+  [
+   "ಅನುರಾಧ",
+   "Anuradha"
+  ],
+  [
+   "ಜ್ಯೇಷ್ಠ",
+   "Jyeshtha"
+  ],
+  [
+   "ಮೂಲ",
+   "Mula"
+  ],
+  [
+   "ಪೂರ್ವಾಷಾಢ",
+   "Purva Ashadha"
+  ],
+  [
+   "ಉತ್ತರಾಷಾಢ",
+   "Uttara Ashadha"
+  ],
+  [
+   "ಶ್ರವಣ",
+   "Shravana"
+  ],
+  [
+   "ಧನಿಷ್ಠ",
+   "Dhanishta"
+  ],
+  [
+   "ಶತಭಿಷ",
+   "Shatabhisha"
+  ],
+  [
+   "ಪೂರ್ವಾಭಾದ್ರ",
+   "Purva Bhadrapada"
+  ],
+  [
+   "ಉತ್ತರಾಭಾದ್ರ",
+   "Uttara Bhadrapada"
+  ],
+  [
+   "ರೇವತಿ",
+   "Revati"
+  ]
+ ],
+ "weekdayTiny": null,
+ "digits": null,
+ "birthday": "tithi"
+}

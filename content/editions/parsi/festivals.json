@@ -1,0 +1,568 @@
+[
+ {
+  "date": "2027-01-01",
+  "native": "ઈસવી નવું વર્ષ",
+  "english": "New Year's Day",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-15",
+  "native": "શેહરેવર જશન",
+  "english": "Shehrevar Jashan",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-26",
+  "native": "પ્રજાસત્તાક દિવસ",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-02-06",
+  "native": "પૈતીશાહેમ ગાહંબાર (દિવસ ૧)",
+  "english": "Paitishahem Gahambar (Day 1)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-02-07",
+  "native": "પૈતીશાહેમ ગાહંબાર (દિવસ ૨)",
+  "english": "Paitishahem Gahambar (Day 2)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-02-08",
+  "native": "પૈતીશાહેમ ગાહંબાર (દિવસ ૩)",
+  "english": "Paitishahem Gahambar (Day 3)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-02-09",
+  "native": "પૈતીશાહેમ ગાહંબાર (દિવસ ૪)",
+  "english": "Paitishahem Gahambar (Day 4)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-02-10",
+  "native": "પૈતીશાહેમ ગાહંબાર (દિવસ ૫)",
+  "english": "Paitishahem Gahambar (Day 5)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-02-19",
+  "native": "શિવાજી જયંતી",
+  "english": "Shivaji Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-02-26",
+  "native": "મેહેરગાન (મેહેર જશન)",
+  "english": "Mehergan (Meher Jashan)",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-03-08",
+  "native": "અયાથ્રેમ ગાહંબાર (દિવસ ૧)",
+  "english": "Ayathrem Gahambar (Day 1)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-09",
+  "native": "અયાથ્રેમ ગાહંબાર (દિવસ ૨)",
+  "english": "Ayathrem Gahambar (Day 2)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-10",
+  "native": "અયાથ્રેમ ગાહંબાર (દિવસ ૩)",
+  "english": "Ayathrem Gahambar (Day 3)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-10",
+  "native": "રમઝાન ઈદ",
+  "english": "Eid-ul-Fitr",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-11",
+  "native": "અયાથ્રેમ ગાહંબાર (દિવસ ૪)",
+  "english": "Ayathrem Gahambar (Day 4)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-12",
+  "native": "અયાથ્રેમ ગાહંબાર (દિવસ ૫)",
+  "english": "Ayathrem Gahambar (Day 5)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-21",
+  "native": "જમશેદી નવરોઝ",
+  "english": "Jamshedi Navroz",
+  "category": "cultural",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-03-22",
+  "native": "આવાં જશન",
+  "english": "Avan Jashan",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-22",
+  "native": "ધૂળેટી",
+  "english": "Holi (second day)",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-26",
+  "native": "ગુડ ફ્રાઈડે",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-07",
+  "native": "ગુડી પડવો",
+  "english": "Gudi Padwa",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-14",
+  "native": "આંબેડકર જયંતી",
+  "english": "Ambedkar Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-19",
+  "native": "મહાવીર જયંતી",
+  "english": "Mahavir Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-20",
+  "native": "આદર જશન",
+  "english": "Adar Jashan",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-01",
+  "native": "મહારાષ્ટ્ર દિવસ",
+  "english": "Maharashtra Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-17",
+  "native": "બકરી ઈદ",
+  "english": "Bakrid",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-22",
+  "native": "જરથોસ્ત નો દીસો",
+  "english": "Zarathosht no Diso",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-05-27",
+  "native": "મૈદ્યારેમ ગાહંબાર (દિવસ ૧)",
+  "english": "Maidyarem Gahambar (Day 1)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-28",
+  "native": "મૈદ્યારેમ ગાહંબાર (દિવસ ૨)",
+  "english": "Maidyarem Gahambar (Day 2)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-29",
+  "native": "મૈદ્યારેમ ગાહંબાર (દિવસ ૩)",
+  "english": "Maidyarem Gahambar (Day 3)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-30",
+  "native": "મૈદ્યારેમ ગાહંબાર (દિવસ ૪)",
+  "english": "Maidyarem Gahambar (Day 4)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-31",
+  "native": "મૈદ્યારેમ ગાહંબાર (દિવસ ૫)",
+  "english": "Maidyarem Gahambar (Day 5)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-06-12",
+  "native": "બહમન જશન",
+  "english": "Bahman Jashan",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-06-16",
+  "native": "મહોરમ",
+  "english": "Muharram",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-07-15",
+  "native": "અસ્પંદાર્મદ જશન",
+  "english": "Aspandarmad Jashan",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-07-16",
+  "native": "કદમી નવરોઝ",
+  "english": "Kadmi Navroz",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-07-21",
+  "native": "કદમી ખોરદાદ સાલ",
+  "english": "Kadmi Khordad Sal",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-05",
+  "native": "મુક્તાદ શરૂ",
+  "english": "Muktad begins",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descNative": "૫ થી ૧૪ ઑગસ્ટ, દસ દિવસની પ્રાર્થના.",
+  "descEnglish": "Ten days of prayers, 5 to 14 August."
+ },
+ {
+  "date": "2027-08-10",
+  "native": "હમસ્પથમૈદેમ ગાહંબાર (દિવસ ૧)",
+  "english": "Hamaspathmaedem Gahambar (Day 1)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-11",
+  "native": "હમસ્પથમૈદેમ ગાહંબાર (દિવસ ૨)",
+  "english": "Hamaspathmaedem Gahambar (Day 2)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-12",
+  "native": "હમસ્પથમૈદેમ ગાહંબાર (દિવસ ૩)",
+  "english": "Hamaspathmaedem Gahambar (Day 3)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-13",
+  "native": "હમસ્પથમૈદેમ ગાહંબાર (દિવસ ૪)",
+  "english": "Hamaspathmaedem Gahambar (Day 4)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-14",
+  "native": "પતેતી",
+  "english": "Pateti",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "descNative": "વર્ષનો છેલ્લો દિવસ. ગુજરાત સરકારની રજાની યાદીમાં ૧૫ ઑગસ્ટને પતેતી કહી છે.",
+  "descEnglish": "Last day of the year. Gujarat's holiday list calls 15 August Pateti."
+ },
+ {
+  "date": "2027-08-14",
+  "native": "હમસ્પથમૈદેમ ગાહંબાર (દિવસ ૫)",
+  "english": "Hamaspathmaedem Gahambar (Day 5)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-15",
+  "native": "પારસી નવું વર્ષ (નવરોઝ)",
+  "english": "Parsi New Year (Navroz)",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-15",
+  "native": "સ્વતંત્રતા દિવસ",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-08-15",
+  "native": "ઈદ-એ-મિલાદ",
+  "english": "Id-e-Milad",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "altDate": "2027-08-14",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-20",
+  "native": "ખોરદાદ સાલ",
+  "english": "Khordad Sal",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-09-02",
+  "native": "ફરવરદીન જશન",
+  "english": "Farvardin Jashan",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-04",
+  "native": "ગણેશ ચતુર્થી",
+  "english": "Ganesh Chaturthi",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-09-16",
+  "native": "અરદીબેહેશ્ત જશન",
+  "english": "Ardibehesht Jashan",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-24",
+  "native": "મૈદ્યોઝરેમ ગાહંબાર (દિવસ ૧)",
+  "english": "Maidyozarem Gahambar (Day 1)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-25",
+  "native": "મૈદ્યોઝરેમ ગાહંબાર (દિવસ ૨)",
+  "english": "Maidyozarem Gahambar (Day 2)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-26",
+  "native": "મૈદ્યોઝરેમ ગાહંબાર (દિવસ ૩)",
+  "english": "Maidyozarem Gahambar (Day 3)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-27",
+  "native": "મૈદ્યોઝરેમ ગાહંબાર (દિવસ ૪)",
+  "english": "Maidyozarem Gahambar (Day 4)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-28",
+  "native": "મૈદ્યોઝરેમ ગાહંબાર (દિવસ ૫)",
+  "english": "Maidyozarem Gahambar (Day 5)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-10-02",
+  "native": "ગાંધી જયંતી",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-09",
+  "native": "દશેરા",
+  "english": "Dussehra",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-19",
+  "native": "ખોરદાદ જશન",
+  "english": "Khordad Jashan",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-10-29",
+  "native": "દિવાળી (લક્ષ્મી પૂજન)",
+  "english": "Diwali (Lakshmi Pujan)",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-30",
+  "native": "બલિપ્રતિપદા (બેસતું વર્ષ)",
+  "english": "Balipratipada",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-11-14",
+  "native": "ગુરુ નાનક જયંતી",
+  "english": "Guru Nanak Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-11-23",
+  "native": "મૈદ્યોશહેમ ગાહંબાર (દિવસ ૧)",
+  "english": "Maidyoshahem Gahambar (Day 1)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-11-24",
+  "native": "મૈદ્યોશહેમ ગાહંબાર (દિવસ ૨)",
+  "english": "Maidyoshahem Gahambar (Day 2)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-11-25",
+  "native": "તીરગાન (તીર જશન)",
+  "english": "Tirgan (Tir Jashan)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-11-25",
+  "native": "મૈદ્યોશહેમ ગાહંબાર (દિવસ ૩)",
+  "english": "Maidyoshahem Gahambar (Day 3)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-11-26",
+  "native": "મૈદ્યોશહેમ ગાહંબાર (દિવસ ૪)",
+  "english": "Maidyoshahem Gahambar (Day 4)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-11-27",
+  "native": "મૈદ્યોશહેમ ગાહંબાર (દિવસ ૫)",
+  "english": "Maidyoshahem Gahambar (Day 5)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-12-19",
+  "native": "અમરદાદ જશન",
+  "english": "Amardad Jashan",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-12-25",
+  "native": "નાતાલ",
+  "english": "Christmas",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ }
+]

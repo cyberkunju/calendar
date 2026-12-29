@@ -1,0 +1,271 @@
+[
+ {
+  "date": "2027-01-09",
+  "native": "Maharaj Gambhir Singh Day",
+  "english": "Maharaj Gambhir Singh Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-01-19",
+  "native": "Imoinu Iratpa",
+  "english": "Imoinu Iratpa",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-01-20",
+  "native": "Gaan-Ngai",
+  "english": "Gaan-Ngai",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-01-26",
+  "native": "Republic Day",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-02-11",
+  "native": "Maheigi Lairembi Khurumba",
+  "english": "Maheigi Lairembi Khurumba",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed",
+  "note": "Exact 2027 date not confirmed."
+ },
+ {
+  "date": "2027-02-15",
+  "native": "Lui-Ngai-Ni",
+  "english": "Lui-Ngai-Ni",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-10",
+  "native": "Eid-ul-Fitr",
+  "english": "Eid-ul-Fitr",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-22",
+  "native": "Yaosang (Day 1)",
+  "english": "Yaosang (Day 1)",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "descEnglish": "Thabal Chongba circle dances run during Yaosang nights."
+ },
+ {
+  "date": "2027-03-23",
+  "native": "Yaosang (Day 2)",
+  "english": "Yaosang (Day 2)",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-24",
+  "native": "Yaosang (Day 3)",
+  "english": "Yaosang (Day 3)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-25",
+  "native": "Yaosang (Day 4)",
+  "english": "Yaosang (Day 4)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-26",
+  "native": "Good Friday",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-03-26",
+  "native": "Yaosang (Day 5)",
+  "english": "Yaosang (Day 5)",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-04-07",
+  "native": "Sajibu Cheiraoba (Meitei New Year)",
+  "english": "Sajibu Cheiraoba (Meitei New Year)",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-04-14",
+  "status": "review-needed",
+  "note": "Lunar Cheiraoba 7 April; solar Cheiraoba 14 April."
+ },
+ {
+  "date": "2027-04-23",
+  "native": "Khongjom Day",
+  "english": "Khongjom Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-17",
+  "native": "Bakrid (Eid-ul-Zuha)",
+  "english": "Bakrid (Eid-ul-Zuha)",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-07-05",
+  "native": "Kang Chingba (Rath Yatra)",
+  "english": "Kang Chingba (Rath Yatra)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-13",
+  "native": "Patriots' Day",
+  "english": "Patriots' Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-08-15",
+  "native": "Independence Day",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-08-25",
+  "native": "Krishna Janmashtami",
+  "english": "Krishna Janmashtami",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-09-11",
+  "native": "Heikru Hidongba",
+  "english": "Heikru Hidongba",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "descEnglish": "Traditional boat race at the Bijoy Govinda moat."
+ },
+ {
+  "date": "2027-09-30",
+  "native": "Jananeta Irawat Birth Anniversary",
+  "english": "Jananeta Irawat Birth Anniversary",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-01",
+  "native": "Mera Chaoren Houba",
+  "english": "Mera Chaoren Houba",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "descEnglish": "Offerings to Sanamahi and Leimarel Sidabi."
+ },
+ {
+  "date": "2027-10-02",
+  "native": "Gandhi Jayanti",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-15",
+  "native": "Mera Houchongba",
+  "english": "Mera Houchongba",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "descEnglish": "Festival of hill and valley solidarity."
+ },
+ {
+  "date": "2027-10-29",
+  "native": "Diwali",
+  "english": "Diwali",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-31",
+  "native": "Ningol Chakouba",
+  "english": "Ningol Chakouba",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "descEnglish": "Married daughters are invited home for a feast."
+ },
+ {
+  "date": "2027-11-01",
+  "native": "Kut Festival",
+  "english": "Kut Festival",
+  "category": "cultural",
+  "holiday": true,
+  "major": false,
+  "descEnglish": "Kuki-Chin-Mizo post-harvest festival."
+ },
+ {
+  "date": "2027-11-21",
+  "native": "Sangai Festival begins",
+  "english": "Sangai Festival begins",
+  "category": "cultural",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-11-30",
+  "native": "Sangai Festival ends",
+  "english": "Sangai Festival ends",
+  "category": "cultural",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-12-12",
+  "native": "Nupi Lan Day",
+  "english": "Nupi Lan Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-25",
+  "native": "Christmas Day",
+  "english": "Christmas Day",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ }
+]

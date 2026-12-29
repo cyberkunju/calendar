@@ -1,0 +1,1648 @@
+{
+  "schemaVersion": 1,
+  "generatedOn": "2026-12-30",
+  "ephemeris": "JPL DE421 + Skyfield + Lahiri/Chitrapaksha ayanamsa",
+  "saka1949PdfPublished": false,
+  "doptOrder2027": "F.No. 12/2/2023-JCA (dated 2026-07-16)",
+  "totalCalendars": 32,
+  "categoryCounts": {
+    "A-Core": 15,
+    "B-Expansion": 8,
+    "C-Community": 9
+  },
+  "indicAdhikaMonth2027": false,
+  "tibetanPhugpaLeapMonth2027": {
+    "month": "Leap 2nd Month",
+    "start": "2027-03-09",
+    "end": "2027-04-06"
+  },
+  "meghalaya8DayAnchor": {
+    "date": "2027-07-12",
+    "weekday": "Mon",
+    "khasiDay": "Shyllong",
+    "pnarDay": "Muchai",
+    "modulus": 8
+  },
+  "sankrantis": [
+    {
+      "signIndex": 8,
+      "signName": "Dhanus",
+      "instantIst": "2026-12-16T10:25:14+05:30",
+      "weekday": "Wed",
+      "ayanamsaDeg": 24.23381,
+      "chennaiSunsetRule": "2026-12-16",
+      "tvmRuleC_0_6": "2026-12-16",
+      "kolkataSankrantiDate": "2026-12-16",
+      "kolkataNextDay": "2026-12-17",
+      "bhubaneswarSunsetRule": "2026-12-16",
+      "guwahatiNextDay": "2026-12-17"
+    },
+    {
+      "signIndex": 9,
+      "signName": "Makara",
+      "instantIst": "2027-01-14T21:10:38+05:30",
+      "weekday": "Thu",
+      "ayanamsaDeg": 24.234936,
+      "chennaiSunsetRule": "2027-01-15",
+      "tvmRuleC_0_6": "2027-01-15",
+      "kolkataSankrantiDate": "2027-01-14",
+      "kolkataNextDay": "2027-01-15",
+      "bhubaneswarSunsetRule": "2027-01-15",
+      "guwahatiNextDay": "2027-01-15"
+    },
+    {
+      "signIndex": 10,
+      "signName": "Kumbha",
+      "instantIst": "2027-02-13T10:09:17+05:30",
+      "weekday": "Sat",
+      "ayanamsaDeg": 24.236066,
+      "chennaiSunsetRule": "2027-02-13",
+      "tvmRuleC_0_6": "2027-02-13",
+      "kolkataSankrantiDate": "2027-02-13",
+      "kolkataNextDay": "2027-02-14",
+      "bhubaneswarSunsetRule": "2027-02-13",
+      "guwahatiNextDay": "2027-02-14"
+    },
+    {
+      "signIndex": 11,
+      "signName": "Mina",
+      "instantIst": "2027-03-15T07:00:18+05:30",
+      "weekday": "Mon",
+      "ayanamsaDeg": 24.237209,
+      "chennaiSunsetRule": "2027-03-15",
+      "tvmRuleC_0_6": "2027-03-15",
+      "kolkataSankrantiDate": "2027-03-15",
+      "kolkataNextDay": "2027-03-16",
+      "bhubaneswarSunsetRule": "2027-03-15",
+      "guwahatiNextDay": "2027-03-16"
+    },
+    {
+      "signIndex": 0,
+      "signName": "Mesha",
+      "instantIst": "2027-04-14T15:28:36+05:30",
+      "weekday": "Wed",
+      "ayanamsaDeg": 24.238369,
+      "chennaiSunsetRule": "2027-04-14",
+      "tvmRuleC_0_6": "2027-04-15",
+      "kolkataSankrantiDate": "2027-04-14",
+      "kolkataNextDay": "2027-04-15",
+      "bhubaneswarSunsetRule": "2027-04-14",
+      "guwahatiNextDay": "2027-04-15"
+    },
+    {
+      "signIndex": 1,
+      "signName": "Vrisha",
+      "instantIst": "2027-05-15T12:19:57+05:30",
+      "weekday": "Sat",
+      "ayanamsaDeg": 24.23955,
+      "chennaiSunsetRule": "2027-05-15",
+      "tvmRuleC_0_6": "2027-05-15",
+      "kolkataSankrantiDate": "2027-05-15",
+      "kolkataNextDay": "2027-05-16",
+      "bhubaneswarSunsetRule": "2027-05-15",
+      "guwahatiNextDay": "2027-05-16"
+    },
+    {
+      "signIndex": 2,
+      "signName": "Mithuna",
+      "instantIst": "2027-06-15T18:56:10+05:30",
+      "weekday": "Tue",
+      "ayanamsaDeg": 24.240746,
+      "chennaiSunsetRule": "2027-06-16",
+      "tvmRuleC_0_6": "2027-06-16",
+      "kolkataSankrantiDate": "2027-06-15",
+      "kolkataNextDay": "2027-06-16",
+      "bhubaneswarSunsetRule": "2027-06-16",
+      "guwahatiNextDay": "2027-06-16"
+    },
+    {
+      "signIndex": 3,
+      "signName": "Karkata",
+      "instantIst": "2027-07-17T05:49:09+05:30",
+      "weekday": "Sat",
+      "ayanamsaDeg": 24.24195,
+      "chennaiSunsetRule": "2027-07-17",
+      "tvmRuleC_0_6": "2027-07-17",
+      "kolkataSankrantiDate": "2027-07-17",
+      "kolkataNextDay": "2027-07-18",
+      "bhubaneswarSunsetRule": "2027-07-17",
+      "guwahatiNextDay": "2027-07-18"
+    },
+    {
+      "signIndex": 4,
+      "signName": "Simha",
+      "instantIst": "2027-08-17T14:13:58+05:30",
+      "weekday": "Tue",
+      "ayanamsaDeg": 24.243149,
+      "chennaiSunsetRule": "2027-08-17",
+      "tvmRuleC_0_6": "2027-08-18",
+      "kolkataSankrantiDate": "2027-08-17",
+      "kolkataNextDay": "2027-08-18",
+      "bhubaneswarSunsetRule": "2027-08-17",
+      "guwahatiNextDay": "2027-08-18"
+    },
+    {
+      "signIndex": 5,
+      "signName": "Kanya",
+      "instantIst": "2027-09-17T14:10:47+05:30",
+      "weekday": "Fri",
+      "ayanamsaDeg": 24.244334,
+      "chennaiSunsetRule": "2027-09-17",
+      "tvmRuleC_0_6": "2027-09-18",
+      "kolkataSankrantiDate": "2027-09-17",
+      "kolkataNextDay": "2027-09-18",
+      "bhubaneswarSunsetRule": "2027-09-17",
+      "guwahatiNextDay": "2027-09-18"
+    },
+    {
+      "signIndex": 6,
+      "signName": "Tula",
+      "instantIst": "2027-10-18T02:09:10+05:30",
+      "weekday": "Mon",
+      "ayanamsaDeg": 24.245501,
+      "chennaiSunsetRule": "2027-10-18",
+      "tvmRuleC_0_6": "2027-10-18",
+      "kolkataSankrantiDate": "2027-10-18",
+      "kolkataNextDay": "2027-10-19",
+      "bhubaneswarSunsetRule": "2027-10-18",
+      "guwahatiNextDay": "2027-10-19"
+    },
+    {
+      "signIndex": 7,
+      "signName": "Vrischika",
+      "instantIst": "2027-11-17T01:58:48+05:30",
+      "weekday": "Wed",
+      "ayanamsaDeg": 24.246648,
+      "chennaiSunsetRule": "2027-11-17",
+      "tvmRuleC_0_6": "2027-11-17",
+      "kolkataSankrantiDate": "2027-11-17",
+      "kolkataNextDay": "2027-11-18",
+      "bhubaneswarSunsetRule": "2027-11-17",
+      "guwahatiNextDay": "2027-11-18"
+    },
+    {
+      "signIndex": 8,
+      "signName": "Dhanus",
+      "instantIst": "2027-12-16T16:39:11+05:30",
+      "weekday": "Thu",
+      "ayanamsaDeg": 24.247781,
+      "chennaiSunsetRule": "2027-12-16",
+      "tvmRuleC_0_6": "2027-12-17",
+      "kolkataSankrantiDate": "2027-12-16",
+      "kolkataNextDay": "2027-12-17",
+      "bhubaneswarSunsetRule": "2027-12-16",
+      "guwahatiNextDay": "2027-12-17"
+    },
+    {
+      "signIndex": 9,
+      "signName": "Makara",
+      "instantIst": "2028-01-15T03:24:15+05:30",
+      "weekday": "Sat",
+      "ayanamsaDeg": 24.248907,
+      "chennaiSunsetRule": "2028-01-15",
+      "tvmRuleC_0_6": "2028-01-15",
+      "kolkataSankrantiDate": "2028-01-15",
+      "kolkataNextDay": "2028-01-16",
+      "bhubaneswarSunsetRule": "2028-01-15",
+      "guwahatiNextDay": "2028-01-16"
+    }
+  ],
+  "seasons": [
+    {
+      "event": "Winter Solstice (Dec)",
+      "instantIst": "2026-12-22T02:20:14+05:30",
+      "weekday": "Tue"
+    },
+    {
+      "event": "Vernal Equinox (Mar)",
+      "instantIst": "2027-03-21T01:54:41+05:30",
+      "weekday": "Sun"
+    },
+    {
+      "event": "Summer Solstice (Jun)",
+      "instantIst": "2027-06-21T19:40:50+05:30",
+      "weekday": "Mon"
+    },
+    {
+      "event": "Autumnal Equinox (Sep)",
+      "instantIst": "2027-09-23T11:31:43+05:30",
+      "weekday": "Thu"
+    },
+    {
+      "event": "Winter Solstice (Dec)",
+      "instantIst": "2027-12-22T08:12:09+05:30",
+      "weekday": "Wed"
+    }
+  ],
+  "amantaMonthsDelhi": [
+    {
+      "classicalName": "Kartika",
+      "isAdhika": false,
+      "newMoonIst": "2026-11-09T12:32:07+05:30",
+      "startDay": "2026-11-10",
+      "startWeekday": "Tue"
+    },
+    {
+      "classicalName": "Margashirsha",
+      "isAdhika": false,
+      "newMoonIst": "2026-12-09T06:21:51+05:30",
+      "startDay": "2026-12-09",
+      "startWeekday": "Wed"
+    },
+    {
+      "classicalName": "Pausha",
+      "isAdhika": false,
+      "newMoonIst": "2027-01-08T01:54:23+05:30",
+      "startDay": "2027-01-08",
+      "startWeekday": "Fri"
+    },
+    {
+      "classicalName": "Magha",
+      "isAdhika": false,
+      "newMoonIst": "2027-02-06T21:26:07+05:30",
+      "startDay": "2027-02-07",
+      "startWeekday": "Sun"
+    },
+    {
+      "classicalName": "Phalguna",
+      "isAdhika": false,
+      "newMoonIst": "2027-03-08T14:59:28+05:30",
+      "startDay": "2027-03-09",
+      "startWeekday": "Tue"
+    },
+    {
+      "classicalName": "Chaitra",
+      "isAdhika": false,
+      "newMoonIst": "2027-04-07T05:21:09+05:30",
+      "startDay": "2027-04-07",
+      "startWeekday": "Wed"
+    },
+    {
+      "classicalName": "Vaishakha",
+      "isAdhika": false,
+      "newMoonIst": "2027-05-06T16:28:38+05:30",
+      "startDay": "2027-05-07",
+      "startWeekday": "Fri"
+    },
+    {
+      "classicalName": "Jyeshtha",
+      "isAdhika": false,
+      "newMoonIst": "2027-06-05T01:10:21+05:30",
+      "startDay": "2027-06-05",
+      "startWeekday": "Sat"
+    },
+    {
+      "classicalName": "Ashadha",
+      "isAdhika": false,
+      "newMoonIst": "2027-07-04T08:32:05+05:30",
+      "startDay": "2027-07-04",
+      "startWeekday": "Sun"
+    },
+    {
+      "classicalName": "Shravana",
+      "isAdhika": false,
+      "newMoonIst": "2027-08-02T15:35:14+05:30",
+      "startDay": "2027-08-03",
+      "startWeekday": "Tue"
+    },
+    {
+      "classicalName": "Bhadrapada",
+      "isAdhika": false,
+      "newMoonIst": "2027-08-31T23:11:11+05:30",
+      "startDay": "2027-09-01",
+      "startWeekday": "Wed"
+    },
+    {
+      "classicalName": "Ashwina",
+      "isAdhika": false,
+      "newMoonIst": "2027-09-30T08:06:05+05:30",
+      "startDay": "2027-09-30",
+      "startWeekday": "Thu"
+    },
+    {
+      "classicalName": "Kartika",
+      "isAdhika": false,
+      "newMoonIst": "2027-10-29T19:06:33+05:30",
+      "startDay": "2027-10-30",
+      "startWeekday": "Sat"
+    },
+    {
+      "classicalName": "Margashirsha",
+      "isAdhika": false,
+      "newMoonIst": "2027-11-28T08:54:26+05:30",
+      "startDay": "2027-11-29",
+      "startWeekday": "Mon"
+    },
+    {
+      "classicalName": "Pausha",
+      "isAdhika": false,
+      "newMoonIst": "2027-12-28T01:42:20+05:30",
+      "startDay": "2027-12-28",
+      "startWeekday": "Tue"
+    },
+    {
+      "classicalName": "Magha",
+      "isAdhika": false,
+      "newMoonIst": "2028-01-26T20:42:30+05:30",
+      "startDay": "2028-01-27",
+      "startWeekday": "Thu"
+    },
+    {
+      "classicalName": "Phalguna",
+      "isAdhika": false,
+      "newMoonIst": "2028-02-25T16:07:25+05:30",
+      "startDay": "2028-02-26",
+      "startWeekday": "Sat"
+    }
+  ],
+  "calendars": [
+    {
+      "number": 1,
+      "id": "hindi",
+      "name": "Hindi Calendar 2027",
+      "category": "A-Core",
+      "targetRegion": "North & Central India",
+      "primaryLanguage": "hi",
+      "scripts": [
+        "Devanagari"
+      ],
+      "calendarSystem": "lunisolar-purnimanta",
+      "eraName": "Vikram Samvat / Saka",
+      "era2027": "VS 2083→2084 / Saka 1948→1949",
+      "samvatsara2027": "Plavanga (#41)",
+      "newYear2027": "2027-04-07",
+      "newYearLabel": "Chaitra Shukla Pratipada",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "New Delhi",
+        "lat": 28.6139,
+        "lon": 77.209,
+        "elevationM": 216.0,
+        "altCity": "Varanasi"
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Purnimanta (ends on Purnima; Krishna paksha precedes Shukla)",
+      "variants": [
+        "Drik / Rashtriya Panchang",
+        "Varanasi Kashi Panchang"
+      ],
+      "officialHolidayOrder2027": "DoPT F.No. 12/2/2023-JCA (16 Jul 2026)",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/01-north-lunisolar.md",
+      "keyConflicts": [
+        "Sharad Navratri Sep 30 vs Oct 1",
+        "Kartika Purnima Nov 13 vs 14",
+        "Janmashtami Aug 24 vs 25",
+        "Holi Mar 22 vs 23",
+        "Diwali Oct 29"
+      ],
+      "newYearWeekday2027": "Wed"
+    },
+    {
+      "number": 2,
+      "id": "gujarati",
+      "name": "Gujarati Calendar 2027",
+      "category": "A-Core",
+      "targetRegion": "Gujarat",
+      "primaryLanguage": "gu",
+      "scripts": [
+        "Gujarati"
+      ],
+      "calendarSystem": "lunisolar-amanta-kartikadi",
+      "eraName": "Vikram Samvat (Kartikadi)",
+      "era2027": "VS 2083→2084",
+      "samvatsara2027": null,
+      "newYear2027": "2027-10-30",
+      "newYearLabel": "Bestu Varas (Kartak Sud 1)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Ahmedabad",
+        "lat": 23.0225,
+        "lon": 72.5714,
+        "elevationM": 53.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Amanta (kshaya-Pratipada starts on new-moon day)",
+      "variants": [
+        "Gujarat GAD",
+        "Drik/Prokerala Panchang"
+      ],
+      "officialHolidayOrder2027": "GS/34/2026/GAD/PBH/e-file/1/2026/4611/Protocol (4 Nov 2026)",
+      "verificationTier": "A-shipped-in-pipeline",
+      "researchFile": "docs/research-2027/03-south-solar-and-verify.md",
+      "keyConflicts": [
+        "A-05 Uttarayan Jan 14 (GAD) vs Jan 15 (Panchang)",
+        "A-06 Dussehra Oct 9 vs Oct 10",
+        "Dev Diwali Nov 13 vs Nov 14"
+      ],
+      "newYearWeekday2027": "Sat"
+    },
+    {
+      "number": 3,
+      "id": "marathi",
+      "name": "Marathi Calendar 2027",
+      "category": "A-Core",
+      "targetRegion": "Maharashtra",
+      "primaryLanguage": "mr",
+      "scripts": [
+        "Devanagari"
+      ],
+      "calendarSystem": "lunisolar-amanta-chaitradi",
+      "eraName": "Shalivahana Shaka",
+      "era2027": "Saka 1948→1949",
+      "samvatsara2027": "Plavanga (#41)",
+      "newYear2027": "2027-04-07",
+      "newYearLabel": "Gudi Padwa (Chaitra Shukla 1)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Pune",
+        "lat": 18.5204,
+        "lon": 73.8567,
+        "elevationM": 560.0,
+        "altCity": "Mumbai"
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Amanta (ends on Amavasya)",
+      "variants": [
+        "Kalnirnay",
+        "Date Panchang",
+        "Mahalaxmi",
+        "Drik"
+      ],
+      "officialHolidayOrder2027": "MH Sarvasu-1126/C.R.146/Japuk (29)",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/02-deccan-west.md",
+      "keyConflicts": [
+        "Single 2027 Angaraki Sankashti: 2027-06-22 Tue",
+        "Tulsi Vivah Nov 10 vs 11",
+        "Upakarma Aug 16 vs 17"
+      ],
+      "newYearWeekday2027": "Wed"
+    },
+    {
+      "number": 4,
+      "id": "tamil",
+      "name": "Tamil Calendar 2027",
+      "category": "A-Core",
+      "targetRegion": "Tamil Nadu, Puducherry",
+      "primaryLanguage": "ta",
+      "scripts": [
+        "Tamil"
+      ],
+      "calendarSystem": "solar-sidereal",
+      "eraName": "Tiruvalluvar / Kali / 60-year cycle",
+      "era2027": "Tiruvalluvar 2057→2058 (Jan 15) / Kali 5127→5128",
+      "samvatsara2027": "Plavanga (#41)",
+      "newYear2027": "2027-04-14",
+      "newYearLabel": "Tamil Puthandu (Chithirai 1)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Chennai",
+        "lat": 13.0827,
+        "lon": 80.2707,
+        "elevationM": 6.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Sunset cutoff (Mesha 15:28 IST → Apr 14)",
+      "variants": [
+        "Thirukanitha (Drik)",
+        "Vakya (Srirangam/Pambu)"
+      ],
+      "officialHolidayOrder2027": "TN G.O.(Ms.) No. 613 (6 Oct 2026); PY G.O. Ms. No. 109 (5 Nov 2026)",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/03-south-solar-and-verify.md",
+      "keyConflicts": [
+        "Deepavali Oct 28 (Naraka Chaturdashi)",
+        "No Arudra Darshan or Vaikuntha Ekadashi in 2027",
+        "Karthigai Deepam Dec 11 vs 12"
+      ],
+      "newYearWeekday2027": "Wed"
+    },
+    {
+      "number": 5,
+      "id": "telugu",
+      "name": "Telugu Calendar 2027",
+      "category": "A-Core",
+      "targetRegion": "Andhra Pradesh, Telangana",
+      "primaryLanguage": "te",
+      "scripts": [
+        "Telugu"
+      ],
+      "calendarSystem": "lunisolar-amanta-chaitradi",
+      "eraName": "Shalivahana Shaka",
+      "era2027": "Saka 1948→1949",
+      "samvatsara2027": "Plavanga (#41)",
+      "newYear2027": "2027-04-07",
+      "newYearLabel": "Ugadi (Chaitra Shukla 1)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Hyderabad",
+        "lat": 17.385,
+        "lon": 78.4867,
+        "elevationM": 505.0,
+        "altCity": "Vijayawada"
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Amanta (ends on Amavasya)",
+      "variants": [
+        "TTD",
+        "Siddhanti / AP-TS state lists",
+        "Drik"
+      ],
+      "officialHolidayOrder2027": "TS G.O.Rt.No. 1743; AP G.O.Rt.No. 2231",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/02-deccan-west.md",
+      "keyConflicts": [
+        "Golconda Bonalu Jul 4 vs 11",
+        "Bathukamma 8-day span Sep 30–Oct 7",
+        "Janmashtami AP Aug 24 vs TS Aug 26",
+        "Holi AP Mar 22 vs TS Mar 23"
+      ],
+      "newYearWeekday2027": "Wed"
+    },
+    {
+      "number": 6,
+      "id": "kannada",
+      "name": "Kannada Calendar 2027",
+      "category": "A-Core",
+      "targetRegion": "Karnataka",
+      "primaryLanguage": "kn",
+      "scripts": [
+        "Kannada"
+      ],
+      "calendarSystem": "lunisolar-amanta-chaitradi",
+      "eraName": "Shalivahana Shaka",
+      "era2027": "Saka 1948→1949",
+      "samvatsara2027": "Plavanga (#41)",
+      "newYear2027": "2027-04-07",
+      "newYearLabel": "Ugadi (Chaitra Shukla 1)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Bengaluru",
+        "lat": 12.9716,
+        "lon": 77.5946,
+        "elevationM": 920.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Amanta (ends on Amavasya)",
+      "variants": [
+        "Ontikoppal",
+        "Udupi Matha (solar overlap)",
+        "Drik"
+      ],
+      "officialHolidayOrder2027": "KA DPAR 12 HHL 2026 (21 Nov 2026)",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/02-deccan-west.md",
+      "keyConflicts": [
+        "Vijayadashami / Mysuru Dasara Oct 10 Sun (vs Oct 9)",
+        "Mahavir Jayanti Apr 18 Sun (vs Apr 19)"
+      ],
+      "newYearWeekday2027": "Wed"
+    },
+    {
+      "number": 7,
+      "id": "malayalam",
+      "name": "Malayalam Calendar 2027",
+      "category": "A-Core",
+      "targetRegion": "Kerala",
+      "primaryLanguage": "ml",
+      "scripts": [
+        "Malayalam"
+      ],
+      "calendarSystem": "solar-sidereal",
+      "eraName": "Kollavarsham",
+      "era2027": "1202→1203",
+      "samvatsara2027": null,
+      "newYear2027": "2027-08-18",
+      "newYearAlt2027": "2027-08-17",
+      "newYearLabel": "Chingam 1 (Kollavarsham 1203)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Thiruvananthapuram",
+        "lat": 8.5241,
+        "lon": 76.9366,
+        "elevationM": 10.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Rule C aparahna cutoff (0.6 of daylight)",
+      "variants": [
+        "Rule C (Drik/Prokerala/Manorama/Mathrubhumi)",
+        "IMD Rule A (sunset)"
+      ],
+      "officialHolidayOrder2027": "KL G.O.(P) No. 22/2026/GAD (1 Oct 2026)",
+      "verificationTier": "A-shipped-in-pipeline",
+      "researchFile": "docs/research-2027/03-south-solar-and-verify.md",
+      "keyConflicts": [
+        "A-01 Chingam 1 Aug 18 vs Aug 17",
+        "A-02 Vishu Apr 15 vs Apr 14",
+        "A-04 Deepavali Oct 28 vs Oct 29",
+        "Milad KL Aug 14 vs DoPT Aug 15",
+        "Muharram KL Jun 15 vs DoPT Jun 16"
+      ],
+      "newYearWeekday2027": "Wed"
+    },
+    {
+      "number": 8,
+      "id": "bengali",
+      "name": "Bengali Calendar 2027",
+      "category": "A-Core",
+      "targetRegion": "West Bengal, Tripura (+ Bangladesh ref)",
+      "primaryLanguage": "bn",
+      "scripts": [
+        "Bengali"
+      ],
+      "calendarSystem": "solar-sidereal",
+      "eraName": "Bangabda (Bengali San)",
+      "era2027": "1433→1434",
+      "samvatsara2027": null,
+      "newYear2027": "2027-04-15",
+      "newYearAlt2027": "2027-04-14",
+      "newYearLabel": "Pohela Boishakh",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Kolkata",
+        "lat": 22.5726,
+        "lon": 88.3639,
+        "elevationM": 9.0,
+        "altCity": "Dhaka"
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Next day after sankranti (WB Bisuddha/Drik vs Surya Siddhanta vs fixed BD)",
+      "variants": [
+        "WB Bisuddha Siddhanta (Drik)",
+        "WB Surya Siddhanta (Gupta Press / P.M. Bagchi)",
+        "Bangladesh Revised 2019"
+      ],
+      "officialHolidayOrder2027": "See docs/research-2027/07-official-holidays-and-astro.md",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/04-east-solar-punjabi.md",
+      "keyConflicts": [
+        "Pohela Boishakh WB Apr 15 vs BD Apr 14",
+        "Rabindra Jayanti May 8 (BD) vs May 9 (WB)",
+        "Navami Oct 8/9",
+        "Kali Puja Oct 28"
+      ],
+      "newYearWeekday2027": "Thu"
+    },
+    {
+      "number": 9,
+      "id": "odia",
+      "name": "Odia Calendar 2027",
+      "category": "A-Core",
+      "targetRegion": "Odisha",
+      "primaryLanguage": "or",
+      "scripts": [
+        "Odia"
+      ],
+      "calendarSystem": "solar-sidereal",
+      "eraName": "Utkalabda / Amli / Sal / Anka",
+      "era2027": "1434→1435 (Pana / Sunia Sep 12)",
+      "samvatsara2027": null,
+      "newYear2027": "2027-04-14",
+      "newYearAlt2027": "2027-09-12",
+      "newYearLabel": "Pana Sankranti (civil) / Sunia (Amli)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Bhubaneswar",
+        "lat": 20.2961,
+        "lon": 85.8245,
+        "elevationM": 45.0,
+        "altCity": "Puri"
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Sunset / Panji sankranti cutoff",
+      "variants": [
+        "Kohinoor",
+        "Biraja",
+        "Radharaman",
+        "Drik"
+      ],
+      "officialHolidayOrder2027": "See docs/research-2027/07-official-holidays-and-astro.md",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/04-east-solar-punjabi.md",
+      "keyConflicts": [
+        "Era flip Apr 14 vs Sunia Sep 12",
+        "Tula/Vrishchika 1-day aggregator mismatch",
+        "Manabasa start Nov 18 vs 25"
+      ],
+      "newYearWeekday2027": "Wed"
+    },
+    {
+      "number": 10,
+      "id": "assamese",
+      "name": "Assamese Calendar 2027",
+      "category": "A-Core",
+      "targetRegion": "Assam",
+      "primaryLanguage": "as",
+      "scripts": [
+        "Assamese"
+      ],
+      "calendarSystem": "solar-sidereal",
+      "eraName": "Bhaskarabda / Assamese San",
+      "era2027": "1433→1434",
+      "samvatsara2027": null,
+      "newYear2027": "2027-04-15",
+      "newYearAlt2027": "2027-04-14",
+      "newYearLabel": "Bohag Bihu (Goru Apr 14, Manuh Apr 15)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Guwahati",
+        "lat": 26.1445,
+        "lon": 91.7362,
+        "elevationM": 55.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Kamarupa sunrise / Domahi cutoff",
+      "variants": [
+        "Assam Directory Panjika",
+        "Drik"
+      ],
+      "officialHolidayOrder2027": "See docs/research-2027/07-official-holidays-and-astro.md",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/04-east-solar-punjabi.md",
+      "keyConflicts": [
+        "Kali Puja/Diwali AS Oct 28 vs Oct 29",
+        "Bhado day offset (nrcpig vs numoksha)"
+      ],
+      "newYearWeekday2027": "Thu"
+    },
+    {
+      "number": 11,
+      "id": "punjabi",
+      "name": "Punjabi Calendar 2027",
+      "category": "A-Core",
+      "targetRegion": "Punjab",
+      "primaryLanguage": "pa",
+      "scripts": [
+        "Gurmukhi"
+      ],
+      "calendarSystem": "solar-nanakshahi",
+      "eraName": "Nanakshahi / Bikrami",
+      "era2027": "Nanakshahi 558→559 / Bikrami 2083→2084",
+      "samvatsara2027": null,
+      "newYear2027": "2027-03-14",
+      "newYearAlt2027": "2027-03-15",
+      "newYearLabel": "Chet 1 (Sikh New Year)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Amritsar",
+        "lat": 31.634,
+        "lon": 74.8723,
+        "elevationM": 234.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Fixed tropical solar (2003 Mool) vs Bikrami Sangrand (2010 SGPC)",
+      "variants": [
+        "2003 Original Mool Nanakshahi",
+        "2010 Amended SGPC Nanakshahi",
+        "Bikrami"
+      ],
+      "officialHolidayOrder2027": "See docs/research-2027/07-official-holidays-and-astro.md",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/04-east-solar-punjabi.md",
+      "keyConflicts": [
+        "Chet 1 Mar 14 vs Mar 15",
+        "Guru Gobind Singh Prakash Jan 5 vs Jan 15",
+        "Guru Arjan Shaheedi Jun 8 vs 16 vs 18",
+        "Guru Tegh Bahadur Nov 24 vs Dec 3"
+      ],
+      "newYearWeekday2027": "Sun"
+    },
+    {
+      "number": 12,
+      "id": "maithili",
+      "name": "Maithili Calendar 2027",
+      "category": "A-Core",
+      "targetRegion": "Bihar, Mithila",
+      "primaryLanguage": "mai",
+      "scripts": [
+        "Devanagari",
+        "Tirhuta"
+      ],
+      "calendarSystem": "hybrid-solar-lunar",
+      "eraName": "Saka / Fasli / Lakshman Samvat",
+      "era2027": "Saka 1949 / Fasli 1434→1435 / Lakshman 908 (alt 919)",
+      "samvatsara2027": null,
+      "newYear2027": "2027-04-15",
+      "newYearAlt2027": "2027-04-14",
+      "newYearLabel": "Jur Sital (Satuani Apr 14)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Darbhanga",
+        "lat": 26.1542,
+        "lon": 85.8918,
+        "elevationM": 52.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Hybrid: solar months for civic/Jur Sital + Purnimanta lunar for vrat/festivals",
+      "variants": [
+        "KSDSU University Panchang (Mithila)",
+        "Drik Varanasi comparison"
+      ],
+      "officialHolidayOrder2027": "See docs/research-2027/07-official-holidays-and-astro.md",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/01-north-lunisolar.md",
+      "keyConflicts": [
+        "KSDSU 2027-28 printed PDF pending",
+        "Lakshman Samvat 908 vs 919"
+      ],
+      "newYearWeekday2027": "Thu"
+    },
+    {
+      "number": 13,
+      "id": "manipuri",
+      "name": "Manipuri Calendar 2027",
+      "category": "A-Core",
+      "targetRegion": "Manipur",
+      "primaryLanguage": "mni",
+      "scripts": [
+        "Meitei Mayek",
+        "Bengali"
+      ],
+      "calendarSystem": "lunisolar-amanta",
+      "eraName": "Maliyapham Palcha Kumshing (MPK) / Chandrabda",
+      "era2027": "MPK 3425 (alt 3424 / 3425-3426)",
+      "samvatsara2027": null,
+      "newYear2027": "2027-04-07",
+      "newYearAlt2027": "2027-04-14",
+      "newYearLabel": "Sajibu Cheiraoba",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Imphal",
+        "lat": 24.817,
+        "lon": 93.9368,
+        "elevationM": 786.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Amanta-aligned Meitei lunar months",
+      "variants": [
+        "Lunar Cheiraoba (Apr 7)",
+        "Solar/Sanamahi alt (Apr 14)"
+      ],
+      "officialHolidayOrder2027": "See docs/research-2027/07-official-holidays-and-astro.md",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/05-himalayan-northeast.md",
+      "keyConflicts": [
+        "MPK era 3424 vs 3425 vs 3425-26",
+        "Printed Imphal panjika scan pending"
+      ],
+      "newYearWeekday2027": "Wed"
+    },
+    {
+      "number": 14,
+      "id": "nepali",
+      "name": "Nepali Calendar 2027",
+      "category": "A-Core",
+      "targetRegion": "Sikkim, Darjeeling (+ Nepal ref)",
+      "primaryLanguage": "ne",
+      "scripts": [
+        "Devanagari"
+      ],
+      "calendarSystem": "solar-bikram-sambat",
+      "eraName": "Bikram Sambat (BS)",
+      "era2027": "BS 2083→2084",
+      "samvatsara2027": null,
+      "newYear2027": "2027-04-14",
+      "newYearLabel": "Baisakh 1, 2084",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Gangtok",
+        "lat": 27.3389,
+        "lon": 88.6065,
+        "elevationM": 1650.0,
+        "altCity": "Kathmandu (NPT +05:45)"
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Sankranti-based solar BS (29–32 day months; note IST vs NPT +15 min)",
+      "variants": [
+        "Nepal Panchanga Nirnayak Samiti (NPT)",
+        "Sikkim/Darjeeling (IST)"
+      ],
+      "officialHolidayOrder2027": "See docs/research-2027/07-official-holidays-and-astro.md",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/05-himalayan-northeast.md",
+      "keyConflicts": [
+        "BS 2084 Shrawan 31d (365d) vs 32d (366d)",
+        "Tamu Lhosar SK Dec 30 vs NP Dec 31",
+        "IST vs NPT 15-min shift"
+      ],
+      "newYearWeekday2027": "Wed"
+    },
+    {
+      "number": 15,
+      "id": "urdu-hijri",
+      "name": "Urdu / Hijri Calendar 2027",
+      "category": "A-Core",
+      "targetRegion": "Muslim communities across India",
+      "primaryLanguage": "ur",
+      "scripts": [
+        "Urdu (Nastaliq)",
+        "Arabic",
+        "Latin"
+      ],
+      "calendarSystem": "lunar-hijri",
+      "eraName": "Anno Hegirae (AH)",
+      "era2027": "AH 1448→1449",
+      "samvatsara2027": null,
+      "newYear2027": "2027-06-06",
+      "newYearAlt2027": "2027-06-07",
+      "newYearLabel": "1 Muharram 1449 AH",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "New Delhi",
+        "lat": 28.6139,
+        "lon": 77.209,
+        "elevationM": 216.0,
+        "altCity": "Hyderabad"
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Sunset-to-sunset; crescent moon sighting (±1 day vs Umm al-Qura/Tabular)",
+      "variants": [
+        "Indian Hilal / DoPT",
+        "Kerala state",
+        "Umm al-Qura",
+        "Tabular Civil/Astro"
+      ],
+      "officialHolidayOrder2027": "DoPT F.No. 12/2/2023-JCA + State lists",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/06-meghalaya-parsi-hijri-gaudiya.md",
+      "keyConflicts": [
+        "Eid-ul-Fitr Mar 9 (UaQ) vs Mar 10 (India)",
+        "Eid-ul-Adha May 16 (UaQ) vs May 17 (India)",
+        "Ashura Jun 15 (UaQ/KL/TN) vs Jun 16 (DoPT)",
+        "Milad Aug 14 (UaQ/KL) vs Aug 15 (DoPT/GJ/TN)"
+      ],
+      "newYearWeekday2027": "Sun"
+    },
+    {
+      "number": 16,
+      "id": "tulu",
+      "name": "Tulu Calendar 2027",
+      "category": "B-Expansion",
+      "targetRegion": "Coastal Karnataka, Kasaragod",
+      "primaryLanguage": "tcy",
+      "scripts": [
+        "Kannada",
+        "Tigalari"
+      ],
+      "calendarSystem": "solar-sidereal",
+      "eraName": "Sauramana (solar cycle)",
+      "era2027": "Sauramana 2027 (Paggu..Suggi)",
+      "samvatsara2027": "Plavanga (#41)",
+      "newYear2027": "2027-04-14",
+      "newYearAlt2027": "2027-04-15",
+      "newYearLabel": "Bisu Parba (Paggu 1)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Mangaluru",
+        "lat": 12.9141,
+        "lon": 74.856,
+        "elevationM": 22.0,
+        "altCity": "Udupi"
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Solar sankramana (sunset vs aparahna split with Kasaragod)",
+      "variants": [
+        "Udupi Matha / Coastal KA",
+        "Kasaragod / Kerala"
+      ],
+      "officialHolidayOrder2027": "KA DPAR 12 HHL 2026 / KL G.O.(P) 22/2026/GAD",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/03-south-solar-and-verify.md",
+      "keyConflicts": [
+        "Bisu Apr 14 vs Apr 15",
+        "Udupi Matha 2027 Ashtami/Kambala schedules pending"
+      ],
+      "newYearWeekday2027": "Wed"
+    },
+    {
+      "number": 17,
+      "id": "sindhi",
+      "name": "Sindhi Calendar 2027",
+      "category": "B-Expansion",
+      "targetRegion": "Sindhi communities across India",
+      "primaryLanguage": "sd",
+      "scripts": [
+        "Devanagari",
+        "Sindhi (Perso-Arabic)"
+      ],
+      "calendarSystem": "lunisolar-amanta-chaitradi",
+      "eraName": "Vikram Samvat / Sindhu Samvat",
+      "era2027": "VS 2083→2084",
+      "samvatsara2027": null,
+      "newYear2027": "2027-04-08",
+      "newYearAlt2027": "2027-04-07",
+      "newYearLabel": "Cheti Chand (Chaitra Shukla 2)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Ulhasnagar",
+        "lat": 19.2215,
+        "lon": 73.1645,
+        "elevationM": 19.0,
+        "altCity": "Ahmedabad"
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Dual Amanta lunar + solar Tipno",
+      "variants": [
+        "India Tipno",
+        "US/Diaspora restricted"
+      ],
+      "officialHolidayOrder2027": "See docs/research-2027/07-official-holidays-and-astro.md",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/01-north-lunisolar.md",
+      "keyConflicts": [
+        "Cheti Chand Apr 8 (India) vs Apr 7 (US)",
+        "Chaliho Sahib Jul 16–Aug 24 vs Jul 29–Sep 8"
+      ],
+      "newYearWeekday2027": "Thu"
+    },
+    {
+      "number": 18,
+      "id": "kashmiri-pandit",
+      "name": "Kashmiri Pandit Calendar 2027",
+      "category": "B-Expansion",
+      "targetRegion": "Jammu & Kashmir, diaspora",
+      "primaryLanguage": "ks",
+      "scripts": [
+        "Devanagari",
+        "Sharada",
+        "Latin"
+      ],
+      "calendarSystem": "lunisolar-purnimanta",
+      "eraName": "Saptarshi Samvat / Laukika",
+      "era2027": "Saptarshi 5102→5103",
+      "samvatsara2027": null,
+      "newYear2027": "2027-04-07",
+      "newYearLabel": "Navreh (Chaitra Shukla 1)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Srinagar",
+        "lat": 34.0837,
+        "lon": 74.7973,
+        "elevationM": 1585.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Purnimanta Jantri (note Herath on Trayodashi!)",
+      "variants": [
+        "Kashmiri Pandit Jantri"
+      ],
+      "officialHolidayOrder2027": "See docs/research-2027/07-official-holidays-and-astro.md",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/01-north-lunisolar.md",
+      "keyConflicts": [
+        "Herath Fri Mar 5 (Trayodashi) vs mainstream Mar 6",
+        "Printed 2027 Jantri pending for Gaad Batt & Sharada glyphs"
+      ],
+      "newYearWeekday2027": "Wed"
+    },
+    {
+      "number": 19,
+      "id": "jain",
+      "name": "Jain Panchang 2027",
+      "category": "B-Expansion",
+      "targetRegion": "Jain communities across India",
+      "primaryLanguage": "hi",
+      "scripts": [
+        "Devanagari",
+        "Gujarati"
+      ],
+      "calendarSystem": "lunisolar-jain",
+      "eraName": "Veer Nirvana Samvat (VNS)",
+      "era2027": "VNS 2553→2554",
+      "samvatsara2027": null,
+      "newYear2027": "2027-10-30",
+      "newYearLabel": "Kartik Shukla 1 (post-Mahavir Nirvana)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Ahmedabad",
+        "lat": 23.0225,
+        "lon": 72.5714,
+        "elevationM": 53.0,
+        "altCity": "Jaipur"
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Kartikadi lunar (Shwetambara) / Chaitradi (Digambara regional)",
+      "variants": [
+        "Shwetambara Murtipujaka / Deravasi",
+        "Sthanakvasi / Terapanth",
+        "Digambara"
+      ],
+      "officialHolidayOrder2027": "DoPT + State lists (Mahavir Jayanti Apr 19 / KA Apr 18)",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/01-north-lunisolar.md",
+      "keyConflicts": [
+        "Samvatsari Sep 4 (Chaturthi) vs Sep 5 (Panchami)",
+        "Kartika Ashtahnika Nov 5 vs 6",
+        "Rohini Vrat Rank-C pending Drik cross-check"
+      ],
+      "newYearWeekday2027": "Sat"
+    },
+    {
+      "number": 20,
+      "id": "santali",
+      "name": "Santali Calendar 2027",
+      "category": "B-Expansion",
+      "targetRegion": "Jharkhand, Odisha, West Bengal",
+      "primaryLanguage": "sat",
+      "scripts": [
+        "Ol Chiki"
+      ],
+      "calendarSystem": "seasonal-lunar-community",
+      "eraName": "Santali Chando (seasonal)",
+      "era2027": "2027 (no universal numeric era)",
+      "samvatsara2027": null,
+      "newYear2027": null,
+      "newYearLabel": "Magha/Baha (village-decided)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Ranchi",
+        "lat": 23.3441,
+        "lon": 85.3096,
+        "elevationM": 651.0,
+        "altCity": "Dumka / Mayurbhanj"
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Lunar Chando + village Manjhi/Naike announcements",
+      "variants": [
+        "Santal Parganas / Dumka",
+        "Odisha / WB"
+      ],
+      "officialHolidayOrder2027": "See docs/research-2027/07-official-holidays-and-astro.md",
+      "verificationTier": "C-partial-community-pending",
+      "researchFile": "docs/research-2027/05-himalayan-northeast.md",
+      "keyConflicts": [
+        "Sohrae mid-Jan (Dumka) vs post-Diwali ~Oct 30 (OD/WB)",
+        "Baha/Erok/Haria/Janthar/Dasae village-decided"
+      ]
+    },
+    {
+      "number": 21,
+      "id": "konkani",
+      "name": "Konkani Calendar 2027",
+      "category": "B-Expansion",
+      "targetRegion": "Goa, Coastal Karnataka",
+      "primaryLanguage": "kok",
+      "scripts": [
+        "Devanagari",
+        "Romi (Latin)"
+      ],
+      "calendarSystem": "dual-amanta-and-catholic-liturgical",
+      "eraName": "Shalivahana Shaka + Liturgical 2027",
+      "era2027": "Saka 1948→1949 + Liturgical AD 2027",
+      "samvatsara2027": "Plavanga (#41)",
+      "newYear2027": "2027-04-07",
+      "newYearLabel": "Gudi Padwa / Yugadi (Hindu); Jan 1 (Civic)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Panaji",
+        "lat": 15.4909,
+        "lon": 73.8278,
+        "elevationM": 7.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Amanta lunar (Hindu) + Gregorian/Computus (Goan Catholic)",
+      "variants": [
+        "Goan Hindu (GSB/Saraswat)",
+        "Goan Catholic"
+      ],
+      "officialHolidayOrder2027": "See docs/research-2027/07-official-holidays-and-astro.md",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/02-deccan-west.md",
+      "keyConflicts": [
+        "Goa Shigmo final parade dates pending",
+        "Consolação parish feast 2027 pending"
+      ],
+      "newYearWeekday2027": "Wed"
+    },
+    {
+      "number": 22,
+      "id": "tibetan-ladakhi",
+      "name": "Tibetan / Ladakhi Calendar 2027",
+      "category": "B-Expansion",
+      "targetRegion": "Ladakh, Sikkim, Arunachal Pradesh",
+      "primaryLanguage": "bo",
+      "scripts": [
+        "Tibetan",
+        "Latin"
+      ],
+      "calendarSystem": "lunisolar-tibetan",
+      "eraName": "Tibetan Rabjung / Royal Year",
+      "era2027": "Year 2154 (Female Fire Sheep / Me Mo Lug)",
+      "samvatsara2027": "Female Fire Sheep",
+      "newYear2027": "2027-02-07",
+      "newYearAlt2027": "2027-03-09",
+      "newYearLabel": "Losar (Phugpa Feb 7; Gyalpo Mar 9; Ladakhi Dec 9 2026 & Dec 28 2027)",
+      "adhikaMonth2027": true,
+      "referenceLocation": {
+        "name": "Leh",
+        "lat": 34.1526,
+        "lon": 77.5771,
+        "elevationM": 3500.0,
+        "altCity": "Gangtok / Dharamshala"
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Phugpa / Tsurphu lunar with doubled/skipped days & leap months",
+      "variants": [
+        "Phugpa (384-day year w/ Leap 2nd Month Mar 9–Apr 6)",
+        "Tsurphu (2027 table unverified)",
+        "Ladakhi Losar (11th mo)",
+        "Nepal/SK Gyalpo Lhosar"
+      ],
+      "officialHolidayOrder2027": "LA 561-LA(GAD); SK 07/Home/2026",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/05-himalayan-northeast.md",
+      "keyConflicts": [
+        "Leap 2nd Month Mar 9–Apr 6 2027",
+        "Tsurphu 2027 table not found online",
+        "Hemis Jul 13 vs Jul 14",
+        "12th mo 29d vs 30d typo flagged"
+      ],
+      "newYearWeekday2027": "Sun"
+    },
+    {
+      "number": 23,
+      "id": "tripuri",
+      "name": "Tripuri / Kokborok Calendar 2027",
+      "category": "B-Expansion",
+      "targetRegion": "Tripura",
+      "primaryLanguage": "trp",
+      "scripts": [
+        "Latin (Kokborok)",
+        "Bengali"
+      ],
+      "calendarSystem": "solar-tring",
+      "eraName": "Tring / Tripurabda (TE = CE − 590)",
+      "era2027": "TE 1436→1437→1438",
+      "samvatsara2027": null,
+      "newYear2027": "2027-04-14",
+      "newYearAlt2027": "2027-12-22",
+      "newYearLabel": "Buisu (Apr 14) / Tring (Dec 22)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Agartala",
+        "lat": 23.8315,
+        "lon": 91.2868,
+        "elevationM": 13.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Solar Baisakh (historical) vs TTAADC Tring (Dec 22)",
+      "variants": [
+        "Historical 1 Baisakh",
+        "TTAADC Tring Dec 22"
+      ],
+      "officialHolidayOrder2027": "See docs/research-2027/07-official-holidays-and-astro.md",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/05-himalayan-northeast.md",
+      "keyConflicts": [
+        "TE rollover Apr 14 (1437) vs Dec 22 (1438)",
+        "Ashokastami true date Apr 14 (reject Mar 16 blog error)"
+      ],
+      "newYearWeekday2027": "Wed"
+    },
+    {
+      "number": 24,
+      "id": "kutchi",
+      "name": "Kutchi Calendar 2027",
+      "category": "C-Community",
+      "targetRegion": "Kutch, Gujarat",
+      "primaryLanguage": "gu",
+      "scripts": [
+        "Gujarati"
+      ],
+      "calendarSystem": "lunisolar-amanta-ashadadi",
+      "eraName": "Vikram Samvat (Ashadadi)",
+      "era2027": "VS 2083→2084 (rolls over Jul 5!)",
+      "samvatsara2027": null,
+      "newYear2027": "2027-07-05",
+      "newYearLabel": "Ashadhi Beej (Ashadh Sud 2)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Bhuj",
+        "lat": 23.242,
+        "lon": 69.6669,
+        "elevationM": 110.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Amanta Ashadadi (starts Ashadh Sud 2, ~4 months before Gujarat Bestu Varas)",
+      "variants": [
+        "Kutchi Ashadadi VS"
+      ],
+      "officialHolidayOrder2027": "GJ GS/34/2026/GAD (Ashadhi Beej noted)",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/02-deccan-west.md",
+      "keyConflicts": [
+        "Rann Utsav 2027-28 & local Sufi fairs pending"
+      ],
+      "newYearWeekday2027": "Mon"
+    },
+    {
+      "number": 25,
+      "id": "kodava",
+      "name": "Kodava Calendar 2027",
+      "category": "C-Community",
+      "targetRegion": "Kodagu (Coorg), Karnataka",
+      "primaryLanguage": "kfa",
+      "scripts": [
+        "Kannada",
+        "Latin"
+      ],
+      "calendarSystem": "solar-seasonal",
+      "eraName": "Kodava solar months",
+      "era2027": "Edmyar..Meenyar 2027",
+      "samvatsara2027": null,
+      "newYear2027": "2027-04-14",
+      "newYearLabel": "Edmyar 1 (Bisu Changrandi)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Madikeri",
+        "lat": 12.4244,
+        "lon": 75.7382,
+        "elevationM": 1170.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Solar sankramana + Kodagu local rules",
+      "variants": [
+        "KA DPAR Kodagu local holidays",
+        "Padi Igguthappa ritual timing"
+      ],
+      "officialHolidayOrder2027": "KA DPAR 12 HHL 2026 (21 Nov 2026)",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/03-south-solar-and-verify.md",
+      "keyConflicts": [
+        "Puthari Dec 13 (KA govt) vs Dec 12 night ritual check (Rohini ends 15:14 Dec 13)"
+      ],
+      "newYearWeekday2027": "Wed"
+    },
+    {
+      "number": 26,
+      "id": "bodo",
+      "name": "Bodo Calendar 2027",
+      "category": "C-Community",
+      "targetRegion": "Assam, Bodoland",
+      "primaryLanguage": "brx",
+      "scripts": [
+        "Devanagari"
+      ],
+      "calendarSystem": "solar-seasonal-bathou",
+      "eraName": "Bodo / Solar cycle (aligns w/ Assamese)",
+      "era2027": "2027 (Baisagu..Push)",
+      "samvatsara2027": null,
+      "newYear2027": "2027-04-14",
+      "newYearAlt2027": "2027-04-15",
+      "newYearLabel": "Bwisagu",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Kokrajhar",
+        "lat": 26.4014,
+        "lon": 90.2667,
+        "elevationM": 38.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Solar-aligned w/ Assamese + Bathou committee dates",
+      "variants": [
+        "Assam / BTC official"
+      ],
+      "officialHolidayOrder2027": "See docs/research-2027/07-official-holidays-and-astro.md",
+      "verificationTier": "C-partial-community-pending",
+      "researchFile": "docs/research-2027/05-himalayan-northeast.md",
+      "keyConflicts": [
+        "Kherai & Garja Puja dates community-decided",
+        "Gwthar Bathou San confirmed 2027-01-26 Tue"
+      ],
+      "newYearWeekday2027": "Wed"
+    },
+    {
+      "number": 27,
+      "id": "khasi",
+      "name": "Khasi Calendar 2027",
+      "category": "C-Community",
+      "targetRegion": "Meghalaya",
+      "primaryLanguage": "kha",
+      "scripts": [
+        "Latin (Khasi)"
+      ],
+      "calendarSystem": "gregorian-plus-8day-market-week",
+      "eraName": "Gregorian + 8-day Khasi Market Week",
+      "era2027": "2027 (Ïewduh..Umni locked 0 mod 8)",
+      "samvatsara2027": null,
+      "newYear2027": "2027-01-01",
+      "newYearLabel": "Civil Jan 1; Seng Kut Snem Nov 23",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Shillong",
+        "lat": 25.5788,
+        "lon": 91.8933,
+        "elevationM": 1525.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "1:1 Gregorian months + exact 8-day market cycle (anchor 2027-07-12 = Shyllong/Muchai)",
+      "variants": [
+        "Shillong / Ïewduh cycle"
+      ],
+      "officialHolidayOrder2027": "Meghalaya GAA.87/2026/18",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/06-meghalaya-parsi-hijri-gaudiya.md",
+      "keyConflicts": [
+        "Shad Suk Mynsiem & Ka Pomblang Nongkrem exact 2027 dates pending Hima announcement"
+      ],
+      "newYearWeekday2027": "Fri"
+    },
+    {
+      "number": 28,
+      "id": "garo",
+      "name": "Garo Calendar 2027",
+      "category": "C-Community",
+      "targetRegion": "Meghalaya",
+      "primaryLanguage": "grt",
+      "scripts": [
+        "Latin (A'chik)"
+      ],
+      "calendarSystem": "seasonal-agricultural-community",
+      "eraName": "Gregorian + A'chik seasonal months",
+      "era2027": "2027 (Roro..Salginchi)",
+      "samvatsara2027": null,
+      "newYear2027": "2027-01-01",
+      "newYearLabel": "Civil Jan 1; Wangala Fri Nov 12",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Tura",
+        "lat": 25.5141,
+        "lon": 90.2032,
+        "elevationM": 349.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Agricultural/Songsarek rites + Christian-majority civil calendar",
+      "variants": [
+        "Meghalaya Gazette",
+        "Songsarek village rites"
+      ],
+      "officialHolidayOrder2027": "Meghalaya GAA.87/2026/18",
+      "verificationTier": "C-partial-community-pending",
+      "researchFile": "docs/research-2027/06-meghalaya-parsi-hijri-gaudiya.md",
+      "keyConflicts": [
+        "Den'bilsia, Agalmaka, A'seiroka, Rongchugala & Wangala sub-days village-announced"
+      ],
+      "newYearWeekday2027": "Fri"
+    },
+    {
+      "number": 29,
+      "id": "jaintia-pnar",
+      "name": "Jaintia / Pnar Calendar 2027",
+      "category": "C-Community",
+      "targetRegion": "Meghalaya",
+      "primaryLanguage": "pbv",
+      "scripts": [
+        "Latin (Pnar)"
+      ],
+      "calendarSystem": "gregorian-plus-8day-market-week",
+      "eraName": "Gregorian + 8-day Pnar Market Week",
+      "era2027": "2027 (Hat..Thymbleiñ locked 0 mod 8)",
+      "samvatsara2027": null,
+      "newYear2027": "2027-01-01",
+      "newYearLabel": "Civil Jan 1; Behdeiñkhlam Mon Jul 12",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Jowai",
+        "lat": 25.448,
+        "lon": 92.2038,
+        "elevationM": 1365.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Traditional Pnar month names + exact 8-day market cycle (anchor 2027-07-12 = Muchai)",
+      "variants": [
+        "Jowai / Iawmusiang cycle"
+      ],
+      "officialHolidayOrder2027": "Meghalaya GAA.87/2026/18",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/06-meghalaya-parsi-hijri-gaudiya.md",
+      "keyConflicts": [
+        "Behdeiñkhlam Days 1–3 & Chad Sukra pending Seiñraij Jowai confirmation"
+      ],
+      "newYearWeekday2027": "Fri"
+    },
+    {
+      "number": 30,
+      "id": "lepcha",
+      "name": "Lepcha Calendar 2027",
+      "category": "C-Community",
+      "targetRegion": "Sikkim, Darjeeling",
+      "primaryLanguage": "lep",
+      "scripts": [
+        "Lepcha (Róng)",
+        "Latin"
+      ],
+      "calendarSystem": "lunisolar-community",
+      "eraName": "Róng calendar (no universal numeric era)",
+      "era2027": "2027 (Namsoong Dec 9 2026 & Dec 28 2027)",
+      "samvatsara2027": null,
+      "newYear2027": "2027-12-28",
+      "newYearAlt2027": "2026-12-09",
+      "newYearLabel": "Namsoong / Nambun",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Kalimpong",
+        "lat": 27.068,
+        "lon": 88.4695,
+        "elevationM": 1247.0,
+        "altCity": "Gangtok"
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Lunar month cycle (Namsoong on 1st day of 11th month)",
+      "variants": [
+        "Sikkim official",
+        "Kalimpong / Bongthing community"
+      ],
+      "officialHolidayOrder2027": "SK 07/Home/2026",
+      "verificationTier": "C-partial-community-pending",
+      "researchFile": "docs/research-2027/05-himalayan-northeast.md",
+      "keyConflicts": [
+        "Native Unicode Róng month spellings unverified",
+        "Ecological/shaman rites village-announced"
+      ],
+      "newYearWeekday2027": "Tue"
+    },
+    {
+      "number": 31,
+      "id": "parsi",
+      "name": "Parsi Calendar 2027",
+      "category": "C-Community",
+      "targetRegion": "Parsi / Zoroastrian communities",
+      "primaryLanguage": "gu",
+      "scripts": [
+        "Gujarati",
+        "English"
+      ],
+      "calendarSystem": "solar-365-no-leap-and-fasli",
+      "eraName": "Yazdegerdi Era (YZ)",
+      "era2027": "YZ 1396→1397",
+      "samvatsara2027": null,
+      "newYear2027": "2027-08-15",
+      "newYearAlt2027": "2027-03-21",
+      "newYearLabel": "Shahenshahi Aug 15 / Kadmi Jul 16 / Fasli Mar 21",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Mumbai",
+        "lat": 19.076,
+        "lon": 72.8777,
+        "elevationM": 14.0
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "12×30 days + 5 Gatha days (no leap year for Shahenshahi/Kadmi; Fasli adds leap day)",
+      "variants": [
+        "Shahenshahi (majority India)",
+        "Kadmi (−1 month)",
+        "Fasli (fixed Mar 21)"
+      ],
+      "officialHolidayOrder2027": "MH Sarvasu-1126 & GJ GS/34/2026/GAD",
+      "verificationTier": "A-algorithmic-exact",
+      "researchFile": "docs/research-2027/06-meghalaya-parsi-hijri-gaudiya.md",
+      "keyConflicts": [
+        "GJ gazette labels Aug 15 'Pateti' (religiously Pateti = Aug 14 Gatha 5)",
+        "Triple collision Aug 15 w/ Independence Day & Milad"
+      ],
+      "newYearWeekday2027": "Sun"
+    },
+    {
+      "number": 32,
+      "id": "gaudiya-vaishnava",
+      "name": "Gaudiya Vaishnava Calendar 2027",
+      "category": "C-Community",
+      "targetRegion": "ISKCON / Gaudiya Vaishnavas across India",
+      "primaryLanguage": "en",
+      "scripts": [
+        "Bengali",
+        "Devanagari",
+        "Latin"
+      ],
+      "calendarSystem": "lunisolar-vaishnava-arunodaya",
+      "eraName": "Gaurabda Era",
+      "era2027": "Gaurabda 540→541",
+      "samvatsara2027": null,
+      "newYear2027": "2027-03-22",
+      "newYearLabel": "Gaura Purnima (Gaurabda 541)",
+      "adhikaMonth2027": false,
+      "referenceLocation": {
+        "name": "Mayapur",
+        "lat": 23.4232,
+        "lon": 88.3886,
+        "elevationM": 12.0,
+        "altCity": "Vrindavan / New Delhi"
+      },
+      "timezone": "Asia/Kolkata",
+      "monthBoundaryRule": "Purnimanta Masa + strict Arunodaya-viddha Ekadasi/fasting rules (location-dependent!)",
+      "variants": [
+        "ISKCON GCal",
+        "Gaudiya Matha"
+      ],
+      "officialHolidayOrder2027": "ISKCON GCal (Mayapur/city-specific)",
+      "verificationTier": "B-cross-checked-research",
+      "researchFile": "docs/research-2027/06-meghalaya-parsi-hijri-gaudiya.md",
+      "keyConflicts": [
+        "+1d Vaishnava Ekadasi shifts: Jan 18→19, Jun 14→15, Jul 29→30, Oct 25→26",
+        "Parsva Sep 11 vs 12 & Papankusha Oct 10 vs 11",
+        "Mayapur exact Parana minutes pending"
+      ],
+      "newYearWeekday2027": "Mon"
+    }
+  ]
+}

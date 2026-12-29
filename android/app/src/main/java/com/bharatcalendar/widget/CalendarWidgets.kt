@@ -228,7 +228,7 @@ object CalendarWidgets {
             setViewVisibility(it, if (it == shown) View.VISIBLE else View.GONE)
         }
         setTextViewText(shown, date.dayOfMonth.toString())
-        setTextViewText(R.id.widget_day_label, strings.cellDayLabel(day))
+        line(R.id.widget_day_label, strings.cellDayLabel(day).ifEmpty { null })
         val star = strings.nakshatraCopy(day)?.takeIf { strings.cellsShowNakshatra }?.let(strings::text)
         val split = star?.let(::withCompoundBreaks)
         val twoLines = roomy && split != null && COMPOUND_BREAK in split && !fits(star) &&

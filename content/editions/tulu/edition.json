@@ -1,0 +1,317 @@
+{
+ "id": "tulu",
+ "ui": "kn",
+ "appName": "ತುಳು ಕ್ಯಾಲೆಂಡರ್ 2027",
+ "appNameEnglish": "Tulu Calendar 2027",
+ "languageName": [
+  "ತುಳು",
+  "Tulu"
+ ],
+ "calendarNameNative": "ತುಳು ಕ್ಯಾಲೆಂಡರ್",
+ "calendarNameEnglish": "Tulu Calendar",
+ "locale": "kn-IN",
+ "city": {
+  "native": "ಮಂಗಳೂರು",
+  "english": "Mangaluru",
+  "lat": 12.9141,
+  "lon": 74.856
+ },
+ "months": {
+  "mode": "list",
+  "starts": [
+   {
+    "date": "2026-12-16",
+    "native": "ಪೆರಾರ್ದೆ",
+    "english": "Peraarde",
+    "index": 9
+   },
+   {
+    "date": "2027-01-15",
+    "native": "ಪುಯಿಂತೆಲ್",
+    "english": "Puyinthel",
+    "index": 10
+   },
+   {
+    "date": "2027-02-13",
+    "native": "ಮಾಯಿ",
+    "english": "Maayi",
+    "index": 11
+   },
+   {
+    "date": "2027-03-15",
+    "native": "ಸುಗ್ಗಿ",
+    "english": "Suggi",
+    "index": 12
+   },
+   {
+    "date": "2027-04-14",
+    "native": "ಪಗ್ಗು",
+    "english": "Paggu",
+    "index": 1
+   },
+   {
+    "date": "2027-05-15",
+    "native": "ಬೇಶ",
+    "english": "Besha",
+    "index": 2
+   },
+   {
+    "date": "2027-06-16",
+    "native": "ಕಾರ್ತೆಲ್",
+    "english": "Kartel",
+    "index": 3
+   },
+   {
+    "date": "2027-07-17",
+    "native": "ಆಟಿ",
+    "english": "Aati",
+    "index": 4
+   },
+   {
+    "date": "2027-08-17",
+    "native": "ಸೋಣ",
+    "english": "Sona",
+    "index": 5
+   },
+   {
+    "date": "2027-09-17",
+    "native": "ನಿರ್ನಾಲ",
+    "english": "Nirnaala",
+    "index": 6
+   },
+   {
+    "date": "2027-10-18",
+    "native": "ಬೊಂತೆಲ್",
+    "english": "Bontel",
+    "index": 7
+   },
+   {
+    "date": "2027-11-17",
+    "native": "ಜಾರ್ದೆ",
+    "english": "Jaarde",
+    "index": 8
+   },
+   {
+    "date": "2027-12-16",
+    "native": "ಪೆರಾರ್ದೆ",
+    "english": "Peraarde",
+    "index": 9
+   }
+  ]
+ },
+ "years": [
+  {
+   "from": "2026-01-01",
+   "number": 1948,
+   "native": "ಪರಾಭವ ಸಂವತ್ಸರ 1948"
+  },
+  {
+   "from": "2027-04-14",
+   "number": 1949,
+   "native": "ಪ್ಲವಂಗ ಸಂವತ್ಸರ 1949"
+  }
+ ],
+ "dayNumber": "sequential",
+ "panchang": true,
+ "cellNakshatra": true,
+ "cycleLine": null,
+ "tithiNames": [
+  [
+   "ಪಾಡ್ಯ",
+   "Prathama"
+  ],
+  [
+   "ಬಿದಿಗೆ",
+   "Dwitiya"
+  ],
+  [
+   "ತದಿಗೆ",
+   "Tritiya"
+  ],
+  [
+   "ಚೌತಿ",
+   "Chaturthi"
+  ],
+  [
+   "ಪಂಚಮಿ",
+   "Panchami"
+  ],
+  [
+   "ಷಷ್ಠಿ",
+   "Shashthi"
+  ],
+  [
+   "ಸಪ್ತಮಿ",
+   "Saptami"
+  ],
+  [
+   "ಅಷ್ಟಮಿ",
+   "Ashtami"
+  ],
+  [
+   "ನವಮಿ",
+   "Navami"
+  ],
+  [
+   "ದಶಮಿ",
+   "Dashami"
+  ],
+  [
+   "ಏಕಾದಶಿ",
+   "Ekadashi"
+  ],
+  [
+   "ದ್ವಾದಶಿ",
+   "Dwadashi"
+  ],
+  [
+   "ತ್ರಯೋದಶಿ",
+   "Trayodashi"
+  ],
+  [
+   "ಚತುರ್ದಶಿ",
+   "Chaturdashi"
+  ],
+  [
+   "ಹುಣ್ಣಿಮೆ",
+   "Purnima"
+  ],
+  [
+   "ಅಮಾವಾಸ್ಯೆ",
+   "Amavasya"
+  ]
+ ],
+ "pakshaNames": [
+  [
+   "ಶುಕ್ಲ ಪಕ್ಷ",
+   "Shukla"
+  ],
+  [
+   "ಕೃಷ್ಣ ಪಕ್ಷ",
+   "Krishna"
+  ]
+ ],
+ "pakshaMarks": [
+  [
+   "ಶು",
+   "Sud"
+  ],
+  [
+   "ಕೃ",
+   "Vad"
+  ]
+ ],
+ "nakshatraNames": [
+  [
+   "ಅಶ್ವಿನಿ",
+   "Ashwini"
+  ],
+  [
+   "ಭರಣಿ",
+   "Bharani"
+  ],
+  [
+   "ಕೃತ್ತಿಕಾ",
+   "Krittika"
+  ],
+  [
+   "ರೋಹಿಣಿ",
+   "Rohini"
+  ],
+  [
+   "ಮೃಗಶಿರ",
+   "Mrigashira"
+  ],
+  [
+   "ಆರ್ದ್ರಾ",
+   "Ardra"
+  ],
+  [
+   "ಪುನರ್ವಸು",
+   "Punarvasu"
+  ],
+  [
+   "ಪುಷ್ಯ",
+   "Pushya"
+  ],
+  [
+   "ಆಶ್ಲೇಷ",
+   "Ashlesha"
+  ],
+  [
+   "ಮಘ",
+   "Magha"
+  ],
+  [
+   "ಪುಬ್ಬ",
+   "Purva-Phalguni"
+  ],
+  [
+   "ಉತ್ತರ",
+   "Uttara-Phalguni"
+  ],
+  [
+   "ಹಸ್ತ",
+   "Hasta"
+  ],
+  [
+   "ಚಿತ್ತಾ",
+   "Chitra"
+  ],
+  [
+   "ಸ್ವಾತಿ",
+   "Swati"
+  ],
+  [
+   "ವಿಶಾಖ",
+   "Vishakha"
+  ],
+  [
+   "ಅನುರಾಧ",
+   "Anuradha"
+  ],
+  [
+   "ಜ್ಯೇಷ್ಠ",
+   "Jyeshtha"
+  ],
+  [
+   "ಮೂಲ",
+   "Mula"
+  ],
+  [
+   "ಪೂರ್ವಾಷಾಢ",
+   "Purva-Ashadha"
+  ],
+  [
+   "ಉತ್ತರಾಷಾಢ",
+   "Uttara-Ashadha"
+  ],
+  [
+   "ಶ್ರವಣ",
+   "Shravana"
+  ],
+  [
+   "ಧನಿಷ್ಠ",
+   "Dhanishta"
+  ],
+  [
+   "ಶತಭಿಷ",
+   "Shatabhisha"
+  ],
+  [
+   "ಪೂರ್ವಾಭಾದ್ರ",
+   "Purva-Bhadrapada"
+  ],
+  [
+   "ಉತ್ತರಾಭಾದ್ರ",
+   "Uttara-Bhadrapada"
+  ],
+  [
+   "ರೇವತಿ",
+   "Revati"
+  ]
+ ],
+ "weekdayTiny": null,
+ "digits": null,
+ "birthday": "star"
+}

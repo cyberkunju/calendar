@@ -1,5 +1,6 @@
 package com.bharatcalendar.ui.components
 
+import com.bharatcalendar.ui.copy.BirthdayMode
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -188,7 +189,9 @@ fun EventEditor(
                         }
                     }
                     if (existing == null) {
-                        TextLink(strings.text(strings.copy.moonBirthday), onAddBirthday)
+                        if (strings.copy.birthday != BirthdayMode.NONE) {
+                    TextLink(strings.text(strings.copy.moonBirthday), onAddBirthday)
+                }
                     }
                 }
             }

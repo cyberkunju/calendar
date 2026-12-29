@@ -1,0 +1,274 @@
+[
+ {
+  "date": "2027-01-01",
+  "native": "ಹೊಸ ವರ್ಷ",
+  "english": "New Year's Day",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-15",
+  "native": "ಮಕರ ಸಂಕ್ರಾಂತಿ",
+  "english": "Makara Sankranti",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-01-26",
+  "native": "ಗಣರಾಜ್ಯೋತ್ಸವ",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-03-06",
+  "native": "ಮಹಾ ಶಿವರಾತ್ರಿ",
+  "english": "Maha Shivaratri",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-03-10",
+  "native": "ರಂಜಾನ್",
+  "english": "Ramzan (Id-ul-Fitr)",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-03-26",
+  "native": "ಗುಡ್ ಫ್ರೈಡೇ",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-07",
+  "native": "ಯುಗಾದಿ",
+  "english": "Ugadi",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-04-14",
+  "native": "ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿ",
+  "english": "Ambedkar Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-14",
+  "native": "ಬಿಸು ಚಂಗ್ರಾಂದಿ",
+  "english": "Bisu Changrandi (Kodava New Year)",
+  "category": "cultural",
+  "holiday": false,
+  "major": true,
+  "altDate": "2027-04-15",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-04-18",
+  "native": "ಮಹಾವೀರ ಜಯಂತಿ",
+  "english": "Mahavir Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-01",
+  "native": "ಕಾರ್ಮಿಕರ ದಿನ",
+  "english": "May Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-09",
+  "native": "ಬಸವ ಜಯಂತಿ",
+  "english": "Basava Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-17",
+  "native": "ಬಕ್ರೀದ್",
+  "english": "Bakrid",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-06-16",
+  "native": "ಮೊಹರಂ",
+  "english": "Muharram",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-03",
+  "native": "ಕಕ್ಕಡ ಪದಿನೆಟ್ಟ್",
+  "english": "Kakkada Padinett",
+  "category": "cultural",
+  "holiday": false,
+  "major": true,
+  "descNative": "ಮದ್ದು ಸೊಪ್ಪಿನ ಪಾಯಸ ಮಾಡುವ ದಿನ.",
+  "descEnglish": "Payasa with the medicinal maddu leaf is made."
+ },
+ {
+  "date": "2027-08-15",
+  "native": "ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-15",
+  "native": "ಈದ್ ಮಿಲಾದ್",
+  "english": "Eid Milad",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-09-03",
+  "native": "ಕೈಲ್ ಪೊಳ್ದ್",
+  "english": "Kailpodh",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-09-04",
+  "native": "ಗಣೇಶ ಚತುರ್ಥಿ",
+  "english": "Ganesh Chaturthi",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-09-29",
+  "native": "ಮಹಾಲಯ ಅಮಾವಾಸ್ಯೆ",
+  "english": "Mahalaya Amavasya",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "altDate": "2027-09-30",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-02",
+  "native": "ಗಾಂಧಿ ಜಯಂತಿ",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-09",
+  "native": "ಮಹಾನವಮಿ / ಆಯುಧ ಪೂಜೆ",
+  "english": "Mahanavami / Ayudha Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-10",
+  "native": "ವಿಜಯದಶಮಿ",
+  "english": "Vijayadashami",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-10-09",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-15",
+  "native": "ವಾಲ್ಮೀಕಿ ಜಯಂತಿ",
+  "english": "Valmiki Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-18",
+  "native": "ಕಾವೇರಿ ತುಲಾ ಸಂಕ್ರಮಣ",
+  "english": "Kaveri Tula Sankramana",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-28",
+  "native": "ನರಕ ಚತುರ್ದಶಿ",
+  "english": "Naraka Chaturdashi",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-29",
+  "native": "ದೀಪಾವಳಿ",
+  "english": "Deepavali",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-10-30",
+  "native": "ಬಲಿಪಾಡ್ಯಮಿ",
+  "english": "Balipadyami",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-11-01",
+  "native": "ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ",
+  "english": "Kannada Rajyotsava",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-11-16",
+  "native": "ಕನಕದಾಸ ಜಯಂತಿ",
+  "english": "Kanakadasa Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-13",
+  "native": "ಪುತ್ತರಿ",
+  "english": "Puthari (Huttari)",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-12-12",
+  "status": "review-needed",
+  "descNative": "ಕೊಯ್ಲಿನ ರಾತ್ರಿ ಮತ್ತು ಸಮಯವನ್ನು ಪಾಡಿ ಇಗ್ಗುತ್ತಪ್ಪ ದೇವಸ್ಥಾನ ನಂತರ ಪ್ರಕಟಿಸುತ್ತದೆ.",
+  "descEnglish": "The Padi Igguthappa temple announces the harvest night and time later."
+ },
+ {
+  "date": "2027-12-25",
+  "native": "ಕ್ರಿಸ್‌ಮಸ್",
+  "english": "Christmas",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ }
+]

@@ -1,0 +1,311 @@
+[
+ {
+  "date": "2027-01-01",
+  "native": "New Year's Day",
+  "english": "New Year's Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-01-26",
+  "native": "Republic Day",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-03-10",
+  "native": "Id-ul-Fitr",
+  "english": "Id-ul-Fitr",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-23",
+  "native": "Holi",
+  "english": "Holi",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-26",
+  "native": "Good Friday",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-03-28",
+  "native": "Easter Sunday",
+  "english": "Easter Sunday",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-04-14",
+  "native": "Ambedkar Jayanti",
+  "english": "Ambedkar Jayanti",
+  "category": "national",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-04-15",
+  "native": "Assamese Bihu",
+  "english": "Assamese Bihu",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-01",
+  "native": "May Day",
+  "english": "May Day",
+  "category": "national",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-17",
+  "native": "Id-ul-Zuha",
+  "english": "Id-ul-Zuha",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-20",
+  "native": "Buddha Purnima",
+  "english": "Buddha Purnima",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-06-16",
+  "native": "Muharram",
+  "english": "Muharram",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-06-22",
+  "native": "Rev. Thomas Jones Day",
+  "english": "Rev. Thomas Jones Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-07-09",
+  "native": "Behdeiñkhlam: Ka Sngi Pynsiñ",
+  "english": "Behdeinkhlam Day 1 (Pynsin)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed",
+  "descNative": "Worked out from the 4-day order; Seiñraij Jowai confirms the dates.",
+  "descEnglish": "Worked out from the 4-day order; Seiñraij Jowai confirms the dates."
+ },
+ {
+  "date": "2027-07-10",
+  "native": "Behdeiñkhlam: Ka Sngi Mulong",
+  "english": "Behdeinkhlam Day 2 (Mulong)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed",
+  "descNative": "Worked out from the 4-day order; Seiñraij Jowai confirms the dates.",
+  "descEnglish": "Worked out from the 4-day order; Seiñraij Jowai confirms the dates."
+ },
+ {
+  "date": "2027-07-11",
+  "native": "Behdeiñkhlam: Ka Sngi Musiang",
+  "english": "Behdeinkhlam Day 3 (Musiang)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed",
+  "descNative": "Worked out from the 4-day order; Seiñraij Jowai confirms the dates.",
+  "descEnglish": "Worked out from the 4-day order; Seiñraij Jowai confirms the dates."
+ },
+ {
+  "date": "2027-07-12",
+  "native": "Behdeiñkhlam: Ka Sngi Muchai",
+  "english": "Behdeinkhlam Day 4 (Muchai)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-07-17",
+  "native": "U Tirot Sing Day",
+  "english": "U Tirot Sing Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-15",
+  "native": "Independence Day",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-15",
+  "native": "Id-e-Milad",
+  "english": "Id-e-Milad",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-08-14",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-25",
+  "native": "Janmashtami",
+  "english": "Janmashtami",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-09-04",
+  "native": "Ganesh Chaturthi",
+  "english": "Ganesh Chaturthi",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-09-12",
+  "native": "Tithi of Sankar Dev",
+  "english": "Tithi of Sankar Dev",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-10-02",
+  "native": "Gandhi Jayanti",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-09",
+  "native": "Dussehra",
+  "english": "Dussehra",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-29",
+  "native": "Diwali",
+  "english": "Diwali",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-11-02",
+  "native": "All Souls' Day",
+  "english": "All Souls' Day",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-11-12",
+  "native": "Wangala Festival",
+  "english": "Wangala Festival",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-11-14",
+  "native": "Guru Nanak Jayanti",
+  "english": "Guru Nanak Jayanti",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-11-24",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-11-23",
+  "native": "Seng Kut Snem",
+  "english": "Seng Kut Snem",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-12-12",
+  "native": "Pa-Togan Nengminja Sangma Day",
+  "english": "Pa-Togan Nengminja Sangma Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-18",
+  "native": "U SoSo Tham Day",
+  "english": "U SoSo Tham Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-24",
+  "native": "Christmas Eve",
+  "english": "Christmas Eve",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-25",
+  "native": "Christmas Day",
+  "english": "Christmas Day",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-12-26",
+  "native": "Christmas Holiday (26 December)",
+  "english": "Christmas Holiday (26 December)",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-27",
+  "native": "Christmas Holiday (27 December)",
+  "english": "Christmas Holiday (27 December)",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-30",
+  "native": "U Kiang Nangbah Day",
+  "english": "U Kiang Nangbah Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ }
+]

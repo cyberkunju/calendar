@@ -1,0 +1,462 @@
+[
+ {
+  "date": "2027-01-15",
+  "native": "माघे सङ्क्रान्ति",
+  "english": "Maghe Sankranti",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-01-26",
+  "native": "गणतन्त्र दिवस",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-02-07",
+  "native": "सोनाम ल्होछार",
+  "english": "Sonam Lhosar",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-02-11",
+  "native": "वसन्त पञ्चमी (सरस्वती पूजा)",
+  "english": "Basant Panchami (Saraswati Puja)",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-02-20",
+  "native": "बुम्छु",
+  "english": "Bhumchu",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-06",
+  "native": "महाशिवरात्रि",
+  "english": "Maha Shivaratri",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-03-09",
+  "native": "ग्याल्पो ल्होसार",
+  "english": "Gyalpo Lhosar",
+  "category": "cultural",
+  "holiday": false,
+  "major": false,
+  "note": "Sherpa new year. Tibetan Phugpa Losar is 7 February."
+ },
+ {
+  "date": "2027-03-10",
+  "native": "इद",
+  "english": "Eid-ul-Fitr",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-21",
+  "native": "फागु पूर्णिमा",
+  "english": "Fagu Purnima (Holi)",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "altDate": "2027-03-22",
+  "status": "review-needed",
+  "note": "Hills 21 March, Terai 22 March."
+ },
+ {
+  "date": "2027-03-22",
+  "native": "होली",
+  "english": "Holi",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-26",
+  "native": "गुड फ्राइडे",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-04-06",
+  "native": "घोडेजात्रा",
+  "english": "Ghode Jatra",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-04-14",
+  "native": "नयाँ वर्ष २०८४",
+  "english": "Nepali New Year 2084",
+  "category": "cultural",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-04-15",
+  "native": "रामनवमी",
+  "english": "Ram Navami",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-05-16",
+  "native": "सिक्किम राज्य दिवस",
+  "english": "Sikkim State Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-17",
+  "native": "बकर इद",
+  "english": "Bakrid (Eid-ul-Zuha)",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-20",
+  "native": "Shyadar Pidar",
+  "english": "Shyadar Pidar",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-06-18",
+  "native": "सागा दावा",
+  "english": "Saga Dawa",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-07-13",
+  "native": "भानु जयन्ती",
+  "english": "Bhanu Jayanti",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-07-18",
+  "native": "गुरु पूर्णिमा",
+  "english": "Guru Purnima",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-06",
+  "native": "डुक्पा छेशी",
+  "english": "Drukpa Tshe-zi",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-08-08",
+  "native": "तेन्दोङ ल्हो रुम फात",
+  "english": "Tendong Lho Rum Faat",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-11",
+  "native": "गुरु रिम्पोछे जयन्ती",
+  "english": "Guru Rimpoche Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-08-15",
+  "native": "स्वतन्त्रता दिवस",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-08-17",
+  "native": "जनै पूर्णिमा (रक्षा बन्धन)",
+  "english": "Janai Purnima (Raksha Bandhan)",
+  "category": "religious",
+  "holiday": false,
+  "major": true
+ },
+ {
+  "date": "2027-08-18",
+  "native": "गाईजात्रा",
+  "english": "Gai Jatra",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-08-20",
+  "native": "नेपाली भाषा मान्यता दिवस",
+  "english": "Nepali Language Recognition Day",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-08-25",
+  "native": "श्रीकृष्ण जन्माष्टमी",
+  "english": "Krishna Janmashtami",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-09-03",
+  "native": "हरितालिका तीज",
+  "english": "Haritalika Teej",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-09-14",
+  "native": "इन्द्रजात्रा",
+  "english": "Indra Jatra",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-09-15",
+  "native": "पाङ ल्हाब्सोल",
+  "english": "Pang Lhabsol",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-09-30",
+  "native": "घटस्थापना",
+  "english": "Ghatasthapana (Dashain begins)",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-02",
+  "native": "गान्धी जयन्ती",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-05",
+  "native": "नरबहादुर भण्डारी जयन्ती",
+  "english": "Nar Bahadur Bhandari Jayanti",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-06",
+  "native": "फूलपाती",
+  "english": "Fulpati",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-07",
+  "native": "महाअष्टमी",
+  "english": "Maha Ashtami",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-08",
+  "native": "महानवमी",
+  "english": "Maha Navami",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-09",
+  "native": "विजया दशमी (दशैँ टीका)",
+  "english": "Vijaya Dashami (Dashain Tika)",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-10",
+  "native": "दशैँ बिदा",
+  "english": "Dashain Holiday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-11",
+  "native": "दशैँ बिदा",
+  "english": "Dashain Holiday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-12",
+  "native": "दशैँ बिदा",
+  "english": "Dashain Holiday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-14",
+  "native": "कोजाग्रत पूर्णिमा",
+  "english": "Kojagrat Purnima",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-27",
+  "native": "काग तिहार",
+  "english": "Kaag Tihar",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-28",
+  "native": "कुकुर तिहार",
+  "english": "Kukur Tihar",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-29",
+  "native": "गाई तिहार र लक्ष्मी पूजा",
+  "english": "Gai Tihar and Laxmi Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-30",
+  "native": "गोवर्धन पूजा र म्ह पूजा",
+  "english": "Govardhan Puja and Mha Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-31",
+  "native": "भाइटीका",
+  "english": "Bhai Tika",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-11-04",
+  "native": "छठ पर्व",
+  "english": "Chhath Puja",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-11-20",
+  "native": "ल्हाबाब दुइछेन",
+  "english": "Lhabab Duchen",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-13",
+  "native": "योमरी पुन्ही",
+  "english": "Yomari Punhi",
+  "category": "cultural",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-12-25",
+  "native": "क्रिसमस",
+  "english": "Christmas Day",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-12-28",
+  "native": "लोसुङ / नाम्सुङ",
+  "english": "Losoong / Namsoong",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-12-29",
+  "native": "लोसुङ बिदा",
+  "english": "Losoong Holiday",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-30",
+  "native": "तमु ल्होसार",
+  "english": "Tamu Lhosar",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-12-31",
+  "status": "review-needed",
+  "note": "Sikkim 30 December; Nepal 31 December (15 Poush)."
+ },
+ {
+  "date": "2027-12-31",
+  "native": "लोसुङ बिदा",
+  "english": "Losoong Holiday",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ }
+]

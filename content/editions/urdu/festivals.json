@@ -1,0 +1,397 @@
+[
+ {
+  "date": "2027-01-01",
+  "native": "نیا عیسوی سال",
+  "english": "New Year's Day",
+  "category": "cultural",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-01-05",
+  "native": "شبِ معراج",
+  "english": "Shab-e-Meraj",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "altDate": "2027-01-06",
+  "status": "review-needed",
+  "descNative": "رات پچھلی شام مغرب سے شروع ہوتی ہے۔ چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "The night begins at sunset the evening before. Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-01-23",
+  "native": "شبِ برات",
+  "english": "Shab-e-Barat",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "altDate": "2027-01-24",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-01-26",
+  "native": "یومِ جمہوریہ",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-02-08",
+  "native": "رمضان کا پہلا روزہ",
+  "english": "First Roza (Ramadan begins)",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "altDate": "2027-02-09",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-02-26",
+  "native": "19 رمضان: یومِ ضربتِ حضرت علیؓ",
+  "english": "19 Ramadan: Injury of Imam Ali (Shia)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-02-27",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-02-28",
+  "native": "یومِ شہادتِ حضرت علیؓ",
+  "english": "Martyrdom of Imam Ali (21 Ramadan)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-03-01",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-03-02",
+  "native": "23 رمضان: شبِ قدر (شیعہ)",
+  "english": "23 Ramadan: Laylat al-Qadr (Shia)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-03-03",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-03-05",
+  "native": "جمعۃ الوداع",
+  "english": "Jumu'at-ul-Wida",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-03-06",
+  "native": "شبِ قدر",
+  "english": "Shab-e-Qadr (27 Ramadan)",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-03-10",
+  "native": "عید الفطر",
+  "english": "Eid-ul-Fitr",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-03-09",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-03-23",
+  "native": "ہولی",
+  "english": "Holi",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-26",
+  "native": "گڈ فرائیڈے",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-15",
+  "native": "رام نومی",
+  "english": "Ram Navami",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-04-19",
+  "native": "مہاویر جینتی",
+  "english": "Mahavir Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-16",
+  "native": "یومِ عرفہ",
+  "english": "Day of Arafah",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-05-15",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-05-17",
+  "native": "عید الاضحیٰ",
+  "english": "Eid-ul-Adha (Bakrid)",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-05-16",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-05-20",
+  "native": "بدھ پورنیما",
+  "english": "Buddha Purnima",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-25",
+  "native": "عیدِ غدیر",
+  "english": "Eid-e-Ghadeer",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-05-24",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-06-07",
+  "native": "اسلامی نیا سال 1449 ہجری",
+  "english": "Islamic New Year 1449",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "altDate": "2027-06-06",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-06-16",
+  "native": "یومِ عاشورہ",
+  "english": "Muharram (Ashura)",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-06-15",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-07-25",
+  "native": "چہلم",
+  "english": "Chehlum (Arbaeen)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-07-24",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-08-15",
+  "native": "عید میلاد النبی ﷺ",
+  "english": "Milad-un-Nabi",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-08-14",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-08-15",
+  "native": "یومِ آزادی",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-20",
+  "native": "17 ربیع الاول: ولادتِ رسول ﷺ (شیعہ)",
+  "english": "17 Rabi al-Awwal: Birth of the Prophet (Shia)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-08-19",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-08-25",
+  "native": "جنم اشٹمی",
+  "english": "Janmashtami",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-09-13",
+  "native": "گیارہویں شریف",
+  "english": "Gyarhvi Sharif",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-09-12",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-09-20",
+  "native": "عرسِ حضرت نظام الدین اولیاءؒ",
+  "english": "Urs of Nizamuddin Auliya",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed",
+  "descNative": "پکی تاریخ درگاہ کی طرف سے بتائی جاتی ہے۔ چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "The dargah announces the exact date. Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-10-02",
+  "native": "گاندھی جینتی",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-09",
+  "native": "دسہرہ",
+  "english": "Dussehra",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-29",
+  "native": "دیوالی",
+  "english": "Diwali",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-11-14",
+  "native": "گرو نانک جینتی",
+  "english": "Guru Nanak Jayanti",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-11-30",
+  "native": "عرسِ اجمیر شریف کا آغاز",
+  "english": "Ajmer Sharif Urs begins",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-12-05",
+  "native": "چھٹی شریف (خواجہ غریب نوازؒ)",
+  "english": "Chhati Sharif, Ajmer Urs",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "altDate": "2027-12-06",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-12-08",
+  "native": "بڑا قل (اجمیر شریف)",
+  "english": "Bada Qul, Ajmer Urs",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-12-12",
+  "native": "ولادتِ حضرت علیؓ",
+  "english": "Birthday of Hazrat Ali (13 Rajab)",
+  "category": "religious",
+  "holiday": false,
+  "major": false,
+  "altDate": "2027-12-11",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ },
+ {
+  "date": "2027-12-25",
+  "native": "کرسمس",
+  "english": "Christmas",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-26",
+  "native": "شبِ معراج",
+  "english": "Shab-e-Meraj",
+  "category": "religious",
+  "holiday": false,
+  "major": true,
+  "altDate": "2027-12-25",
+  "status": "review-needed",
+  "descNative": "چاند کی رویت کے مطابق تاریخ ایک دن آگے پیچھے ہو سکتی ہے۔",
+  "descEnglish": "Subject to moon sighting (±1 day)."
+ }
+]

@@ -1,0 +1,198 @@
+[
+ {
+  "date": "2027-01-11",
+  "native": "Sohrae begins (Santal Parganas)",
+  "english": "Sohrae begins (Santal Parganas)",
+  "category": "cultural",
+  "holiday": false,
+  "major": false,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-01-12",
+  "native": "Sohrae (Santal Parganas)",
+  "english": "Sohrae (Santal Parganas)",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-10-30",
+  "status": "review-needed",
+  "note": "Santal Parganas: mid-January. Odisha, West Bengal and other areas: after Diwali."
+ },
+ {
+  "date": "2027-01-13",
+  "native": "Sohrae Holiday",
+  "english": "Sohrae Holiday",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-01-14",
+  "native": "Sakrat (Makar Sankranti)",
+  "english": "Sakrat (Makar Sankranti)",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-01-15",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-01-26",
+  "native": "Republic Day",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-10",
+  "native": "Eid-ul-Fitr",
+  "english": "Eid-ul-Fitr",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-22",
+  "native": "Holi",
+  "english": "Holi",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-23",
+  "native": "Holi (second day)",
+  "english": "Holi (second day)",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-03-26",
+  "native": "Good Friday",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ },
+ {
+  "date": "2027-04-09",
+  "native": "Sarhul",
+  "english": "Sarhul",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-04-10",
+  "native": "Sarhul Holiday",
+  "english": "Sarhul Holiday",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-17",
+  "native": "Bakrid (Eid-ul-Zuha)",
+  "english": "Bakrid (Eid-ul-Zuha)",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-05-20",
+  "native": "Pandit Raghunath Murmu Jayanti",
+  "english": "Pandit Raghunath Murmu Jayanti",
+  "category": "cultural",
+  "holiday": false,
+  "major": true,
+  "descEnglish": "Creator of the Ol Chiki script."
+ },
+ {
+  "date": "2027-06-30",
+  "native": "Hul Diwas",
+  "english": "Hul Diwas",
+  "category": "cultural",
+  "holiday": false,
+  "major": true,
+  "descEnglish": "Remembers the 1855 Santal Rebellion led by Sidhu and Kanhu Murmu."
+ },
+ {
+  "date": "2027-08-15",
+  "native": "Independence Day",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-09-11",
+  "native": "Karam",
+  "english": "Karam",
+  "category": "cultural",
+  "holiday": true,
+  "major": true,
+  "note": "Village Karam dates may differ."
+ },
+ {
+  "date": "2027-10-02",
+  "native": "Gandhi Jayanti",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-29",
+  "native": "Diwali",
+  "english": "Diwali",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-10-30",
+  "native": "Sohrae (Odisha and West Bengal)",
+  "english": "Sohrae (Odisha and West Bengal)",
+  "category": "cultural",
+  "holiday": false,
+  "major": true,
+  "altDate": "2027-01-12",
+  "status": "review-needed",
+  "note": "Santal Parganas celebrates Sohrae in mid-January."
+ },
+ {
+  "date": "2027-11-04",
+  "native": "Chhath Puja",
+  "english": "Chhath Puja",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-11-05",
+  "native": "Chhath Puja (second day)",
+  "english": "Chhath Puja (second day)",
+  "category": "religious",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-11-15",
+  "native": "Birsa Munda Jayanti (Jharkhand Foundation Day)",
+  "english": "Birsa Munda Jayanti (Jharkhand Foundation Day)",
+  "category": "cultural",
+  "holiday": true,
+  "major": false
+ },
+ {
+  "date": "2027-12-25",
+  "native": "Christmas Day",
+  "english": "Christmas Day",
+  "category": "religious",
+  "holiday": false,
+  "major": false
+ }
+]

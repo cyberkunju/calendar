@@ -1,5 +1,8 @@
 package com.bharatcalendar.ui
 
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import com.bharatcalendar.model.AppLanguageMode
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -95,7 +98,13 @@ fun IndiaCalendarApp(
         themeMode = settings.themeMode,
         textSize = settings.textSize
     ) {
-        CompositionLocalProvider(LocalAppStrings provides strings) {
+        // Urdu and Sindhi read right to left, whatever the phone language is.
+        val direction = if (copy.rightToLeft && settings.languageMode != AppLanguageMode.ENGLISH) {
+            LayoutDirection.Rtl
+        } else {
+            LocalLayoutDirection.current
+        }
+        CompositionLocalProvider(LocalAppStrings provides strings, LocalLayoutDirection provides direction) {
             val navController = rememberNavController()
             // "epochDay|eventId" of the event being written; kept across rotation.
             var editing by rememberSaveable { mutableStateOf<String?>(null) }

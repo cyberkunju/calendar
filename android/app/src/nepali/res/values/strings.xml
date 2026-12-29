@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">नेपाली पात्रो 2027</string>
+    <string name="widget_today_name">आज</string>
+    <string name="widget_today_description">आजको मिति र विशेष दिन</string>
+    <string name="widget_month_name">महिनाको पात्रो</string>
+    <string name="widget_month_description">यो महिनाको पात्रो</string>
+</resources>

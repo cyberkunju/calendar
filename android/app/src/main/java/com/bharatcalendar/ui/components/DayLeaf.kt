@@ -124,22 +124,24 @@ fun DayLeaf(
         }
 
         HorizontalDivider(color = accents.ruleStrong, thickness = 1.dp)
-        PrintValueRow(strings.copy.sunrise, AppStrings.sunTime(day.sunrise))
-        PrintValueRow(strings.copy.sunset, AppStrings.sunTime(day.sunset))
+        PrintValueRow(strings.copy.sunrise, strings.inOrder(AppStrings.sunTime(day.sunrise)))
+        PrintValueRow(strings.copy.sunset, strings.inOrder(AppStrings.sunTime(day.sunset)))
 
-        Spacer(Modifier.height(16.dp))
-        PrintSectionTitle(strings.copy.panchang)
-        HorizontalDivider(color = accents.ruleStrong, thickness = 1.dp)
-        PrintValueRow(strings.copy.tithi, panchang?.tithi?.let(strings::text))
-        PrintValueRow(strings.copy.paksha, panchang?.paksha?.let(strings::text))
-        PrintValueRow(strings.copy.nakshatra, panchang?.nakshatra?.let(strings::text))
-        PrintValueRow(strings.copy.rahukalam, strings.timeRange(day.rahukalamStart, day.rahukalamEnd))
-        PrintValueRow(strings.copy.gulikakalam, strings.timeRange(day.gulikakalamStart, day.gulikakalamEnd))
-        PrintValueRow(strings.copy.yamagandam, strings.timeRange(day.yamagandamStart, day.yamagandamEnd))
+        if (panchang?.isEmpty == false) {
+            Spacer(Modifier.height(16.dp))
+            PrintSectionTitle(strings.copy.panchang)
+            HorizontalDivider(color = accents.ruleStrong, thickness = 1.dp)
+            PrintValueRow(strings.copy.tithi, panchang?.tithi?.let(strings::text))
+            PrintValueRow(strings.copy.paksha, panchang?.paksha?.let(strings::text))
+            PrintValueRow(strings.copy.nakshatra, panchang?.nakshatra?.let(strings::text))
+            PrintValueRow(strings.copy.rahukalam, strings.timeRange(day.rahukalamStart, day.rahukalamEnd))
+            PrintValueRow(strings.copy.gulikakalam, strings.timeRange(day.gulikakalamStart, day.gulikakalamEnd))
+            PrintValueRow(strings.copy.yamagandam, strings.timeRange(day.yamagandamStart, day.yamagandamEnd))
+        }
 
         Spacer(Modifier.height(12.dp))
         listOfNotNull(
-            strings.text(strings.copy.atSunrise),
+            strings.text(strings.copy.atSunrise).takeIf { day.tithiIndex != null },
             location?.let { strings.format(strings.copy.sunriseSunsetReference, it) }
         ).forEach {
             Text(

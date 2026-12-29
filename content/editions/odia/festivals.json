@@ -1,0 +1,459 @@
+[
+ {
+  "date": "2027-01-12",
+  "native": "ବରଗଡ଼ ଧନୁଯାତ୍ରା",
+  "english": "Bargarh Dhanu Yatra",
+  "category": "cultural",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-01-14",
+  "native": "ମକର ସଂକ୍ରାନ୍ତି ଛୁଟି",
+  "english": "Makar Sankranti (government holiday)",
+  "category": "religious",
+  "holiday": true,
+  "altDate": "2027-01-15",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-01-15",
+  "native": "ମକର ସଂକ୍ରାନ୍ତି",
+  "english": "Makar Sankranti",
+  "category": "religious",
+  "major": true,
+  "altDate": "2027-01-14",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-01-26",
+  "native": "ସାଧାରଣତନ୍ତ୍ର ଦିବସ",
+  "english": "Republic Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-02-11",
+  "native": "ସରସ୍ୱତୀ ପୂଜା",
+  "english": "Saraswati Puja (Basant Panchami)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-03-06",
+  "native": "ମହାଶିବରାତ୍ରି (ଜାଗର)",
+  "english": "Maha Shivaratri (Jagara)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-03-10",
+  "native": "ଇଦ୍-ଉଲ୍-ଫିତର",
+  "english": "Eid-ul-Fitr",
+  "category": "religious",
+  "holiday": true,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-03-22",
+  "native": "ଦୋଳ ପୂର୍ଣ୍ଣିମା",
+  "english": "Dola Purnima",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-03-23",
+  "native": "ହୋଲି",
+  "english": "Holi",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-03-26",
+  "native": "ଗୁଡ୍ ଫ୍ରାଇଡେ",
+  "english": "Good Friday",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-04-01",
+  "native": "ଉତ୍କଳ ଦିବସ",
+  "english": "Utkal Divas (Odisha Day)",
+  "category": "cultural",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-04-14",
+  "native": "ପଣା ସଂକ୍ରାନ୍ତି (ମହାବିଷୁବ)",
+  "english": "Pana Sankranti (Odia New Year)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-04-14",
+  "native": "ଆମ୍ବେଦକର ଜୟନ୍ତୀ",
+  "english": "Ambedkar Jayanti",
+  "category": "national",
+  "holiday": true
+ },
+ {
+  "date": "2027-04-15",
+  "native": "ରାମ ନବମୀ",
+  "english": "Ram Navami",
+  "category": "religious"
+ },
+ {
+  "date": "2027-05-09",
+  "native": "ଅକ୍ଷୟ ତୃତୀୟା",
+  "english": "Akshaya Tritiya",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-05-09",
+  "native": "ଚନ୍ଦନ ଯାତ୍ରା",
+  "english": "Chandan Yatra",
+  "category": "religious"
+ },
+ {
+  "date": "2027-05-17",
+  "native": "ଇଦ୍-ଉଲ୍-ଜୁହା",
+  "english": "Eid-ul-Adha (Bakrid)",
+  "category": "religious",
+  "holiday": true,
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-05-20",
+  "native": "ବୁଦ୍ଧ ପୂର୍ଣ୍ଣିମା",
+  "english": "Buddha Purnima",
+  "category": "religious"
+ },
+ {
+  "date": "2027-06-04",
+  "native": "ସାବିତ୍ରୀ ବ୍ରତ",
+  "english": "Sabitri Brata (Savitri Amavasya)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-06-10",
+  "native": "ଶୀତଳଷଷ୍ଠୀ",
+  "english": "Sital Sasthi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-06-14",
+  "native": "ପହିଲି ରଜ",
+  "english": "Pahili Raja",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-06-15",
+  "native": "ରଜ ସଂକ୍ରାନ୍ତି",
+  "english": "Raja Sankranti",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-06-16",
+  "native": "ଭୂମି ଦହନ (ବାସି ରଜ)",
+  "english": "Bhumi Dahana (Basi Raja)",
+  "category": "cultural"
+ },
+ {
+  "date": "2027-06-16",
+  "native": "ମହରମ",
+  "english": "Muharram",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-06-17",
+  "native": "ବସୁମତୀ ସ୍ନାନ",
+  "english": "Vasumati Snana",
+  "category": "cultural"
+ },
+ {
+  "date": "2027-06-18",
+  "native": "ସ୍ନାନ ପୂର୍ଣ୍ଣିମା",
+  "english": "Snana Purnima",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-07-05",
+  "native": "ରଥଯାତ୍ରା",
+  "english": "Rath Yatra",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-07-09",
+  "native": "ହେରା ପଞ୍ଚମୀ",
+  "english": "Hera Panchami",
+  "category": "religious",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-07-13",
+  "native": "ବାହୁଡ଼ା ଯାତ୍ରା",
+  "english": "Bahuda Yatra",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-07-14",
+  "native": "ସୁନା ବେଶ",
+  "english": "Suna Besha",
+  "category": "religious"
+ },
+ {
+  "date": "2027-07-15",
+  "native": "ଅଧର ପଣା",
+  "english": "Adhara Pana",
+  "category": "religious",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-07-16",
+  "native": "ନୀଳାଦ୍ରି ବିଜେ",
+  "english": "Niladri Bije",
+  "category": "religious"
+ },
+ {
+  "date": "2027-08-15",
+  "native": "ସ୍ୱାଧୀନତା ଦିବସ",
+  "english": "Independence Day",
+  "category": "national",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-15",
+  "native": "ମିଲାଦ-ଉନ୍-ନବୀ",
+  "english": "Milad-un-Nabi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-08-17",
+  "native": "ଗହ୍ମା ପୂର୍ଣ୍ଣିମା (ରାକ୍ଷୀ)",
+  "english": "Gamha Purnima (Rakhi)",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-08-24",
+  "native": "ଜନ୍ମାଷ୍ଟମୀ ଛୁଟି",
+  "english": "Janmashtami (government holiday)",
+  "category": "religious",
+  "holiday": true,
+  "altDate": "2027-08-25",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-08-25",
+  "native": "ଜନ୍ମାଷ୍ଟମୀ",
+  "english": "Janmashtami",
+  "category": "religious",
+  "major": true,
+  "altDate": "2027-08-24",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-09-04",
+  "native": "ଗଣେଶ ଚତୁର୍ଥୀ",
+  "english": "Ganesh Chaturthi",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-09-05",
+  "native": "ନୂଆଖାଇ",
+  "english": "Nuakhai",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-09-06",
+  "native": "ନୂଆଖାଇ ପର ଦିନ",
+  "english": "Day after Nuakhai",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-09-12",
+  "native": "ସୁନିଆଁ",
+  "english": "Sunia",
+  "category": "cultural",
+  "major": true
+ },
+ {
+  "date": "2027-09-29",
+  "native": "ମହାଳୟା",
+  "english": "Mahalaya",
+  "category": "religious",
+  "major": true,
+  "altDate": "2027-09-30",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-09-30",
+  "native": "ମହାଳୟା ଛୁଟି",
+  "english": "Mahalaya (government holiday)",
+  "category": "religious",
+  "holiday": true,
+  "altDate": "2027-09-29",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-02",
+  "native": "ଗାନ୍ଧୀ ଜୟନ୍ତୀ",
+  "english": "Gandhi Jayanti",
+  "category": "national",
+  "holiday": true
+ },
+ {
+  "date": "2027-10-05",
+  "native": "ମହାଷଷ୍ଠୀ",
+  "english": "Maha Shashthi",
+  "category": "religious"
+ },
+ {
+  "date": "2027-10-06",
+  "native": "ମହାସପ୍ତମୀ",
+  "english": "Maha Saptami",
+  "category": "religious",
+  "holiday": true
+ },
+ {
+  "date": "2027-10-07",
+  "native": "ମହାଷ୍ଟମୀ",
+  "english": "Maha Ashtami",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-08",
+  "native": "ମହାନବମୀ",
+  "english": "Maha Navami",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-10-09",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-10",
+  "native": "ଦଶହରା",
+  "english": "Dussehra",
+  "category": "religious",
+  "holiday": true,
+  "major": true,
+  "altDate": "2027-10-09",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-10-15",
+  "native": "କୁମାର ପୂର୍ଣ୍ଣିମା",
+  "english": "Kumar Purnima",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-28",
+  "native": "କାଳୀ ପୂଜା",
+  "english": "Kali Puja",
+  "category": "religious"
+ },
+ {
+  "date": "2027-10-29",
+  "native": "ଦୀପାବଳି",
+  "english": "Deepavali",
+  "category": "religious",
+  "holiday": true,
+  "major": true
+ },
+ {
+  "date": "2027-10-29",
+  "native": "ପୟା ଶ୍ରାଦ୍ଧ (ବଡ଼ବଡ଼ୁଆ ଡାକ)",
+  "english": "Payashraddha (Badabadua Daka)",
+  "category": "cultural"
+ },
+ {
+  "date": "2027-11-14",
+  "native": "କାର୍ତ୍ତିକ ପୂର୍ଣ୍ଣିମା (ବୋଇତ ବନ୍ଦାଣ)",
+  "english": "Kartik Purnima (Boita Bandana)",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-11-14",
+  "native": "ବାଲିଯାତ୍ରା",
+  "english": "Bali Yatra",
+  "category": "cultural"
+ },
+ {
+  "date": "2027-11-18",
+  "native": "ମାଣବସା ଗୁରୁବାର",
+  "english": "Manabasa Gurubara",
+  "category": "religious",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-11-21",
+  "native": "ପ୍ରଥମାଷ୍ଟମୀ",
+  "english": "Prathamastami",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-11-25",
+  "native": "ମାଣବସା ଗୁରୁବାର",
+  "english": "Manabasa Gurubara",
+  "category": "religious",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-12-02",
+  "native": "ମାଣବସା ଗୁରୁବାର",
+  "english": "Manabasa Gurubara",
+  "category": "religious",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-12-09",
+  "native": "ମାଣବସା ଗୁରୁବାର",
+  "english": "Manabasa Gurubara",
+  "category": "religious",
+  "status": "review-needed"
+ },
+ {
+  "date": "2027-12-16",
+  "native": "ଧନୁ ସଂକ୍ରାନ୍ତି",
+  "english": "Dhanu Sankranti",
+  "category": "religious",
+  "major": true
+ },
+ {
+  "date": "2027-12-25",
+  "native": "ବଡ଼ଦିନ",
+  "english": "Christmas",
+  "category": "religious",
+  "holiday": true
+ }
+]

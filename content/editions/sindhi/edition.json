@@ -1,0 +1,291 @@
+{
+ "id": "sindhi",
+ "ui": "sd",
+ "appName": "سنڌي ڪئلينڊر 2027",
+ "appNameEnglish": "Sindhi Calendar 2027",
+ "languageName": [
+  "سنڌي",
+  "Sindhi"
+ ],
+ "calendarNameNative": "سنڌي ٽپڻو",
+ "calendarNameEnglish": "Sindhi Calendar",
+ "locale": "sd-IN",
+ "city": {
+  "native": "الهاس نگر",
+  "english": "Ulhasnagar",
+  "lat": 19.2183,
+  "lon": 73.1631
+ },
+ "months": {
+  "mode": "amanta",
+  "names": [
+   [
+    "چيٽ",
+    "Chet"
+   ],
+   [
+    "ويساک",
+    "Vesakh"
+   ],
+   [
+    "ڄيٺ",
+    "Jeth"
+   ],
+   [
+    "آکاڙ",
+    "Akhar"
+   ],
+   [
+    "سانوڻ",
+    "Savan"
+   ],
+   [
+    "بڊو",
+    "Bado"
+   ],
+   [
+    "اسو",
+    "Asu"
+   ],
+   [
+    "ڪتي",
+    "Kati"
+   ],
+   [
+    "ناهري",
+    "Nahri"
+   ],
+   [
+    "پوهه",
+    "Poh"
+   ],
+   [
+    "ماگهه",
+    "Magh"
+   ],
+   [
+    "ڦڳڻ",
+    "Phagun"
+   ]
+  ],
+  "adhikaPrefix": [
+   "اڌڪ",
+   "Adhika"
+  ]
+ },
+ "years": [
+  {
+   "from": "2026-01-01",
+   "number": 2083,
+   "native": "وڪرمي سنبت 2083"
+  },
+  {
+   "from": "2027-04-07",
+   "number": 2084,
+   "native": "وڪرمي سنبت 2084"
+  }
+ ],
+ "dayNumber": "tithi",
+ "panchang": true,
+ "cellNakshatra": false,
+ "cycleLine": null,
+ "tithiNames": [
+  [
+   "ايڪم",
+   "Pratipada"
+  ],
+  [
+   "ٻيج",
+   "Dwitiya"
+  ],
+  [
+   "ٽيج",
+   "Tritiya"
+  ],
+  [
+   "چوٿ",
+   "Chaturthi"
+  ],
+  [
+   "پنچمي",
+   "Panchami"
+  ],
+  [
+   "ڇٺ",
+   "Shashthi"
+  ],
+  [
+   "ستين",
+   "Saptami"
+  ],
+  [
+   "اٺين",
+   "Ashtami"
+  ],
+  [
+   "نائين",
+   "Navami"
+  ],
+  [
+   "ڏهين",
+   "Dashami"
+  ],
+  [
+   "يارس",
+   "Ekadashi"
+  ],
+  [
+   "ٻارس",
+   "Dwadashi"
+  ],
+  [
+   "تيرس",
+   "Trayodashi"
+  ],
+  [
+   "چوڏس",
+   "Chaturdashi"
+  ],
+  [
+   "پورنماسي",
+   "Purnima"
+  ],
+  [
+   "اماس",
+   "Amavasya"
+  ]
+ ],
+ "pakshaNames": [
+  [
+   "سدي پک",
+   "Shukla"
+  ],
+  [
+   "ودي پک",
+   "Krishna"
+  ]
+ ],
+ "pakshaMarks": [
+  [
+   "سدي",
+   "Shukla"
+  ],
+  [
+   "ودي",
+   "Krishna"
+  ]
+ ],
+ "nakshatraNames": [
+  [
+   "اشوني",
+   "Ashwini"
+  ],
+  [
+   "ڀرڻي",
+   "Bharani"
+  ],
+  [
+   "ڪرتڪا",
+   "Krittika"
+  ],
+  [
+   "روهڻي",
+   "Rohini"
+  ],
+  [
+   "مرگشرا",
+   "Mrigashira"
+  ],
+  [
+   "آردرا",
+   "Ardra"
+  ],
+  [
+   "پنرواسو",
+   "Punarvasu"
+  ],
+  [
+   "پشيه",
+   "Pushya"
+  ],
+  [
+   "اشليشا",
+   "Ashlesha"
+  ],
+  [
+   "مگها",
+   "Magha"
+  ],
+  [
+   "پوروا ڦلگني",
+   "Purva Phalguni"
+  ],
+  [
+   "اترا ڦلگني",
+   "Uttara Phalguni"
+  ],
+  [
+   "هست",
+   "Hasta"
+  ],
+  [
+   "چترا",
+   "Chitra"
+  ],
+  [
+   "سواتي",
+   "Swati"
+  ],
+  [
+   "وشاکا",
+   "Vishakha"
+  ],
+  [
+   "انوراڌا",
+   "Anuradha"
+  ],
+  [
+   "جيشٺا",
+   "Jyeshtha"
+  ],
+  [
+   "مول",
+   "Mula"
+  ],
+  [
+   "پوروا اشاڙها",
+   "Purva Ashadha"
+  ],
+  [
+   "اترا اشاڙها",
+   "Uttara Ashadha"
+  ],
+  [
+   "شروڻ",
+   "Shravana"
+  ],
+  [
+   "ڌنشٺا",
+   "Dhanishta"
+  ],
+  [
+   "شتڀشا",
+   "Shatabhisha"
+  ],
+  [
+   "پوروا ڀادرپد",
+   "Purva Bhadrapada"
+  ],
+  [
+   "اترا ڀادرپد",
+   "Uttara Bhadrapada"
+  ],
+  [
+   "ريوتي",
+   "Revati"
+  ]
+ ],
+ "weekdayTiny": null,
+ "digits": null,
+ "birthday": "tithi"
+}

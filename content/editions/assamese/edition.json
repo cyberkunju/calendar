@@ -1,0 +1,317 @@
+{
+ "id": "assamese",
+ "ui": "as",
+ "appName": "অসমীয়া কেলেণ্ডাৰ 2027",
+ "appNameEnglish": "Assamese Calendar 2027",
+ "languageName": [
+  "অসমীয়া",
+  "Assamese"
+ ],
+ "calendarNameNative": "অসমীয়া কেলেণ্ডাৰ",
+ "calendarNameEnglish": "Assamese Calendar",
+ "locale": "as-IN",
+ "city": {
+  "native": "গুৱাহাটী",
+  "english": "Guwahati",
+  "lat": 26.1445,
+  "lon": 91.7362
+ },
+ "months": {
+  "mode": "list",
+  "starts": [
+   {
+    "date": "2026-12-17",
+    "native": "পুহ",
+    "english": "Puh",
+    "index": 9
+   },
+   {
+    "date": "2027-01-15",
+    "native": "মাঘ",
+    "english": "Magh",
+    "index": 10
+   },
+   {
+    "date": "2027-02-14",
+    "native": "ফাগুন",
+    "english": "Phagun",
+    "index": 11
+   },
+   {
+    "date": "2027-03-16",
+    "native": "চ'ত",
+    "english": "Chot",
+    "index": 12
+   },
+   {
+    "date": "2027-04-15",
+    "native": "ব'হাগ",
+    "english": "Bohag",
+    "index": 1
+   },
+   {
+    "date": "2027-05-16",
+    "native": "জেঠ",
+    "english": "Jeth",
+    "index": 2
+   },
+   {
+    "date": "2027-06-16",
+    "native": "আহাৰ",
+    "english": "Ahar",
+    "index": 3
+   },
+   {
+    "date": "2027-07-18",
+    "native": "শাওণ",
+    "english": "Saon",
+    "index": 4
+   },
+   {
+    "date": "2027-08-18",
+    "native": "ভাদ",
+    "english": "Bhado",
+    "index": 5
+   },
+   {
+    "date": "2027-09-18",
+    "native": "আহিন",
+    "english": "Ahin",
+    "index": 6
+   },
+   {
+    "date": "2027-10-19",
+    "native": "কাতি",
+    "english": "Kati",
+    "index": 7
+   },
+   {
+    "date": "2027-11-18",
+    "native": "আঘোণ",
+    "english": "Aghon",
+    "index": 8
+   },
+   {
+    "date": "2027-12-17",
+    "native": "পুহ",
+    "english": "Puh",
+    "index": 9
+   }
+  ]
+ },
+ "years": [
+  {
+   "from": "2026-04-15",
+   "number": 1433,
+   "native": "ভাস্কৰাব্দ ১৪৩৩"
+  },
+  {
+   "from": "2027-04-15",
+   "number": 1434,
+   "native": "ভাস্কৰাব্দ ১৪৩৪"
+  }
+ ],
+ "dayNumber": "sequential",
+ "panchang": true,
+ "cellNakshatra": false,
+ "cycleLine": null,
+ "tithiNames": [
+  [
+   "প্ৰতিপদ",
+   "Pratipada"
+  ],
+  [
+   "দ্বিতীয়া",
+   "Dwitiya"
+  ],
+  [
+   "তৃতীয়া",
+   "Tritiya"
+  ],
+  [
+   "চতুৰ্থী",
+   "Chaturthi"
+  ],
+  [
+   "পঞ্চমী",
+   "Panchami"
+  ],
+  [
+   "ষষ্ঠী",
+   "Shashthi"
+  ],
+  [
+   "সপ্তমী",
+   "Saptami"
+  ],
+  [
+   "অষ্টমী",
+   "Ashtami"
+  ],
+  [
+   "নৱমী",
+   "Navami"
+  ],
+  [
+   "দশমী",
+   "Dashami"
+  ],
+  [
+   "একাদশী",
+   "Ekadashi"
+  ],
+  [
+   "দ্বাদশী",
+   "Dwadashi"
+  ],
+  [
+   "ত্ৰয়োদশী",
+   "Trayodashi"
+  ],
+  [
+   "চতুৰ্দশী",
+   "Chaturdashi"
+  ],
+  [
+   "পূৰ্ণিমা",
+   "Purnima"
+  ],
+  [
+   "অমাৱস্যা",
+   "Amavasya"
+  ]
+ ],
+ "pakshaNames": [
+  [
+   "শুক্ল পক্ষ",
+   "Shukla"
+  ],
+  [
+   "কৃষ্ণ পক্ষ",
+   "Krishna"
+  ]
+ ],
+ "pakshaMarks": [
+  [
+   "শুক্ল",
+   "Sud"
+  ],
+  [
+   "কৃষ্ণ",
+   "Vad"
+  ]
+ ],
+ "nakshatraNames": [
+  [
+   "অশ্বিনী",
+   "Ashwini"
+  ],
+  [
+   "ভৰণী",
+   "Bharani"
+  ],
+  [
+   "কৃত্তিকা",
+   "Krittika"
+  ],
+  [
+   "ৰোহিণী",
+   "Rohini"
+  ],
+  [
+   "মৃগশিৰা",
+   "Mrigashira"
+  ],
+  [
+   "আৰ্দ্ৰা",
+   "Ardra"
+  ],
+  [
+   "পুনৰ্বসু",
+   "Punarvasu"
+  ],
+  [
+   "পুষ্যা",
+   "Pushya"
+  ],
+  [
+   "অশ্লেষা",
+   "Ashlesha"
+  ],
+  [
+   "মঘা",
+   "Magha"
+  ],
+  [
+   "পূৰ্বফাল্গুনী",
+   "Purva Phalguni"
+  ],
+  [
+   "উত্তৰফাল্গুনী",
+   "Uttara Phalguni"
+  ],
+  [
+   "হস্তা",
+   "Hasta"
+  ],
+  [
+   "চিত্ৰা",
+   "Chitra"
+  ],
+  [
+   "স্বাতী",
+   "Swati"
+  ],
+  [
+   "বিশাখা",
+   "Vishakha"
+  ],
+  [
+   "অনুৰাধা",
+   "Anuradha"
+  ],
+  [
+   "জ্যেষ্ঠা",
+   "Jyeshtha"
+  ],
+  [
+   "মূলা",
+   "Mula"
+  ],
+  [
+   "পূৰ্বাষাঢ়া",
+   "Purva Ashadha"
+  ],
+  [
+   "উত্তৰাষাঢ়া",
+   "Uttara Ashadha"
+  ],
+  [
+   "শ্ৰৱণা",
+   "Shravana"
+  ],
+  [
+   "ধনিষ্ঠা",
+   "Dhanishta"
+  ],
+  [
+   "শতভিষা",
+   "Shatabhisha"
+  ],
+  [
+   "পূৰ্বভাদ্ৰপদ",
+   "Purva Bhadrapada"
+  ],
+  [
+   "উত্তৰভাদ্ৰপদ",
+   "Uttara Bhadrapada"
+  ],
+  [
+   "ৰেৱতী",
+   "Revati"
+  ]
+ ],
+ "weekdayTiny": null,
+ "digits": "০",
+ "birthday": "tithi"
+}
