@@ -180,19 +180,23 @@ def rounded(image: Image.Image) -> Image.Image:
 
 def drawn_art(cfg: dict) -> Image.Image:
     """Plain calendar page for editions without supplied artwork."""
-    name = html.escape(cfg["languageName"][0])
-    length = len(cfg["languageName"][0])
-    size = 300 if length <= 4 else 250 if length <= 6 else 200 if length <= 8 else 160
+    # The calendar's own name (Parsi, not the Gujarati it is written in).
+    word = cfg["appName"].split()[0]
+    if word.isascii() and not cfg["languageName"][0].isascii():
+        word = cfg["languageName"][0]
+    name = html.escape(word)
     page = f"""<!doctype html><meta charset="utf-8"><style>
 html,body{{margin:0;width:1254px;height:1254px;background:{RED};overflow:hidden}}
 .p{{position:absolute;left:120px;top:170px;width:1014px;height:950px;background:#fff;border-radius:70px;overflow:hidden;
     font-family:'Nirmala UI','Noto Sans','Segoe UI',sans-serif;text-align:center;color:#141414}}
 .h{{height:190px;background:#141414}}
 .r{{position:absolute;top:100px;width:74px;height:180px;border-radius:40px;background:#fff;border:20px solid #141414;box-sizing:border-box}}
-.n{{height:460px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:{size}px;white-space:nowrap}}
+.n{{height:460px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:300px;white-space:nowrap}}
 .y{{font-weight:800;font-size:250px;color:{RED};line-height:1}}
 </style><div class="p"><div class="h"></div><div class="n">{name}</div><div class="y">2027</div></div>
-<div class="r" style="left:330px"></div><div class="r" style="left:850px"></div>"""
+<div class="r" style="left:330px"></div><div class="r" style="left:850px"></div>
+<script>const n=document.querySelector('.n'),t=document.createElement('span');t.textContent=n.textContent;n.textContent='';n.append(t);
+for(let s=300;t.offsetWidth>880&&s>60;s-=6)n.style.fontSize=s+'px';</script>"""
     with tempfile.TemporaryDirectory() as folder:
         source = Path(folder) / "art.html"
         shot = Path(folder) / "art.png"
