@@ -62,7 +62,8 @@ fun MonthGrid(
     }
 
     // Rows grow with the text size; the page scrolls when they no longer fit.
-    val rowHeight = 78.dp * (0.5f + 0.5f * fontScale.coerceAtLeast(1f))
+    val baseHeight = if (strings.cellsShowNakshatra) 100.dp else 78.dp
+    val rowHeight = baseHeight * (0.5f + 0.5f * fontScale.coerceAtLeast(1f))
 
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
         val cellWidth = (maxWidth - 6.dp) / 7

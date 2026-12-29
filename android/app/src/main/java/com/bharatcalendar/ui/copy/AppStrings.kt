@@ -203,6 +203,12 @@ class AppStrings(
     /** Nakshatra name in the active language (English mode must not leak native script). */
     fun nakshatraCopy(day: DayEntity?): Copy? = pairCopy(day?.nakshatraNative, day?.nakshatraEnglish)
 
+    /**
+     * Whether month cells carry a nakshatra line. Malayalam readers look it up
+     * daily (birthdays follow it). The Gujarati date in the cell is already the tithi.
+     */
+    val cellsShowNakshatra: Boolean get() = copy.regionId == "malayalam"
+
     fun timeRange(start: String?, end: String?): String? {
         val first = sunTime(start) ?: return null
         val second = sunTime(end) ?: return null
@@ -330,6 +336,12 @@ class AppStrings(
         if (isToday) {
             append(", ")
             append(text(copy.navToday))
+        }
+        if (cellsShowNakshatra) {
+            nakshatraCopy(day)?.let {
+                append(", ")
+                append(text(it))
+            }
         }
         if (day?.tithiIndex == 15 || day?.tithiIndex == 30) {
             pairCopy(day.tithiNative, day.tithiEnglish)?.let {

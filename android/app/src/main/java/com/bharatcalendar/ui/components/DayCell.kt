@@ -26,6 +26,7 @@ import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextGeometricTransform
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -42,9 +43,22 @@ import java.time.LocalDate
 private val CellTextFloor = 12.sp
 
 /**
+ * Size and width for a long one-word name, best first. Narrowing the letters is
+ * tried before making them smaller, because height is what keeps them readable.
+ */
+private val NarrowSteps = listOf(
+    12f to 1f, 12f to 0.9f, 12f to 0.82f, 11f to 0.85f, 11f to 0.76f, 10f to 0.78f, 10f to 0.7f,
+    9f to 0.72f, 8f to 0.72f
+)
+
+/** Below this size a name with a natural break is set on two lines instead. */
+private const val TwoLineBelowSp = 11f
+
+/**
  * One day of the month table, set like a wall calendar: a big date, the
- * traditional date under it, and the festival name. Sundays and holidays are
- * red, today is filled, and the chosen day is boxed in ink.
+ * traditional date under it, the nakshatra where the region reads it, and the
+ * festival name. Sundays and holidays are red, today is filled, and the chosen
+ * day is boxed in ink.
  *
  * Full and new moon are marked in the corner the way printed calendars do it.
  */
@@ -107,10 +121,46 @@ fun DayCell(
     } else {
         null
     }
-    val caption = remember(festival, monthName, nameStyle, innerWidthPx, density) {
-        (festival ?: monthName)?.let(::cellName)
-    }
 
+    val nakshatra = if (strings.cellsShowNakshatra) {
+        strings.nakshatraCopy(day)?.let(strings::text)
+    } else {
+        null
+    }
+    // The text to draw and its style: one line while that stays near full size,
+    // else two lines split where the name splits.
+    val nakshatraFit = remember(nakshatra, labelStyle, innerWidthPx, density) {
+        nakshatra?.let { name ->
+            fun style(size: Float, width: Float) = labelStyle.copy(
+                fontSize = size.sp,
+                lineHeight = 15.sp,
+                fontWeight = FontWeight.Medium,
+                textGeometricTransform = TextGeometricTransform(scaleX = width)
+            )
+            // Enlarged system text may step down further and still read large.
+            val steps = NarrowSteps.filter { (size, _) -> size * density.fontScale >= 10f }
+            val oneLine = steps.firstOrNull { (size, width) -> fitsLine(name, style(size, width)) }
+            val split = withCompoundBreaks(name)
+            val twoLines = if (split != name && (oneLine == null || oneLine.first < TwoLineBelowSp)) {
+                steps.firstOrNull { (size, width) ->
+                    split.split(COMPOUND_BREAK).all { fitsLine(it, style(size, width)) }
+                }
+            } else {
+                null
+            }
+            when {
+                twoLines != null -> split to style(twoLines.first, twoLines.second)
+                oneLine != null -> name to style(oneLine.first, oneLine.second)
+                else -> null
+            }
+        }
+    }
+    // A festival named after its star (Thiruvonam) is written once, in red.
+    val starIsFestival = nakshatraFit != null && festival == nakshatra
+    val captionText = if (starIsFestival) monthName else festival ?: monthName
+    val caption = remember(captionText, nameStyle, innerWidthPx, density) {
+        captionText?.let(::cellName)
+    }
     val description = strings.dayCellDescription(date, day, festivals, isToday, isFavorite)
 
     Box(
@@ -149,18 +199,29 @@ fun DayCell(
                 modifier = Modifier.fillMaxWidth().fitPriority(1),
                 minFontSize = 10.sp
             )
+            // Declared above the festival, but the festival claims space first.
+            if (nakshatraFit != null) {
+                Text(
+                    text = nakshatraFit.first,
+                    modifier = Modifier.fillMaxWidth().fitPriority(3),
+                    style = nakshatraFit.second,
+                    color = if (starIsFestival) accents.red else scheme.onSurface,
+                    maxLines = 2,
+                    textAlign = TextAlign.Center
+                )
+            }
             if (caption != null) {
                 Text(
                     text = caption,
                     modifier = Modifier.fillMaxWidth().fitPriority(2),
                     style = nameStyle,
-                    color = if (festival != null) accents.red else scheme.onSurface,
+                    color = if (captionText == festival) accents.red else scheme.onSurface,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Center
                 )
             }
-            if (festival != null) {
+            if (festival != null && !starIsFestival) {
                 Box(
                     modifier = Modifier
                         .fitPriority(2)
@@ -196,7 +257,11 @@ private val COMPOUNDS = listOf(
     listOf("ദുഃഖ", "വെള്ളി"),
     listOf("മഹാ", "നവമി"),
     listOf("મહા", "શિવ", "રાત્રી"),
-    listOf("રક્ષા", "બંધન")
+    listOf("રક્ષા", "બંધન"),
+    listOf("തിരു", "വോണം"),
+    listOf("തിരു", "വാതിര"),
+    listOf("പൂരു", "രുട്ടാതി"),
+    listOf("ഉത്തൃ", "ട്ടാതി")
 )
 
 private fun withCompoundBreaks(name: String): String = COMPOUNDS.fold(name) { text, parts ->

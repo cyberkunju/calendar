@@ -120,6 +120,9 @@ White paper, black ink and one red, the same in every language app.
   is written out in words.
 - Type uses 13, 16, 20 and 24 sp, 12 sp in month cells, and condensed bold
   numerals for dates.
-- A month cell holds the date, the traditional date and the festival, with the
-  moon marks in its corner. Nakshatra, tithi, sunrise and sunset are shown for the
-  chosen day under the table.
+- A month cell holds what people check daily: the date, the traditional date, the
+  nakshatra (Malayalam; the Gujarati date is already the tithi) and the festival,
+  with the moon marks in its corner. Long star names are narrowed or set on two
+  lines, and a festival named after its star is written once, in red.
+- Tapping a cell raises a panel with everything else about that day. The month's
+  special days are listed under the table.

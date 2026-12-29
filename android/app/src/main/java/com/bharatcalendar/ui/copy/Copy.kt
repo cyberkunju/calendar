@@ -179,7 +179,6 @@ data class AppCopy(
     val alternateDateNote: Copy,
     val confirmLocallyNote: Copy,
     val thisMonth: Copy,
-    val fullDetails: Copy,
     val saveDay: Copy,
     val savedDay: Copy,
     val beginsInDays: Copy,
@@ -360,7 +359,6 @@ val MalayalamCopy: AppCopy = AppCopy(
         "Please confirm the date locally."
     ),
     thisMonth = Copy("ഈ മാസത്തെ വിശേഷങ്ങൾ", "This month"),
-    fullDetails = Copy("വിവരങ്ങൾ", "Details"),
     saveDay = Copy("സേവ് ചെയ്യുക", "Save day"),
     savedDay = Copy("സേവ് ചെയ്തു", "Saved"),
     beginsInDays = Copy("2027 കലണ്ടർ തുടങ്ങാൻ %d ദിവസം", "The 2027 calendar begins in %d days"),
@@ -550,7 +548,6 @@ val GujaratiCopy: AppCopy = AppCopy(
         "Please confirm the date locally."
     ),
     thisMonth = Copy("આ મહિનાના ખાસ દિવસો", "This month"),
-    fullDetails = Copy("વિગતો", "Details"),
     saveDay = Copy("સાચવો", "Save day"),
     savedDay = Copy("સાચવ્યું", "Saved"),
     beginsInDays = Copy("2027 કેલેન્ડર શરૂ થવામાં %d દિવસ બાકી", "The 2027 calendar begins in %d days"),
