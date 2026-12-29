@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_today_name">ഇന്ന്</string>
+    <string name="widget_today_description">ഇന്നത്തെ തീയതി, നക്ഷത്രം, വിശേഷങ്ങൾ</string>
+    <string name="widget_month_name">മാസ കലണ്ടർ</string>
+    <string name="widget_month_description">ഈ മാസത്തെ കലണ്ടർ</string>
+</resources>

@@ -2,4 +2,13 @@
 <resources>
     <color name="paper">#FFFFFF</color>
     <color name="ic_launcher_background">#0F5B52</color>
+
+    <!-- Home-screen widgets and notifications. -->
+    <color name="widget_paper">#FFFFFF</color>
+    <color name="widget_ink">#141414</color>
+    <color name="widget_muted">#555555</color>
+    <color name="widget_red">#C4161C</color>
+    <color name="widget_today">#C4161C</color>
+    <color name="widget_header">#C4161C</color>
+    <color name="widget_on_header">#FFFFFF</color>
 </resources>

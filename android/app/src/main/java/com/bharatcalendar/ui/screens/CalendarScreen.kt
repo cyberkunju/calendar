@@ -1,5 +1,12 @@
 package com.bharatcalendar.ui.screens
 
+import com.bharatcalendar.ui.copy.AppStrings
+import com.bharatcalendar.ui.components.EventMark
+import com.bharatcalendar.model.UserEvent
+import com.bharatcalendar.model.EventOrder
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -67,11 +74,15 @@ fun CalendarScreen(
     onGoToToday: () -> Unit,
     onOpenDay: (LocalDate) -> Unit,
     onRetry: () -> Unit,
-    favoriteDays: Set<Long> = emptySet()
+    favoriteDays: Set<Long> = emptySet(),
+    events: List<UserEvent> = emptyList()
 ) {
     val strings = LocalAppStrings.current
 
     val days = monthState.days
+    val monthEvents = events
+        .filter { YearMonth.from(LocalDate.ofEpochDay(it.epochDay)) == month }
+        .sortedWith(EventOrder)
     val pageScroll = remember(month) { ScrollState(0) }
 
     Column(modifier = Modifier.fillMaxSize().verticalScroll(pageScroll)) {
@@ -103,13 +114,15 @@ fun CalendarScreen(
                         selectedDate = selectedDate,
                         onSelectDay = onOpenDay,
                         favoriteDays = favoriteDays,
+                        events = monthEvents,
                         modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp)
                     )
                 }
-                MoonLegend(Modifier.padding(horizontal = 16.dp))
+                MarkLegend(showEvents = monthEvents.isNotEmpty(), modifier = Modifier.padding(horizontal = 16.dp))
 
                 MonthHighlights(
                     festivals = monthState.festivalsByDay.toSortedMap().values.flatten(),
+                    events = monthEvents,
                     onOpenDay = onOpenDay,
                     modifier = Modifier.padding(horizontal = 16.dp).padding(top = 16.dp)
                 )
@@ -147,37 +160,61 @@ private fun SwipeArea(
     ) { content() }
 }
 
-/** What the two corner marks in the table mean. */
+/** What the marks in the table mean. Wraps when the words are long. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun MoonLegend(modifier: Modifier = Modifier) {
+private fun MarkLegend(showEvents: Boolean, modifier: Modifier = Modifier) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
-    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
-        val style = MaterialTheme.typography.labelMedium
-        Box(Modifier.size(9.dp).border(1.4.dp, scheme.onSurface, CircleShape))
-        Spacer(Modifier.width(6.dp))
-        Text(strings.text(strings.copy.purnima), style = style, color = scheme.onSurfaceVariant)
-        Spacer(Modifier.width(16.dp))
-        Box(Modifier.size(9.dp).background(scheme.onSurface, CircleShape))
-        Spacer(Modifier.width(6.dp))
-        Text(strings.text(strings.copy.amavasya), style = style, color = scheme.onSurfaceVariant)
+    FlowRow(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        itemVerticalAlignment = Alignment.CenterVertically
+    ) {
+        LegendItem(strings.text(strings.copy.purnima)) {
+            Box(Modifier.size(9.dp).border(1.4.dp, scheme.onSurface, CircleShape))
+        }
+        LegendItem(strings.text(strings.copy.amavasya)) {
+            Box(Modifier.size(9.dp).background(scheme.onSurface, CircleShape))
+        }
+        if (showEvents) LegendItem(strings.text(strings.copy.myEvent)) { EventMark() }
     }
 }
 
-/** The list printed under a wall calendar: every special day of the month. */
+@Composable
+private fun LegendItem(label: String, mark: @Composable () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        mark()
+        Spacer(Modifier.width(6.dp))
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+/**
+ * The list printed under a wall calendar: every special day of the month, with
+ * the user's own events among them in date order.
+ */
 @Composable
 private fun MonthHighlights(
     festivals: List<FestivalEntity>,
+    events: List<UserEvent>,
     onOpenDay: (LocalDate) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
     val accents = LocalCalendarAccents.current
+    val entries: List<Pair<FestivalEntity?, UserEvent?>> =
+        (festivals.map { it to null } + events.map { null to it })
+            .sortedBy { (festival, event) -> festival?.epochDay ?: event!!.epochDay }
     Column(modifier = modifier.fillMaxWidth()) {
         PrintSectionTitle(strings.copy.thisMonth)
         HorizontalDivider(color = accents.ruleStrong, thickness = 1.dp)
-        if (festivals.isEmpty()) {
+        if (entries.isEmpty()) {
             Text(
                 text = strings.text(strings.copy.noSpecialDays),
                 modifier = Modifier.padding(vertical = 12.dp),
@@ -185,8 +222,9 @@ private fun MonthHighlights(
                 color = scheme.onSurfaceVariant
             )
         }
-        festivals.forEach { festival ->
-            val date = LocalDate.ofEpochDay(festival.epochDay)
+        entries.forEach { (festival, event) ->
+            val date = LocalDate.ofEpochDay(festival?.epochDay ?: event!!.epochDay)
+            val isRed = festival?.isPublicHoliday == true || date.dayOfWeek.value == 7
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -205,11 +243,7 @@ private fun MonthHighlights(
                     Text(
                         text = date.dayOfMonth.toString(),
                         style = MaterialTheme.typography.displaySmall,
-                        color = if (festival.isPublicHoliday || date.dayOfWeek.value == 7) {
-                            accents.red
-                        } else {
-                            scheme.onSurface
-                        }
+                        color = if (isRed) accents.red else scheme.onSurface
                     )
                     Text(
                         text = strings.weekdayShort(date.dayOfWeek.value),
@@ -221,11 +255,23 @@ private fun MonthHighlights(
                 Spacer(Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = strings.text(strings.festivalName(festival)),
+                        text = event?.title ?: strings.text(strings.festivalName(festival!!)),
                         style = MaterialTheme.typography.titleMedium,
                         color = scheme.onSurface
                     )
-                    if (festival.isPublicHoliday) HolidayLabel()
+                    if (festival?.isPublicHoliday == true) HolidayLabel()
+                    if (event != null) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            EventMark()
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                text = event.minuteOfDay?.let(AppStrings::clockTime)
+                                    ?: strings.text(strings.copy.myEvent),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = scheme.onSurfaceVariant
+                            )
+                        }
+                    }
                 }
             }
             HorizontalDivider(color = accents.rule, thickness = 1.dp)

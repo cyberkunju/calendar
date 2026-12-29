@@ -189,6 +189,11 @@ Key choices:
 - **No backend, no account; calendar data needs no network.** Today, 2027 and the
   adjacent year transitions work without connectivity. Only the Horoscope tab (and
   its optional translation) uses `INTERNET`.
+- **Your own events, widgets and reminders.** Events (and birthdays by star or
+  tithi) are kept in the app's preferences, included in Android backup like saved
+  days. Reminders use an exact alarm and ask for notification permission only when
+  one is switched on. The Today and Month widgets are plain `RemoteViews`, with no
+  extra library.
 - **One shared UI, regional identity.** Accent colour, script, date rules, festival
   data and launcher identity are flavour inputs; the navigation and accessibility
   behaviour are shared.
@@ -288,7 +293,7 @@ next release gates.
 
 1. Native-speaker review of the two datasets and UI copy; close the `review-needed` rows.
 2. Re-verify 2027 against the Saka 1949 Rashtriya Panchang when it publishes.
-3. Add the home-screen **Glance** widget, opt-in festival reminders, and a
+3. Add a
    multi-city sunrise/sunset selector (the data contract already supports adding a
    location profile).
 4. Turn the remaining 30 regional profiles into flavours only after each has a

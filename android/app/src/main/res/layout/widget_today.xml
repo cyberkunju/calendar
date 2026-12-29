@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/widget_header"
+        android:ellipsize="end"
+        android:gravity="center_vertical"
+        android:maxLines="1"
+        android:minHeight="32dp"
+        android:paddingHorizontal="12dp"
+        android:textColor="@color/widget_on_header"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            android:paddingTop="2dp">
+
+            <TextView
+                android:id="@+id/widget_number"
+                style="@style/WidgetBigNumber"
+                android:textColor="@color/widget_ink" />
+
+            <TextView
+                android:id="@+id/widget_number_red"
+                style="@style/WidgetBigNumber"
+                android:textColor="@color/widget_red"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/widget_weekday"
+                    style="@style/WidgetLine"
+                    android:textColor="@color/widget_muted"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/widget_date"
+                    style="@style/WidgetLine"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_star"
+                    style="@style/WidgetLine"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/widget_festival"
+            style="@style/WidgetLine"
+            android:maxLines="2"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/widget_red"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/widget_event"
+            style="@style/WidgetLine"
+            android:maxLines="3"
+            android:paddingHorizontal="12dp"
+            android:paddingBottom="6dp"
+            android:textSize="14sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

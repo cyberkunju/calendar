@@ -1,5 +1,9 @@
 package com.bharatcalendar.ui.screens
 
+import com.bharatcalendar.ui.components.QuietButton
+import com.bharatcalendar.ui.components.EventRow
+import com.bharatcalendar.model.EventOrder
+import com.bharatcalendar.model.UserEvent
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -77,7 +81,10 @@ fun FestivalsScreen(
     onOpenFestival: (FestivalEntity) -> Unit,
     onOpenMonth: (YearMonth) -> Unit,
     onRetry: () -> Unit,
-    today: LocalDate = LocalDate.now()
+    today: LocalDate = LocalDate.now(),
+    events: List<UserEvent> = emptyList(),
+    onOpenEvent: (UserEvent) -> Unit = {},
+    onAddBirthday: () -> Unit = {}
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
@@ -124,7 +131,7 @@ fun FestivalsScreen(
             modifier = Modifier.padding(horizontal = 16.dp)
         )
         // A result count only means something while searching.
-        if (hasQuery && !state.loading && state.error == null) {
+        if (hasQuery && !state.loading && state.error == null && state.filter != FestivalFilter.MINE) {
             Text(
                 text = strings.festivalCountLabel(state.visibleFestivals.size),
                 modifier = Modifier
@@ -137,6 +144,12 @@ fun FestivalsScreen(
         }
 
         when {
+            state.filter == FestivalFilter.MINE -> MyEvents(
+                events = events,
+                query = state.query,
+                onOpen = onOpenEvent,
+                onAddBirthday = onAddBirthday
+            )
             state.loading -> ListSkeleton()
             state.error != null -> ErrorCard(
                 title = strings.copy.errorFestivalsTitle,
@@ -253,6 +266,55 @@ private fun filterCopy(filter: FestivalFilter, strings: AppStrings): Copy = when
     FestivalFilter.ALL -> strings.copy.filterAll
     FestivalFilter.HOLIDAYS -> strings.copy.filterHolidays
     FestivalFilter.CULTURAL -> strings.copy.filterCultural
+    FestivalFilter.MINE -> strings.copy.filterMine
+}
+
+/** Everything the user has added for the year, in date order. */
+@Composable
+private fun MyEvents(
+    events: List<UserEvent>,
+    query: String,
+    onOpen: (UserEvent) -> Unit,
+    onAddBirthday: () -> Unit
+) {
+    val strings = LocalAppStrings.current
+    val scheme = MaterialTheme.colorScheme
+    val shown = events
+        .filter { query.isBlank() || it.title.contains(query.trim(), ignoreCase = true) }
+        .sortedWith(EventOrder)
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp)
+    ) {
+        item(key = "birthday") {
+            QuietButton(
+                text = strings.text(strings.copy.moonBirthday),
+                onClick = onAddBirthday,
+                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
+            )
+        }
+        if (shown.isEmpty()) {
+            item(key = "none") {
+                Text(
+                    text = strings.text(strings.copy.noEventsYet),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = scheme.onSurfaceVariant,
+                    modifier = Modifier.padding(vertical = 8.dp)
+                )
+            }
+        }
+        items(shown, key = { it.id }) { event ->
+            val date = LocalDate.ofEpochDay(event.epochDay)
+            Column(Modifier.padding(top = 8.dp)) {
+                Text(
+                    text = strings.text(strings.gregorianDateCopy(date)),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onSurfaceVariant
+                )
+                EventRow(event, onClick = { onOpen(event) })
+            }
+        }
+    }
 }
 
 @OptIn(ExperimentalLayoutApi::class)

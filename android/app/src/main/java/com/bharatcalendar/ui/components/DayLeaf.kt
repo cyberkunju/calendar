@@ -1,5 +1,6 @@
 package com.bharatcalendar.ui.components
 
+import com.bharatcalendar.model.UserEvent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -41,7 +42,10 @@ fun DayLeaf(
     onShare: () -> Unit,
     modifier: Modifier = Modifier,
     isFavorite: Boolean = false,
-    onToggleFavourite: (() -> Unit)? = null
+    onToggleFavourite: (() -> Unit)? = null,
+    events: List<UserEvent> = emptyList(),
+    onAddEvent: (() -> Unit)? = null,
+    onEditEvent: (UserEvent) -> Unit = {}
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
@@ -79,6 +83,15 @@ fun DayLeaf(
             }
         }
 
+        // The user's own events sit right under the date, above everything printed.
+        events.forEach { event -> EventRow(event, onClick = { onEditEvent(event) }) }
+        if (onAddEvent != null) {
+            QuietButton(
+                text = strings.text(strings.copy.addEvent),
+                onClick = onAddEvent,
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+            )
+        }
         Row(
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)

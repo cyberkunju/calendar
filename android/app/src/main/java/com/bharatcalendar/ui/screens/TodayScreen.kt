@@ -1,5 +1,6 @@
 package com.bharatcalendar.ui.screens
 
+import com.bharatcalendar.model.UserEvent
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -38,7 +39,10 @@ fun TodayScreen(
     datasetInfo: DatasetInfo?,
     onOpenDay: (LocalDate) -> Unit,
     onViewMonth: () -> Unit,
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
+    events: List<UserEvent> = emptyList(),
+    onAddEvent: (() -> Unit)? = null,
+    onEditEvent: (UserEvent) -> Unit = {}
 ) {
     val strings = LocalAppStrings.current
     val context = LocalContext.current
@@ -64,6 +68,9 @@ fun TodayScreen(
                 day = day,
                 festivals = todayState.festivals,
                 datasetInfo = datasetInfo,
+                events = events,
+                onAddEvent = onAddEvent,
+                onEditEvent = onEditEvent,
                 onShare = {
                     sharePlainText(
                         context = context,

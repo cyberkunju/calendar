@@ -43,7 +43,9 @@ data class AppSettings(
     val languageMode: AppLanguageMode = AppLanguageMode.NATIVE,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val textSize: TextSizeOption = TextSizeOption.NORMAL,
-    val favoriteDays: Set<Long> = emptySet()
+    val favoriteDays: Set<Long> = emptySet(),
+    val events: List<UserEvent> = emptyList(),
+    val festivalReminders: Boolean = false
 )
 
 @Immutable

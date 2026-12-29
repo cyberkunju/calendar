@@ -83,12 +83,15 @@ class AppStrings(
         if (day == null) return ""
         val tithi = day.tithiIndex
         if (copy.regionId != "gujarati" || tithi == null) return day.traditionalDay.toString()
-        val pakshaDay = if (tithi == 15 || tithi == 30) 15 else tithi % 15
+        // The calendar's own day number, not the sunrise tithi: when Sud 1 has no
+        // sunrise, the day opening the month is still written "Sud 1".
+        val number = day.traditionalDay
+        val pakshaDay = if (number <= 15) number else number - 15
         return if (mode == AppLanguageMode.ENGLISH) {
-            "${if (tithi <= 15) "Sud" else "Vad"} $pakshaDay"
+            "${if (number <= 15) "Sud" else "Vad"} $pakshaDay"
         } else {
             val digits = pakshaDay.toString().map { '\u0AE6' + (it - '0') }.joinToString("")
-            "${day.pakshaNative?.trim().orEmpty()} $digits".trim()
+            "${if (number <= 15) "સુદ" else "વદ"} $digits"
         }
     }
 
@@ -213,6 +216,20 @@ class AppStrings(
         val first = sunTime(start) ?: return null
         val second = sunTime(end) ?: return null
         return "$first – $second"
+    }
+
+    /** "മീനം – മേടം 1202": the traditional months and year a set of days spans. */
+    fun traditionalSpan(days: List<DayEntity>): String? {
+        if (days.isEmpty()) return null
+        val months = days.map { text(traditionalMonthCopy(it)) }.distinct()
+        val years = days.map { day ->
+            if (mode == AppLanguageMode.ENGLISH) {
+                day.traditionalYear.toString()
+            } else {
+                day.traditionalYearLabelNative.substringAfterLast(' ')
+            }
+        }.distinct()
+        return "${months.joinToString(" – ")} ${years.joinToString("–")}"
     }
 
     fun weekdayCopy(date: LocalDate): Copy = Copy(
@@ -400,6 +417,10 @@ class AppStrings(
          * clock time. Returns null if the value is absent and the raw value if it is
          * unrecognised, so the UI never invents a time.
          */
+        /** An event's time, written like sunrise and sunset. */
+        fun clockTime(minuteOfDay: Int): String =
+            java.time.LocalTime.of(minuteOfDay / 60, minuteOfDay % 60).format(sunTimeFormatter)
+
         fun sunTime(raw: String?): String? {
             val value = raw?.takeIf { it.isNotBlank() } ?: return null
             val time = runCatching { OffsetDateTime.parse(value).toLocalTime() }

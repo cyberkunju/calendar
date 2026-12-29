@@ -74,7 +74,8 @@ fun DayCell(
     cellWidth: Dp,
     modifier: Modifier = Modifier,
     isFavorite: Boolean = false,
-    startsTraditionalMonth: Boolean = false
+    startsTraditionalMonth: Boolean = false,
+    eventTitles: List<String> = emptyList()
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
@@ -161,7 +162,8 @@ fun DayCell(
     val caption = remember(captionText, nameStyle, innerWidthPx, density) {
         captionText?.let(::cellName)
     }
-    val description = strings.dayCellDescription(date, day, festivals, isToday, isFavorite)
+    val description = (listOf(strings.dayCellDescription(date, day, festivals, isToday, isFavorite)) +
+        eventTitles).joinToString()
 
     Box(
         modifier = modifier
@@ -231,6 +233,9 @@ fun DayCell(
                 )
             }
         }
+        if (eventTitles.isNotEmpty()) {
+            EventMark(Modifier.align(Alignment.BottomCenter).padding(bottom = 3.dp))
+        }
         val moon = Modifier.align(Alignment.TopEnd).padding(3.dp).size(8.dp)
         when (day?.tithiIndex) {
             30 -> Box(moon.background(scheme.onSurface, CircleShape))
@@ -247,7 +252,7 @@ fun DayCell(
     }
 }
 
-private const val COMPOUND_BREAK = '\u200B'
+internal const val COMPOUND_BREAK = '\u200B'
 
 /** Compounds too long for one grid cell, split at their natural boundary. */
 private val COMPOUNDS = listOf(
@@ -264,6 +269,6 @@ private val COMPOUNDS = listOf(
     listOf("ഉത്തൃ", "ട്ടാതി")
 )
 
-private fun withCompoundBreaks(name: String): String = COMPOUNDS.fold(name) { text, parts ->
+internal fun withCompoundBreaks(name: String): String = COMPOUNDS.fold(name) { text, parts ->
     text.replace(parts.joinToString(""), parts.joinToString(COMPOUND_BREAK.toString()))
 }

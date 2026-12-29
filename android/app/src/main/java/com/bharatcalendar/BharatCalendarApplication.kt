@@ -4,7 +4,10 @@ import android.app.Application
 import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import com.bharatcalendar.reminders.Reminders
+import com.bharatcalendar.widget.CalendarWidgets
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 class BharatCalendarApplication : Application() {
@@ -24,6 +27,17 @@ class BharatCalendarApplication : Application() {
         applicationScope.launch(Dispatchers.IO) {
             runCatching { container.calendarRepository.ensureSeeded() }
                 .onFailure { Log.e("IndiaCalendar", "Calendar seed import failed", it) }
+        }
+        // Reminders and widgets follow every change the user makes, and each start.
+        applicationScope.launch(Dispatchers.IO) {
+            container.settingsRepository.settings
+                .distinctUntilChanged()
+                .collect {
+                    runCatching {
+                        Reminders.sync(this@BharatCalendarApplication)
+                        CalendarWidgets.updateAll(this@BharatCalendarApplication)
+                    }.onFailure { Log.e("IndiaCalendar", "Reminder or widget refresh failed", it) }
+                }
         }
     }
 }

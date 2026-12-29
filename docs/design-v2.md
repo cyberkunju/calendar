@@ -126,3 +126,20 @@ White paper, black ink and one red, the same in every language app.
   lines, and a festival named after its star is written once, in red.
 - Tapping a cell raises a panel with everything else about that day. The month's
   special days are listed under the table.
+
+### Events, reminders and widgets
+
+- An event has a name, and optionally a time and a reminder. Its day box gets an
+  ink bar; the name appears under the month, in the day panel and under
+  Festivals, "Mine". Ink, so it never reads as a festival.
+- Birthday by star (Malayalam) or tithi (Gujarati): month, then star or tithi,
+  then the name. The later of two occurrences in a traditional year is ticked.
+  Families differ, so the screen says to check, and the choice can be changed.
+  Native review of this rule is still needed.
+- Festival reminders are off by default and arrive at 6 PM the day before. Event
+  reminders arrive at their time, or 8 AM.
+- Widgets follow the phone's light or dark setting and the app's language. The
+  month widget adds two-line star names and festival names when its rows are tall
+  enough.
+- Left out on purpose: week and hour views, tasks, invitations, and reading the
+  phone's other calendars.

@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="paper">#121212</color>
+
+    <color name="widget_paper">#121212</color>
+    <color name="widget_ink">#E8E8E8</color>
+    <color name="widget_muted">#ADADAD</color>
+    <color name="widget_red">#FF474C</color>
+    <color name="widget_header">#1E1E1E</color>
+    <color name="widget_on_header">#E8E8E8</color>
 </resources>

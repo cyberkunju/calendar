@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
@@ -48,9 +49,13 @@ fun QuietButton(
     modifier: Modifier = Modifier,
     @DrawableRes icon: Int? = null,
     chevron: Boolean = false,
-    color: Color = MaterialTheme.colorScheme.onSurface
+    color: Color = MaterialTheme.colorScheme.onSurface,
+    /** The main action of a form is filled with ink. */
+    filled: Boolean = false,
+    enabled: Boolean = true
 ) {
     val shape = MaterialTheme.shapes.medium
+    val ink = if (filled) MaterialTheme.colorScheme.surface else color
     val outline = if (color == MaterialTheme.colorScheme.onSurface) {
         LocalCalendarAccents.current.ruleStrong
     } else {
@@ -60,8 +65,10 @@ fun QuietButton(
         modifier = modifier
             .heightIn(min = 48.dp)
             .clip(shape)
+            .alpha(if (enabled) 1f else 0.4f)
+            .background(if (filled) color else Color.Transparent)
             .border(1.dp, outline, shape)
-            .clickable(role = Role.Button, onClick = onClick)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 14.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
@@ -70,18 +77,18 @@ fun QuietButton(
             Icon(
                 painter = painterResource(id = icon),
                 contentDescription = null,
-                tint = color,
+                tint = ink,
                 modifier = Modifier.size(22.dp)
             )
             Spacer(Modifier.width(8.dp))
         }
-        Text(text = text, style = MaterialTheme.typography.labelLarge, color = color, maxLines = 2)
+        Text(text = text, style = MaterialTheme.typography.labelLarge, color = ink, maxLines = 2)
         if (chevron) {
             Spacer(Modifier.width(4.dp))
             Icon(
                 painter = painterResource(id = R.drawable.ic_chevron_right),
                 contentDescription = null,
-                tint = color,
+                tint = ink,
                 modifier = Modifier.size(18.dp)
             )
         }
@@ -162,7 +169,7 @@ fun <T> Segmented(
 @Composable
 fun <T> PickerGrid(
     options: List<T>,
-    selected: T,
+    selected: T?,
     onSelect: (T) -> Unit,
     cellHeight: Dp,
     modifier: Modifier = Modifier,

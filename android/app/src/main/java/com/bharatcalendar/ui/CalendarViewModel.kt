@@ -15,6 +15,7 @@ import com.bharatcalendar.data.local.SourceEntity
 import com.bharatcalendar.model.AppLanguageMode
 import com.bharatcalendar.model.AppSettings
 import com.bharatcalendar.model.DatasetInfo
+import com.bharatcalendar.model.UserEvent
 import com.bharatcalendar.model.DayDetails
 import com.bharatcalendar.model.MonthData
 import com.bharatcalendar.model.TextSizeOption
@@ -43,7 +44,8 @@ import java.util.Locale
 enum class FestivalFilter(val labelKey: String) {
     ALL("all"),
     HOLIDAYS("holidays"),
-    CULTURAL("cultural")
+    CULTURAL("cultural"),
+    MINE("mine")
 }
 
 /**
@@ -303,6 +305,8 @@ class CalendarViewModel(
                     // Uttarayan, Holi, Bestu Varas ...), not "everything that is not
                     // a public holiday".
                     FestivalFilter.CULTURAL -> festival.category == "cultural"
+                    // The user's own events are listed by the screen instead.
+                    FestivalFilter.MINE -> false
                 }
             }
             .toList()
@@ -441,6 +445,13 @@ class CalendarViewModel(
         _detailDate.value = date
     }
 
+    /** A widget or notification was tapped. */
+    fun openFromOutside(date: LocalDate) {
+        if (!CalendarCoverage.contains(date)) return
+        showMonth(YearMonth.from(date))
+        openDay(date)
+    }
+
     fun closeDay() {
         _detailDate.value = null
     }
@@ -464,6 +475,31 @@ class CalendarViewModel(
             }
         }
     }
+
+    fun saveEvent(event: UserEvent) {
+        viewModelScope.launch {
+            settingsRepository.saveEvent(event).onFailure { _globalError.value = SAVE_ERROR }
+        }
+    }
+
+    fun deleteEvent(id: String) {
+        viewModelScope.launch {
+            settingsRepository.deleteEvent(id).onFailure { _globalError.value = SAVE_ERROR }
+        }
+    }
+
+    fun setFestivalReminders(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.setFestivalReminders(enabled).onFailure { _globalError.value = SAVE_ERROR }
+        }
+    }
+
+    /** Days carrying a birth star (Malayalam) or tithi (Gujarati), and names to choose from. */
+    suspend fun moonCalendar(): List<DayEntity> = repository.days(
+        // A month either side, so "the later of two" is right at the year's ends.
+        CalendarCoverage.start.minusMonths(1),
+        CalendarCoverage.end.plusMonths(1)
+    )
 
     fun setLanguageMode(mode: AppLanguageMode) {
         viewModelScope.launch {

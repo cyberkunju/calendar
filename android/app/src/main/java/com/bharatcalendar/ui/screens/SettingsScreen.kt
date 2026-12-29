@@ -1,5 +1,8 @@
 package com.bharatcalendar.ui.screens
 
+import com.bharatcalendar.ui.components.rememberNotificationAccess
+import com.bharatcalendar.ui.components.NotificationsOffNotice
+import com.bharatcalendar.ui.components.SwitchRow
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
@@ -69,12 +72,14 @@ fun SettingsScreen(
     onTextSizeChange: (TextSizeOption) -> Unit,
     datasetInfoError: String? = null,
     sources: List<SourceEntity> = emptyList(),
-    onRetry: () -> Unit = {}
+    onRetry: () -> Unit = {},
+    onFestivalRemindersChange: (Boolean) -> Unit = {}
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
     val accents = LocalCalendarAccents.current
     var sourcesExpanded by rememberSaveable { mutableStateOf(false) }
+    val notifications = rememberNotificationAccess()
 
     Column(
         modifier = Modifier
@@ -139,6 +144,19 @@ fun SettingsScreen(
                 onClick = { onThemeModeChange(ThemeMode.DARK) },
                 showDivider = false
             )
+        }
+
+        Column(modifier = Modifier.fillMaxWidth()) {
+            PrintSectionTitle(strings.copy.reminders)
+            SwitchRow(
+                label = strings.text(strings.copy.festivalReminder),
+                checked = settings.festivalReminders,
+                onCheckedChange = {
+                    onFestivalRemindersChange(it)
+                    if (it) notifications.request()
+                }
+            )
+            if (settings.festivalReminders) NotificationsOffNotice(notifications)
         }
 
         if (sources.isNotEmpty()) {

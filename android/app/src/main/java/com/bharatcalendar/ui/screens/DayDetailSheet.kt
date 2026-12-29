@@ -1,5 +1,6 @@
 package com.bharatcalendar.ui.screens
 
+import com.bharatcalendar.model.UserEvent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -48,7 +49,10 @@ fun DayDetailSheet(
     onDismiss: () -> Unit,
     onToggleFavourite: () -> Unit,
     onViewMonth: (YearMonth) -> Unit,
-    onRetry: () -> Unit = {}
+    onRetry: () -> Unit = {},
+    events: List<UserEvent> = emptyList(),
+    onAddEvent: (() -> Unit)? = null,
+    onEditEvent: (UserEvent) -> Unit = {}
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
@@ -108,6 +112,9 @@ fun DayDetailSheet(
                             datasetInfo = datasetInfo,
                             isFavorite = state.isFavorite,
                             onToggleFavourite = onToggleFavourite,
+                            events = events,
+                            onAddEvent = onAddEvent,
+                            onEditEvent = onEditEvent,
                             onShare = {
                                 sharePlainText(
                                     context = context,

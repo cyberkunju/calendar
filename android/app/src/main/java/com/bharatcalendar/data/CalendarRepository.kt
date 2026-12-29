@@ -5,6 +5,7 @@ import android.database.sqlite.SQLiteException
 import android.util.Log
 import com.bharatcalendar.data.local.CalendarDao
 import com.bharatcalendar.data.local.CalendarDatabase
+import com.bharatcalendar.data.local.DayEntity
 import com.bharatcalendar.data.local.FestivalEntity
 import com.bharatcalendar.data.local.SourceEntity
 import com.bharatcalendar.data.seed.CalendarSeeder
@@ -16,6 +17,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
@@ -81,6 +83,10 @@ class CalendarRepository(
             dao.observeFestivalsForDay(date.toEpochDay())
         ) { day, festivals -> DayDetails(day, festivals) }
     }
+
+    /** Every day in the range, for work that needs more than the month on screen. */
+    suspend fun days(from: LocalDate, to: LocalDate): List<DayEntity> =
+        observe { it.observeDays(from.toEpochDay(), to.toEpochDay()) }.first()
 
     fun observeAllFestivals(): Flow<List<FestivalEntity>> = observe { it.observeAllFestivals() }
 

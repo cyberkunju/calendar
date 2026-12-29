@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_day"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingTop="3dp">
+
+    <TextView
+        android:id="@+id/widget_number"
+        style="@style/WidgetDayNumber"
+        android:textColor="@color/widget_ink" />
+
+    <TextView
+        android:id="@+id/widget_number_red"
+        style="@style/WidgetDayNumber"
+        android:textColor="@color/widget_red"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/widget_number_today"
+        style="@style/WidgetDayNumber"
+        android:background="@drawable/widget_today_circle"
+        android:textColor="#FFFFFF"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/widget_day_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="@color/widget_muted"
+        android:textSize="11sp" />
+
+    <!-- Shrinks to the box, because some star names are long. -->
+    <TextView
+        android:id="@+id/widget_day_star"
+        android:layout_width="match_parent"
+        android:layout_height="14dp"
+        android:autoSizeMaxTextSize="11sp"
+        android:autoSizeMinTextSize="6sp"
+        android:autoSizeTextType="uniform"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:paddingHorizontal="1dp"
+        android:textColor="@color/widget_ink" />
+
+    <!-- A long name on two lines, used when the boxes are tall enough. -->
+    <TextView
+        android:id="@+id/widget_day_star_two"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:maxLines="2"
+        android:textColor="@color/widget_ink"
+        android:textSize="10.5sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/widget_day_festival"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="@color/widget_red"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="6dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/widget_festival_mark"
+            android:layout_width="5dp"
+            android:layout_height="5dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/widget_dot"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/widget_event_mark"
+            android:layout_width="12dp"
+            android:layout_height="3dp"
+            android:layout_marginStart="2dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/widget_bar"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

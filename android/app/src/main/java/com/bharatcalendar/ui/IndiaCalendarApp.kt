@@ -1,5 +1,13 @@
 package com.bharatcalendar.ui
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.bharatcalendar.ui.components.MoonBirthdayDialog
+import com.bharatcalendar.ui.components.EventEditor
+import com.bharatcalendar.model.UserEvent
+import com.bharatcalendar.model.EventOrder
+import java.time.LocalDate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
@@ -89,6 +97,13 @@ fun IndiaCalendarApp(
     ) {
         CompositionLocalProvider(LocalAppStrings provides strings) {
             val navController = rememberNavController()
+            // "epochDay|eventId" of the event being written; kept across rotation.
+            var editing by rememberSaveable { mutableStateOf<String?>(null) }
+            var addingBirthday by rememberSaveable { mutableStateOf(false) }
+            fun eventsOn(date: LocalDate) =
+                settings.events.filter { it.epochDay == date.toEpochDay() }.sortedWith(EventOrder)
+            val addEvent: (LocalDate) -> Unit = { editing = "${it.toEpochDay()}|" }
+            val editEvent: (UserEvent) -> Unit = { editing = "${it.epochDay}|${it.id}" }
             val backStackEntry by navController.currentBackStackEntryAsState()
             val currentRoute = backStackEntry?.destination?.route ?: CalendarRoutes.CALENDAR
             val isSettingsRoute = currentRoute == CalendarRoutes.SETTINGS
@@ -171,7 +186,8 @@ fun IndiaCalendarApp(
                                 onGoToToday = viewModel::goToToday,
                                 onOpenDay = viewModel::openDay,
                                 onRetry = viewModel::retry,
-                                favoriteDays = settings.favoriteDays
+                                favoriteDays = settings.favoriteDays,
+                                events = settings.events
                             )
                         }
                         composable(CalendarRoutes.TODAY) {
@@ -185,7 +201,14 @@ fun IndiaCalendarApp(
                                     )
                                     navigateToPrimary(CalendarRoutes.CALENDAR)
                                 },
-                                onRetry = viewModel::retry
+                                onRetry = viewModel::retry,
+                                events = eventsOn(todayState.date),
+                                onAddEvent = if (CalendarCoverage.contains(todayState.date)) {
+                                    { addEvent(todayState.date) }
+                                } else {
+                                    null
+                                },
+                                onEditEvent = editEvent
                             )
                         }
                         composable(CalendarRoutes.FESTIVALS) {
@@ -194,14 +217,17 @@ fun IndiaCalendarApp(
                                 onQueryChange = viewModel::setFestivalQuery,
                                 onFilterChange = viewModel::setFestivalFilter,
                                 onOpenFestival = { festival ->
-                                    viewModel.openDay(java.time.LocalDate.ofEpochDay(festival.epochDay))
+                                    viewModel.openDay(LocalDate.ofEpochDay(festival.epochDay))
                                 },
                                 onOpenMonth = { targetMonth ->
                                     viewModel.showMonth(targetMonth)
                                     navigateToPrimary(CalendarRoutes.CALENDAR)
                                 },
                                 onRetry = viewModel::retry,
-                                today = today
+                                today = today,
+                                events = settings.events,
+                                onOpenEvent = { viewModel.openDay(LocalDate.ofEpochDay(it.epochDay)) },
+                                onAddBirthday = { addingBirthday = true }
                             )
                         }
                         composable(CalendarRoutes.HOROSCOPE) {
@@ -227,7 +253,8 @@ fun IndiaCalendarApp(
                                 onLanguageModeChange = viewModel::setLanguageMode,
                                 onThemeModeChange = viewModel::setThemeMode,
                                 onTextSizeChange = viewModel::setTextSize,
-                                onRetry = viewModel::retry
+                                onRetry = viewModel::retry,
+                                onFestivalRemindersChange = viewModel::setFestivalReminders
                             )
                         }
                     }
@@ -245,7 +272,43 @@ fun IndiaCalendarApp(
                         viewModel.closeDay()
                         navigateToPrimary(CalendarRoutes.CALENDAR)
                     },
-                    onRetry = viewModel::retry
+                    onRetry = viewModel::retry,
+                    events = eventsOn(detail.date),
+                    onAddEvent = { addEvent(detail.date) },
+                    onEditEvent = editEvent
+                )
+            }
+
+            editing?.let { key ->
+                val date = LocalDate.ofEpochDay(key.substringBefore('|').toLong())
+                val id = key.substringAfter('|')
+                EventEditor(
+                    date = date,
+                    existing = settings.events.firstOrNull { it.id == id },
+                    onSave = {
+                        viewModel.saveEvent(it)
+                        editing = null
+                    },
+                    onDelete = {
+                        viewModel.deleteEvent(it)
+                        editing = null
+                    },
+                    onAddBirthday = {
+                        editing = null
+                        addingBirthday = true
+                    },
+                    onDismiss = { editing = null }
+                )
+            }
+
+            if (addingBirthday) {
+                MoonBirthdayDialog(
+                    loadDays = viewModel::moonCalendar,
+                    onSave = { events ->
+                        events.forEach(viewModel::saveEvent)
+                        addingBirthday = false
+                    },
+                    onDismiss = { addingBirthday = false }
                 )
             }
         }

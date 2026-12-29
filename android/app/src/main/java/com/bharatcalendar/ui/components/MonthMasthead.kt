@@ -43,7 +43,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bharatcalendar.R
 import com.bharatcalendar.data.local.DayEntity
-import com.bharatcalendar.model.AppLanguageMode
 import com.bharatcalendar.ui.CalendarCoverage
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
@@ -70,17 +69,7 @@ fun MonthMasthead(
     var picking by rememberSaveable { mutableStateOf(false) }
 
     // "മീനം – മേടം 1202": the traditional months this page spans.
-    val traditional = days.takeIf { it.isNotEmpty() }?.let { list ->
-        val months = list.map { strings.text(strings.traditionalMonthCopy(it)) }.distinct()
-        val years = list.map { day ->
-            if (strings.mode == AppLanguageMode.ENGLISH) {
-                day.traditionalYear.toString()
-            } else {
-                day.traditionalYearLabelNative.substringAfterLast(' ')
-            }
-        }.distinct()
-        "${months.joinToString(" – ")} ${years.joinToString("–")}"
-    }
+    val traditional = strings.traditionalSpan(days)
     val showToday = today.year == CalendarCoverage.YEAR && month != YearMonth.from(today)
 
     Column(modifier = Modifier.fillMaxWidth().background(accents.masthead)) {

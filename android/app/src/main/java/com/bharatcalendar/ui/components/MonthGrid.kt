@@ -1,5 +1,7 @@
 package com.bharatcalendar.ui.components
 
+import com.bharatcalendar.model.UserEvent
+import com.bharatcalendar.model.EventOrder
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -40,13 +42,15 @@ fun MonthGrid(
     selectedDate: LocalDate?,
     onSelectDay: (LocalDate) -> Unit,
     modifier: Modifier = Modifier,
-    favoriteDays: Set<Long> = emptySet()
+    favoriteDays: Set<Long> = emptySet(),
+    events: List<UserEvent> = emptyList()
 ) {
     val strings = LocalAppStrings.current
     val accents = LocalCalendarAccents.current
     val scheme = MaterialTheme.colorScheme
     val fontScale = LocalDensity.current.fontScale
     val daysByEpoch = remember(days) { days.associateBy { it.epochDay } }
+    val eventsByDay = remember(events) { events.sortedWith(EventOrder).groupBy { it.epochDay } }
     val textMeasurer = rememberTextMeasurer()
     val leadingBlanks = month.atDay(1).dayOfWeek.value % 7 // Sunday-first: Sun(7)->0
     val monthLength = month.lengthOfMonth()
@@ -115,7 +119,8 @@ fun MonthGrid(
                                 cellWidth = cellWidth,
                                 modifier = Modifier.weight(1f).fillMaxHeight(),
                                 isFavorite = epochDay in favoriteDays,
-                                startsTraditionalMonth = epochDay in monthStarts
+                                startsTraditionalMonth = epochDay in monthStarts,
+                                eventTitles = eventsByDay[epochDay].orEmpty().map { it.title }
                             )
                         } else {
                             Box(Modifier.weight(1f).fillMaxHeight())
