@@ -1,6 +1,6 @@
 package com.bharatcalendar.ui.components
 
-import androidx.compose.foundation.layout.width
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,8 +18,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -34,15 +34,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bharatcalendar.R
@@ -55,8 +51,8 @@ import java.time.LocalDate
 import java.time.YearMonth
 
 /**
- * The top of the wall calendar: the month in large type on the red band, with
- * arrows on both sides. Tapping the month shows all twelve.
+ * The top of the wall calendar: the month in large type, with arrows on both
+ * sides. Tapping the month shows all twelve.
  */
 @Composable
 fun MonthMasthead(
@@ -85,10 +81,6 @@ fun MonthMasthead(
         }.distinct()
         "${months.joinToString(" – ")} ${years.joinToString("–")}"
     }
-    val subtitle = listOfNotNull(
-        strings.englishMonth(month.monthValue).takeIf { strings.mode != AppLanguageMode.ENGLISH },
-        traditional
-    ).joinToString("  ·  ")
     val showToday = today.year == CalendarCoverage.YEAR && month != YearMonth.from(today)
 
     Column(modifier = Modifier.fillMaxWidth().background(accents.masthead)) {
@@ -97,10 +89,10 @@ fun MonthMasthead(
                 .fillMaxWidth()
                 .statusBarsPadding()
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-                .padding(horizontal = 2.dp, vertical = 2.dp),
+                .padding(horizontal = 4.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            MastheadArrow(
+            MastheadButton(
                 icon = R.drawable.ic_chevron_left,
                 description = strings.text(strings.copy.previousMonth),
                 enabled = month > CalendarCoverage.minMonth,
@@ -110,7 +102,6 @@ fun MonthMasthead(
                 modifier = Modifier
                     .weight(1f)
                     .heightIn(min = 56.dp)
-                    .clip(RoundedCornerShape(8.dp))
                     .clickable(
                         onClickLabel = strings.text(strings.copy.monthPickerTitle),
                         role = Role.Button,
@@ -124,16 +115,13 @@ fun MonthMasthead(
                     FitText(
                         text = "${strings.monthName(month.monthValue)} ${month.year}",
                         style = MaterialTheme.typography.headlineMedium.copy(
-                            fontFamily = strings.headingFont,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 25.sp,
-                            letterSpacing = 0.sp
+                            fontFamily = strings.headingFont
                         ),
                         color = accents.onMasthead,
                         modifier = Modifier.weight(1f, fill = false),
                         minFontSize = 15.sp
                     )
-                    Spacer(Modifier.width(2.dp))
+                    Spacer(Modifier.width(4.dp))
                     Icon(
                         painter = painterResource(id = R.drawable.ic_chevron_down),
                         contentDescription = null,
@@ -141,54 +129,38 @@ fun MonthMasthead(
                         modifier = Modifier.size(20.dp)
                     )
                 }
-                if (subtitle.isNotBlank()) {
+                if (traditional != null) {
                     FitText(
-                        text = subtitle,
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            fontSize = 13.sp,
-                            letterSpacing = 0.sp
-                        ),
+                        text = traditional,
+                        style = MaterialTheme.typography.labelMedium,
                         color = accents.onMasthead,
                         modifier = Modifier.fillMaxWidth(),
                         minFontSize = 9.sp
                     )
                 }
             }
-            MastheadArrow(
+            MastheadButton(
                 icon = R.drawable.ic_chevron_right,
                 description = strings.text(strings.copy.nextMonth),
                 enabled = month < CalendarCoverage.maxMonth,
                 onClick = onNext
             )
-            IconButton(onClick = onOpenSettings, modifier = Modifier.size(48.dp)) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_settings),
-                    contentDescription = strings.text(strings.copy.settings),
-                    tint = accents.onMasthead,
-                    modifier = Modifier.size(26.dp)
-                )
-            }
+            MastheadButton(
+                icon = R.drawable.ic_settings,
+                description = strings.text(strings.copy.settings),
+                enabled = true,
+                onClick = onOpenSettings
+            )
         }
         if (showToday) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .padding(bottom = 6.dp)
-                    .heightIn(min = 36.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(accents.onMasthead)
-                    .clickable(role = Role.Button, onClick = onGoToToday)
-                    .padding(horizontal = 24.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = strings.text(strings.copy.goToToday),
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = accents.masthead
-                )
-            }
+            QuietButton(
+                text = strings.text(strings.copy.goToToday),
+                onClick = onGoToToday,
+                color = accents.onMasthead,
+                modifier = Modifier.align(Alignment.CenterHorizontally).padding(bottom = 8.dp)
+            )
         }
-        Box(Modifier.fillMaxWidth().height(3.dp).background(accents.mastheadRule))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(accents.mastheadRule))
     }
 
     if (picking) {
@@ -204,8 +176,8 @@ fun MonthMasthead(
 }
 
 @Composable
-private fun MastheadArrow(
-    icon: Int,
+private fun MastheadButton(
+    @DrawableRes icon: Int,
     description: String,
     enabled: Boolean,
     onClick: () -> Unit
@@ -216,12 +188,12 @@ private fun MastheadArrow(
             painter = painterResource(id = icon),
             contentDescription = description,
             tint = if (enabled) accents.onMasthead else accents.onMasthead.copy(alpha = 0.3f),
-            modifier = Modifier.size(28.dp)
+            modifier = Modifier.size(26.dp)
         )
     }
 }
 
-/** All twelve months of the edition as large buttons. */
+/** All twelve months of the edition. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun MonthPickerSheet(
@@ -231,58 +203,35 @@ private fun MonthPickerSheet(
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
-    val accents = LocalCalendarAccents.current
     val appDensity = LocalDensity.current
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = scheme.surface
+        containerColor = scheme.surfaceContainerLow
     ) {
         KeepTextScale(appDensity) {
             Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp)
             ) {
                 Text(
-                    text = "${strings.text(strings.copy.monthPickerTitle)} · ${CalendarCoverage.YEAR}",
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = scheme.onSurface
+                    text = "${strings.text(strings.copy.monthPickerTitle)} ${CalendarCoverage.YEAR}",
+                    style = MaterialTheme.typography.titleLarge.copy(fontFamily = strings.headingFont),
+                    color = scheme.onSurface,
+                    modifier = Modifier.padding(bottom = 12.dp)
                 )
-                Spacer(Modifier.height(2.dp))
-                (1..12).chunked(3).forEach { row ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        row.forEach { number ->
-                            val isSelected = number == selected.monthValue
-                            Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 60.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(
-                                        if (isSelected) accents.masthead else scheme.surfaceContainerHigh
-                                    )
-                                    .clickable(role = Role.Button) {
-                                        onSelect(YearMonth.of(CalendarCoverage.YEAR, number))
-                                    }
-                                    .semantics {
-                                        this.selected = isSelected
-                                        contentDescription = strings.monthName(number)
-                                    },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                FitText(
-                                    text = strings.monthName(number),
-                                    style = MaterialTheme.typography.titleMedium.copy(
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 17.sp
-                                    ),
-                                    color = if (isSelected) accents.onMasthead else scheme.onSurface,
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
-                                    minFontSize = 10.sp
-                                )
-                            }
-                        }
-                    }
+                PickerGrid(
+                    options = (1..12).toList(),
+                    selected = selected.monthValue,
+                    onSelect = { onSelect(YearMonth.of(CalendarCoverage.YEAR, it)) },
+                    cellHeight = 56.dp
+                ) { number, color ->
+                    FitText(
+                        text = strings.monthName(number),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = color,
+                        modifier = Modifier.fillMaxWidth(),
+                        minFontSize = 10.sp
+                    )
                 }
             }
         }

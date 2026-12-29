@@ -1,7 +1,5 @@
 package com.bharatcalendar.ui.components
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,14 +8,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,7 +25,6 @@ import com.bharatcalendar.R
 import com.bharatcalendar.ui.copy.Copy
 import com.bharatcalendar.ui.copy.CopyText
 import com.bharatcalendar.ui.copy.LocalAppStrings
-import com.bharatcalendar.ui.theme.LocalCalendarAccents
 
 /**
  * Non-blocking banner for view-model errors (seed import failure, database read
@@ -80,79 +74,52 @@ fun GlobalErrorBanner(
     }
 }
 
-/**
- * Calm in-screen error card with an explanation and an honest Retry action backed by
- * `CalendarViewModel.retry()`.
- */
+/** An error said plainly, with a Retry button that calls `CalendarViewModel.retry()`. */
 @Composable
 fun ErrorCard(
     title: Copy,
     modifier: Modifier = Modifier,
     body: Copy? = null,
-    onRetry: (() -> Unit)? = null,
-    onDismiss: (() -> Unit)? = null
+    onRetry: (() -> Unit)? = null
 ) {
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
-    val accents = LocalCalendarAccents.current
-    Surface(
+    Column(
         modifier = modifier
             .fillMaxWidth()
-            .semantics { liveRegion = LiveRegionMode.Polite },
-        shape = MaterialTheme.shapes.large,
-        color = scheme.surfaceContainerLow,
-        contentColor = scheme.onSurface,
-        border = BorderStroke(1.dp, scheme.outlineVariant)
+            .padding(vertical = 12.dp)
+            .semantics { liveRegion = LiveRegionMode.Polite }
     ) {
-        Column(modifier = Modifier.padding(20.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_alert),
-                    contentDescription = null,
-                    tint = scheme.error,
-                    modifier = Modifier.size(22.dp)
-                )
-                Spacer(Modifier.width(10.dp))
-                CopyText(
-                    value = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = scheme.onSurface,
-                    secondaryStyle = MaterialTheme.typography.bodySmall,
-                    secondaryColor = scheme.onSurfaceVariant,
-                    heading = true
-                )
-            }
-            if (body != null) {
-                Spacer(Modifier.height(10.dp))
-                CopyText(
-                    value = body,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = scheme.onSurfaceVariant,
-                    secondaryStyle = MaterialTheme.typography.bodySmall,
-                    secondaryColor = scheme.onSurfaceVariant
-                )
-            }
-            if (onRetry != null || onDismiss != null) {
-                Spacer(Modifier.height(14.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    if (onRetry != null) {
-                        Button(
-                            onClick = onRetry,
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = accents.masthead,
-                                contentColor = accents.onMasthead
-                            )
-                        ) {
-                            Text(strings.text(strings.copy.retry))
-                        }
-                    }
-                    if (onDismiss != null) {
-                        TextButton(onClick = onDismiss) {
-                            Text(strings.text(strings.copy.dismiss))
-                        }
-                    }
-                }
-            }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                painter = painterResource(id = R.drawable.ic_alert),
+                contentDescription = null,
+                tint = scheme.error,
+                modifier = Modifier.size(24.dp)
+            )
+            Spacer(Modifier.width(12.dp))
+            CopyText(
+                value = title,
+                style = MaterialTheme.typography.titleLarge,
+                color = scheme.onSurface,
+                secondaryStyle = MaterialTheme.typography.bodySmall,
+                secondaryColor = scheme.onSurfaceVariant,
+                heading = true
+            )
+        }
+        if (body != null) {
+            Spacer(Modifier.height(8.dp))
+            CopyText(
+                value = body,
+                style = MaterialTheme.typography.bodyLarge,
+                color = scheme.onSurfaceVariant,
+                secondaryStyle = MaterialTheme.typography.bodySmall,
+                secondaryColor = scheme.onSurfaceVariant
+            )
+        }
+        if (onRetry != null) {
+            Spacer(Modifier.height(12.dp))
+            QuietButton(text = strings.text(strings.copy.retry), onClick = onRetry)
         }
     }
 }

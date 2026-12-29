@@ -20,28 +20,23 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
@@ -53,6 +48,7 @@ import com.bharatcalendar.ui.components.DayLeaf
 import com.bharatcalendar.ui.components.EmptyStateCard
 import com.bharatcalendar.ui.components.ErrorCard
 import com.bharatcalendar.ui.components.KeepTextScale
+import com.bharatcalendar.ui.components.QuietButton
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
 import com.bharatcalendar.ui.util.sharePlainText
@@ -112,8 +108,7 @@ fun DayDetailSheet(
                     ) {
                         Row(
                             modifier = Modifier
-                                .heightIn(min = 52.dp)
-                                .clip(RoundedCornerShape(10.dp))
+                                .heightIn(min = 48.dp)
                                 .clickable(role = Role.Button, onClick = onDismiss)
                                 .padding(horizontal = 10.dp),
                             verticalAlignment = Alignment.CenterVertically
@@ -127,15 +122,12 @@ fun DayDetailSheet(
                             Spacer(Modifier.width(10.dp))
                             Text(
                                 text = strings.text(strings.copy.back),
-                                style = MaterialTheme.typography.titleMedium.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 18.sp
-                                ),
+                                style = MaterialTheme.typography.titleLarge,
                                 color = accents.onMasthead
                             )
                         }
                     }
-                    HorizontalDivider(color = accents.mastheadRule, thickness = 3.dp)
+                    HorizontalDivider(color = accents.mastheadRule, thickness = 1.dp)
                     Column(
                         modifier = Modifier
                             .weight(1f)
@@ -173,19 +165,12 @@ fun DayDetailSheet(
                                         )
                                     }
                                 )
-                                Spacer(Modifier.height(12.dp))
-                                TextButton(
+                                Spacer(Modifier.height(16.dp))
+                                QuietButton(
+                                    text = strings.text(strings.copy.viewMonth),
                                     onClick = { onViewMonth(YearMonth.from(date)) },
-                                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
-                                ) {
-                                    Text(
-                                        text = strings.text(strings.copy.viewMonth),
-                                        style = MaterialTheme.typography.titleSmall.copy(
-                                            fontWeight = FontWeight.Bold
-                                        ),
-                                        color = accents.red
-                                    )
-                                }
+                                    modifier = Modifier.fillMaxWidth()
+                                )
                             }
                         }
                     }

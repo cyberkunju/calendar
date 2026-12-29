@@ -6,165 +6,131 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 import com.bharatcalendar.model.RegionConfig
 
 /**
- * Print-almanac palette.
+ * The colours of a printed wall calendar: white paper, black ink and one red.
  *
- * The product is a crisp white calendar sheet with black ink, one regional red
- * accent and a restrained ochre secondary. All colour is flat; there are no
- * gradients, glass surfaces or decorative tints. Text roles are contrast-checked
- * by [readableOn], so regional accent changes cannot create unreadable text.
+ * Every grey is neutral. Red has one job: it marks Sundays, holidays, festivals
+ * and today, and fills the light theme's header. Selection is drawn in ink.
+ * The night theme is neutral charcoal with red only in small areas.
  */
 object CalendarPalette {
-    // Clean white stock, black ink, one red accent. No cream/beige tints: the page
-    // is a crisp modern calendar sheet, not aged paper.
     val Paper = Color(0xFFFFFFFF)
-    val PaperWhite = Color(0xFFFFFFFF)
-    val PaperTint = Color(0xFFF6F5F3)
-    val PaperDeep = Color(0xFFEFEDE9)
-    val PaperEdge = Color(0xFFE4E1DB)
+    val PaperSubtle = Color(0xFFF4F4F4)
+    val Ink = Color(0xFF141414)
+    val InkMuted = Color(0xFF555555)
+    val Line = Color(0xFFD9D9D9)
+    val LineStrong = Color(0xFF8C8C8C)
 
-    val Ink = Color(0xFF161616)
-    val InkMuted = Color(0xFF5A5A5A)
-    val InkFaint = Color(0xFF767676)
-    val Outline = Color(0xFF8A8A8A)
-    val Line = Color(0xFFCFCAC2)
-    val LineStrong = Color(0xFFB8B2AA)
-
-    val Vermilion = Color(0xFFC62828)
-    val VermilionDark = Color(0xFF8E1B16)
-    val Ochre = Color(0xFFC9973B)
-    val SaffronInk = Color(0xFF7E5409)
-    val OchreSoft = Color(0xFFF3E7C8)
-
-    // Editorial fills
-    val HolidayWash = Color(0xFFFADBD7)
-    val TodayWash = Color(0xFFFFF3E0)
-
-    // Night edition: near-black, warm ink, red accent.
-    val Night = Color(0xFF0E0E0F)
-    val NightPaper = Color(0xFF161617)
-    val NightPaperHigh = Color(0xFF1E1E20)
-    val NightPaperHighest = Color(0xFF27272A)
-    val NightInk = Color(0xFFF3F1ED)
-    val NightInkMuted = Color(0xFFB9B5AE)
-    val NightInkFaint = Color(0xFF8F8B84)
-    val NightLine = Color(0xFF2E2E31)
-    val NightLineStrong = Color(0xFF55555A)
-    val NightVermilion = Color(0xFFFF6B5E)
-    val NightVermilionDeep = Color(0xFF4A1512)
-    val NightOchre = Color(0xFFE0B45F)
-    val NightHolidayWash = Color(0xFF45201C)
-    val NightTodayWash = Color(0xFF2A2018)
-
-    val ErrorLight = Color(0xFFB3261E)
-    val ErrorDark = Color(0xFFF2B8B5)
-    val ErrorContainerLight = Color(0xFFFCE8E6)
-    val ErrorContainerDark = Color(0xFF4A211C)
+    val Night = Color(0xFF121212)
+    val NightSubtle = Color(0xFF1E1E1E)
+    val NightInk = Color(0xFFE8E8E8)
+    val NightInkMuted = Color(0xFFADADAD)
+    val NightLine = Color(0xFF303030)
+    val NightLineStrong = Color(0xFF6C6C6C)
 }
 
 private const val BodyTextContrast = 4.5f
-private const val GraphicContrast = 3.0f
 
-/** Builds the one scheme used by both regional products, with a regional accent. */
+/** Builds the one scheme every regional app uses, around its red. */
 fun buildCalendarColorScheme(regionConfig: RegionConfig, darkTheme: Boolean): ColorScheme {
-    val accent = Color(regionConfig.accentArgb)
-    val secondary = Color(regionConfig.accentSecondaryArgb)
-    return if (darkTheme) darkScheme(accent, secondary) else lightScheme(accent, secondary)
+    val red = Color(regionConfig.accentArgb)
+    return if (darkTheme) darkScheme(red) else lightScheme(red)
 }
 
-private fun lightScheme(accent: Color, accentSecondary: Color): ColorScheme {
+private fun lightScheme(red: Color): ColorScheme {
     val paper = CalendarPalette.Paper
-    val primary = readableOn(accent, paper, false)
-    val secondary = readableOn(accentSecondary, paper, false)
-    val container = CalendarPalette.PaperTint
+    val subtle = CalendarPalette.PaperSubtle
+    val ink = CalendarPalette.Ink
+    val primary = readableOn(red, paper, false)
     return lightColorScheme(
         primary = primary,
-        onPrimary = readableOn(Color.White, primary, false),
-        primaryContainer = CalendarPalette.HolidayWash,
-        onPrimaryContainer = readableOn(CalendarPalette.VermilionDark, CalendarPalette.HolidayWash, false),
-        inversePrimary = lerp(primary, Color.White, 0.55f),
-        secondary = secondary,
-        onSecondary = readableOn(Color.White, secondary, false),
-        secondaryContainer = CalendarPalette.OchreSoft,
-        onSecondaryContainer = readableOn(CalendarPalette.Ink, CalendarPalette.OchreSoft, false),
-        tertiary = readableOn(CalendarPalette.Ochre, paper, false),
-        onTertiary = readableOn(Color.White, CalendarPalette.Ochre, false),
-        tertiaryContainer = CalendarPalette.PaperDeep,
-        onTertiaryContainer = readableOn(CalendarPalette.Ink, CalendarPalette.PaperDeep, false),
+        onPrimary = Color.White,
+        primaryContainer = subtle,
+        onPrimaryContainer = ink,
+        inversePrimary = primary,
+        secondary = ink,
+        onSecondary = paper,
+        secondaryContainer = subtle,
+        onSecondaryContainer = ink,
+        tertiary = ink,
+        onTertiary = paper,
+        tertiaryContainer = subtle,
+        onTertiaryContainer = ink,
         background = paper,
-        onBackground = CalendarPalette.Ink,
+        onBackground = ink,
         surface = paper,
-        onSurface = CalendarPalette.Ink,
-        surfaceVariant = CalendarPalette.PaperTint,
-        onSurfaceVariant = readableOn(CalendarPalette.InkMuted, CalendarPalette.PaperTint, false),
-        surfaceTint = primary,
-        inverseSurface = CalendarPalette.NightPaper,
-        inverseOnSurface = CalendarPalette.NightInk,
-        error = CalendarPalette.ErrorLight,
+        onSurface = ink,
+        surfaceVariant = subtle,
+        onSurfaceVariant = CalendarPalette.InkMuted,
+        surfaceTint = paper,
+        inverseSurface = ink,
+        inverseOnSurface = paper,
+        error = primary,
         onError = Color.White,
-        errorContainer = CalendarPalette.ErrorContainerLight,
-        onErrorContainer = readableOn(CalendarPalette.ErrorLight, CalendarPalette.ErrorContainerLight, false),
-        outline = readableOn(CalendarPalette.Outline, paper, false, GraphicContrast),
+        errorContainer = subtle,
+        onErrorContainer = ink,
+        outline = CalendarPalette.LineStrong,
         outlineVariant = CalendarPalette.Line,
         scrim = Color.Black,
-        surfaceBright = CalendarPalette.PaperWhite,
-        surfaceDim = CalendarPalette.PaperDeep,
-        surfaceContainerLowest = CalendarPalette.PaperWhite,
-        surfaceContainerLow = CalendarPalette.PaperTint,
-        surfaceContainer = container,
-        surfaceContainerHigh = CalendarPalette.PaperDeep,
-        surfaceContainerHighest = CalendarPalette.PaperEdge
+        surfaceBright = paper,
+        surfaceDim = subtle,
+        surfaceContainerLowest = paper,
+        surfaceContainerLow = paper,
+        surfaceContainer = subtle,
+        surfaceContainerHigh = subtle,
+        surfaceContainerHighest = subtle
     )
 }
 
-private fun darkScheme(accent: Color, accentSecondary: Color): ColorScheme {
+private fun darkScheme(red: Color): ColorScheme {
     val night = CalendarPalette.Night
-    val primary = readableOn(lerp(accent, Color.White, 0.55f), night, true)
-    val secondary = readableOn(lerp(accentSecondary, Color.White, 0.55f), night, true)
+    val subtle = CalendarPalette.NightSubtle
+    val ink = CalendarPalette.NightInk
+    // Same hue at full brightness. Mixing white in instead would turn it salmon.
+    val hsv = FloatArray(3).also { android.graphics.Color.colorToHSV(red.toArgb(), it) }
+    val primary = readableOn(Color.hsv(hsv[0], 0.72f, 1f), night, true)
     return darkColorScheme(
         primary = primary,
-        onPrimary = readableOn(CalendarPalette.Night, primary, false),
-        primaryContainer = CalendarPalette.NightVermilionDeep,
-        onPrimaryContainer = readableOn(CalendarPalette.NightInk, CalendarPalette.NightVermilionDeep, true),
-        inversePrimary = lerp(accent, Color.Black, 0.20f),
-        secondary = secondary,
-        onSecondary = readableOn(CalendarPalette.Night, secondary, false),
-        secondaryContainer = CalendarPalette.NightPaperHigh,
-        onSecondaryContainer = readableOn(CalendarPalette.NightInk, CalendarPalette.NightPaperHigh, true),
-        tertiary = readableOn(CalendarPalette.NightOchre, night, true),
-        onTertiary = readableOn(CalendarPalette.Night, CalendarPalette.NightOchre, false),
-        tertiaryContainer = CalendarPalette.NightPaperHighest,
-        onTertiaryContainer = readableOn(CalendarPalette.NightInk, CalendarPalette.NightPaperHighest, true),
+        onPrimary = night,
+        primaryContainer = subtle,
+        onPrimaryContainer = ink,
+        inversePrimary = red,
+        secondary = ink,
+        onSecondary = night,
+        secondaryContainer = subtle,
+        onSecondaryContainer = ink,
+        tertiary = ink,
+        onTertiary = night,
+        tertiaryContainer = subtle,
+        onTertiaryContainer = ink,
         background = night,
-        onBackground = CalendarPalette.NightInk,
+        onBackground = ink,
         surface = night,
-        onSurface = CalendarPalette.NightInk,
-        surfaceVariant = CalendarPalette.NightPaperHigh,
-        onSurfaceVariant = readableOn(CalendarPalette.NightInkMuted, CalendarPalette.NightPaperHigh, true),
-        surfaceTint = primary,
+        onSurface = ink,
+        surfaceVariant = subtle,
+        onSurfaceVariant = CalendarPalette.NightInkMuted,
+        surfaceTint = night,
         inverseSurface = CalendarPalette.Paper,
         inverseOnSurface = CalendarPalette.Ink,
-        error = CalendarPalette.ErrorDark,
-        onError = readableOn(CalendarPalette.Night, CalendarPalette.ErrorDark, false),
-        errorContainer = CalendarPalette.ErrorContainerDark,
-        onErrorContainer = readableOn(CalendarPalette.ErrorDark, CalendarPalette.ErrorContainerDark, true),
-        outline = readableOn(CalendarPalette.NightLineStrong, night, true, GraphicContrast),
+        error = primary,
+        onError = night,
+        errorContainer = subtle,
+        onErrorContainer = ink,
+        outline = CalendarPalette.NightLineStrong,
         outlineVariant = CalendarPalette.NightLine,
         scrim = Color.Black,
-        surfaceBright = CalendarPalette.NightPaperHigh,
-        surfaceDim = CalendarPalette.Night,
-        surfaceContainerLowest = CalendarPalette.Night,
-        surfaceContainerLow = CalendarPalette.NightPaper,
-        surfaceContainer = CalendarPalette.NightPaperHigh,
-        surfaceContainerHigh = CalendarPalette.NightPaperHighest,
-        surfaceContainerHighest = CalendarPalette.NightPaperHighest
+        surfaceBright = subtle,
+        surfaceDim = night,
+        surfaceContainerLowest = night,
+        surfaceContainerLow = subtle, // sheets sit a step above the page
+        surfaceContainer = subtle,
+        surfaceContainerHigh = subtle,
+        surfaceContainerHighest = subtle
     )
 }
-
-private fun mix(start: Color, stop: Color, fraction: Float): Color =
-    lerp(start, stop, fraction.coerceIn(0f, 1f))
 
 internal fun readableOn(
     color: Color,

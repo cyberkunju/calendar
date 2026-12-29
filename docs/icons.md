@@ -18,13 +18,12 @@ One family, so every screen matches: [Tabler Icons](https://tabler.io/icons)
 | Actions and states | `ic_share`, `ic_star`, `ic_star_filled`, `ic_search`, `ic_close`, `ic_alert` |
 | Horoscope | `ic_zodiac_<sign>` for the twelve signs |
 
-The open tab has a soft pill behind its icon and a bold red label.
+The open tab has a red icon and a bold red label.
 
 ## Launcher logos
 
 Each app uses its supplied artwork. The adaptive-icon canvas is 432 px and only
-the middle 288 px is visible, so the artwork is drawn at 264 px on the regional
-red. Launchers with square or rounded-square icons show all of it; circular
+the middle 288 px is visible, so the artwork is drawn at 264 px on the app's red. Launchers with square or rounded-square icons show all of it; circular
 launchers trim the artwork's corners.
 
 The Android 13 themed icon is the calendar glyph in one colour.

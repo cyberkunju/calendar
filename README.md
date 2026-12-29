@@ -194,8 +194,8 @@ Key choices:
   behaviour are shared.
 - **Print type, not anonymous UI type.** Each flavour bundles Noto Serif
   Malayalam or Noto Serif Gujarati (OFL) for display text, while body copy stays
-  sans for readability. The bottom navigation uses four custom illustrated icons,
-  not generic Material glyphs. Font license files ship in Android assets and in
+  sans for readability. Icons are one outline set
+  (Tabler, MIT) plus an oil lamp drawn for this app; see [docs/icons.md](docs/icons.md). Font license files ship in Android assets and in
   [`licenses/`](licenses/).
 - **Regional launcher identity.** The supplied Malayalam/Gujarati calendar-cover
   artwork is used as the adaptive launcher icon and as the About mark. It is

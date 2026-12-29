@@ -34,11 +34,11 @@ class AppStrings(
     // ---------------------------------------------------------------- resolution
 
     /**
-     * Headings use the bundled regional serif. That face has no Latin letters, so
-     * English would mix sans letters with serif digits; it gets the system serif.
+     * Native headings use the bundled regional face. It has no Latin letters, so
+     * English headings stay in the same sans as the rest of the screen.
      */
     val headingFont: FontFamily
-        get() = if (mode == AppLanguageMode.ENGLISH) FontFamily.Serif else NativeSerif
+        get() = if (mode == AppLanguageMode.ENGLISH) FontFamily.Default else NativeSerif
 
     fun text(value: Copy): String = when (mode) {
         AppLanguageMode.ENGLISH -> value.english
@@ -69,7 +69,7 @@ class AppStrings(
         AppLanguageMode.ENGLISH -> value.english
         AppLanguageMode.NATIVE -> value.native
         AppLanguageMode.BILINGUAL ->
-            if (value.english == value.native) value.native else "${value.native} · ${value.english}"
+            if (value.english == value.native) value.native else "${value.native} (${value.english})"
     }
 
     // -------------------------------------------------------------------- names
@@ -373,7 +373,6 @@ class AppStrings(
                 append(text(copy.publicHoliday))
             }
             append('\n')
-            append("— ")
             append(text(copy.appTitle))
         }
 

@@ -33,8 +33,7 @@ class AppContainer(context: Context) {
     val regionConfig: RegionConfig = RegionConfig(
         id = BuildConfig.REGION_ID,
         uiLocale = BuildConfig.UI_LOCALE,
-        accentArgb = parseColor(BuildConfig.ACCENT_HEX),
-        accentSecondaryArgb = parseColor(BuildConfig.ACCENT_SECONDARY_HEX)
+        accentArgb = parseColor(BuildConfig.ACCENT_HEX)
     )
 
     private fun parseColor(hex: String): Long {

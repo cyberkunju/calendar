@@ -3,15 +3,8 @@ package com.bharatcalendar.ui.screens
 import com.bharatcalendar.R
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.Icon
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,9 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -44,14 +34,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bharatcalendar.data.horoscope.HoroscopeContent
@@ -61,7 +48,11 @@ import com.bharatcalendar.data.horoscope.RashiSign
 import com.bharatcalendar.model.AppLanguageMode
 import com.bharatcalendar.ui.HoroscopeUiState
 import com.bharatcalendar.ui.components.ErrorCard
+import com.bharatcalendar.ui.components.PickerGrid
 import com.bharatcalendar.ui.components.PrintSectionTitle
+import com.bharatcalendar.ui.components.PrintValueRow
+import com.bharatcalendar.ui.components.QuietButton
+import com.bharatcalendar.ui.components.Segmented
 import com.bharatcalendar.ui.components.SkeletonLine
 import com.bharatcalendar.ui.copy.AppCopy
 import com.bharatcalendar.ui.copy.Copy
@@ -93,52 +84,19 @@ fun HoroscopeScreen(
             onSelect = onSelectSign
         )
 
-        Spacer(Modifier.height(6.dp))
-
-        // --- period tabs -------------------------------------------------------
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 10.dp)
-                .selectableGroup(),
-            horizontalArrangement = Arrangement.spacedBy(0.dp)
-        ) {
-            HoroscopePeriod.entries.forEach { period ->
-                val selected = period == state.period
-                val label = when (period) {
+        Segmented(
+            options = HoroscopePeriod.entries,
+            selected = state.period,
+            label = { period ->
+                when (period) {
                     HoroscopePeriod.DAILY -> strings.copy.horoscopeDaily
                     HoroscopePeriod.MONTHLY -> strings.copy.horoscopeMonthly
                     HoroscopePeriod.YEARLY -> strings.copy.horoscopeYearly
                 }
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .selectable(
-                            selected = selected,
-                            role = Role.Tab,
-                            onClick = { onSelectPeriod(period) }
-                        )
-                        .padding(top = 8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = strings.text(label),
-                        style = MaterialTheme.typography.labelLarge.copy(
-                            fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
-                        ),
-                        color = if (selected) accents.red else scheme.onSurfaceVariant,
-                        maxLines = 1
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    HorizontalDivider(
-                        color = if (selected) accents.red else accents.rule,
-                        thickness = if (selected) 2.dp else 0.6.dp
-                    )
-                }
-            }
-        }
+            },
+            onSelect = onSelectPeriod,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+        )
 
         // --- content -----------------------------------------------------------
         when {
@@ -182,7 +140,7 @@ private val RashiSign.iconRes: Int
         RashiSign.PISCES -> R.drawable.ic_zodiac_pisces
     }
 
-/** The chosen sign as one large button; tapping it shows all twelve. */
+/** The chosen sign; tapping it shows all twelve. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SignSelector(
@@ -196,50 +154,31 @@ private fun SignSelector(
     var choosing by rememberSaveable { mutableStateOf(false) }
     fun name(sign: RashiSign) =
         if (strings.mode == AppLanguageMode.ENGLISH) sign.englishName else sign.nativeName(regionId)
-    val shape = RoundedCornerShape(12.dp)
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 14.dp)
-            .padding(top = 10.dp)
-            .heightIn(min = 60.dp)
-            .clip(shape)
-            .border(1.5.dp, accents.ruleStrong, shape)
-            .clickable(role = Role.Button) { choosing = true }
-            .padding(horizontal = 14.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            painter = painterResource(id = selected.iconRes),
-            contentDescription = null,
-            tint = accents.red,
-            modifier = Modifier.size(32.dp)
-        )
-        Spacer(Modifier.width(12.dp))
-        Text(
-            text = name(selected),
-            modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.titleLarge.copy(
-                fontFamily = strings.headingFont,
-                fontWeight = FontWeight.Bold
-            ),
-            color = scheme.onSurface,
-            maxLines = 1
-        )
-        Text(
-            text = strings.text(strings.copy.changeSign),
-            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-            color = accents.red,
-            maxLines = 1
-        )
-        Spacer(Modifier.width(4.dp))
-        Icon(
-            painter = painterResource(id = R.drawable.ic_chevron_down),
-            contentDescription = null,
-            tint = accents.red,
-            modifier = Modifier.size(18.dp)
-        )
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 64.dp)
+                .clickable(role = Role.Button) { choosing = true },
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                painter = painterResource(id = selected.iconRes),
+                contentDescription = null,
+                tint = scheme.onSurface,
+                modifier = Modifier.size(32.dp)
+            )
+            Spacer(Modifier.width(16.dp))
+            Text(
+                text = name(selected),
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.headlineMedium.copy(fontFamily = strings.headingFont),
+                color = scheme.onSurface,
+                maxLines = 1
+            )
+            QuietButton(text = strings.text(strings.copy.changeSign), onClick = { choosing = true })
+        }
+        HorizontalDivider(color = accents.ruleStrong, thickness = 1.dp)
     }
 
     if (choosing) {
@@ -247,7 +186,7 @@ private fun SignSelector(
         ModalBottomSheet(
             onDismissRequest = { choosing = false },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-            containerColor = scheme.surface
+            containerColor = scheme.surfaceContainerLow
         ) {
             KeepTextScale(appDensity) {
                 Column(
@@ -255,54 +194,36 @@ private fun SignSelector(
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp)
                         .padding(bottom = 24.dp)
-                        .selectableGroup(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
                         text = strings.text(strings.copy.horoscopeChooseSign),
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = scheme.onSurface
+                        style = MaterialTheme.typography.titleLarge.copy(fontFamily = strings.headingFont),
+                        color = scheme.onSurface,
+                        modifier = Modifier.padding(bottom = 12.dp)
                     )
-                    RashiSign.entries.chunked(3).forEach { row ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            row.forEach { sign ->
-                                val isSelected = sign == selected
-                                Column(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .heightIn(min = 76.dp)
-                                        .clip(shape)
-                                        .background(
-                                            if (isSelected) accents.masthead else scheme.surfaceContainerHigh
-                                        )
-                                        .selectable(selected = isSelected, role = Role.RadioButton) {
-                                            choosing = false
-                                            onSelect(sign)
-                                        }
-                                        .padding(vertical = 8.dp, horizontal = 4.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.Center
-                                ) {
-                                    Icon(
-                                        painter = painterResource(id = sign.iconRes),
-                                        contentDescription = null,
-                                        tint = if (isSelected) accents.onMasthead else accents.red,
-                                        modifier = Modifier.size(30.dp)
-                                    )
-                                    Spacer(Modifier.height(4.dp))
-                                    FitText(
-                                        text = name(sign),
-                                        style = MaterialTheme.typography.titleSmall.copy(
-                                            fontWeight = FontWeight.Bold,
-                                            fontSize = 15.sp
-                                        ),
-                                        color = if (isSelected) accents.onMasthead else scheme.onSurface,
-                                        modifier = Modifier.fillMaxWidth(),
-                                        minFontSize = 10.sp
-                                    )
-                                }
-                            }
-                        }
+                    PickerGrid(
+                        options = RashiSign.entries,
+                        selected = selected,
+                        onSelect = {
+                            choosing = false
+                            onSelect(it)
+                        },
+                        cellHeight = 80.dp
+                    ) { sign, color ->
+                        Icon(
+                            painter = painterResource(id = sign.iconRes),
+                            contentDescription = null,
+                            tint = color,
+                            modifier = Modifier.size(28.dp)
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        FitText(
+                            text = name(sign),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = color,
+                            modifier = Modifier.fillMaxWidth(),
+                            minFontSize = 10.sp
+                        )
                     }
                 }
             }
@@ -310,7 +231,6 @@ private fun SignSelector(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun HoroscopeContentColumn(
     content: HoroscopeContent,
@@ -335,49 +255,21 @@ private fun HoroscopeContentColumn(
             .padding(horizontal = 16.dp)
             .padding(top = 10.dp, bottom = 28.dp)
     ) {
-        // Heading: the rashi's own zodiac sign +
-        // native rashi name + date label (wraps cleanly on narrow screens).
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                painter = painterResource(id = content.sign.iconRes),
-                contentDescription = null,
-                tint = accents.red,
-                modifier = Modifier.padding(end = 4.dp).size(46.dp)
+        // The sign is already named above, so only the date and ruler are added.
+        if (content.dateLabel.isNotBlank()) {
+            Text(
+                text = content.dateLabel,
+                style = MaterialTheme.typography.titleMedium,
+                color = scheme.onSurface
             )
-            Spacer(Modifier.width(8.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    itemVerticalAlignment = Alignment.Bottom
-                ) {
-                    Text(
-                        text = rashiName,
-                        style = MaterialTheme.typography.headlineMedium.copy(
-                            fontFamily = strings.headingFont,
-                            fontWeight = FontWeight.Bold
-                        ),
-                        color = scheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    if (content.dateLabel.isNotBlank()) {
-                        Text(
-                            text = content.dateLabel,
-                            modifier = Modifier.padding(bottom = 4.dp),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = accents.red,
-                            maxLines = 2
-                        )
-                    }
-                }
-                if (content.rashiLine.isNotBlank()) {
-                    Text(
-                        text = content.rashiLine,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = scheme.onSurfaceVariant
-                    )
-                }
-            }
+        }
+        val ruler = content.rashiLine.substringAfter("\u00B7").trim()
+        if (ruler.isNotBlank()) {
+            Text(
+                text = ruler,
+                style = MaterialTheme.typography.bodySmall,
+                color = scheme.onSurfaceVariant
+            )
         }
 
         if (state.translating) {
@@ -386,13 +278,13 @@ private fun HoroscopeContentColumn(
                 CircularProgressIndicator(
                     modifier = Modifier.size(14.dp),
                     strokeWidth = 2.dp,
-                    color = accents.red
+                    color = scheme.onSurface
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
                     text = strings.text(strings.copy.horoscopeTranslating),
                     style = MaterialTheme.typography.labelSmall,
-                    color = accents.red
+                    color = scheme.onSurfaceVariant
                 )
             }
         } else if (!isEnglish && content.partialTranslation) {
@@ -400,29 +292,24 @@ private fun HoroscopeContentColumn(
             Text(
                 text = strings.text(strings.copy.horoscopePartialTranslation),
                 style = MaterialTheme.typography.labelSmall,
-                color = accents.red
+                color = scheme.onSurfaceVariant
             )
         } else if (!isEnglish && !content.translated) {
             Spacer(Modifier.height(8.dp))
             Text(
                 text = strings.text(strings.copy.horoscopeEnglishFallback),
                 style = MaterialTheme.typography.labelSmall,
-                color = accents.red
+                color = scheme.onSurfaceVariant
             )
         }
 
-        Spacer(Modifier.height(10.dp))
-        HorizontalDivider(color = accents.red, thickness = 2.dp)
-        Spacer(Modifier.height(4.dp))
-
         // Sections
         content.sections.forEach { section ->
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(12.dp))
             PrintSectionTitle(sectionTitle(section.key, strings.copy))
             Text(
                 text = section.body,
-                modifier = Modifier.padding(top = 8.dp),
-                style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 22.sp),
+                style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 26.sp),
                 color = scheme.onSurface
             )
         }
@@ -434,18 +321,14 @@ private fun HoroscopeContentColumn(
             if (!content.tarotCard.isNullOrBlank()) {
                 Text(
                     text = content.tarotCard,
-                    modifier = Modifier.padding(top = 8.dp),
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
-                        fontWeight = FontWeight.Bold
-                    ),
-                    color = accents.red
+                    style = MaterialTheme.typography.titleMedium,
+                    color = scheme.onSurface
                 )
             }
             Text(
                 text = content.tarotBody,
                 modifier = Modifier.padding(top = 4.dp),
-                style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 22.sp),
+                style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 26.sp),
                 color = scheme.onSurface
             )
             TarotSub(strings.copy.horoscopeTarotCareer, content.tarotCareer)
@@ -457,31 +340,13 @@ private fun HoroscopeContentColumn(
         if (content.period == HoroscopePeriod.DAILY &&
             (content.luckyColour != null || content.luckyNumber != null)
         ) {
-            Spacer(Modifier.height(14.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                content.luckyColour?.let { colour ->
-                    GlanceChip(
-                        label = strings.text(strings.copy.horoscopeLuckyColour),
-                        value = colour,
-                        modifier = Modifier.weight(1f).fillMaxHeight()
-                    )
-                }
-                content.luckyNumber?.let { number ->
-                    GlanceChip(
-                        label = strings.text(strings.copy.horoscopeLuckyNumber),
-                        value = number.toString(),
-                        modifier = Modifier.weight(1f).fillMaxHeight()
-                    )
-                }
-            }
+            Spacer(Modifier.height(16.dp))
+            HorizontalDivider(color = accents.ruleStrong, thickness = 1.dp)
+            PrintValueRow(strings.copy.horoscopeLuckyColour, content.luckyColour)
+            PrintValueRow(strings.copy.horoscopeLuckyNumber, content.luckyNumber?.toString())
         }
 
         Spacer(Modifier.height(16.dp))
-        HorizontalDivider(color = accents.rule, thickness = 0.7.dp)
-        Spacer(Modifier.height(6.dp))
         val sourceCopy = if (!isEnglish && (content.translated || content.partialTranslation)) {
             strings.copy.horoscopeSource
         } else {
@@ -491,7 +356,7 @@ private fun HoroscopeContentColumn(
             text = buildString {
                 append(strings.text(sourceCopy))
                 if (content.offline) {
-                    append(" · ")
+                    append(". ")
                     append(strings.text(strings.copy.horoscopeOffline))
                 }
             },
@@ -506,46 +371,15 @@ private fun TarotSub(label: Copy, body: String?) {
     if (body.isNullOrBlank()) return
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
-    val accents = LocalCalendarAccents.current
-    Column(modifier = Modifier.padding(top = 8.dp)) {
+    Column(modifier = Modifier.padding(top = 12.dp)) {
         Text(
-            text = strings.text(label).uppercase(),
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontWeight = FontWeight.Bold,
-                fontSize = 11.sp
-            ),
-            color = accents.red
+            text = strings.text(label),
+            style = MaterialTheme.typography.titleMedium,
+            color = scheme.onSurface
         )
         Text(
             text = body,
-            modifier = Modifier.padding(top = 2.dp),
-            style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 22.sp),
-            color = scheme.onSurface
-        )
-    }
-}
-
-@Composable
-private fun GlanceChip(label: String, value: String, modifier: Modifier = Modifier) {
-    val scheme = MaterialTheme.colorScheme
-    val accents = LocalCalendarAccents.current
-    Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(8.dp))
-            .background(accents.holidayWash)
-            .padding(horizontal = 12.dp, vertical = 8.dp)
-    ) {
-        Text(
-            text = label.uppercase(),
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontWeight = FontWeight.Bold,
-                fontSize = 11.sp
-            ),
-            color = accents.red
-        )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+            style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 26.sp),
             color = scheme.onSurface
         )
     }

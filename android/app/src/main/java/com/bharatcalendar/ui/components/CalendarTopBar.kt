@@ -23,19 +23,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.bharatcalendar.R
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.navigation.CalendarRoutes
 
 /**
- * Vermilion masthead, like the top of a printed calendar. The colour extends behind
- * the status bar; the title stays white, never UI-accent-coloured text on paper.
+ * Header of every screen but the month page: red by day, charcoal at night. The
+ * colour extends behind the status bar.
  */
 @Composable
 fun CalendarTopBar(
@@ -53,11 +50,6 @@ fun CalendarTopBar(
         CalendarRoutes.SETTINGS -> strings.copy.settings
         else -> strings.copy.appTitle
     }
-    val eyebrow = when (currentRoute) {
-        CalendarRoutes.CALENDAR -> strings.copy.appTitle.english
-        else -> strings.copy.appTitle.native
-    }
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -70,7 +62,7 @@ fun CalendarTopBar(
                 // In landscape the system buttons sit at the side; keep the
                 // gear and back arrow clear of them and of camera cutouts.
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-                .heightIn(min = 48.dp)
+                .heightIn(min = 56.dp)
                 .padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -88,42 +80,14 @@ fun CalendarTopBar(
             } else {
                 Spacer(Modifier.size(12.dp))
             }
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(horizontal = 4.dp)
-            ) {
-                Text(
-                    text = strings.text(title),
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        fontFamily = strings.headingFont,
-                        fontSize = 17.sp,
-                        lineHeight = 21.sp
-                    ),
-                    fontWeight = FontWeight.Bold,
-                    color = accents.onMasthead,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-                // The eyebrow is the English brand line under a native title. In
-                // English mode it would repeat the title, and at very large font
-                // scales it would be clipped by the masthead rule.
-                val showEyebrow = currentRoute == CalendarRoutes.CALENDAR &&
-                    !eyebrow.equals(strings.text(title), ignoreCase = true) &&
-                    LocalDensity.current.fontScale < 1.5f
-                if (showEyebrow) {
-                    Text(
-                        text = eyebrow.uppercase(),
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            letterSpacing = 1.5.sp,
-                            fontSize = 11.sp,
-                            lineHeight = 13.sp
-                        ),
-                        color = accents.onMasthead,
-                        maxLines = 1
-                    )
-                }
-            }
+            Text(
+                text = strings.text(title),
+                modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
+                style = MaterialTheme.typography.titleLarge.copy(fontFamily = strings.headingFont),
+                color = accents.onMasthead,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
             if (isSettingsRoute) {
                 Spacer(Modifier.size(48.dp))
             } else {
@@ -143,7 +107,7 @@ fun CalendarTopBar(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(3.dp)
+                .height(1.dp)
                 .background(accents.mastheadRule)
         )
     }

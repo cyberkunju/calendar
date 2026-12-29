@@ -5,7 +5,6 @@ import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
-import com.bharatcalendar.ui.CalendarCoverage
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,6 +37,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bharatcalendar.BuildConfig
@@ -51,8 +51,6 @@ import com.bharatcalendar.model.ThemeMode
 import com.bharatcalendar.ui.components.ErrorCard
 import com.bharatcalendar.ui.components.PrintSectionTitle
 import com.bharatcalendar.ui.components.PrintValueRow
-import com.bharatcalendar.ui.components.SkeletonLine
-import com.bharatcalendar.ui.copy.AppStrings
 import com.bharatcalendar.ui.copy.Copy
 import com.bharatcalendar.ui.copy.CopyText
 import com.bharatcalendar.ui.copy.LocalAppStrings
@@ -143,42 +141,6 @@ fun SettingsScreen(
             )
         }
 
-        PrintSectionTitle(strings.copy.datasetSection)
-        if (datasetInfo == null && datasetInfoError != null) {
-            ErrorCard(
-                title = strings.copy.errorCalendarTitle,
-                body = strings.copy.errorCalendarBody,
-                onRetry = onRetry,
-                modifier = Modifier.padding(vertical = 8.dp)
-            )
-        } else if (datasetInfo == null) {
-            Column(
-                modifier = Modifier.padding(vertical = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                CopyText(
-                    value = strings.copy.loadingDataset,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = scheme.onSurfaceVariant,
-                    secondaryStyle = MaterialTheme.typography.bodySmall,
-                    secondaryColor = scheme.onSurfaceVariant
-                )
-                SkeletonLine(widthFraction = 0.7f)
-                SkeletonLine(widthFraction = 0.45f)
-            }
-        } else {
-            PrintValueRow(
-                strings.copy.verificationLabel,
-                strings.text(strings.verificationCopy(datasetInfo.verification))
-            )
-            PrintValueRow(strings.copy.coverageDatesLabel, CalendarCoverage.YEAR.toString())
-            PrintValueRow(strings.copy.datasetIdLabel, datasetInfo.datasetId)
-            PrintValueRow(
-                strings.copy.referenceLocation,
-                strings.text(strings.locationCopy(datasetInfo.referenceLocationName))
-            )
-        }
-
         if (sources.isNotEmpty()) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 PrintSectionTitle(strings.copy.sourcesSection)
@@ -189,7 +151,7 @@ fun SettingsScreen(
                     Text(
                         text = strings.sourceCountLabel(sources.size),
                         modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.bodyLarge,
                         color = scheme.onSurfaceVariant
                     )
                     TextButton(
@@ -200,7 +162,10 @@ fun SettingsScreen(
                             text = strings.text(
                                 if (sourcesExpanded) strings.copy.hideSources else strings.copy.showSources
                             ),
-                            color = accents.red
+                            color = scheme.onSurface,
+                            style = MaterialTheme.typography.labelLarge.copy(
+                                textDecoration = TextDecoration.Underline
+                            )
                         )
                     }
                 }
@@ -217,9 +182,9 @@ fun SettingsScreen(
                                 color = scheme.onSurface
                             )
                             Text(
-                                text = "${source.publisher} · ${source.accessedOn}",
+                                text = "${source.publisher}, ${source.accessedOn}",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = accents.red
+                                color = scheme.onSurfaceVariant
                             )
                             if (source.url.isNotBlank()) {
                                 Text(
@@ -230,7 +195,7 @@ fun SettingsScreen(
                             }
                         }
                         if (index < sources.lastIndex) {
-                            HorizontalDivider(color = accents.rule, thickness = 0.6.dp)
+                            HorizontalDivider(color = accents.rule, thickness = 1.dp)
                         }
                     }
                 }
@@ -250,37 +215,35 @@ fun SettingsScreen(
                     .align(Alignment.CenterHorizontally),
                 contentScale = ContentScale.Fit
             )
-            HorizontalDivider(color = accents.rule, thickness = 0.7.dp)
-            CopyText(
-                value = strings.copy.aboutCalculated,
-                style = MaterialTheme.typography.bodyMedium,
-                color = scheme.onSurfaceVariant,
-                secondaryStyle = MaterialTheme.typography.bodySmall,
-                secondaryColor = scheme.onSurfaceVariant
-            )
-            CopyText(
-                value = strings.copy.aboutOffline,
-                style = MaterialTheme.typography.bodyMedium,
-                color = scheme.onSurfaceVariant,
-                secondaryStyle = MaterialTheme.typography.bodySmall,
-                secondaryColor = scheme.onSurfaceVariant
-            )
-            CopyText(
-                value = strings.copy.aboutCoverage,
-                style = MaterialTheme.typography.bodyMedium,
-                color = scheme.onSurfaceVariant,
-                secondaryStyle = MaterialTheme.typography.bodySmall,
-                secondaryColor = scheme.onSurfaceVariant
-            )
-            Spacer(Modifier.height(4.dp))
-            HorizontalDivider(color = accents.rule, thickness = 0.7.dp)
+            listOfNotNull(
+                strings.copy.aboutCoverage,
+                strings.copy.aboutCalculated,
+                strings.copy.aboutOffline
+            ).forEach { about ->
+                CopyText(
+                    value = about,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = scheme.onSurface,
+                    secondaryStyle = MaterialTheme.typography.bodySmall,
+                    secondaryColor = scheme.onSurfaceVariant
+                )
+            }
+            datasetInfo?.let {
+                PrintValueRow(
+                    strings.copy.referenceLocation,
+                    strings.text(strings.locationCopy(it.referenceLocationName))
+                )
+            }
+            if (datasetInfo == null && datasetInfoError != null) {
+                ErrorCard(
+                    title = strings.copy.errorCalendarTitle,
+                    body = strings.copy.errorCalendarBody,
+                    onRetry = onRetry
+                )
+            }
+            // The dataset id is what a bug report needs; nobody else has to read it.
             Text(
-                text = strings.text(strings.copy.appTitle),
-                style = MaterialTheme.typography.labelSmall,
-                color = accents.red
-            )
-            Text(
-                text = "v${BuildConfig.VERSION_NAME} · ${strings.text(strings.copy.editionLabel)}",
+                text = "v${BuildConfig.VERSION_NAME} (${datasetInfo?.datasetId ?: BuildConfig.DATASET_ID})",
                 style = MaterialTheme.typography.labelSmall,
                 color = scheme.onSurfaceVariant
             )
@@ -339,16 +302,16 @@ private fun ChoiceRow(
             Box(
                 modifier = Modifier
                     .size(24.dp)
-                    .border(2.dp, if (selected) accents.red else accents.ruleStrong, CircleShape),
+                    .border(2.dp, if (selected) scheme.onSurface else accents.ruleStrong, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 if (selected) {
-                    Box(Modifier.size(12.dp).background(accents.red, CircleShape))
+                    Box(Modifier.size(12.dp).background(scheme.onSurface, CircleShape))
                 }
             }
         }
         if (showDivider) {
-            HorizontalDivider(color = accents.rule, thickness = 0.6.dp)
+            HorizontalDivider(color = accents.rule, thickness = 1.dp)
         }
     }
 }

@@ -62,7 +62,7 @@ fun MonthGrid(
     }
 
     // Rows grow with the text size; the page scrolls when they no longer fit.
-    val rowHeight = 76.dp * (0.5f + 0.5f * fontScale.coerceAtLeast(1f))
+    val rowHeight = 78.dp * (0.5f + 0.5f * fontScale.coerceAtLeast(1f))
 
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
         val cellWidth = (maxWidth - 6.dp) / 7
@@ -74,7 +74,7 @@ fun MonthGrid(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(scheme.surfaceContainerHigh)
+                    .background(accents.subtle)
                     .padding(vertical = 3.dp)
             ) {
                 repeat(7) { index ->
@@ -82,12 +82,8 @@ fun MonthGrid(
                     val fullLabel = strings.text(weekday)
                     FitText(
                         text = if (fontScale >= 1.25f) strings.weekdayTiny(index) else fullLabel,
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 0.sp,
-                            fontSize = 13.sp
-                        ),
-                        color = if (index == 0) accents.sunday else scheme.onSurface,
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = if (index == 0) accents.red else scheme.onSurface,
                         modifier = Modifier
                             .weight(1f)
                             .semantics { contentDescription = fullLabel },
@@ -121,7 +117,7 @@ fun MonthGrid(
                                 startsTraditionalMonth = epochDay in monthStarts
                             )
                         } else {
-                            Box(Modifier.weight(1f).fillMaxHeight().background(scheme.surfaceContainerLow))
+                            Box(Modifier.weight(1f).fillMaxHeight())
                         }
                     }
                 }

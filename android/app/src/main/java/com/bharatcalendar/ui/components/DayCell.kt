@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -26,7 +24,6 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -39,7 +36,6 @@ import com.bharatcalendar.data.local.DayEntity
 import com.bharatcalendar.data.local.FestivalEntity
 import com.bharatcalendar.ui.copy.LocalAppStrings
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
-import com.bharatcalendar.ui.theme.NativeSerif
 import java.time.LocalDate
 
 /** Smallest text a month cell may use. Anything that needs less becomes a dot. */
@@ -47,8 +43,8 @@ private val CellTextFloor = 12.sp
 
 /**
  * One day of the month table, set like a wall calendar: a big date, the
- * traditional date under it, and the festival name. Nakshatra, tithi and timings
- * are read from the panel below the table, so the cell stays legible.
+ * traditional date under it, and the festival name. Sundays and holidays are
+ * red, today is filled, and the chosen day is boxed in ink.
  *
  * Full and new moon are marked in the corner the way printed calendars do it.
  */
@@ -72,27 +68,18 @@ fun DayCell(
     val density = LocalDensity.current
 
     val isHoliday = day?.isHoliday == true || festivals.any { it.isPublicHoliday }
-    val isRedDay = isHoliday || date.dayOfWeek.value == 7
-    val container = when {
-        isSelected -> accents.masthead
-        isHoliday -> accents.holidayWash
-        else -> Color.Transparent
-    }
     val numeralColor = when {
-        isSelected -> accents.onMasthead
-        isRedDay -> accents.red
+        isToday -> accents.onRedFill
+        isHoliday || date.dayOfWeek.value == 7 -> accents.red
         else -> scheme.onSurface
     }
-    val traditionalColor = if (isSelected) accents.onMasthead else scheme.onSurfaceVariant
-    val nameColor = if (isSelected) accents.onMasthead else accents.red
+    val numeralStyle = MaterialTheme.typography.displaySmall
+    val marker = with(density) { numeralStyle.lineHeight.toDp() } + 2.dp
 
     val label = strings.cellDayLabel(day)
     val labelStyle = MaterialTheme.typography.labelMedium.copy(
-        fontFamily = NativeSerif,
-        fontWeight = FontWeight.Bold,
-        fontSize = 13.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.sp
+        fontWeight = FontWeight.SemiBold,
+        lineHeight = 16.sp
     )
     val nameStyle = labelStyle.copy(fontSize = CellTextFloor, lineHeight = 14.5.sp)
     val innerWidthPx = with(density) { (cellWidth - 1.dp).toPx() }
@@ -128,15 +115,8 @@ fun DayCell(
 
     Box(
         modifier = modifier
-            .background(container)
-            .then(
-                // The border also sets the chosen day apart from a holiday at night.
-                if (isToday || isSelected) {
-                    Modifier.border(2.5.dp, accents.red, RoundedCornerShape(3.dp))
-                } else {
-                    Modifier
-                }
-            )
+            // Today already stands out, so the box marks only another chosen day.
+            .then(if (isSelected && !isToday) Modifier.border(2.dp, scheme.onSurface) else Modifier)
             .clickable(
                 onClickLabel = strings.text(strings.copy.openDayDetails),
                 role = Role.Button,
@@ -147,25 +127,25 @@ fun DayCell(
                 selected = isSelected
             }
     ) {
-        FitColumn(modifier = Modifier.fillMaxSize().padding(top = 1.dp)) {
-            Text(
-                text = date.dayOfMonth.toString(),
+        FitColumn(modifier = Modifier.fillMaxSize().padding(top = 3.dp)) {
+            Box(
                 modifier = Modifier.fillMaxWidth().fitPriority(0),
-                style = MaterialTheme.typography.headlineSmall.copy(
-                    fontFamily = FontFamily.Serif,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 28.sp,
-                    lineHeight = 29.sp,
-                    letterSpacing = 0.sp
-                ),
-                color = numeralColor,
-                maxLines = 1,
-                textAlign = TextAlign.Center
-            )
+                contentAlignment = Alignment.Center
+            ) {
+                if (isToday) {
+                    Box(Modifier.size(marker).background(accents.redFill, CircleShape))
+                }
+                Text(
+                    text = date.dayOfMonth.toString(),
+                    style = numeralStyle,
+                    color = numeralColor,
+                    maxLines = 1
+                )
+            }
             FitText(
                 text = label,
                 style = labelStyle,
-                color = traditionalColor,
+                color = scheme.onSurfaceVariant,
                 modifier = Modifier.fillMaxWidth().fitPriority(1),
                 minFontSize = 10.sp
             )
@@ -174,7 +154,7 @@ fun DayCell(
                     text = caption,
                     modifier = Modifier.fillMaxWidth().fitPriority(2),
                     style = nameStyle,
-                    color = if (festival != null) nameColor else numeralColor,
+                    color = if (festival != null) accents.red else scheme.onSurface,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Center
@@ -186,21 +166,20 @@ fun DayCell(
                         .fitPriority(2)
                         .padding(top = 3.dp)
                         .size(8.dp)
-                        .background(nameColor, CircleShape)
+                        .background(accents.red, CircleShape)
                 )
             }
         }
-        val moonColor = if (isSelected) accents.onMasthead else scheme.onSurface
         val moon = Modifier.align(Alignment.TopEnd).padding(3.dp).size(8.dp)
         when (day?.tithiIndex) {
-            30 -> Box(moon.background(moonColor, CircleShape))
-            15 -> Box(moon.border(1.4.dp, moonColor, CircleShape))
+            30 -> Box(moon.background(scheme.onSurface, CircleShape))
+            15 -> Box(moon.border(1.4.dp, scheme.onSurface, CircleShape))
         }
         if (isFavorite) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_star_filled),
                 contentDescription = null,
-                tint = if (isSelected) accents.onMasthead else accents.favourite,
+                tint = scheme.onSurface,
                 modifier = Modifier.align(Alignment.TopStart).padding(2.dp).size(11.dp)
             )
         }

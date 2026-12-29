@@ -231,7 +231,7 @@ class ScreenshotTest {
                 onRetry = {}
             )
         }
-        capture("${region.id}-calendar-dark.png")
+        capture("${region.id}-calendar-dark.png", dark = true)
     }
 
     @Test
@@ -312,7 +312,7 @@ class ScreenshotTest {
         composeRule.waitForIdle()
     }
 
-    private fun capture(name: String) {
+    private fun capture(name: String, dark: Boolean = false) {
         composeRule.waitForIdle()
         // Compose's captureToImage() waits for a hardware redraw that Robolectric
         // never performs. Drawing the decor view ourselves goes through the native
@@ -336,18 +336,19 @@ class ScreenshotTest {
         check(distinctColours > 200) {
             "Screenshot $name looks blank: only $distinctColours distinct colours"
         }
-        // The corner is plain masthead; the centre is where the title text sits.
-        val masthead = bitmap.getPixel(6, 6)
-        val red = android.graphics.Color.red(masthead)
-        val green = android.graphics.Color.green(masthead)
-        val blue = android.graphics.Color.blue(masthead)
-        check(red > green && red > blue) {
-            "Screenshot $name: masthead pixel is not vermilion/maroon (r=$red g=$green b=$blue)"
-        }
-        // A quarter-width sample sits between tab labels, on the bottom-bar paper.
-        val bottomBar = bitmap.getPixel(bitmap.width / 4, bitmap.height - 120)
-        check(bottomBar != masthead) {
-            "Screenshot $name: bottom bar is missing or same colour as the masthead"
+        // The corner is plain header: red by day, charcoal at night.
+        val corner = bitmap.getPixel(6, 6)
+        val red = android.graphics.Color.red(corner)
+        val green = android.graphics.Color.green(corner)
+        val blue = android.graphics.Color.blue(corner)
+        if (dark) {
+            check(red < 48 && green < 48 && blue < 48) {
+                "Screenshot $name: night header should be charcoal (r=$red g=$green b=$blue)"
+            }
+        } else {
+            check(red > 150 && green < 80 && blue < 80) {
+                "Screenshot $name: header is not calendar red (r=$red g=$green b=$blue)"
+            }
         }
     }
 
@@ -397,9 +398,7 @@ class ScreenshotTest {
     private fun regionConfig(): RegionConfig = RegionConfig(
         id = BuildConfig.REGION_ID,
         uiLocale = BuildConfig.UI_LOCALE,
-        accentArgb = 0xFF000000L or BuildConfig.ACCENT_HEX.removePrefix("#").toLong(16),
-        accentSecondaryArgb = 0xFF000000L or
-            BuildConfig.ACCENT_SECONDARY_HEX.removePrefix("#").toLong(16)
+        accentArgb = 0xFF000000L or BuildConfig.ACCENT_HEX.removePrefix("#").toLong(16)
     )
 }
 

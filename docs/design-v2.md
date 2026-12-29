@@ -1,5 +1,8 @@
 # Design v2 — clean white calendar, single-screen month
 
+> Superseded by the 2027 edition design. The colours, month page and cell rules below
+> describe v2.0.0 and are kept for history. See "2027 edition" at the end.
+
 v2.0.0 replaces the cream "aged paper" look with a crisp white-and-red calendar sheet
 and makes the month page fit one screen without scrolling. This note records the
 references, the decisions and what changed.
@@ -96,3 +99,27 @@ grey, and red is reserved for Sundays, festivals, today and the active tab.
 - Contrast: ink on white 17.9:1, muted ink 7.0:1, red on white 6.5:1 (Malayalam) /
   6.4:1 (Gujarati), white on red 6.5:1, dark ink on near-black 16.9:1, salmon on
   near-black 8.9:1.
+
+## 2027 edition
+
+White paper, black ink and one red, the same in every language app.
+
+| Role | Light | Dark |
+|---|---|---|
+| Page | `#FFFFFF` | `#121212` |
+| Subtle surface (weekday row, sheets in dark) | `#F4F4F4` | `#1E1E1E` |
+| Ink / muted ink | `#141414` / `#555555` | `#E8E8E8` / `#ADADAD` |
+| Rule / strong rule | `#D9D9D9` / `#8C8C8C` | `#303030` / `#6C6C6C` |
+| Red | `#C4161C` | same hue at full brightness for text; `#C4161C` for the today circle |
+| Header | red with white type | page colour with a rule under it |
+
+- Red marks Sundays, holidays, festivals, today and the open tab, and fills the
+  light header. Selection is drawn in ink: a box in the month table, a filled
+  segment in switches and pickers.
+- No gold, tinted washes, pills, cards or capital-letter labels. A public holiday
+  is written out in words.
+- Type uses 13, 16, 20 and 24 sp, 12 sp in month cells, and condensed bold
+  numerals for dates.
+- A month cell holds the date, the traditional date and the festival, with the
+  moon marks in its corner. Nakshatra, tithi, sunrise and sunset are shown for the
+  chosen day under the table.

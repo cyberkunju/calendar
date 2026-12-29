@@ -50,6 +50,5 @@ data class AppSettings(
 data class RegionConfig(
     val id: String,
     val uiLocale: String,
-    val accentArgb: Long,
-    val accentSecondaryArgb: Long
+    val accentArgb: Long
 )

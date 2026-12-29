@@ -22,8 +22,7 @@ source we produced:
 | `android/app/src/<region>/res/drawable/ic_launcher_artwork.png` | shipped adaptive foreground |
 | `android/app/src/<region>/res/drawable-nodpi/brand_logo.png` | shipped About mark |
 
-The background layer uses the regional vermilion (`#B3261E` Malayalam,
-`#A63A1B` Gujarati); Android masks the foreground into the launcher shape.
+The background layer uses the app's red (`#C4161C` in both flavours); Android masks the foreground into the launcher shape.
 Android 13 monochrome icons use the clean calendar-page vector rather than the
 full illustration, because a detailed multicolour mark becomes illegible when
 forced to a single tint.

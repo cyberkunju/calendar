@@ -1,128 +1,56 @@
 package com.bharatcalendar.ui.theme
 
+import android.graphics.Typeface
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+/** Heavy narrow figures, as printed on Indian wall calendars. */
+val NumeralFont: FontFamily =
+    FontFamily(Typeface.create("sans-serif-condensed", Typeface.BOLD))
+
+private fun style(size: TextUnit, line: TextUnit, weight: FontWeight = FontWeight.Normal) = TextStyle(
+    fontFamily = FontFamily.Default,
+    fontWeight = weight,
+    fontSize = size,
+    lineHeight = line,
+    letterSpacing = 0.sp
+)
+
 /**
- * Editorial typography.
- *
- * Serif is used for month names, calendar numerals and the day hero; sans is used
- * for body and controls. Headings and regional labels use the bundled [NativeSerif]
- * (Noto Serif Malayalam/Gujarati) face; system fallback covers any extra symbols.
- * Latin eyebrow labels get generous tracking; native text never does.
+ * A short scale: 13 for notes, 16 for reading, 20 and 24 for headings. Month
+ * cells add 12, and dates use [NumeralFont] at 28, 44 and 72. Screens pick a
+ * role instead of inventing sizes.
  */
 val CalendarTypography: Typography = Typography(
-    displayLarge = TextStyle(
-        fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.Bold,
-        fontSize = 78.sp,
-        lineHeight = 78.sp,
-        letterSpacing = (-2).sp
-    ),
-    displayMedium = TextStyle(
-        fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.Bold,
-        fontSize = 54.sp,
-        lineHeight = 58.sp,
-        letterSpacing = (-1.2).sp
-    ),
-    displaySmall = TextStyle(
-        fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.Bold,
-        fontSize = 40.sp,
-        lineHeight = 44.sp,
-        letterSpacing = 0.sp
-    ),
-    headlineLarge = TextStyle(
-        fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.Bold,
-        fontSize = 34.sp,
-        lineHeight = 39.sp,
-        letterSpacing = 0.sp
-    ),
-    headlineMedium = TextStyle(
-        fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.Bold,
-        fontSize = 27.sp,
-        lineHeight = 32.sp
-    ),
-    headlineSmall = TextStyle(
-        fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 23.sp,
-        lineHeight = 29.sp
-    ),
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 20.sp,
-        lineHeight = 27.sp
-    ),
-    titleMedium = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 16.sp,
-        lineHeight = 22.sp
-    ),
-    titleSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 14.sp,
-        lineHeight = 19.sp
-    ),
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp
-    ),
-    bodyMedium = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 14.sp,
-        lineHeight = 21.sp
-    ),
-    bodySmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 13.sp,
-        lineHeight = 18.sp
-    ),
-    labelLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 15.sp,
-        lineHeight = 21.sp,
-        letterSpacing = 0.sp
-    ),
-    labelMedium = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 13.sp,
-        lineHeight = 17.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.sp
-    )
+    displayLarge = style(72.sp, 80.sp, FontWeight.Bold).copy(fontFamily = NumeralFont),
+    displayMedium = style(44.sp, 50.sp, FontWeight.Bold).copy(fontFamily = NumeralFont),
+    displaySmall = style(28.sp, 34.sp, FontWeight.Bold).copy(fontFamily = NumeralFont),
+    headlineLarge = style(24.sp, 32.sp, FontWeight.Bold),
+    headlineMedium = style(24.sp, 32.sp, FontWeight.Bold),
+    headlineSmall = style(20.sp, 28.sp, FontWeight.Bold),
+    titleLarge = style(20.sp, 28.sp, FontWeight.Bold),
+    titleMedium = style(16.sp, 24.sp, FontWeight.Bold),
+    titleSmall = style(16.sp, 24.sp, FontWeight.SemiBold),
+    bodyLarge = style(16.sp, 24.sp),
+    bodyMedium = style(16.sp, 24.sp),
+    bodySmall = style(13.sp, 18.sp),
+    labelLarge = style(16.sp, 22.sp, FontWeight.SemiBold),
+    labelMedium = style(13.sp, 18.sp, FontWeight.Medium),
+    labelSmall = style(13.sp, 18.sp, FontWeight.Medium)
 )
 
-/** Nearly square. A printed calendar is made of rules, not pills. */
+/** Tables are square; controls and sheets are slightly rounded. */
 val CalendarShapes: Shapes = Shapes(
-    extraSmall = RoundedCornerShape(1.dp),
-    small = RoundedCornerShape(2.dp),
-    medium = RoundedCornerShape(3.dp),
-    large = RoundedCornerShape(4.dp),
-    extraLarge = RoundedCornerShape(6.dp)
+    extraSmall = RoundedCornerShape(2.dp),
+    small = RoundedCornerShape(4.dp),
+    medium = RoundedCornerShape(8.dp),
+    large = RoundedCornerShape(8.dp),
+    extraLarge = RoundedCornerShape(16.dp)
 )
-

@@ -23,39 +23,33 @@ import com.bharatcalendar.model.RegionConfig
 import com.bharatcalendar.model.TextSizeOption
 import com.bharatcalendar.model.ThemeMode
 
-/** Print roles that Material 3 does not model. */
+/** Calendar roles that Material 3 does not model. */
 @Immutable
 data class CalendarAccents(
-    val festivalDot: Color,
-    val favourite: Color,
-    val holidayMarker: Color,
-    val paper: Color,
+    /** Sunday, holiday and festival text. */
+    val red: Color,
+    /** The filled marker behind today's date. */
+    val redFill: Color,
+    val onRedFill: Color,
     val rule: Color,
     val ruleStrong: Color,
-    val red: Color,
-    val holidayWash: Color,
-    val festivalText: Color,
-    val sunday: Color,
-    /** Solid masthead / section-band fill. Deep maroon in dark mode, vermilion in light. */
+    /** Quiet fill for the weekday row. */
+    val subtle: Color,
+    /** Header band: red by day, charcoal at night. */
     val masthead: Color,
-    /** Text and icons drawn on [masthead]. */
     val onMasthead: Color,
-    /** Thin rule under the masthead. */
+    /** Hairline that separates the night header from the page. */
     val mastheadRule: Color
 )
 
 val LocalCalendarAccents = staticCompositionLocalOf {
     CalendarAccents(
-        festivalDot = Color.Unspecified,
-        favourite = Color.Unspecified,
-        holidayMarker = Color.Unspecified,
-        paper = Color.Unspecified,
+        red = Color.Unspecified,
+        redFill = Color.Unspecified,
+        onRedFill = Color.Unspecified,
         rule = Color.Unspecified,
         ruleStrong = Color.Unspecified,
-        red = Color.Unspecified,
-        holidayWash = Color.Unspecified,
-        festivalText = Color.Unspecified,
-        sunday = Color.Unspecified,
+        subtle = Color.Unspecified,
         masthead = Color.Unspecified,
         onMasthead = Color.Unspecified,
         mastheadRule = Color.Unspecified
@@ -76,29 +70,22 @@ fun CalendarTheme(
     }
     val colorScheme = remember(
         regionConfig.accentArgb,
-        regionConfig.accentSecondaryArgb,
         darkTheme
     ) {
         buildCalendarColorScheme(regionConfig, darkTheme)
     }
     val accents = remember(colorScheme, darkTheme) {
+        val brandRed = Color(regionConfig.accentArgb)
         CalendarAccents(
-            festivalDot = colorScheme.primary,
-            favourite = colorScheme.secondary,
-            holidayMarker = colorScheme.primary,
-            paper = colorScheme.background,
+            red = colorScheme.primary,
+            redFill = brandRed,
+            onRedFill = Color.White,
             rule = colorScheme.outlineVariant,
             ruleStrong = colorScheme.outline,
-            red = colorScheme.primary,
-            holidayWash = if (darkTheme) CalendarPalette.NightHolidayWash else CalendarPalette.HolidayWash,
-            festivalText = colorScheme.primary,
-            sunday = colorScheme.primary,
-            // In dark mode the scheme's primary is a light salmon for text on
-            // charcoal. Filled surfaces (masthead, section bands, selected cell)
-            // must stay deep maroon with light ink, so they use their own pair.
-            masthead = if (darkTheme) CalendarPalette.NightVermilionDeep else colorScheme.primary,
-            onMasthead = if (darkTheme) CalendarPalette.NightInk else colorScheme.onPrimary,
-            mastheadRule = if (darkTheme) CalendarPalette.NightOchre else CalendarPalette.Ochre
+            subtle = colorScheme.surfaceContainer,
+            masthead = if (darkTheme) colorScheme.surface else brandRed,
+            onMasthead = if (darkTheme) colorScheme.onSurface else Color.White,
+            mastheadRule = if (darkTheme) colorScheme.outlineVariant else brandRed
         )
     }
 
@@ -130,7 +117,7 @@ private fun ApplySystemBarAppearance(darkTheme: Boolean) {
     SideEffect {
         val window = activity.window
         val controller = WindowCompat.getInsetsController(window, view)
-        // The masthead is always vermilion, so status-bar icons are always light.
+        // The header is red or charcoal, so status-bar icons are always light.
         controller.isAppearanceLightStatusBars = false
         controller.isAppearanceLightNavigationBars = !darkTheme
         // Every screen paints its own background behind the system buttons. The
