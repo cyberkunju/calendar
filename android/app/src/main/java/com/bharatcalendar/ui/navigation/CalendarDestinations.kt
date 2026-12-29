@@ -22,10 +22,10 @@ data class CalendarDestination(
 )
 
 val PrimaryDestinations: List<CalendarDestination> = listOf(
-    CalendarDestination(CalendarRoutes.CALENDAR, R.drawable.ic_nav_calendar_art),
-    CalendarDestination(CalendarRoutes.TODAY, R.drawable.ic_nav_today_art),
-    CalendarDestination(CalendarRoutes.FESTIVALS, R.drawable.ic_nav_festivals_art),
-    CalendarDestination(CalendarRoutes.HOROSCOPE, R.drawable.ic_nav_horoscope_art)
+    CalendarDestination(CalendarRoutes.CALENDAR, R.drawable.ic_nav_calendar),
+    CalendarDestination(CalendarRoutes.TODAY, R.drawable.ic_nav_today),
+    CalendarDestination(CalendarRoutes.FESTIVALS, R.drawable.ic_nav_festivals),
+    CalendarDestination(CalendarRoutes.HOROSCOPE, R.drawable.ic_nav_horoscope)
 )
 
 /** Label for a bottom destination in the active language mode. */

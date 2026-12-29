@@ -1,5 +1,8 @@
 package com.bharatcalendar.ui.screens
 
+import com.bharatcalendar.R
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.background
@@ -15,7 +18,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -164,6 +166,22 @@ private fun errorBody(error: HoroscopeError, copy: AppCopy): Copy = when (error)
     HoroscopeError.PARSE -> copy.horoscopeErrorParse
 }
 
+private val RashiSign.iconRes: Int
+    get() = when (this) {
+        RashiSign.ARIES -> R.drawable.ic_zodiac_aries
+        RashiSign.TAURUS -> R.drawable.ic_zodiac_taurus
+        RashiSign.GEMINI -> R.drawable.ic_zodiac_gemini
+        RashiSign.CANCER -> R.drawable.ic_zodiac_cancer
+        RashiSign.LEO -> R.drawable.ic_zodiac_leo
+        RashiSign.VIRGO -> R.drawable.ic_zodiac_virgo
+        RashiSign.LIBRA -> R.drawable.ic_zodiac_libra
+        RashiSign.SCORPIO -> R.drawable.ic_zodiac_scorpio
+        RashiSign.SAGITTARIUS -> R.drawable.ic_zodiac_sagittarius
+        RashiSign.CAPRICORN -> R.drawable.ic_zodiac_capricorn
+        RashiSign.AQUARIUS -> R.drawable.ic_zodiac_aquarius
+        RashiSign.PISCES -> R.drawable.ic_zodiac_pisces
+    }
+
 /** The chosen sign as one large button; tapping it shows all twelve. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -192,7 +210,12 @@ private fun SignSelector(
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(text = selected.glyph, style = MaterialTheme.typography.headlineMedium, color = accents.red)
+        Icon(
+            painter = painterResource(id = selected.iconRes),
+            contentDescription = null,
+            tint = accents.red,
+            modifier = Modifier.size(32.dp)
+        )
         Spacer(Modifier.width(12.dp))
         Text(
             text = name(selected),
@@ -205,10 +228,17 @@ private fun SignSelector(
             maxLines = 1
         )
         Text(
-            text = "${strings.text(strings.copy.changeSign)} \u25BE",
+            text = strings.text(strings.copy.changeSign),
             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
             color = accents.red,
             maxLines = 1
+        )
+        Spacer(Modifier.width(4.dp))
+        Icon(
+            painter = painterResource(id = R.drawable.ic_chevron_down),
+            contentDescription = null,
+            tint = accents.red,
+            modifier = Modifier.size(18.dp)
         )
     }
 
@@ -253,11 +283,13 @@ private fun SignSelector(
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.Center
                                 ) {
-                                    Text(
-                                        text = sign.glyph,
-                                        style = MaterialTheme.typography.headlineSmall,
-                                        color = if (isSelected) accents.onMasthead else accents.red
+                                    Icon(
+                                        painter = painterResource(id = sign.iconRes),
+                                        contentDescription = null,
+                                        tint = if (isSelected) accents.onMasthead else accents.red,
+                                        modifier = Modifier.size(30.dp)
                                     )
+                                    Spacer(Modifier.height(4.dp))
                                     FitText(
                                         text = name(sign),
                                         style = MaterialTheme.typography.titleSmall.copy(
@@ -303,24 +335,15 @@ private fun HoroscopeContentColumn(
             .padding(horizontal = 16.dp)
             .padding(top = 10.dp, bottom = 28.dp)
     ) {
-        // Heading: the rashi's own zodiac glyph (large, optically centred) +
+        // Heading: the rashi's own zodiac sign +
         // native rashi name + date label (wraps cleanly on narrow screens).
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier.size(54.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = content.sign.glyph,
-                    modifier = Modifier.offset(y = (-1.5).dp),
-                    style = MaterialTheme.typography.headlineLarge.copy(
-                        fontSize = 46.sp,
-                        lineHeight = 50.sp
-                    ),
-                    color = accents.red,
-                    maxLines = 1
-                )
-            }
+            Icon(
+                painter = painterResource(id = content.sign.iconRes),
+                contentDescription = null,
+                tint = accents.red,
+                modifier = Modifier.padding(end = 4.dp).size(46.dp)
+            )
             Spacer(Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
                 FlowRow(

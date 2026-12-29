@@ -119,7 +119,7 @@ fun DayDetailSheet(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                painter = painterResource(id = R.drawable.ic_arrow_back),
+                                painter = painterResource(id = R.drawable.ic_back),
                                 contentDescription = null,
                                 tint = accents.onMasthead,
                                 modifier = Modifier.size(26.dp)

@@ -16,7 +16,7 @@ source we produced:
 
 | Asset | Use |
 |---|---|
-| `branding/generated-icons/<region>-ic_launcher_artwork.png` | 432 px adaptive-icon foreground, rounded-corner crop, transparent outside |
+| `branding/generated-icons/<region>-ic_launcher_artwork.png` | source crop for the adaptive icon; the shipped foreground draws the artwork at 264 px inside the visible area (see [icons.md](icons.md)) |
 | `branding/generated-icons/<region>-brand-logo.png` | in-app colophon/About mark |
 | `branding/generated-icons/<region>-play-store-icon-512.png` | Play Store listing candidate |
 | `android/app/src/<region>/res/drawable/ic_launcher_artwork.png` | shipped adaptive foreground |

@@ -58,7 +58,7 @@ fun GlobalErrorBanner(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                painter = painterResource(id = R.drawable.ic_error_outline),
+                painter = painterResource(id = R.drawable.ic_alert),
                 contentDescription = null,
                 modifier = Modifier.size(20.dp)
             )
@@ -107,7 +107,7 @@ fun ErrorCard(
         Column(modifier = Modifier.padding(20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_error_outline),
+                    painter = painterResource(id = R.drawable.ic_alert),
                     contentDescription = null,
                     tint = scheme.error,
                     modifier = Modifier.size(22.dp)

@@ -1,5 +1,6 @@
 package com.bharatcalendar.ui.components
 
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -34,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -101,7 +101,7 @@ fun MonthMasthead(
             verticalAlignment = Alignment.CenterVertically
         ) {
             MastheadArrow(
-                icon = R.drawable.ic_chevron_left_art,
+                icon = R.drawable.ic_chevron_left,
                 description = strings.text(strings.copy.previousMonth),
                 enabled = month > CalendarCoverage.minMonth,
                 onClick = onPrevious
@@ -120,18 +120,27 @@ fun MonthMasthead(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
-                FitText(
-                    text = "${strings.monthName(month.monthValue)} ${month.year}  \u25BE",
-                    style = MaterialTheme.typography.headlineMedium.copy(
-                        fontFamily = strings.headingFont,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 25.sp,
-                        letterSpacing = 0.sp
-                    ),
-                    color = accents.onMasthead,
-                    modifier = Modifier.fillMaxWidth(),
-                    minFontSize = 15.sp
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    FitText(
+                        text = "${strings.monthName(month.monthValue)} ${month.year}",
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontFamily = strings.headingFont,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 25.sp,
+                            letterSpacing = 0.sp
+                        ),
+                        color = accents.onMasthead,
+                        modifier = Modifier.weight(1f, fill = false),
+                        minFontSize = 15.sp
+                    )
+                    Spacer(Modifier.width(2.dp))
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_chevron_down),
+                        contentDescription = null,
+                        tint = accents.onMasthead,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
                 if (subtitle.isNotBlank()) {
                     FitText(
                         text = subtitle,
@@ -146,17 +155,17 @@ fun MonthMasthead(
                 }
             }
             MastheadArrow(
-                icon = R.drawable.ic_chevron_right_art,
+                icon = R.drawable.ic_chevron_right,
                 description = strings.text(strings.copy.nextMonth),
                 enabled = month < CalendarCoverage.maxMonth,
                 onClick = onNext
             )
             IconButton(onClick = onOpenSettings, modifier = Modifier.size(48.dp)) {
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_topbar_settings),
+                    painter = painterResource(id = R.drawable.ic_settings),
                     contentDescription = strings.text(strings.copy.settings),
-                    tint = Color.Unspecified,
-                    modifier = Modifier.size(25.dp)
+                    tint = accents.onMasthead,
+                    modifier = Modifier.size(26.dp)
                 )
             }
         }
@@ -207,7 +216,7 @@ private fun MastheadArrow(
             painter = painterResource(id = icon),
             contentDescription = description,
             tint = if (enabled) accents.onMasthead else accents.onMasthead.copy(alpha = 0.3f),
-            modifier = Modifier.size(32.dp)
+            modifier = Modifier.size(28.dp)
         )
     }
 }

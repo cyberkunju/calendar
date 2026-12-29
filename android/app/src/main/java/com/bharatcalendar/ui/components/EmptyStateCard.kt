@@ -50,7 +50,7 @@ fun EmptyStateCard(
         Column(modifier = Modifier.padding(20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_calendar_outline),
+                    painter = painterResource(id = R.drawable.ic_nav_calendar),
                     contentDescription = null,
                     tint = scheme.onSurfaceVariant,
                     modifier = Modifier.size(22.dp)

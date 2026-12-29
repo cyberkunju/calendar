@@ -1,6 +1,10 @@
 package com.bharatcalendar.ui.components
 
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.draw.clip
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +19,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -25,7 +28,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -39,9 +41,8 @@ import com.bharatcalendar.ui.navigation.destinationLabel
 import com.bharatcalendar.ui.theme.LocalCalendarAccents
 
 /**
- * Footer navigation, styled like a printed section index rather than a floating pill
- * bar: flat paper, hairline rule, red top marker on the selected section.
- * Each item stays at least 56dp tall for touch.
+ * Footer navigation: four icons drawn in one style, with a soft pill behind the
+ * open tab. Each item stays at least 62dp tall for touch.
  */
 @Composable
 fun CalendarBottomBar(
@@ -61,15 +62,7 @@ fun CalendarBottomBar(
             horizontalArrangement = Arrangement.spacedBy(0.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            PrimaryDestinations.forEachIndexed { index, destination ->
-                if (index > 0) {
-                    Box(
-                        modifier = Modifier
-                            .width(1.dp)
-                            .height(34.dp)
-                            .background(accents.rule)
-                    )
-                }
+            PrimaryDestinations.forEach { destination ->
                 CalendarNavigationItem(
                     destination = destination,
                     selected = destination.route == currentRoute,
@@ -93,61 +86,54 @@ private fun CalendarNavigationItem(
     val strings = LocalAppStrings.current
     val scheme = MaterialTheme.colorScheme
     val accents = LocalCalendarAccents.current
-    val contentColor = if (selected) scheme.primary else scheme.onSurfaceVariant
+    val contentColor = if (selected) accents.red else scheme.onSurfaceVariant
     Column(
         modifier = modifier
-            .heightIn(min = 58.dp)
+            .heightIn(min = 62.dp)
             .selectable(
                 selected = selected,
                 onClick = onClick,
                 role = Role.Tab,
-                interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                interactionSource = remember { MutableInteractionSource() },
                 indication = LocalIndication.current
-            ),
+            )
+            .padding(horizontal = 2.dp, vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(2.dp)
-                .background(if (selected) accents.red else Color.Transparent)
-        )
-        Column(
-            modifier = Modifier.padding(horizontal = 2.dp, vertical = 5.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .size(width = 56.dp, height = 32.dp)
+                .clip(RoundedCornerShape(50))
+                .background(if (selected) accents.holidayWash else Color.Transparent),
+            contentAlignment = Alignment.Center
         ) {
-            // Illustrated, full-colour tab art (not a tinted glyph). Selection is
-            // carried by the red top marker, the bold red label and full opacity.
-            Image(
+            Icon(
                 painter = painterResource(id = destination.iconRes),
                 contentDescription = null,
-                modifier = Modifier
-                    .size(27.dp)
-                    .alpha(if (selected) 1f else 0.82f)
+                tint = contentColor,
+                modifier = Modifier.size(25.dp)
             )
-            Spacer(Modifier.height(2.dp))
+        }
+        Spacer(Modifier.height(2.dp))
+        FitText(
+            text = strings.text(label),
+            style = MaterialTheme.typography.labelMedium.copy(
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                fontSize = 13.sp,
+                letterSpacing = 0.sp
+            ),
+            color = contentColor,
+            modifier = Modifier.fillMaxWidth(),
+            // Low enough for "ഉത്സവങ്ങൾ" to stay whole at 200 % system text.
+            minFontSize = 6.sp
+        )
+        strings.secondary(label)?.let { english ->
             FitText(
-                text = strings.text(label),
-                style = MaterialTheme.typography.labelMedium.copy(
-                    fontFamily = com.bharatcalendar.ui.theme.NativeSerif,
-                    fontWeight = if (selected) androidx.compose.ui.text.font.FontWeight.Bold
-                    else androidx.compose.ui.text.font.FontWeight.Medium,
-                    letterSpacing = 0.sp
-                ),
-                color = contentColor,
-                modifier = Modifier.fillMaxWidth(),
-                // Low enough for "ഉത്സവങ്ങൾ" to stay whole at 200 % system text.
-                minFontSize = 6.sp
+                text = english,
+                style = MaterialTheme.typography.labelSmall,
+                color = scheme.onSurfaceVariant,
+                modifier = Modifier.fillMaxWidth()
             )
-            val secondary = strings.secondary(label)
-            if (secondary != null) {
-                FitText(
-                    text = secondary,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = scheme.onSurfaceVariant,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
         }
     }
 }

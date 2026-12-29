@@ -23,7 +23,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -81,7 +80,7 @@ fun CalendarTopBar(
                     modifier = Modifier.size(48.dp)
                 ) {
                     Icon(
-                        painter = painterResource(id = R.drawable.ic_arrow_back),
+                        painter = painterResource(id = R.drawable.ic_back),
                         contentDescription = strings.text(strings.copy.back),
                         tint = accents.onMasthead
                     )
@@ -133,10 +132,10 @@ fun CalendarTopBar(
                     modifier = Modifier.size(48.dp)
                 ) {
                     Icon(
-                        painter = painterResource(id = R.drawable.ic_topbar_settings),
+                        painter = painterResource(id = R.drawable.ic_settings),
                         contentDescription = strings.text(strings.copy.settings),
-                        tint = Color.Unspecified,
-                        modifier = Modifier.size(25.dp)
+                        tint = accents.onMasthead,
+                        modifier = Modifier.size(26.dp)
                     )
                 }
             }

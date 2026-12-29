@@ -1,5 +1,8 @@
 package com.bharatcalendar.ui.screens
 
+import com.bharatcalendar.R
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -309,15 +312,24 @@ private fun DetailsButton(modifier: Modifier = Modifier) {
             .padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            text = "${strings.text(strings.copy.fullDetails)}  \u203A",
-            style = MaterialTheme.typography.titleSmall.copy(
-                fontWeight = FontWeight.Bold,
-                fontSize = 15.sp
-            ),
-            color = accents.onMasthead,
-            maxLines = 1
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = strings.text(strings.copy.fullDetails),
+                style = MaterialTheme.typography.titleSmall.copy(
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp
+                ),
+                color = accents.onMasthead,
+                maxLines = 1
+            )
+            Spacer(Modifier.width(2.dp))
+            Icon(
+                painter = painterResource(id = R.drawable.ic_chevron_right),
+                contentDescription = null,
+                tint = accents.onMasthead,
+                modifier = Modifier.size(18.dp)
+            )
+        }
     }
 }
 

@@ -417,10 +417,7 @@ val MalayalamCopy: AppCopy = AppCopy(
         "കലണ്ടർ, പഞ്ചാംഗം, ഉത്സവങ്ങൾ എന്നിവ പൂർണ്ണമായും ഓഫ്ലൈനായി പ്രവർത്തിക്കുന്നു; ലൊക്കേഷൻ അനുമതി ആവശ്യമില്ല. ഭാവിഫല വിഭാഗത്തിന് മാത്രമാണ് ഇന്റർനെറ്റ് ഉപയോഗിക്കുന്നത്.",
         "The calendar, panchang and festivals work fully offline with no location permission. Only the Horoscope tab uses the internet."
     ),
-    aboutCoverage = Copy(
-        "ഡാറ്റ 2026 മുതൽ 2028 വരെയുള്ള എല്ലാ ദിവസങ്ങളെയും ഉൾക്കൊള്ളുന്നു.",
-        "The dataset covers every day from 2026 through 2028."
-    ),
+    aboutCoverage = Copy("ഈ കലണ്ടറിൽ 2027-ലെ എല്ലാ ദിവസങ്ങളും ഉണ്ട്.", "This calendar has every day of 2027."),
     sourcesSection = Copy("അവലംബങ്ങൾ", "Sources"),
     sourcesCount = Copy("%1\$d അവലംബങ്ങൾ", "%1\$d sources"),
     sourcesCountOne = Copy("%1\$d അവലംബം", "%1\$d source"),
@@ -663,10 +660,7 @@ val GujaratiCopy: AppCopy = AppCopy(
         "કેલેન્ડર, પંચાંગ અને તહેવારો સંપૂર્ણપણે ઑફલાઇન કામ કરે છે અને લોકેશન પરવાનગી જરૂરી નથી. માત્ર ભવિષ્યફળ વિભાગ ઇન્ટરનેટનો ઉપયોગ કરે છે.",
         "The calendar, panchang and festivals work fully offline with no location permission. Only the Horoscope tab uses the internet."
     ),
-    aboutCoverage = Copy(
-        "ડેટા 2026 થી 2028 સુધીના દરેક દિવસને આવરે છે.",
-        "The dataset covers every day from 2026 through 2028."
-    ),
+    aboutCoverage = Copy("આ કેલેન્ડરમાં 2027 ના બધા દિવસો છે.", "This calendar has every day of 2027."),
     sourcesSection = Copy("સંદર્ભ સ્ત્રોતો", "Sources"),
     sourcesCount = Copy("%1\$d સ્ત્રોતો", "%1\$d sources"),
     sourcesCountOne = Copy("%1\$d સ્ત્રોત", "%1\$d source"),

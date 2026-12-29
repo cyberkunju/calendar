@@ -1,5 +1,11 @@
 package com.bharatcalendar.ui.screens
 
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Row
+import com.bharatcalendar.R
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -138,11 +144,20 @@ private fun OutsideEdition(date: LocalDate, onViewMonth: () -> Unit) {
                     .clickable(role = Role.Button, onClick = onViewMonth),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = "${strings.text(strings.copy.openJanuary)}  \u203A",
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = accents.onMasthead
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = strings.text(strings.copy.openJanuary),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        color = accents.onMasthead
+                    )
+                    Spacer(Modifier.width(4.dp))
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_chevron_right),
+                        contentDescription = null,
+                        tint = accents.onMasthead,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
             }
         }
     }

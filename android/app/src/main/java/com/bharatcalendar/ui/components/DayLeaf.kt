@@ -25,7 +25,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -115,14 +114,14 @@ fun DayLeaf(
         ) {
             if (onToggleFavourite != null) {
                 ActionButton(
-                    icon = if (isFavorite) R.drawable.ic_star_filled_art else R.drawable.ic_star_outline_art,
+                    icon = if (isFavorite) R.drawable.ic_star_filled else R.drawable.ic_star,
                     label = if (isFavorite) strings.copy.savedDay else strings.copy.saveDay,
                     onClick = onToggleFavourite,
                     modifier = Modifier.weight(1f)
                 )
             }
             ActionButton(
-                icon = R.drawable.ic_share_art,
+                icon = R.drawable.ic_share,
                 label = strings.copy.share,
                 onClick = onShare,
                 modifier = Modifier.weight(1f)
@@ -195,8 +194,7 @@ private fun ActionButton(icon: Int, label: Copy, onClick: () -> Unit, modifier: 
         Icon(
             painter = painterResource(id = icon),
             contentDescription = null,
-            // The art icons are drawn pale for the red band; ink them red here.
-            tint = if (icon == R.drawable.ic_star_filled_art) Color.Unspecified else accents.red,
+            tint = accents.red,
             modifier = Modifier.size(24.dp)
         )
         Spacer(Modifier.width(8.dp))

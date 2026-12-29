@@ -336,7 +336,8 @@ class ScreenshotTest {
         check(distinctColours > 200) {
             "Screenshot $name looks blank: only $distinctColours distinct colours"
         }
-        val masthead = bitmap.getPixel(bitmap.width / 2, 80)
+        // The corner is plain masthead; the centre is where the title text sits.
+        val masthead = bitmap.getPixel(6, 6)
         val red = android.graphics.Color.red(masthead)
         val green = android.graphics.Color.green(masthead)
         val blue = android.graphics.Color.blue(masthead)

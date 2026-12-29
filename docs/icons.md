@@ -1,74 +1,30 @@
-# Illustrated icon set (v2.1.0)
+# Icons and logos
 
-The app no longer uses generic Material glyphs for its main chrome. Every primary
-icon is a hand-drawn, multi-colour vector illustration in the red / gold / cream
-palette of the printed calendar — shaded with gradients, highlights and a soft
-shadow so it reads as a small "real" object rather than a flat symbol.
+## In-app icons
 
-All icons are Android vector drawables (`res/drawable/*.xml`, 32×32 viewport
-unless noted) and ship in both flavours.
+One family, so every screen matches: [Tabler Icons](https://tabler.io/icons)
+3.64.0 (MIT, `licenses/MIT-TablerIcons.txt`, also shipped in the APK).
 
-## Bottom navigation (27 dp, full colour, no tint)
+- 24-unit grid, round caps and joins, no fills or gradients.
+- Line width 1.9; zodiac signs 1.7 because they are shown larger; chevrons 2.2.
+- Colour comes from the screen (`Icon(tint = ...)`), never from the drawable.
+- The only filled icon is the saved-day star.
+- `ic_nav_festivals.xml` is an oil lamp drawn for this app on the same grid.
 
-| Tab | File | Illustration |
-|---|---|---|
-| Calendar | `ic_nav_calendar_art.xml` | Tear-off calendar page: red gradient header, gold binding rings, cream page with a red "1", gold sparkle, soft drop shadow |
-| Today | `ic_nav_today_art.xml` | Golden sun: eight rounded rays, radial-gradient disc with a red rim and a white highlight |
-| Festivals | `ic_nav_festivals_art.xml` | Brass diya: teardrop flame (yellow → orange → red) with an inner flame, wick, gradient bowl, rim ellipse and highlight |
-| Horoscope | `ic_nav_horoscope_art.xml` | Zodiac wheel: gold outer and inner rings, twelve spokes, red eight-point star centre with gold outline, sparkle |
+| Where | Drawables |
+|---|---|
+| Bottom bar | `ic_nav_calendar`, `ic_nav_today`, `ic_nav_festivals`, `ic_nav_horoscope` |
+| Headers | `ic_back`, `ic_settings`, `ic_chevron_left`, `ic_chevron_right`, `ic_chevron_down` |
+| Actions and states | `ic_share`, `ic_star`, `ic_star_filled`, `ic_search`, `ic_close`, `ic_alert` |
+| Horoscope | `ic_zodiac_<sign>` for the twelve signs |
 
-Selection is carried by the red top marker, the bold red label and full opacity
-(unselected icons sit at 82 % opacity) — the art itself is never tinted.
+The open tab has a soft pill behind its icon and a bold red label.
 
-## Masthead
+## Launcher logos
 
-| Element | File | Illustration |
-|---|---|---|
-| Brand mark | `ic_topbar_logo.xml` | Quiet flat cream calendar outline: rounded body, two binding rings, header rule and a single gold "1" — no gradients, no sparkle (v2.1.1) |
-| Settings | `ic_topbar_settings.xml` | Flat cream eight-tooth gear with a cut-out hub — no gradient, no red centre (v2.1.1) |
+Each app uses its supplied artwork. The adaptive-icon canvas is 432 px and only
+the middle 288 px is visible, so the artwork is drawn at 264 px on the regional
+red. Launchers with square or rounded-square icons show all of it; circular
+launchers trim the artwork's corners.
 
-## Rashi glyph in the horoscope heading
-
-The circular zodiac emblem of v2.1.0 was removed in v2.1.1. In its place — the same
-54 dp slot at the left of the reading heading — sits the **selected rashi's own
-zodiac glyph**, large (46 sp) in vermilion, optically centred against the two-line
-heading (name + rashi line). Measured on-device, the glyph ink sat ~3 dp below the
-heading's ink centre, so it is lifted 1.5 dp (`Modifier.offset(y = (-1.5).dp)`) —
-Aries and Cancer now land within 0.6 dp of centre.
-
-## Rashi glyphs (horoscope)
-
-Each of the twelve rashis carries its classical zodiac glyph — ♈ Aries, ♉ Taurus,
-♊ Gemini, ♋ Cancer, ♌ Leo, ♍ Virgo, ♎ Libra, ♏ Scorpio, ♐ Sagittarius, ♑ Capricorn,
-♒ Aquarius, ♓ Pisces — rendered in text presentation (U+FE0E) so it takes the app
-palette instead of the colour-emoji style:
-
-- **Rashi chips** show the glyph before the name (red on paper, cream on the
-  selected red chip).
-- **Reading heading** shows the glyph large in red in the 54 dp slot before the
-  rashi name (replacing the old round emblem).
-
-The glyph strings live on `RashiSign.glyph` in `data/horoscope/HoroscopeModels.kt`.
-
-## Day sheet & lists
-
-| Element | File | Illustration |
-|---|---|---|
-| Favourite (on) | `ic_star_filled_art.xml` | Gold gradient five-point star with cream outline and highlight |
-| Favourite (off) | `ic_star_outline_art.xml` | Cream outline star |
-| Share | `ic_share_art.xml` | Three cream nodes linked by two strokes |
-| Search | `ic_search_art.xml` | Magnifier with a lens glint (tintable) |
-| Info | `ic_info_art.xml` | Double-ring info mark with a serif "i" (tintable) |
-| Month arrows | `ic_chevron_left_art.xml`, `ic_chevron_right_art.xml` | Tapered hand-drawn chevrons (tintable) |
-
-## Launcher icon
-
-Unchanged: the user-supplied regional artwork (Malayalam backwaters / Gujarati
-heritage collage) is still the adaptive launcher icon and the About mark.
-
-## Verification
-
-- Rendered on the Android 16 emulator in light and dark themes (Malayalam) and in
-  the Gujarati flavour; all icons read on both paper and night backgrounds.
-- Robolectric screenshot suite regenerated (7 per flavour, 14 PNGs) with the new
-  icons.
+The Android 13 themed icon is the calendar glyph in one colour.

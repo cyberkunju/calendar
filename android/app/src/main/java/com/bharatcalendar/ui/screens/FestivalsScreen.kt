@@ -213,7 +213,7 @@ private fun SearchLine(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                painter = painterResource(id = R.drawable.ic_search_art),
+                painter = painterResource(id = R.drawable.ic_search),
                 contentDescription = null,
                 tint = accents.red,
                 modifier = Modifier.size(20.dp)
@@ -357,7 +357,7 @@ private fun MonthSectionHeader(
                 )
                 Spacer(Modifier.width(2.dp))
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_chevron_right_art),
+                    painter = painterResource(id = R.drawable.ic_chevron_right),
                     contentDescription = null,
                     tint = accents.red,
                     modifier = Modifier.size(16.dp)
@@ -426,7 +426,7 @@ private fun FestivalIndexRow(
             }
         }
         Icon(
-            painter = painterResource(id = R.drawable.ic_chevron_right_art),
+            painter = painterResource(id = R.drawable.ic_chevron_right),
             contentDescription = null,
             tint = accents.ruleStrong,
             modifier = Modifier.size(16.dp).padding(top = 2.dp)

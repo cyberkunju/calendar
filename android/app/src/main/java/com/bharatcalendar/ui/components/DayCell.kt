@@ -198,9 +198,9 @@ fun DayCell(
         }
         if (isFavorite) {
             Icon(
-                painter = painterResource(id = R.drawable.ic_star_filled_art),
+                painter = painterResource(id = R.drawable.ic_star_filled),
                 contentDescription = null,
-                tint = Color.Unspecified,
+                tint = if (isSelected) accents.onMasthead else accents.favourite,
                 modifier = Modifier.align(Alignment.TopStart).padding(2.dp).size(11.dp)
             )
         }
