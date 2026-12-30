@@ -34,13 +34,16 @@ console, so a lost upload key can be reset.
 | Feature graphic 1024x500 | `store/<app>/feature-graphic-1024x500.png` |
 | Phone screenshots | `store/<app>/screenshots/` |
 | Privacy policy | host [the privacy policy](privacy-policy.md) on a public web page and add its link |
-| Data safety | no data collected, no data shared |
+| Data safety | no data collected, no data shared (announcements are downloads that send nothing about the user) |
 | Ads | none |
 | Exact alarm declaration | calendar app with user-set event reminders (`USE_EXACT_ALARM`) |
 | Target audience, content rating | general audience; answer the questionnaire |
 
 ## Before you press publish
 
+- **Upload the admin page** ([server guide](../../server/README.md)) and send a test.
+- **Announcements are for app news and calendar matters.** Play does not allow advertising or
+  promotion through notifications unless the user has chosen to receive it.
 - **Language review.** The text for the new languages was written by AI. Have a native reader
   open each app, above all Maithili, Sindhi, Konkani, Kashmiri, Manipuri, Santali and the
   Northeast apps.

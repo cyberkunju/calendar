@@ -18,8 +18,10 @@ from one Kotlin and Jetpack Compose code base.
   community, civil and Hijri editions).
 - Your own events and reminders, birthdays by star or tithi, and Today and Month widgets.
 - Native language, English or both; large text; light and dark.
-- No account, no ads, no location permission. Only the Malayalam and Gujarati apps use the
-  internet, for their Horoscope tab.
+- Announcements you send from an [admin page](server/README.md) on your own website, to any or
+  all apps.
+- No account, no ads, no location permission. The calendar works offline; the internet is used
+  for announcements, and for the Horoscope tab in Malayalam and Gujarati.
 
 Each release APK is about 2 MB.
 
@@ -75,6 +77,7 @@ content/
   datasets/<app>/     generated data each app bundles
 calendar-pipeline/  Python and Skyfield data builder
 tools/              build, generator and validation scripts
+server/             notification admin page to upload to the website
 tests/pipeline/     data tests
 store/<app>/        Play Store text and graphics
 branding/           logo artwork

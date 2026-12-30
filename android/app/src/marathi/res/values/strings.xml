@@ -5,4 +5,5 @@
     <string name="widget_today_description">आजची तारीख आणि विशेष दिवस</string>
     <string name="widget_month_name">महिन्याचे कॅलेंडर</string>
     <string name="widget_month_description">या महिन्याचे कॅलेंडर</string>
+    <string name="news_channel">बातम्या</string>
 </resources>

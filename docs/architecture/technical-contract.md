@@ -133,7 +133,7 @@ datasets atomically by version. Room remains the runtime source of truth.
 - Kotlin 2.2.21, Compose BOM 2025.10.01, Material 3, Room 2.8.3, DataStore 1.1.7
 - AGP 8.13.2, Gradle 8.13, JDK 21
 - Package root `com.bharatcalendar`; application id `com.bharatcalendar.<app>`
-- `INTERNET` only in the Malayalam and Gujarati apps, for the horoscope
+- `INTERNET` for announcements (all apps) and the horoscope (Malayalam, Gujarati)
 - 48dp touch targets, scalable text, content descriptions, no colour-only meaning, body text
   contrast of at least 4.5:1
 

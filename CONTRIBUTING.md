@@ -20,6 +20,7 @@ and code once for all. See [docs/architecture/overview.md](docs/architecture/ove
 ## Code
 - Kotlin, Jetpack Compose, Material 3.
 - No new permission without a feature the user can see that needs it.
+- Announcements send nothing about the user. Keep it that way.
 - No control that does nothing.
 - Keep the release APK small.
 - No `if (region == ...)` in shared code; add a field to `AppCopy`.

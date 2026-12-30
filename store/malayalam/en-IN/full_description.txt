@@ -9,6 +9,6 @@ Malayalam Calendar 2027
 • Birthdays by birth star
 • Daily, monthly and yearly horoscope (needs internet)
 
-The calendar works offline. Only the horoscope uses the internet.
+The calendar works offline. Announcements and the horoscope use the internet.
 
 Dates of some festivals differ between panchangams and local traditions. Please confirm important dates locally. This is not a government publication.

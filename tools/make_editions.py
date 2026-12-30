@@ -260,7 +260,6 @@ def widget_previews():
 def make(cfg: dict) -> dict:
     edition = cfg["id"]
     source = APP / "src" / edition
-    english = load(EDITIONS / "_strings" / "en.json")
     native = load(EDITIONS / "_strings" / f"{cfg['ui']}.json")
     write(source / "java/com/bharatcalendar/ui/copy/FlavourCopy.kt", flavour_copy(cfg))
     widget = {
@@ -269,8 +268,8 @@ def make(cfg: dict) -> dict:
         "widget_today_description": native["widgetTodayDescription"],
         "widget_month_name": native["widgetMonthName"],
         "widget_month_description": native["widgetMonthDescription"],
+        "news_channel": native["newsChannel"],
     }
-    del english
     write(source / "res/values/strings.xml",
           '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
           + "".join(f'    <string name="{k}">{android_string(v)}</string>\n' for k, v in widget.items())
@@ -278,13 +277,6 @@ def make(cfg: dict) -> dict:
     write(source / "res/values/colors.xml",
           '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
           f'    <color name="ic_launcher_background">{BACKGROUND.get(edition, RED)}</color>\n</resources>\n')
-    # These editions have no horoscope tab, so they never need the network.
-    write(source / "AndroidManifest.xml",
-          '<?xml version="1.0" encoding="utf-8"?>\n'
-          '<manifest xmlns:android="http://schemas.android.com/apk/res/android"\n'
-          '    xmlns:tools="http://schemas.android.com/tools">\n'
-          '    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />\n'
-          "</manifest>\n")
     family = FONT_FAMILY.get(cfg["ui"])
     if family:
         for name, weight in WEIGHTS.items():

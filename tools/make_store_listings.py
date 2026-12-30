@@ -52,9 +52,9 @@ def listing(app: dict) -> dict:
         bullets.append("Birthdays by tithi")
     if app["horoscope"]:
         bullets.append("Daily, monthly and yearly horoscope (needs internet)")
-        offline = "The calendar works offline. Only the horoscope uses the internet."
+        offline = "The calendar works offline. Announcements and the horoscope use the internet."
     else:
-        offline = "Works completely offline. No account, no ads, no location permission."
+        offline = "The calendar works offline. No account, no ads, no location permission."
     full = (
         f"{app['native']}\n{app['english']}\n\n"
         + "\n".join(f"• {b}" for b in bullets)

@@ -5,4 +5,5 @@
     <string name="widget_today_description">నేటి తేదీ, ప్రత్యేక రోజులు</string>
     <string name="widget_month_name">నెల క్యాలెండర్</string>
     <string name="widget_month_description">ఈ నెల క్యాలెండర్</string>
+    <string name="news_channel">వార్తలు</string>
 </resources>

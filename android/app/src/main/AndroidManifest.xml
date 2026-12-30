@@ -2,10 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Horoscope only: the calendar itself is fully offline. -->
+    <!-- Announcements, and the horoscope where an app has one. The calendar itself is offline. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-    <!-- Reminders. Notification permission is asked for only when one is switched on. -->
+    <!-- Reminders and announcements. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission
@@ -38,6 +39,10 @@
             </intent-filter>
         </activity>
 
+        <service
+            android:name=".news.NewsJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
         <receiver
             android:name=".reminders.SystemEventsReceiver"
             android:exported="false">

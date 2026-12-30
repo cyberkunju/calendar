@@ -29,6 +29,10 @@ android {
         versionCode = 11
         versionName = "2.1.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Where the apps read announcements from (see server/appadmin).
+        val newsUrl = providers.gradleProperty("newsUrl")
+            .getOrElse("https://thekextimes.com/appadmin/apppush-feed")
+        buildConfigField("String", "NEWS_URL", "\"$newsUrl\"")
         androidResources {
             localeFilters += listOf("en", "ml", "gu") + editions.map { it.getValue("uiLocale") }.distinct()
         }

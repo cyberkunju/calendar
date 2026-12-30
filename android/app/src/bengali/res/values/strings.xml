@@ -5,4 +5,5 @@
     <string name="widget_today_description">আজকের তারিখ ও বিশেষ দিন</string>
     <string name="widget_month_name">মাসের ক্যালেন্ডার</string>
     <string name="widget_month_description">এই মাসের ক্যালেন্ডার</string>
+    <string name="news_channel">খবর</string>
 </resources>

@@ -5,4 +5,5 @@
     <string name="widget_today_description">आइक तारीख आ विशेष दिन</string>
     <string name="widget_month_name">मासिक कैलेंडर</string>
     <string name="widget_month_description">एहि मासक कैलेंडर</string>
+    <string name="news_channel">समाचार</string>
 </resources>

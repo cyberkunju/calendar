@@ -5,4 +5,5 @@
     <string name="widget_today_description">आजको मिति र विशेष दिन</string>
     <string name="widget_month_name">महिनाको पात्रो</string>
     <string name="widget_month_description">यो महिनाको पात्रो</string>
+    <string name="news_channel">समाचार</string>
 </resources>

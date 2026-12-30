@@ -7,6 +7,7 @@ Run from the repository root.
 | `gradle.ps1 <tasks>` | Gradle with the local JDK, Android SDK and temp folders |
 | `make_editions.py` | Android folders for the 30 generated editions, from `content/editions/` |
 | `make_store_listings.py` | Play Store text and graphics for all 32 apps, into `store/` |
+| `make_push_panel.py` | Writes the list of apps into `server/appadmin/apppush.php` |
 | `validate_seed.py` | Checks dataset files against the data contract |
 | `validate_reference.py` | Checks the Malayalam and Gujarati reference tables |
 

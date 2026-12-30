@@ -38,6 +38,8 @@ computes their festival rules for 2026 to 2028 from `content/reference/`. The ap
   DataStore, so a data update cannot erase them.
 - `ui/`: Compose screens, components, theme and text.
 - `reminders/`: one alarm for the next reminder, re-armed after restart, update or a clock change.
+- `news/`: reads the app's announcement file from [the admin page](../../server/README.md) while
+  the app is open and in a periodic `JobScheduler` job. No push service or library.
 - `widget/`: Today and Month widgets as plain `RemoteViews`.
 
 ## Adding an edition
@@ -45,5 +47,5 @@ computes their festival rules for 2026 to 2028 from `content/reference/`. The ap
 1. Create `content/editions/<id>/` (format: [content/editions/README.md](../../content/editions/README.md)).
 2. Add a translation in `_strings/` if the interface language is new, and its font family in
    `tools/make_editions.py`.
-3. Run the three commands above and build the flavour.
+3. Run the three commands above, run `tools/make_push_panel.py`, and build the flavour.
 4. Open it on a phone and check the month page: long names must fit the day boxes.

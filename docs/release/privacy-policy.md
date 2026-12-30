@@ -10,20 +10,27 @@ you have Android backup switched on, Google may include them in your own phone b
 receive them. Uninstalling the app removes them from the device.
 
 ## Permissions
-- **Notifications**: asked only when you switch a reminder on.
+- **Notifications**: asked once when you first open the app, and when you switch a reminder on.
+  Used for your reminders and for our announcements. You can switch either off in your phone's
+  settings.
 - **Alarms**: to show a reminder at the time you chose.
-- **Run at startup**: to set reminders again after the phone restarts.
+- **Run at startup**: to set reminders and the announcement check again after a restart.
+- **Internet and network state**: for announcements, and for the horoscope where an app has one.
 
 The apps do not use your location, contacts, camera, microphone or files.
 
-## Internet
-All apps except the Malayalam and Gujarati ones have **no internet permission** at all.
+## Announcements
+Each app downloads a small public file of announcements from `thekextimes.com`, while it is open
+and from time to time in the background. The request contains the app's name and version, and
+nothing about you or what you saved. As with any web request, the website and its network provider
+(Cloudflare) can see your IP address. A picture in an announcement, or a web page you open from
+one, is loaded from the address given in it.
 
-The Malayalam and Gujarati apps use the internet only in the Horoscope tab. It fetches the
-reading for the chosen sign and period from `kexhost.com`, and sends the English text of that
-reading to Google Translate (`translate.googleapis.com`) or MyMemory
-(`api.mymemory.translated.net`) to translate it. No name, account or event of yours is sent.
-Those services can see your IP address, as with any web request.
+## Horoscope
+Only the Malayalam and Gujarati apps have a Horoscope tab. It fetches the reading for the chosen
+sign and period from `kexhost.com`, and sends the English text of that reading to Google Translate
+(`translate.googleapis.com`) or MyMemory (`api.mymemory.translated.net`) to translate it. No name,
+account or event of yours is sent. Those services can see your IP address.
 
 ## Contact
 Add your support email address here before publishing.

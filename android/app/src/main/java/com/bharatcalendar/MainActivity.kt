@@ -1,5 +1,13 @@
 package com.bharatcalendar
 
+import com.bharatcalendar.reminders.Reminders
+import com.bharatcalendar.news.News
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.core.content.edit
+import androidx.activity.result.contract.ActivityResultContracts
+import android.os.Build
+import android.Manifest
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -31,6 +39,32 @@ import java.time.LocalDateTime
 class MainActivity : ComponentActivity() {
     private val calendarViewModel: CalendarViewModel by viewModels { CalendarViewModel.Factory }
 
+    private val askNotifications =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) lifecycleScope.launch { News.check(applicationContext) }
+        }
+
+    /** Android 13 and newer hide notifications until the user allows them; ask once. */
+    private fun askForNotificationsOnce() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || Reminders.allowed(this)) return
+        val prefs = getSharedPreferences("asked", MODE_PRIVATE)
+        if (prefs.getBoolean("notifications", false)) return
+        prefs.edit { putBoolean("notifications", true) }
+        askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+
+    /** While the app is on screen, a new announcement arrives within half a minute. */
+    private fun watchForNews() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (isActive) {
+                    News.check(applicationContext)
+                    delay(NEWS_EVERY_MILLIS)
+                }
+            }
+        }
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         openRequestedDay(intent)
@@ -46,6 +80,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // A recreated activity keeps its own state; only a fresh start follows the intent.
         if (savedInstanceState == null) openRequestedDay(intent)
+        if (savedInstanceState == null) askForNotificationsOnce()
+        watchForNews()
         enableEdgeToEdge()
         val regionConfig = (application as BharatCalendarApplication).container.regionConfig
 
@@ -106,3 +142,5 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+private const val NEWS_EVERY_MILLIS = 30_000L

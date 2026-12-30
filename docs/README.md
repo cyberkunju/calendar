@@ -5,6 +5,7 @@
 |---|---|
 | [architecture/overview.md](architecture/overview.md) | How one code base becomes 32 apps |
 | [release/publishing.md](release/publishing.md) | Signing and putting the apps on Google Play |
+| [../server/README.md](../server/README.md) | Sending notifications to the apps |
 | [data/README.md](data/README.md) | Where the dates come from and how far to trust them |
 
 ## Architecture

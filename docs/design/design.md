@@ -52,3 +52,5 @@ White paper, black ink and one red, the same in every app.
 - Urdu and Sindhi lay out right to left. Times keep their left-to-right order.
 - Each script has its own bundled Noto Serif (Noto Naskh Arabic for Urdu and Sindhi).
 - The Horoscope tab exists only in Malayalam and Gujarati, so the others have three tabs.
+- The app asks once, on first launch, to show notifications. Announcements have their own
+  Android channel, so a person can switch them off and keep reminders.

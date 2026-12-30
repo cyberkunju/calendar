@@ -8,6 +8,6 @@ Kutchi Calendar 2027
 • Today and Month widgets for the home screen
 • Birthdays by tithi
 
-Works completely offline. No account, no ads, no location permission.
+The calendar works offline. No account, no ads, no location permission.
 
 Dates of some festivals differ between panchangams and local traditions. Please confirm important dates locally. This is not a government publication.
