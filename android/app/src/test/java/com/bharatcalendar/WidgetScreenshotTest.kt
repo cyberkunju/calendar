@@ -23,7 +23,7 @@ import java.io.FileOutputStream
 import java.time.LocalDate
 import java.time.YearMonth
 
-/** Draws both widgets to /screenshots; the picker previews are cut from these. */
+/** Draws both widgets to /docs/screenshots; the picker previews are cut from these. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xhdpi")
@@ -76,7 +76,7 @@ class WidgetScreenshotTest {
         root.layout(0, 0, width, height)
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         root.draw(Canvas(bitmap))
-        val dir = File(System.getProperty("screenshot.dir") ?: "screenshots")
+        val dir = File(System.getProperty("screenshot.dir") ?: "docs/screenshots")
         dir.mkdirs()
         FileOutputStream(File(dir, name)).use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }

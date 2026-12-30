@@ -14,7 +14,7 @@ index and the disposition of every finding.
 
 **Total: 120 findings.** The lead also ran a 36-month UI-dump sweep, a 200 % system
 font-scale run, a 2029-01-01 clock run, a process-death restore and a fresh-install
-matrix on the Android 16 emulator (see [../device-testing.md](../device-testing.md)).
+matrix on the Android 16 emulator (see [../device-testing.md](../../development/device-testing.md)).
 
 ## Fixed in v1.2.0
 

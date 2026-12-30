@@ -3,7 +3,7 @@
 ## In-app icons
 
 One family, so every screen matches: [Tabler Icons](https://tabler.io/icons)
-3.64.0 (MIT, `licenses/MIT-TablerIcons.txt`, also shipped in the APK).
+3.64.0 (MIT; the licence ships in the app, `android/app/src/main/assets/licenses/`).
 
 - 24-unit grid, round caps and joins, no fills or gradients.
 - Line width 1.9; zodiac signs 1.7 because they are shown larger; chevrons 2.2.
@@ -22,7 +22,8 @@ The open tab has a red icon and a bold red label.
 
 ## Launcher logos
 
-Each app uses its supplied artwork. The adaptive-icon canvas is 432 px and only
+Apps with supplied artwork use it. Assamese, Bodo, Garo, Gaudiya, Jaintia, Khasi, Kodava,
+Kutchi, Lepcha, Parsi and Tripuri had none and use a drawn calendar page with their name. The adaptive-icon canvas is 432 px and only
 the middle 288 px is visible, so the artwork is drawn at 264 px on the app's red. Launchers with square or rounded-square icons show all of it; circular
 launchers trim the artwork's corners.
 

@@ -1,8 +1,8 @@
 # Research Summary — India Calendar 2027 (Stage 0)
 
 Prepared 2026-11-01 (Asia/Kolkata) by the accuracy research role. Evidence and audit trail:
-`docs/accuracy-notes.md`; rules/schemas: `docs/calendar-data-spec.md`; sources:
-`docs/sources.md` + `content/reference/sources.json`.
+`docs/data/accuracy-notes.md`; rules/schemas: `docs/data/calendar-data-spec.md`; sources:
+`docs/data/sources.md` + `content/reference/sources.json`.
 
 ## 1. Headline
 
@@ -41,7 +41,7 @@ Prepared 2026-11-01 (Asia/Kolkata) by the accuracy research role. Evidence and a
 | Bestu Varas / VS 2084 begins | 2027-10-30 | rank-B ×2 + official era rule |
 | Christmas | 2027-12-25 | fixed statutory date |
 
-Quotes/locations for each: `docs/accuracy-notes.md` §2.
+Quotes/locations for each: `docs/data/accuracy-notes.md` §2.
 
 ## 3. Unresolved conflicts (never silently pick)
 
@@ -80,8 +80,8 @@ detail, never present it as certain.
   ingress instants/rule (audit + pytest aid).
 - `content/reference/sources.json` — 34 `SourceRecord`s (rank A/B/C, access dates, exact
   support notes).
-- `content/reference/tools/validate_reference.py` — stdlib validator, run before shipping.
-- `docs/calendar-data-spec.md`, `docs/accuracy-notes.md`, `docs/sources.md`.
+- `tools/validate_reference.py` — stdlib validator, run before shipping.
+- `docs/data/calendar-data-spec.md`, `docs/data/accuracy-notes.md`, `docs/data/sources.md`.
 
 Only supported dates included. Deliberately omitted/flagged: Avani Avittam (16 vs 17 Aug
 conflict, omitted); Sree Narayana Guru Jayanti/Samadhi (conflicting values, omitted);
@@ -114,7 +114,7 @@ Labh Pancham/Dev Diwali (single source → `calculated`).
   agreement → rule computation + single publisher → `review-needed`**. Never invent a date.
 - Fully rule-reproducible parts: sankranti instants, tithi, nakshatra, fixed statutory
   dates. The 2027 instants and month starts needed to regenerate the calendar are in
-  `docs/accuracy-notes.md` §4 and the month-starts CSV.
+  `docs/data/accuracy-notes.md` §4 and the month-starts CSV.
 
 ## 8. Still needed from research/humans (pipeline is not blocked)
 

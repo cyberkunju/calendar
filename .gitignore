@@ -25,9 +25,6 @@ local.properties
 Thumbs.db
 
 # Binary release artifacts are attached to GitHub Releases, not committed
-dist/*.apk
-dist/*.idsig
-dist/*.jks
 *.zip
 
 # Raw third-party PDFs/zips downloaded during research (checksums live in docs/)
@@ -43,6 +40,8 @@ __pycache__/
 
 # Local release exports (APKs are attached to GitHub Releases, not committed)
 releases/
+# Personal notes and chat exports, kept on the owner's machine
+private/
 keystore.properties
 *.jks
 store/**/*.png

@@ -1,7 +1,7 @@
 # India Calendar 2027 — Master Deep-Research Pack (All 32 Planned Apps)
 
 **Prepared:** 2026-12-30 (IST, `Asia/Kolkata`)  
-**Scope:** Complete end-to-end 2027 calendar research (with Dec 2026 & Jan 2028 boundary transitions) for **all 32 apps** in the [India Calendar 2027 blueprint](../../SESSION_EXPORT_2026-12-28.md), backed by:
+**Scope:** Complete end-to-end 2027 calendar research (with Dec 2026 & Jan 2028 boundary transitions) for **all 32 apps** in the India Calendar 2027 blueprint (kept by the owner, not in the repository), backed by:
 - **Local JPL DE421 + Skyfield ephemeris** (Lahiri/Chitrapaksha ayanamsa)
 - **DoPT Central Govt Holidays 2027** (`F.No. 12/2/2023-JCA`, 16 Jul 2026 — 17 Gazetted + 32 Restricted)
 - **26/26 Indian State & UT 2027 official holiday notifications**

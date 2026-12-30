@@ -1,6 +1,11 @@
 # India Calendar 2027 — offline data pipeline
 
-Builds the two shipped datasets for the *India Calendar 2027* Android app:
+Builds the data for the *India Calendar 2027* apps. `python -m calendar_pipeline` builds the
+Malayalam and Gujarati datasets described below. `python -m calendar_pipeline.editions` builds
+the other 30 from [`content/editions/`](../content/editions/README.md). Output is in
+`content/datasets/<app>/`.
+
+The two rule-based datasets:
 
 | region | dataset id | locale | reference location | calendar |
 |---|---|---|---|---|
@@ -9,7 +14,7 @@ Builds the two shipped datasets for the *India Calendar 2027* Android app:
 
 Coverage: **2026-01-01 … 2028-12-31 inclusive (1,096 days)** — "today" (2026‑11‑01), the
 whole of 2027 and both year transitions. Output shapes and accuracy rules are fixed by
-[`docs/technical-contract.md`](../docs/technical-contract.md).
+[`docs/architecture/technical-contract.md`](../docs/architecture/technical-contract.md).
 
 Dataset revision **`.5`** (generator `1.2.2`) corrects festival dates and rules, applies the
 official Gujarat and Kerala holiday lists for 2026 and 2027, adds `altDate` to disputed rows
@@ -73,7 +78,7 @@ python -m pytest tests/pipeline -q
 
 ## 2. Outputs
 
-Per region, in `content/<region>/`:
+Per region, in `content/datasets/<region>/`:
 
 | file | purpose |
 |---|---|

@@ -1,6 +1,8 @@
 # Accuracy Notes — India Calendar 2027 (Stage 0, 2026-11-01)
 
-Companion to `docs/calendar-data-spec.md`. This file is the audit trail: what was checked,
+> Scope: the **Malayalam and Gujarati** datasets. The other 30 editions are described in [README.md](README.md).
+
+Companion to `docs/data/calendar-data-spec.md`. This file is the audit trail: what was checked,
 what conflicts, what was decided, and what still needs a human. A native reviewer should
 be able to follow every claim to a URL and exact text.
 
@@ -330,7 +332,7 @@ plus the month-start CSV should change.
 
 ## 8. Source list used in this file
 
-Full registry (with publisher, URL, access date, exact support): `docs/sources.md` and
+Full registry (with publisher, URL, access date, exact support): `docs/data/sources.md` and
 `content/reference/sources.json`. Rank-A evidence: IMD Rashtriya Panchang 1948 SE
 (English PDF; Malayalam/Gujarati editions for native month tables). Rank-B evidence: Drik
 Panchang 2027 pages, Prokerala 2026/2027 Malayalam and Gujarati calendar pages. Rank-C

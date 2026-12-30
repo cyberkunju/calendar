@@ -13,7 +13,7 @@ import sys
 from datetime import date, timedelta
 
 from .astronomy import get_astronomy
-from .config import CONTENT_DIR, ReferenceLocation
+from .config import CONTENT_DIR, DATASETS_DIR, ReferenceLocation
 from .lunar import LunarCalendar, Panchanga
 from .segments import named_day_segments
 
@@ -238,7 +238,7 @@ def main(argv: list[str]) -> int:
             failed += 1
             print(f"FAIL {edition_id}: {type(error).__name__}: {error}")
             continue
-        out = CONTENT_DIR / edition_id / "calendar-2027.json"
+        out = DATASETS_DIR / edition_id / "calendar-2027.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(dataset, ensure_ascii=False, separators=(",", ":")) + "\n",
                        encoding="utf-8", newline="\n")

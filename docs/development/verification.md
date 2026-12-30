@@ -1,4 +1,22 @@
-# Verification record — v2.1.3 (2026-12-29)
+# Verification record
+
+## All editions (2026-12-30)
+
+| Check | Result |
+|---|---|
+| Pipeline tests | 178 passed |
+| Android unit and screenshot tests (Malayalam, Gujarati) | 88 passed |
+| Lint (Malayalam, Gujarati, Hindi, Urdu) | no errors |
+| Release APK and bundle for all 32 apps | built; APKs 1.8 to 2.0 MB |
+| Emulator | see [device testing](device-testing.md) |
+| Folder reorganisation | data rebuilds unchanged from the new paths |
+
+Not verified: native-speaker review, a physical phone, and dates of the 30 new editions beyond the
+spot check in [data](../data/README.md).
+
+The record below is for v2.1.3 on 2026-12-29. Its paths are the ones used then.
+
+# v2.1.3 (2026-12-29)
 
 Environment: Windows 11, AMD Ryzen 7 7840HS, JDK 21.0.13, Android SDK 36
 (platform `android-36`, build-tools `36.0.0`), AGP 8.13.2, Gradle 8.13,
@@ -176,7 +194,7 @@ is part of the review gate.
 ## 5b. Deep audit (v1.2.0)
 
 Five read-only audits (data, UI/UX, accessibility/i18n, state, performance) produced
-120 findings; the index and disposition is [audit/README.md](audit/README.md). The
+120 findings; the index and disposition is [audit/README.md](../history/audit/README.md). The
 critical/high items fixed in v1.2.0:
 
 - **Gujarati calendar rules** — Diwali is now Kartika Amavasya at pradosh
@@ -199,13 +217,13 @@ critical/high items fixed in v1.2.0:
   blocking lint; stronger screenshot assertions; clean-tree build from the tagged
   commit (embedded VCS revision checked).
 
-Deferred items are listed in [audit/README.md](audit/README.md).
+Deferred items are listed in [audit/README.md](../history/audit/README.md).
 
 ## 5c. Design v2 — clean white calendar, single-screen month (v2.0.0)
 
 - **Theme**: pure white page (`#FFFFFF`), ink `#161616`, red accent, light-grey
   rules; dark mode near-black `#0E0E0F` with deep-maroon masthead. The cream/beige
-  paper palette is gone. See [design-v2.md](design-v2.md).
+  paper palette is gone. See [design-v2.md](../history/design-v2.0.md).
 - **Single-screen month**: the month page no longer scrolls. Today bar, month
   masthead (with Today pill), era/counts line, key-date chips, a height-filling
   ruled table (rows share the remaining height equally for 5- and 6-row months),
@@ -293,7 +311,7 @@ extra-large text and launcher icon. `logcat -s AndroidRuntime:E` stayed empty.
 Device testing found and fixed four issues: Gujarati month-start banner duplicate,
 dark-mode masthead contrast, grid text truncation, selected-cell contrast. Full
 report: [device-testing.md](device-testing.md); captures in
-[device-screenshots/](device-screenshots/).
+[device-screenshots/](../screenshots/device/).
 
 v1.2.0 was additionally exercised on the emulator for: English mode (English key
 dates, nakshatras, singular counts), Cultural filter (3 Malayalam cultural
@@ -321,13 +339,10 @@ restored). A 200 % system font-scale run was also captured: grid numerals fit on
 ## 8. Reproduction shortcuts
 
 - Root README: [../README.md](../README.md)
-- Pipeline README: [../calendar-pipeline/README.md](../calendar-pipeline/README.md)
-- Accuracy audit: [accuracy-notes.md](accuracy-notes.md)
-- Source registry: [sources.md](sources.md)
-- Data specification: [calendar-data-spec.md](calendar-data-spec.md)
-- Redesign research: [ui-redesign-research.md](ui-redesign-research.md)
+- Pipeline README: [../calendar-pipeline/README.md](../../calendar-pipeline/README.md)
+- Accuracy audit: [accuracy-notes.md](../data/accuracy-notes.md)
+- Source registry: [sources.md](../data/sources.md)
+- Data specification: [calendar-data-spec.md](../data/calendar-data-spec.md)
+- Redesign research: [ui-redesign-research.md](../history/ui-redesign-research.md)
 - Device testing: [device-testing.md](device-testing.md)
 - Branch model: [branching.md](branching.md)
-
-
-

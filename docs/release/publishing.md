@@ -4,7 +4,8 @@
 
     python tools/make_editions.py
     $env:PYTHONPATH=".pylibs;calendar-pipeline"; python -m calendar_pipeline.editions
-    powershell -ExecutionPolicy Bypass -File scripts\gradle.ps1 :app:bundleRelease
+    python tools/make_store_listings.py
+    powershell -ExecutionPolicy Bypass -File tools\gradle.ps1 :app:bundleRelease
 
 Bundles are written to `android/app/build/outputs/bundle/<app>Release/`.
 
@@ -32,7 +33,7 @@ console, so a lost upload key can be reset.
 | Icon 512x512 | `store/<app>/icon-512.png` |
 | Feature graphic 1024x500 | `store/<app>/feature-graphic-1024x500.png` |
 | Phone screenshots | `store/<app>/screenshots/` |
-| Privacy policy | host `docs/PRIVACY.md` on a public web page and add its link |
+| Privacy policy | host [the privacy policy](privacy-policy.md) on a public web page and add its link |
 | Data safety | no data collected, no data shared |
 | Ads | none |
 | Exact alarm declaration | calendar app with user-set event reminders (`USE_EXACT_ALARM`) |

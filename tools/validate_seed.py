@@ -1,11 +1,11 @@
 """Contract validator for generated India Calendar seed JSON.
 
 Usage:
-  python tools/validate_seed.py content/malayalam/calendar-2027.json [...]
-  python tools/validate_seed.py --full content/malayalam/calendar-2027.json
+  python tools/validate_seed.py content/datasets/malayalam/calendar-2027.json [...]
+  python tools/validate_seed.py --full content/datasets/malayalam/calendar-2027.json
 
 This is deliberately independent of the builder: it only trusts the contract in
-docs/technical-contract.md and the generated files.
+docs/architecture/technical-contract.md and the generated files.
 """
 from __future__ import annotations
 
@@ -253,7 +253,7 @@ def main() -> int:
             print(f"FAIL {exc}", file=sys.stderr)
             failed = True
     if reports:
-        out = Path("content/validation-report.json")
+        out = Path("content/datasets/validation-report.json")
         changed = write_report(out, reports)
         print(f"report {'->' if changed else 'unchanged:'} {out.as_posix()}")
     return 1 if failed else 0

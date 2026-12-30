@@ -1,7 +1,7 @@
 {
   "reports": [
     {
-      "path": "content/malayalam/calendar-2027.json",
+      "path": "content/datasets/malayalam/calendar-2027.json",
       "region": "malayalam",
       "days": 1096,
       "festivals": 76,
@@ -12,7 +12,7 @@
       "review_needed_festivals": 9
     },
     {
-      "path": "content/gujarati/calendar-2027.json",
+      "path": "content/datasets/gujarati/calendar-2027.json",
       "region": "gujarati",
       "days": 1096,
       "festivals": 93,

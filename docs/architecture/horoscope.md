@@ -1,6 +1,7 @@
 # Horoscope (ഭാവിഫലം / ભવિષ્યફળ)
 
-v2.1.0 adds a Horoscope destination to both apps. It is the **only** feature that uses
+The Malayalam and Gujarati apps have a Horoscope tab (added in v2.1.0). The other 30 apps have
+no horoscope and no internet permission. It is the **only** feature that uses
 the network; the calendar, panchang, festivals and settings remain fully offline.
 
 ## Source
@@ -63,7 +64,7 @@ automatically.
 
 ## Privacy note
 
-The manifest now declares `android.permission.INTERNET` — required for the horoscope
+Those two manifests declare `android.permission.INTERNET` — required for the horoscope
 fetch and its translation. No account, no analytics, no location; the calendar data
 is still bundled and works in airplane mode. Horoscope requests go to
 `kexhost.com`; translation requests go to `translate.googleapis.com` (or

@@ -33,7 +33,7 @@ COVERAGE_END = date(2028, 12, 31)
 
 
 def dataset_path(region: str, filename: str = "calendar-2027.json") -> Path:
-    return ROOT / "content" / region / filename
+    return ROOT / "content" / "datasets" / region / filename
 
 
 @pytest.fixture(scope="session")

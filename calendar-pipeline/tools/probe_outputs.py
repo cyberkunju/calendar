@@ -17,7 +17,7 @@ PROBES = {
 def main() -> int:
     for region, dates in PROBES.items():
         dataset = json.loads(
-            (ROOT / "content" / region / "calendar-2027.json").read_text(encoding="utf-8")
+            (ROOT / "content" / "datasets" / region / "calendar-2027.json").read_text(encoding="utf-8")
         )
         by_date = {day["date"]: day for day in dataset["days"]}
         print(f"== {region} ({dataset['datasetId']}, verification={dataset['verification']})")

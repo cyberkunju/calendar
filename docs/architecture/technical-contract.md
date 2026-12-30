@@ -3,26 +3,27 @@
 This contract is the boundary between the Python data pipeline and the Android app.
 Both sides must not drift from it without updating this file.
 
-## 1. Milestone 1 scope
+## 1. Scope
 
-- One shared Android codebase, two product flavours: **Malayalam** and **Gujarati**.
-- Full offline daily data from **2026-01-01 through 2028-12-31** (1,096 days), so
-  "today" (2026-11-01), every 2027 date, and both year transitions work offline.
-- Native-language-first UI, optional English, large-text mode, dark mode.
-- Calendar / Today / Festivals / Horoscope, with Settings in the top bar.
+- 32 product flavours from one Android code base. See the [overview](overview.md).
+- The apps show 2027. Malayalam and Gujarati datasets also cover 2026 and 2028 (1,096 days); the
+  other 30 cover 2027 (365 days).
+- Calendar, Today and Festivals in every app, Horoscope in Malayalam and Gujarati, Settings in the
+  top bar.
 - No account and no location permission. Calendar data needs no network.
 
 ## 2. Pipeline outputs
 
-Per region, commit:
+```
+content/datasets/<app>/calendar-2027.json     # the seed the app bundles (all apps)
+content/datasets/<app>/calendar-2027.sqlite   # QA artifact, Malayalam and Gujarati only
+content/datasets/<app>/days.csv               # review dump, Malayalam and Gujarati only
+content/datasets/<app>/festivals.csv          # review dump, Malayalam and Gujarati only
+content/datasets/<app>/manifest.json          # checksums, Malayalam and Gujarati only
+```
 
-```
-content/<region>/calendar-2027.json     # canonical seed consumed by app
-content/<region>/calendar-2027.sqlite   # optional QA artifact, not shipped
-content/<region>/days.csv               # human-reviewable dump
-content/<region>/festivals.csv          # human-reviewable dump
-content/<region>/manifest.json          # version + checksums + coverage
-```
+In the generated editions `nakshatraNative` may hold a market-day or cycle name, tithi and
+nakshatra fields are null where the calendar has no panchang, and there is one source record.
 
 `calendar-2027.json` shape:
 
@@ -117,7 +118,7 @@ datasets atomically by version. Room remains the runtime source of truth.
    and `Asia/Kolkata`; the app must label them as such.
 4. Tithi/nakshatra/sankranti boundaries are computed as instants, then mapped to
    the civil day using the documented regional rule.
-5. The coverage must include 2026-01-01..2028-12-31 so New Year transitions are tested.
+5. Malayalam and Gujarati coverage includes 2026-01-01..2028-12-31, so New Year transitions are tested.
 6. `pytest` must verify: contiguous days, unique dates, valid indexes, festival
    referential integrity, known anchor dates, and coverage boundaries.
 7. A date is not `reference-verified` unless it was compared against a citable
@@ -129,27 +130,11 @@ datasets atomically by version. Room remains the runtime source of truth.
 ## 5. Android baseline
 
 - `minSdk 26`, `targetSdk 36`, `compileSdk 36`
-- Kotlin 2.2.x, Compose BOM 2025.10.01, Material 3, Room 2.8.x, DataStore 1.1.x
-- AGP 8.13.2 / Gradle 8.13 / JDK 21
-- Package root `com.bharatcalendar`
-- Flavours: `malayalam`, `gujarati`
-- App IDs: `com.bharatcalendar.malayalam`, `com.bharatcalendar.gujarati`
-- `INTERNET` is used only by the horoscope and its translation; the calendar works offline.
-- Accessibility: 48dp touch targets, scalable text, content descriptions,
-  no colour-only meaning, dark/light contrast >= 4.5:1 for body text.
+- Kotlin 2.2.21, Compose BOM 2025.10.01, Material 3, Room 2.8.3, DataStore 1.1.7
+- AGP 8.13.2, Gradle 8.13, JDK 21
+- Package root `com.bharatcalendar`; application id `com.bharatcalendar.<app>`
+- `INTERNET` only in the Malayalam and Gujarati apps, for the horoscope
+- 48dp touch targets, scalable text, content descriptions, no colour-only meaning, body text
+  contrast of at least 4.5:1
 
-## 6. Design contract
-
-- Familiar printed-calendar feel, not a dashboard.
-- Today immediately visible on open; native traditional date as a first-class line.
-- Four bottom destinations: **Calendar, Today, Festivals, Horoscope**.
-- Settings via top-bar icon.
-- Month grid: seven columns, large Gregorian numeral, small native date, dot for
-  festival, clear today ring.
-- Festival information must never rely on a dot alone; screen readers get full text.
-- Regional identity through accent colour and script, not religious iconography.
-- Accent: Malayalam deep teal `#0F5B52` + warm gold; Gujarati indigo `#2C3E77`
-  + saffron. Background warm paper `#FBF7EF`, dark `#151412`.
-- Font: Android system Noto Sans/Serif for both scripts; no decorative fonts.
-- Motion: restrained, <=200ms, no infinite animations.
-
+The visual design is described in [design](../design/design.md).

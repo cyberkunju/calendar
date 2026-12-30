@@ -34,4 +34,3 @@ Choose one route:
 
 Production APKs are signed locally with the release key and attached to GitHub
 Releases; the workflow intentionally does not pretend to sign without the key.
-

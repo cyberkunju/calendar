@@ -7,7 +7,7 @@ Checks:
 - malayalam-2027-month-starts.csv: header, ISO dates, month sequencing, intro ai
 - cross-file: every URL referenced by a CSV exists in sources.json
 
-Exit code 0 = all good. Run:  .venv\\Scripts\\python.exe content/reference/tools/validate_reference.py
+Exit code 0 = all good. Run:  .venv\\Scripts\\python.exe tools/validate_reference.py
 """
 import csv
 import json
@@ -16,7 +16,7 @@ import re
 import sys
 from datetime import date
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 REF = os.path.join(ROOT, "content", "reference")
 SOURCES = os.path.join(REF, "sources.json")
 

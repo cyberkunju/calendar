@@ -3,9 +3,11 @@
 One folder per app. Names, month starts and festivals come from
 `docs/research-2027/`; the build adds calculated sunrise, sunset, tithi and nakshatra.
 
-Build and check (from the repository root):
+Build and check (from the repository root). Output goes to `content/datasets/<id>/`:
 
     $env:PYTHONPATH=".pylibs;calendar-pipeline"; python -m calendar_pipeline.editions <id>
+
+Then `python tools/make_editions.py` updates the Android folders.
 
 ## `<id>/edition.json`
 
@@ -28,7 +30,7 @@ Build and check (from the repository root):
      {"from": "2026-01-01", "number": 2056, "native": "பராபவ ஆண்டு"},
      {"from": "2027-04-14", "number": 2058, "native": "பிலவங்க ஆண்டு"}
   ],
-  "dayNumber": "sequential",
+  "dayNumber": "sequential",  // "tithi", "sequential" or "none"
   "panchang": true,
   "cellNakshatra": true,
   "cycleLine": null,

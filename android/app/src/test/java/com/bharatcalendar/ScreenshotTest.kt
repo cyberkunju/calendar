@@ -56,7 +56,7 @@ import java.time.YearMonth
 
 /**
  * Renders each primary screen with real 2027-04 data from the bundled seed and
- * writes PNGs to /screenshots. Runs headlessly through Robolectric's native graphics
+ * writes PNGs to /docs/screenshots. Runs headlessly through Robolectric's native graphics
  * pipeline, so it also verifies that the Compose tree can actually draw.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -323,7 +323,7 @@ class ScreenshotTest {
         }
         val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
         view.draw(Canvas(bitmap))
-        val dir = File(System.getProperty("screenshot.dir") ?: "screenshots")
+        val dir = File(System.getProperty("screenshot.dir") ?: "docs/screenshots")
         dir.mkdirs()
         val file = File(dir, name)
         FileOutputStream(file).use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }

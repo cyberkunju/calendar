@@ -1,14 +1,16 @@
 # Source Registry — India Calendar 2027
 
-Human-readable registry for every source cited in `docs/calendar-data-spec.md`,
-`docs/accuracy-notes.md`, `content/reference/*.csv`, and the machine-readable twin
+> Scope: the **Malayalam and Gujarati** datasets. The other 30 editions use the [research pack](../research-2027/README.md).
+
+Human-readable registry for every source cited in `docs/data/calendar-data-spec.md`,
+`docs/data/accuracy-notes.md`, `content/reference/*.csv`, and the machine-readable twin
 `content/reference/sources.json`.
 
 **Access date for all web sources: 2026-11-01** (Asia/Kolkata). Registry version 1.0.
 Source IDs are stable slugs and are the FK target for `FestivalRecord.sourceId` in the
 pipeline output.
 
-Rank definitions (from `docs/calendar-data-spec.md` §3):
+Rank definitions (from `docs/data/calendar-data-spec.md` §3):
 **A** official government panchang/gazette · **B** independent panchang publisher ·
 **C** reputable aggregator/reference (corroboration only) · **D** unverified (never cited).
 
@@ -55,7 +57,7 @@ published):
 - Chronological Eras table — **p. ix**: "Vikram Samvat 2083 — 19 Kartika — 10 Nov 2026 —
   Nirayana Luni-solar (Kartikadi)"; "Kollam 1202 — 26 Sravana — 17 Aug 2026 — Nirayana
   Solar (Simhadi)"; "Saka (Traditional) 1948 — 24 Chaitra — 14 Apr 2026 — Meshadi".
-- Daily panchang pages — exact Sun ingress moments used in `docs/accuracy-notes.md` §4:
+- Daily panchang pages — exact Sun ingress moments used in `docs/data/accuracy-notes.md` §4:
   Mesha 2026-04-14 09:33 (p. 1); Vrisha 2026-05-15 06:22 (p. 9); Mithuna 2026-06-15 12:53
   (p. 23); Karkata 2026-07-16 23:39 (p. 31); Simha 2026-08-17 07:59 (pp. 39–40);
   Kanya 2026-09-17 07:53 (p. 47); Tula 2026-10-17 19:52 (p. 55); Vrischika 2026-11-16
@@ -84,7 +86,7 @@ download pages list only up to 2026-27 as of 2026-11-01. This is why most 2027 d
 | Source ID | Publisher | URL | Status 2026-11-01 |
 |---|---|---|---|
 | `gujarat-gad-holidays` | General Administration Department, Government of Gujarat | https://gad.gujarat.gov.in/personnel/holidays.htm | Page exists; 2027 notification not issued as of access date. **Do not** use 2026 list for 2027 holidays; re-check in Dec 2026. |
-| `kerala-govt-holidays` | Government of Kerala (General Administration Dept.) | not located for 2027 | 2027 gazette not published as of access date. Holiday flags in the CSVs are therefore provisional; see `docs/accuracy-notes.md` §6–7. |
+| `kerala-govt-holidays` | Government of Kerala (General Administration Dept.) | not located for 2027 | 2027 gazette not published as of access date. Holiday flags in the CSVs are therefore provisional; see `docs/data/accuracy-notes.md` §6–7. |
 
 ---
 
@@ -116,7 +118,7 @@ Publisher: Prokerala (Kerala-based astrology/calendar portal; long-running panch
 computations). Malayalam pages are rendered for **Thiruvananthapuram**; Gujarati pages
 for **Ahmedabad** (both stated on the pages), which makes it directly useful for our
 reference locations. Festival lists in these pages are also a source of the "month N begins
-on date X" statements quoted in `docs/accuracy-notes.md`.
+on date X" statements quoted in `docs/data/accuracy-notes.md`.
 
 | Source ID | URL | What exactly it supports |
 |---|---|---|
@@ -153,7 +155,7 @@ on date X" statements quoted in `docs/accuracy-notes.md`.
 - A small stdlib Python parser mapped "Sun enters Nirayana <rasi> h. HH-MM" lines to the
   daily-entry dates and projected 2027 ingress moments by adding one sidereal year
   (365 d 06 h 09 m 09 s). The **projected** instants are audit aids; only the official
-  2026–27 instants in `docs/accuracy-notes.md` §4 are citable facts.
+  2026–27 instants in `docs/data/accuracy-notes.md` §4 are citable facts.
 - Raw downloads and extracts were **deleted** from `content/reference/` after capture to keep
   the repository free of 30+ MB binaries; the SHA-256 values in §1.1 let anyone reproduce
   the exact files.
@@ -190,6 +192,6 @@ pdftotext -layout "rp/RP 1948 SE Final.pdf" rp.txt
 - When a state gazette publishes 2027 holidays, add the source plus its rank-A rows to
   §1.2, and update `is_public_holiday` flags in the CSVs (keep the old value in `notes`
   history if it changes).
-- If a rank-B publisher changes a 2027 date, add a row to `docs/accuracy-notes.md` §3 with
+- If a rank-B publisher changes a 2027 date, add a row to `docs/data/accuracy-notes.md` §3 with
   both values and the access date; never silently update the CSV.
 - Registry changes must be mirrored in `content/reference/sources.json` in the same commit.

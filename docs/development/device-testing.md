@@ -1,5 +1,17 @@
 # Device testing report — Android 16 emulator
 
+## All editions (2026-12-30)
+
+Release builds of all 32 apps, signed with the local demo key, on the `IndiaCalendar_API36` AVD.
+
+| Check | Result |
+|---|---|
+| Install, launch, crash log, for each of the 32 | OK |
+| Month and Today screens, for each of the 32 | Looked at; Urdu and Sindhi time order fixed |
+| Widgets, events, reminders | Tried in Malayalam; Gujarati widgets drawn by tests |
+| Widgets, events, reminders in the 30 new editions | **Not tried** (shared code) |
+| Physical phone, landscape, Android 8 to 12 | **Not tried** |
+
 ## v2.1.3 (2026-12-29)
 
 Release builds of both flavours, signed with the local demo key, on the
@@ -97,14 +109,14 @@ If the emulator refuses to start, delete the stale
 
 Device captures live in `docs/device-screenshots/` (v1.1.3, 1080×2400):
 
-- [Malayalam calendar](device-screenshots/malayalam-calendar-light.png)
-- [Malayalam day page](device-screenshots/malayalam-day-page.png)
-- [Malayalam share sheet](device-screenshots/malayalam-share-sheet.png)
-- [Malayalam January 2027](device-screenshots/malayalam-january-2027.png)
-- [Gujarati calendar](device-screenshots/gujarati-calendar-light.png)
-- [Gujarati dark mode](device-screenshots/gujarati-calendar-dark.png)
-- [Settings dark + extra large](device-screenshots/settings-dark-xl.png)
-- [Launcher app drawer](device-screenshots/launcher-app-drawer.png)
+- [Malayalam calendar](../screenshots/device/malayalam-calendar-light.png)
+- [Malayalam day page](../screenshots/device/malayalam-day-page.png)
+- [Malayalam share sheet](../screenshots/device/malayalam-share-sheet.png)
+- [Malayalam January 2027](../screenshots/device/malayalam-january-2027.png)
+- [Gujarati calendar](../screenshots/device/gujarati-calendar-light.png)
+- [Gujarati dark mode](../screenshots/device/gujarati-calendar-dark.png)
+- [Settings dark + extra large](../screenshots/device/settings-dark-xl.png)
+- [Launcher app drawer](../screenshots/device/launcher-app-drawer.png)
 
 The pre-fix captures (v1.1.2) are kept in `releases/v1.1.2/device-screenshots/`.
 

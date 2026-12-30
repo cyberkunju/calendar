@@ -1,9 +1,11 @@
 # India Calendar 2027 — Calendar Data Specification & Accuracy Contract
 
+> Scope: the **Malayalam and Gujarati** datasets. Written on 1 November 2026. The other 30 editions are described in [README.md](README.md).
+
 **Stage 0 deliverable** (reference research + accuracy contract), owned by the accuracy
 research role. Version **1.0**, prepared **2026-11-01** (Asia/Kolkata).
 
-This document expands `docs/technical-contract.md` §2–§4 into an auditable specification
+This document expands `docs/architecture/technical-contract.md` §2–§4 into an auditable specification
 for the two regional calendars shipped by the app. It is the single source of truth for
 **what a date means**, **where it came from**, and **how it was verified**. If this file and
 the technical contract ever disagree, raise it with the Lead before changing either.
@@ -12,9 +14,9 @@ Companion files (all owned by this role):
 
 | File | Purpose |
 |---|---|
-| `docs/calendar-data-spec.md` | this document — rules + contract |
-| `docs/accuracy-notes.md` | conflict log, decisions, open questions |
-| `docs/sources.md` | human-readable source registry |
+| `docs/data/calendar-data-spec.md` | this document — rules + contract |
+| `docs/data/accuracy-notes.md` | conflict log, decisions, open questions |
+| `docs/data/sources.md` | human-readable source registry |
 | `content/reference/sources.json` | machine-readable `SourceRecord[]` |
 | `content/reference/malayalam-2027-festivals.csv` | Kerala festival reference rows |
 | `content/reference/gujarati-2027-festivals.csv` | Gujarat festival reference rows |
@@ -79,7 +81,7 @@ Rules:
 4. A source that is only available as a search snippet is recorded as such and ranked C.
 5. Access facts: every source records `accessedOn` (ISO date) and what exactly it supports.
 6. `content/reference/_raw/` is scratch space for downloaded PDFs; it is **not** part of
-   the dataset. Record archive checksums in `docs/sources.md` and delete the binaries.
+   the dataset. Record archive checksums in `docs/data/sources.md` and delete the binaries.
 
 ### 3.1 The 2027 coverage gap (critical)
 
@@ -235,14 +237,14 @@ that decides "same day vs next day". Evidence gathered for this project:
   Makaram 15 Jan, Kumbham 13 Feb, Meenam 15 Mar.
 - **Chingam 1 2027 is `review-needed` in the CSV**: Drik + Prokerala say **18 Aug**
   (rule C: same), while the IMD rule-A reading of the published 2026 sankranti instant
-  projects **17 Aug**. See `docs/accuracy-notes.md` A-01. The app must be able to flip this
+  projects **17 Aug**. See `docs/data/accuracy-notes.md` A-01. The app must be able to flip this
   one date by configuration; flag it to the Lead and native reviewer.
 - **Vishu / Medam 1 2027 is `review-needed`**: IMD's 1948 SE principal-festival list
   prints "Visu (Kerala)" on **14 Apr 2027** (the transit day), while Drik, Prokerala and
   calendar aggregators say **15 Apr 2027** (the rule-C month start). See A-02. The CSV
   uses 15 Apr with the conflict noted.
 
-Exact 2027 sankranti instants (needed for tests) are in `docs/accuracy-notes.md` §4 and in
+Exact 2027 sankranti instants (needed for tests) are in `docs/data/accuracy-notes.md` §4 and in
 `content/reference/malayalam-2027-month-starts.csv`.
 
 ### 6.4 Day-of-month rule
@@ -501,13 +503,13 @@ rule_id is known.
    whose Unicode mapping is imperfect — verify visually, do not trust naive text extraction
    for Malayalam/Gujarati glyphs).
 2. Capture the pages/entries that support each claim (page number + entry text).
-3. Record everything in `docs/sources.md` and `sources.json` **before** using it.
+3. Record everything in `docs/data/sources.md` and `sources.json` **before** using it.
 
 ### 12.2 Cross-check matrix
 
 For each anchor/festival, build a matrix of ≥2 independent sources (or 1 official):
 `date | source A | source B | agree? | chosen | status | notes`. Disagreements are logged
-in `docs/accuracy-notes.md` with the exact conflicting values and URLs. A conflict is
+in `docs/data/accuracy-notes.md` with the exact conflicting values and URLs. A conflict is
 **never** resolved by silently picking the article's favourite source.
 
 ### 12.3 Native review
@@ -517,7 +519,7 @@ The native reviewer (Malayalam and Gujarati) must sign off on:
 - month-boundary rule C (or correct it — only the rule constant should change);
 - Vishu 14/15 Apr and Chingam 1 17/18 Aug 2027 (the two review-needed anchors);
 - public-holiday flags against the actual state gazette when published;
-- cultural notes (see `docs/accuracy-notes.md` §6).
+- cultural notes (see `docs/data/accuracy-notes.md` §6).
 
 ### 12.4 Automated checks (pytest, task-2 owns the suite)
 
@@ -535,7 +537,7 @@ Required assertions, in addition to the technical contract §4.6 invariants:
    Janmashtami 25 Aug, Navratri 30 Sep, Diwali 29 Oct, Bestu Varas 30 Oct, Uttarayan
    15 Jan, Republic Day 26 Jan, Maha Shivaratri 6 Mar, Id-ul-Fitr 10 Mar).
 6. Tithi/sankranti instants within 2 minutes of the IMD values in
-   `docs/accuracy-notes.md` §4 where covered (2027-01-14 21:10 Makara, 2027-02-13 10:09
+   `docs/data/accuracy-notes.md` §4 where covered (2027-01-14 21:10 Makara, 2027-02-13 10:09
    Kumbha, 2027-03-15 07:00 Mina, 2027-04-14 15:28 Mesha).
 7. Every festival's `sourceId` exists in `sources.json`; every `rule_id` is registered.
 8. `dataStatus` aggregation rule from §4 holds for sampled days.
@@ -544,7 +546,7 @@ Required assertions, in addition to the technical contract §4.6 invariants:
 
 1. Re-run the anchors and every `calculated` 2027 date against the official edition
    (English, Malayalam, Gujarati).
-2. Upgrade/downgrade statuses; record the diff in `docs/accuracy-notes.md`.
+2. Upgrade/downgrade statuses; record the diff in `docs/data/accuracy-notes.md`.
 3. Bump dataset `datasetId`/`generatorVersion`, regenerate checksums/manifest, notify app
    release.
 

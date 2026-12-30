@@ -25,6 +25,7 @@ EPHEMERIS_DIR = PROJECT_ROOT / ".toolchain" / "skyfield"
 EPHEMERIS_FILE = EPHEMERIS_DIR / "de421.bsp"
 
 CONTENT_DIR = PROJECT_ROOT / "content"
+DATASETS_DIR = CONTENT_DIR / "datasets"
 REFERENCE_DIR = CONTENT_DIR / "reference"
 REPORTS_DIR = PROJECT_ROOT / "calendar-pipeline" / "reports"
 
@@ -121,7 +122,7 @@ class RegionConfig:
 
     @property
     def content_dir(self) -> Path:
-        return CONTENT_DIR / self.key
+        return DATASETS_DIR / self.key
 
     @property
     def output_paths(self) -> dict[str, Path]:

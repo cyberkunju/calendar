@@ -185,25 +185,25 @@ dependencies {
 
 val syncMalayalamCalendarData by tasks.registering(Copy::class) {
     description = "Copies the generated Malayalam 2027 seed into the app assets."
-    from(rootProject.layout.projectDirectory.file("content/malayalam/calendar-2027.json"))
+    from(rootProject.layout.projectDirectory.file("content/datasets/malayalam/calendar-2027.json"))
     into(layout.buildDirectory.dir("generated/calendarAssets/malayalam"))
     rename { "calendar-2027.json" }
-    onlyIf { rootProject.file("content/malayalam/calendar-2027.json").exists() }
+    onlyIf { rootProject.file("content/datasets/malayalam/calendar-2027.json").exists() }
 }
 
 val syncGujaratiCalendarData by tasks.registering(Copy::class) {
     description = "Copies the generated Gujarati 2027 seed into the app assets."
-    from(rootProject.layout.projectDirectory.file("content/gujarati/calendar-2027.json"))
+    from(rootProject.layout.projectDirectory.file("content/datasets/gujarati/calendar-2027.json"))
     into(layout.buildDirectory.dir("generated/calendarAssets/gujarati"))
     rename { "calendar-2027.json" }
-    onlyIf { rootProject.file("content/gujarati/calendar-2027.json").exists() }
+    onlyIf { rootProject.file("content/datasets/gujarati/calendar-2027.json").exists() }
 }
 
 val syncEditionData = editions.map { edition ->
     val id = edition.getValue("id")
     tasks.register<Copy>("sync${id.replaceFirstChar(Char::uppercase)}CalendarData") {
         description = "Copies the $id 2027 seed into the app assets."
-        from(rootProject.layout.projectDirectory.file("content/$id/calendar-2027.json"))
+        from(rootProject.layout.projectDirectory.file("content/datasets/$id/calendar-2027.json"))
         into(layout.buildDirectory.dir("generated/calendarAssets/$id"))
     }
 }
@@ -221,7 +221,7 @@ tasks.withType<Test>().configureEach {
     systemProperty("java.io.tmpdir", unitTestTemp.get().asFile.absolutePath)
     systemProperty(
         "screenshot.dir",
-        rootProject.layout.projectDirectory.dir("screenshots").asFile.absolutePath
+        rootProject.layout.projectDirectory.dir("docs/screenshots").asFile.absolutePath
     )
     doFirst {
         unitTestHome.get().asFile.mkdirs()
