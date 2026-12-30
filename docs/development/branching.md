@@ -26,7 +26,8 @@ git tag v3.0.0
 .\tools\gradle.ps1 :app:assembleRelease :app:bundleRelease
 python tools\make_release.py 3.0.0 --keystore <your.jks> --alias <name>
 git push origin v3.0.0
-gh release create v3.0.0 releases\3.0.0\apk\*.apk releases\3.0.0\SHA256SUMS.txt --title "India Calendar 2027 v3.0.0"
+$apks = (Get-ChildItem releases\3.0.0\apk\*.apk).FullName
+gh release create v3.0.0 $apks releases\3.0.0\SHA256SUMS.txt --title "India Calendar 2027 v3.0.0"
 ```
 
 `make_release.py` reads the keystore password from the `KS_PASS` environment variable. Signing and
