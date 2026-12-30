@@ -47,6 +47,9 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: android-actions/setup-android@v3
+        with:
+          # The default also asks for "tools", which the SDK no longer has.
+          packages: platform-tools
       - name: Install SDK platform 36 + build-tools
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
       - name: Gradle wrapper permissions
