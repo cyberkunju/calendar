@@ -25,6 +25,13 @@ Then create `keystore.properties` in the repository root (both files are ignored
 Run `bundleRelease` again. The bundles are now signed. Turn on **Play App Signing** in the
 console, so a lost upload key can be reset.
 
+## Test builds on GitHub
+
+The [releases page](https://github.com/cyberkunju/calendar/releases) holds all 32 APKs in one
+release, for installing and testing. See [branches and releases](../development/branching.md).
+They are signed with a test key: a phone that has one must uninstall it before installing the
+Play version.
+
 ## Per app in Play Console
 
 | Item | Where |

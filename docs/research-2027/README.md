@@ -25,7 +25,7 @@
 | [05-himalayan-northeast.md](05-himalayan-northeast.md) | **#13 Manipuri**, **#14 Nepali (BS 2083–84)**, **#20 Santali**, **#22 Tibetan / Ladakhi**, **#23 Tripuri / Kokborok**, **#26 Bodo**, **#30 Lepcha** | 90.8 KB |
 | [06-meghalaya-parsi-hijri-gaudiya.md](06-meghalaya-parsi-hijri-gaudiya.md) | **#15 Urdu / Hijri**, **#27 Khasi**, **#28 Garo**, **#29 Jaintia / Pnar**, **#31 Parsi (3 variants)**, **#32 Gaudiya Vaishnava** | 79.5 KB |
 | [07-official-holidays-and-astro.md](07-official-holidays-and-astro.md) | **DoPT 17 Gazetted + 32 RH**, **26/26 State & UT 2027 G.O. notifications**, cross-state collisions, eclipses, supermoons, meteor showers | 56.0 KB |
-| [../../content/reference/calendars-2027-master.json](../../content/reference/calendars-2027-master.json) | Machine-readable 32-calendar master catalog for scaling `calendar-pipeline/` | 55.2 KB |
+| [calendars-2027-master.json](calendars-2027-master.json) | Machine-readable 32-calendar master catalog for scaling `calendar-pipeline/` | 55.2 KB |
 
 ---
 

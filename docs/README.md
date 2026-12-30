@@ -29,7 +29,7 @@
 
 ## Release
 - [Publishing](release/publishing.md) · [Privacy policy](release/privacy-policy.md)
-- [Demo APKs and checksums](release/demo-apks.md)
+- [Downloads](https://github.com/cyberkunju/calendar/releases/latest): all 32 APKs in one release
 
 ## History
 [history/](history/README.md) holds dated audits and design research. They describe the project as

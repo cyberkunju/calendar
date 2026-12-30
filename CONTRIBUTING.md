@@ -4,7 +4,7 @@ One shared Android app builds 32 editions. Keep it that way: change data and res
 and code once for all. See [docs/architecture/overview.md](docs/architecture/overview.md).
 
 ## Changes
-- Work on a short-lived branch and merge into `main`. See
+- Work on `development`; `main` takes merges from it when checks pass. See
   [branches and releases](docs/development/branching.md).
 - One concern per change; keep data changes apart from UI changes where you can.
 - Edit sources, not generated files: `content/editions/`, not `content/datasets/`, `FlavourCopy.kt`,

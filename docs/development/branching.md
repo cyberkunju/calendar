@@ -1,30 +1,36 @@
 # Branches and releases
 
-One shared application and one `main` branch. Every app is a flavour; its differences are data and
-resources, never a forked code base. A change to the shared code reaches all 32 apps at once.
+Two branches. One shared application builds all 32 apps, so no app needs a branch of its own.
 
 | Branch | Purpose |
 |---|---|
-| `main` | all code, all 32 editions, data and documentation |
-| `app/malayalam`, `app/gujarati` | release branches: `main` plus `.release/app.env` and `release/README.md` |
-| `feature/*`, `design/*`, `chore/*` | short-lived work, merged into `main` |
-
-The other 30 apps are released from `main`. Give an app its own `app/<name>` branch only if it
-needs its own release history.
-
-## Why not one branch per language
-Every fix would have to be repeated on 32 branches, most of them would be forgotten, and the
-differences would not show up in review.
-
-## Cutting a release
+| `main` | what is released. Only takes merges from `development`. |
+| `development` | daily work. |
 
 ```powershell
-git switch app/malayalam
-git merge main
-.\tools\gradle.ps1 :app:bundleMalayalamRelease
-git tag malayalam-vX.Y.Z
-git push origin app/malayalam malayalam-vX.Y.Z
+git switch development
+# work, commit, push
+git switch main
+git merge --ff-only development
+git push origin main development
+git switch development
 ```
 
-Signing and Play Console steps are in [publishing](../release/publishing.md). APKs and bundles are
-never committed. The workflow templates are in [`ci/`](../../ci/README.md).
+## Releasing
+
+One release holds all 32 apps. Set `versionName` and `versionCode` in
+`android/app/build.gradle.kts`, merge to `main`, then from a clean `main`:
+
+```powershell
+git tag v3.0.0
+.\tools\gradle.ps1 :app:assembleRelease :app:bundleRelease
+python tools\make_release.py 3.0.0 --keystore <your.jks> --alias <name>
+git push origin v3.0.0
+gh release create v3.0.0 releases\3.0.0\apk\*.apk releases\3.0.0\SHA256SUMS.txt --title "India Calendar 2027 v3.0.0"
+```
+
+`make_release.py` reads the keystore password from the `KS_PASS` environment variable. Signing and
+Play Console steps are in [publishing](../release/publishing.md). APKs and bundles are never
+committed.
+
+Releases before the 32-app one were per app (`malayalam-v*`, `gujarati-v*` tags).

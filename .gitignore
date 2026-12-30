@@ -36,7 +36,6 @@ docs/reference-ui/
 # Python caches
 __pycache__/
 *.pyc
-.pytest_cache/
 
 # Local release exports (APKs are attached to GitHub Releases, not committed)
 releases/

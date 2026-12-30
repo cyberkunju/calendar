@@ -9,6 +9,9 @@ from one Kotlin and Jetpack Compose code base.
   <img src="docs/screenshots/malayalam-calendar-dark.png" width="260" alt="Malayalam month page, dark">
 </p>
 
+**[Download the APKs](https://github.com/cyberkunju/calendar/releases/latest)**: all 32 apps are
+in one release. They are test builds, signed with a test key.
+
 ## What the apps do
 
 - A month page that shows the date, the traditional date, the star where the calendar uses it, and
@@ -82,7 +85,7 @@ tests/pipeline/     data tests
 store/<app>/        Play Store text and graphics
 branding/           logo artwork
 docs/               documentation (start at docs/README.md)
-ci/                 workflow templates
+.github/workflows/  checks run on every push
 ```
 
 ## Build
